@@ -2,6 +2,23 @@
 
 Bộ source này bám theo đề cương của nhóm: thiết bị biên ESP32 xử lý an toàn cục bộ, MQTT truyền Telemetry/Event/Command, ASP.NET Core + SQL Server xử lý/lưu trữ, SignalR phát realtime và Angular làm Dashboard.
 
+## Current GCP/realtime status
+
+- Both firmware variants publish telemetry every 2 seconds.
+- ASP.NET Core exposes authenticated SignalR at `/iotHub`; Angular and
+  Capacitor no longer use the legacy Cloudflare Worker `/realtime` protocol.
+- Normal raw telemetry persistence is gated per device at 10 seconds. Critical
+  states and state transitions persist immediately; GCP raw retention is 30
+  days.
+- Local Angular development continues to use relative `/api` and `/iotHub`
+  through `frontend/proxy.conf.json`.
+- Full source, build, local integration and fault-injection evidence is in
+  [`AUDIT_GCP_REALTIME_2026-12-09.md`](AUDIT_GCP_REALTIME_2026-12-09.md).
+
+This audit is not a GCP deployment acceptance. The committed web/mobile cloud
+origin is deliberately `.invalid` until a real GCP Funnel URL passes the cloud,
+physical-device and laptop-powered-off checks.
+
 ## 1. PIN MAP ĐÃ KHÓA THEO CODE BẠN ĐÃ TEST
 
 | Thiết bị | GPIO | Ghi chú |

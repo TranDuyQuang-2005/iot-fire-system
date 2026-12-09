@@ -1,2 +1,3 @@
-// Verified Worker origin; signed Android release remains gated on full cloud smoke tests.
-export const mobileServerUrl = 'https://iot-fire-worker.duyquang022005.workers.dev';
+// Replaced by deploy/gcp/prepare-android-v1.0.1.ps1 after the real GCP VM
+// Tailscale Funnel URL has passed health, auth, SignalR and device checks.
+export const mobileServerUrl = 'https://configure-iot-fire-cloud-funnel.invalid';

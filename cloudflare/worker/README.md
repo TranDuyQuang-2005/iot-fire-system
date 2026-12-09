@@ -1,4 +1,8 @@
-# IoT Fire Cloudflare Worker
+# IoT Fire Cloudflare Worker (legacy alternative)
+
+> This directory documents the earlier Cloudflare architecture. The current GCP
+> target uses the ASP.NET Core backend and SignalR `/iotHub`; Angular and Android
+> must not use this Worker's `/realtime` endpoint.
 
 Production backend source for the strictly free architecture. It replaces the VM-hosted ASP.NET production process while leaving ASP.NET in the repository for development, reference, and fallback.
 
@@ -67,9 +71,12 @@ Normal telemetry is broadcast on every packet but persists around every 10 secon
 
 Supabase is accessed only with the server-side service-role secret through the Data API. No RLS policies are relaxed, and the existing production database is neither reset nor migrated by this Worker project.
 
-## Free-quota forecast for one device
+## Historical free-quota forecast for one device
 
-The firmware interval is 4 seconds:
+This forecast explains why commit `a8acd4d` temporarily changed the firmware
+interval to 4 seconds for the Cloudflare/EMQX free-quota design. The active GCP
+target restores both firmware variants to 2 seconds; therefore these request
+figures are historical and must not be used as the current deployment forecast.
 
 | Resource | Forecast |
 |---|---:|

@@ -2,6 +2,10 @@
 
 The repository is source-ready only. Do not call it deployed until a real VM, Supabase project, Firebase Hosting site, ESP32, and phone have passed the final checks with the laptop powered off.
 
+The source-level realtime/firmware audit is recorded in
+[`AUDIT_GCP_REALTIME_2026-12-09.md`](AUDIT_GCP_REALTIME_2026-12-09.md). It does
+not replace the cloud acceptance checks in this document.
+
 ## 1. Capacity and cost guardrails
 
 Before creating anything, recheck the [Google Cloud Free Tier limits](https://cloud.google.com/free/docs/free-cloud-features). As checked on 2026-11-18, the eligible Compute Engine allowance is one non-preemptible `e2-micro` in `us-west1`, `us-central1`, or `us-east1`, 30 GB-month standard persistent disk, and 1 GB/month outbound data transfer. A billing account is still required; overages can be billed. GPUs/TPUs are not included.

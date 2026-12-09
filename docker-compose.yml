@@ -64,7 +64,7 @@ services:
       FrontendOrigin: "http://localhost:4200"
       DeviceOfflineSeconds: "10"
       CommandTimeoutSeconds: "15"
-      TelemetryPersistence__IntervalSeconds: "${TELEMETRY_PERSISTENCE_INTERVAL_SECONDS:-2}"
+      TelemetryPersistence__IntervalSeconds: "${TELEMETRY_PERSISTENCE_INTERVAL_SECONDS:-10}"
       Firebase__Enabled: "${FIREBASE_ENABLED:-false}"
       Firebase__CredentialsPath: "${FIREBASE_CREDENTIALS_PATH:-/run/secrets/firebase-service-account.json}"
       Firebase__ProjectId: "${FIREBASE_PROJECT_ID:-}"
