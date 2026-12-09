@@ -10,7 +10,7 @@
     "JWT_AUDIENCE": "IotFireClient",
     "JWT_EXPIRES_SECONDS": "3600",
     "FIREBASE_PROJECT_ID": "iot-fire-monitoring-85448",
-    "ALLOWED_ORIGINS": "https://iot-fire-monitoring-85448.web.app,https://iot-fire-monitoring-85448.firebaseapp.com,capacitor://localhost",
+    "ALLOWED_ORIGINS": "https://iot-fire-monitoring-85448.web.app,https://iot-fire-monitoring-85448.firebaseapp.com,https://localhost,capacitor://localhost",
     "TELEMETRY_PERSIST_SECONDS": "10",
     "DEVICE_OFFLINE_SECONDS": "15",
     "RAW_RETENTION_DAYS": "30"

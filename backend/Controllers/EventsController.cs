@@ -16,15 +16,21 @@ public sealed class EventsController(AppDbContext db) : ControllerBase
         [FromQuery] string? eventType,
         [FromQuery] string? severity,
         [FromQuery] DateTime? from,
-        [FromQuery] DateTime? to)
+        [FromQuery] DateTime? to,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 100)
     {
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 1, 500);
         var q = db.Events.Include(x => x.Device).AsQueryable();
         if (!string.IsNullOrWhiteSpace(deviceId)) q = q.Where(x => x.Device!.DeviceCode == deviceId);
         if (!string.IsNullOrWhiteSpace(eventType)) q = q.Where(x => x.EventType == eventType);
         if (!string.IsNullOrWhiteSpace(severity)) q = q.Where(x => x.Severity == severity);
         if (from.HasValue) q = q.Where(x => x.CreatedAt >= from.Value);
         if (to.HasValue) q = q.Where(x => x.CreatedAt <= to.Value);
-        return Ok(await q.OrderByDescending(x => x.CreatedAt).Take(500).ToListAsync());
+        Response.Headers.Append("X-Total-Count", (await q.CountAsync()).ToString());
+        return Ok(await q.OrderByDescending(x => x.CreatedAt)
+            .Skip((page - 1) * pageSize).Take(pageSize).ToListAsync());
     }
 
     [HttpGet("{id:long}")]

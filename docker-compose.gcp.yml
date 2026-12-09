@@ -1,0 +1,41 @@
+name: iot-fire-gcp
+
+services:
+  backend:
+    image: "ghcr.io/tranduyquang-2005/iot-fire-backend:${BACKEND_IMAGE_TAG:-latest}"
+    platform: linux/amd64
+    environment:
+      ASPNETCORE_URLS: "http://+:8080"
+      ASPNETCORE_ENVIRONMENT: "${ASPNETCORE_ENVIRONMENT:-Production}"
+      Database__Provider: "${Database__Provider:-Postgres}"
+      ConnectionStrings__DefaultConnection: "${ConnectionStrings__DefaultConnection:?Set ConnectionStrings__DefaultConnection in .env.gcp}"
+      Jwt__Key: "${Jwt__Key:?Set Jwt__Key in .env.gcp}"
+      Jwt__Issuer: "${Jwt__Issuer:-IotFire}"
+      Jwt__Audience: "${Jwt__Audience:-IotFireClient}"
+      Jwt__ExpiresMinutes: "${Jwt__ExpiresMinutes:-60}"
+      SeedAdmin__Username: "${SeedAdmin__Username:-admin}"
+      SeedAdmin__Password: "${SeedAdmin__Password:?Set SeedAdmin__Password in .env.gcp}"
+      Mqtt__Mode: "${Mqtt__Mode:-cloud}"
+      Mqtt__Host: "${Mqtt__Host:?Set Mqtt__Host in .env.gcp}"
+      Mqtt__Port: "${Mqtt__Port:-8883}"
+      Mqtt__UseTls: "${Mqtt__UseTls:-true}"
+      Mqtt__Username: "${Mqtt__Username:?Set Mqtt__Username in .env.gcp}"
+      Mqtt__Password: "${Mqtt__Password:?Set Mqtt__Password in .env.gcp}"
+      Firebase__Enabled: "${Firebase__Enabled:-true}"
+      Firebase__ProjectId: "${Firebase__ProjectId:-iot-fire-monitoring-85448}"
+      Firebase__CredentialsPath: "/run/secrets/firebase-service-account.json"
+      TelemetryRetention__Enabled: "${TelemetryRetention__Enabled:-true}"
+      TelemetryRetention__RawDays: "${TelemetryRetention__RawDays:-30}"
+      TelemetryPersistence__IntervalSeconds: "${TelemetryPersistence__IntervalSeconds:-10}"
+      Cors__AllowedOrigins__0: "${Cors__AllowedOrigins__0:?Set the real Firebase web.app origin}"
+      Cors__AllowedOrigins__1: "${Cors__AllowedOrigins__1:?Set the real Firebase firebaseapp.com origin}"
+      DeviceOfflineSeconds: "${DeviceOfflineSeconds:-10}"
+      CommandTimeoutSeconds: "${CommandTimeoutSeconds:-15}"
+    volumes:
+      - ./secrets/firebase-service-account.json:/run/secrets/firebase-service-account.json:ro
+      - ./secrets/supabase-root.crt:/run/secrets/supabase-root.crt:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    mem_limit: 700m
+    mem_reservation: 256m
+    restart: unless-stopped

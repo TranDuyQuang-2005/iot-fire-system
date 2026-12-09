@@ -9,6 +9,20 @@ import { env, telemetry } from "./fixtures";
 afterEach(() => vi.restoreAllMocks());
 
 describe("Worker integration units", () => {
+  it("allows the Capacitor Android HTTPS origin on preflight", async () => {
+    const response = await worker.fetch!(new Request("https://worker.test/api/auth/login", {
+      method: "OPTIONS",
+      headers: {
+        Origin: "https://localhost",
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "content-type"
+      }
+    }) as Request<unknown, IncomingRequestCfProperties>, env(), {} as ExecutionContext);
+
+    expect(response.status).toBe(204);
+    expect(response.headers.get("Access-Control-Allow-Origin")).toBe("https://localhost");
+  });
+
   it("sends current Supabase secret keys only as apikey headers", async () => {
     const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json([]));
     await new SupabaseRest(env()).select("Devices", new URLSearchParams({ select: "Id" }));

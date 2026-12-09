@@ -34,7 +34,7 @@ export function env(overrides: Partial<Env> = {}): Env {
     FIREBASE_PROJECT_ID: "iot-fire-monitoring-85448",
     FIREBASE_CLIENT_EMAIL: "firebase@example.invalid",
     FIREBASE_PRIVATE_KEY: "unused-in-unit-tests",
-    ALLOWED_ORIGINS: "https://iot-fire-monitoring-85448.web.app,capacitor://localhost",
+    ALLOWED_ORIGINS: "https://iot-fire-monitoring-85448.web.app,https://localhost,capacitor://localhost",
     TELEMETRY_PERSIST_SECONDS: "10",
     DEVICE_OFFLINE_SECONDS: "15",
     RAW_RETENTION_DAYS: "30",

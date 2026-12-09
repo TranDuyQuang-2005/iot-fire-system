@@ -61,7 +61,7 @@ const sendResponse = await fetch(
         token: tokenRows[0].Token,
         notification: {
           title: "IoT Fire deployment check",
-          body: "Cloud notification path is working."
+          body: "Cloud notification delivery verified."
         },
         data: { eventType: "DEPLOYMENT_SMOKE", eventId: "cloud-check" }
       }

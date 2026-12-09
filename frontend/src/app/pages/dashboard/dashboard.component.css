@@ -24,10 +24,11 @@ button, select { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgba(50,118,232,.22); outline-offset: 2px; }
 svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.app-shell { min-height: 100vh; background: radial-gradient(circle at 8% 0%, #edf5ff 0, transparent 28%), #f5f7fb; }
+.app-shell { min-height: 100vh; min-height: 100dvh; background: radial-gradient(circle at 8% 0%, #edf5ff 0, transparent 28%), #f5f7fb; }
 
 .topbar {
-  position: sticky; z-index: 30; top: 0; min-height: 76px; padding: 12px clamp(18px, 4vw, 56px);
+  position: sticky; z-index: 30; top: 0; min-height: calc(76px + var(--app-safe-top));
+  padding: calc(12px + var(--app-safe-top)) max(clamp(18px, 4vw, 56px), var(--app-safe-right)) 12px max(clamp(18px, 4vw, 56px), var(--app-safe-left));
   display: grid; grid-template-columns: minmax(180px, 1fr) minmax(280px, 1fr);
   align-items: center; gap: 24px; background: rgba(255,255,255,.94); border-bottom: 1px solid rgba(217,224,234,.9);
   box-shadow: 0 1px 10px rgba(26,43,72,.04); backdrop-filter: blur(16px);
@@ -92,7 +93,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .notification-item > i { width: 7px; height: 7px; margin-top: 4px; background: var(--blue); border-radius: 50%; }
 .notification-empty { padding: 36px 18px; color: var(--muted); font-size: 11px; text-align: center; }
 
-.toast-stack { position: fixed; z-index: 50; top: 92px; right: 20px; width: min(370px, calc(100vw - 24px)); display: grid; gap: 10px; pointer-events: none; }
+.toast-stack { position: fixed; z-index: 50; top: calc(92px + var(--app-safe-top)); right: max(20px, var(--app-safe-right)); width: min(370px, calc(100vw - 24px)); display: grid; gap: 10px; pointer-events: none; }
 .toast { padding: 13px; display: grid; grid-template-columns: 38px 1fr 28px; gap: 10px; color: #344054; background: #fff; border: 1px solid #d9e5f6; border-radius: 14px; box-shadow: 0 18px 40px rgba(20,34,58,.16); animation: toast-in .24s ease-out; pointer-events: auto; }
 .toast-icon { width: 38px; height: 38px; display: grid; place-items: center; color: var(--blue); background: var(--blue-soft); border-radius: 11px; }
 .toast.severity-warning { border-color: #f6d59f; }
@@ -281,12 +282,12 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 }
 
 @media (max-width: 760px) {
-  .topbar { position: relative; padding: 11px 14px; grid-template-columns: 1fr auto; gap: 10px; }
+  .topbar { position: relative; padding: calc(11px + var(--app-safe-top)) max(14px, var(--app-safe-right)) 11px max(14px, var(--app-safe-left)); grid-template-columns: 1fr auto; gap: 10px; }
   .brand-copy small, .user-chip { display: none; }
   .header-actions { gap: 7px; }
-  .notification-center { position: fixed; top: 70px; right: 12px; left: 12px; width: auto; max-height: calc(100vh - 84px); }
-  .toast-stack { top: 82px; right: 12px; }
-  .dashboard { padding: 18px 12px 36px; }
+  .notification-center { position: fixed; top: calc(70px + var(--app-safe-top)); right: max(12px, var(--app-safe-right)); left: max(12px, var(--app-safe-left)); width: auto; max-height: calc(100dvh - 84px - var(--app-safe-top) - var(--app-safe-bottom)); }
+  .toast-stack { top: calc(82px + var(--app-safe-top)); right: max(12px, var(--app-safe-right)); }
+  .dashboard { padding: 18px max(12px, var(--app-safe-right)) calc(36px + var(--app-safe-bottom)) max(12px, var(--app-safe-left)); }
   .critical-banner { grid-template-columns: 38px 1fr; }
   .critical-area { display: none; }
   .status-copy { padding: 23px 20px; }

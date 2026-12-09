@@ -1,5 +1,6 @@
-import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
@@ -27,11 +28,17 @@ export class LoginComponent {
     this.auth.login(this.username, this.password).subscribe({
       next: async () => {
         await this.router.navigateByUrl('/');
-        // Android 13+ shows the native permission prompt here, after a successful login.
         await this.push.initializeAfterLogin(true);
       },
-      error: e => {
-        this.error = e?.error?.message ?? 'Đăng nhập thất bại';
+      error: (error: HttpErrorResponse) => {
+        if (error.status === 401)
+          this.error = 'Tên đăng nhập hoặc mật khẩu không đúng.';
+        else if (error.status === 0)
+          this.error = 'Không thể kết nối đến hệ thống. Vui lòng kiểm tra mạng hoặc thử lại sau.';
+        else if (error.status >= 500)
+          this.error = 'Hệ thống đang tạm thời gián đoạn. Vui lòng thử lại sau.';
+        else
+          this.error = 'Không thể hoàn tất đăng nhập. Vui lòng thử lại.';
         this.loading = false;
       }
     });

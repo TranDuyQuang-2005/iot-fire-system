@@ -15,17 +15,17 @@ Web Dashboard tiếp tục dùng URL tương đối `/api` và `/iotHub`. Androi
 
 ## 2. Cấu hình public HTTPS
 
-Sửa đúng một giá trị `mobileServerUrl` trong `frontend/src/environments/environment.ts`:
+Sửa đúng một giá trị `mobileServerUrl` trong `frontend/src/environments/mobile-server.ts`:
 
 ```ts
-const mobileServerUrl = 'https://laptop-jq3b9t7h.tailb58134.ts.net';
+export const mobileServerUrl = 'https://REAL-IOT-FIRE-CLOUD-FUNNEL.ts.net';
 ```
 
 Không dùng `localhost`, `127.0.0.1` hoặc IPv4 LAN cho APK. URL phải truy cập được bằng 4G/5G và phục vụ cả:
 
 ```text
-https://laptop-jq3b9t7h.tailb58134.ts.net/api
-https://laptop-jq3b9t7h.tailb58134.ts.net/iotHub
+https://REAL-IOT-FIRE-CLOUD-FUNNEL.ts.net/api
+https://REAL-IOT-FIRE-CLOUD-FUNNEL.ts.net/iotHub
 ```
 
 ## 3. Tạo Firebase Android app
@@ -126,7 +126,7 @@ Cài bằng Android Studio hoặc `adb install -r app-debug.apk`. Release build 
 
 Bản phát hành Android chính thức được build từ `frontend/android` bằng `assembleRelease`. Sau khi xác minh chữ ký và metadata, chỉ copy nguyên binary đã ký sang `release/Giam-sat-an-toan-v<version>.apk`; không chỉnh sửa APK sau khi ký và không phát hành `app-debug.apk`.
 
-Trước khi build, chạy Angular build và Capacitor sync. Ứng dụng release vẫn kết nối tới `https://laptop-jq3b9t7h.tailb58134.ts.net`. Backend/Tailscale Funnel trên máy chủ hiện tại phải online; nếu máy chủ dừng thì ứng dụng không truy cập được dữ liệu trực tuyến.
+Trước khi build, chạy Angular build và Capacitor sync. Bản v1.0.1 phải dùng URL cloud thật lấy từ `tailscale funnel status`; không dùng URL Funnel của laptop. Xem `GOOGLE_CLOUD_DEPLOYMENT.md` và dùng `deploy/gcp/prepare-android-v1.0.1.ps1`.
 
 ## 10. Versioning
 

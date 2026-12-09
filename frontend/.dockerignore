@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.angular/
+android/
+.git/
+npm-debug.log*

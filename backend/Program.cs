@@ -8,11 +8,38 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddDbContext<AppDbContext>(o =>
-    o.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+var databaseProvider = builder.Configuration["Database:Provider"] ?? "SqlServer";
+var databaseConnection = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? builder.Configuration.GetConnectionString("Default");
+if (string.IsNullOrWhiteSpace(databaseConnection))
+    throw new InvalidOperationException("ConnectionStrings:DefaultConnection must be configured");
+
+if (databaseProvider.Equals("Postgres", StringComparison.OrdinalIgnoreCase) ||
+    databaseProvider.Equals("PostgreSQL", StringComparison.OrdinalIgnoreCase))
+{
+    if (builder.Environment.IsProduction())
+    {
+        var postgres = new NpgsqlConnectionStringBuilder(databaseConnection);
+        if (postgres.SslMode != SslMode.VerifyFull)
+            throw new InvalidOperationException("Production PostgreSQL requires SSL Mode=VerifyFull.");
+        if (string.IsNullOrWhiteSpace(postgres.RootCertificate) || !File.Exists(postgres.RootCertificate))
+            throw new InvalidOperationException("Production PostgreSQL requires a mounted Root Certificate file.");
+    }
+    builder.Services.AddDbContext<PostgresAppDbContext>(o => o.UseNpgsql(databaseConnection));
+    builder.Services.AddScoped<AppDbContext>(sp => sp.GetRequiredService<PostgresAppDbContext>());
+}
+else if (databaseProvider.Equals("SqlServer", StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.AddDbContext<AppDbContext>(o => o.UseSqlServer(databaseConnection));
+}
+else
+{
+    throw new InvalidOperationException($"Unsupported Database:Provider '{databaseProvider}'. Use SqlServer or Postgres.");
+}
 
 builder.Services.AddControllers().AddJsonOptions(options =>
     options.JsonSerializerOptions.Converters.Add(new UtcDateTimeJsonConverter()));
@@ -39,10 +66,12 @@ builder.Services.AddSwaggerGen(options =>
 });
 builder.Services.AddScoped<JwtTokenService>();
 builder.Services.AddSingleton<IPushNotificationService, PushNotificationService>();
+builder.Services.AddSingleton<TelemetryPersistenceGate>();
 
 builder.Services.AddSingleton<MqttBackgroundService>();
 builder.Services.AddSingleton<IIotCommandPublisher>(sp => sp.GetRequiredService<MqttBackgroundService>());
 builder.Services.AddHostedService(sp => sp.GetRequiredService<MqttBackgroundService>());
+builder.Services.AddHostedService<TelemetryRetentionService>();
 
 var jwtKey = builder.Configuration["Jwt:Key"];
 if (string.IsNullOrWhiteSpace(jwtKey) || jwtKey.Length < 32)
@@ -79,17 +108,18 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 builder.Services.AddAuthorization();
-var allowedFrontendOrigins = new[]
-{
-    builder.Configuration["FrontendOrigin"] ?? "http://localhost:4200",
-    "http://localhost",
-    "https://localhost",
-    "capacitor://localhost"
-}.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+var configuredOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+var allowedFrontendOrigins = configuredOrigins
+    .Append(builder.Configuration["FrontendOrigin"] ?? "http://localhost:4200")
+    .Concat(["http://localhost", "https://localhost", "capacitor://localhost"])
+    .Where(origin => Uri.TryCreate(origin, UriKind.Absolute, out var uri) && uri.Host != ".invalid" && !uri.Host.EndsWith(".invalid"))
+    .Distinct(StringComparer.OrdinalIgnoreCase)
+    .ToArray();
 builder.Services.AddCors(o => o.AddPolicy("frontend", p => p
     .WithOrigins(allowedFrontendOrigins)
     .AllowAnyHeader()
     .AllowAnyMethod()
+    .WithExposedHeaders("X-Total-Count")
     .AllowCredentials()));
 
 var app = builder.Build();
@@ -101,7 +131,25 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 app.MapHub<IotHub>("/iotHub");
-app.MapGet("/health", () => Results.Ok(new { status = "healthy", timestamp = DateTime.UtcNow }));
+app.MapGet("/health", async (AppDbContext db, MqttBackgroundService mqtt, IPushNotificationService push, CancellationToken ct) =>
+{
+    var databaseHealthy = false;
+    try { databaseHealthy = await db.Database.CanConnectAsync(ct); }
+    catch { /* Report through the health response without leaking connection details. */ }
+
+    var mqttHealthy = mqtt.IsConnected;
+    var healthy = databaseHealthy && mqttHealthy;
+    var payload = new
+    {
+        status = healthy ? "Healthy" : "Unhealthy",
+        timestamp = DateTime.UtcNow,
+        api = "Ready",
+        database = databaseHealthy ? "Connected" : "Unavailable",
+        mqtt = mqttHealthy ? "Connected" : "Disconnected",
+        firebase = push.IsAvailable ? "Ready" : "Degraded"
+    };
+    return healthy ? Results.Ok(payload) : Results.Json(payload, statusCode: StatusCodes.Status503ServiceUnavailable);
+}).AllowAnonymous();
 
 const int databaseAttempts = 10;
 for (var attempt = 1; attempt <= databaseAttempts; attempt++)
@@ -110,7 +158,8 @@ for (var attempt = 1; attempt <= databaseAttempts; attempt++)
     {
         using var scope = app.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        await PrepareLegacyDatabaseForMigrationsAsync(db);
+        if (db.Database.IsSqlServer())
+            await PrepareLegacySqlServerDatabaseForMigrationsAsync(db);
         await db.Database.MigrateAsync();
 
         var adminUsername = builder.Configuration["SeedAdmin:Username"] ?? "admin";
@@ -139,7 +188,7 @@ for (var attempt = 1; attempt <= databaseAttempts; attempt++)
 
 app.Run();
 
-static async Task PrepareLegacyDatabaseForMigrationsAsync(AppDbContext db)
+static async Task PrepareLegacySqlServerDatabaseForMigrationsAsync(AppDbContext db)
 {
     // Previous releases used EnsureCreated(), so deployed databases have tables but no
     // migration history. Baseline them once, then let normal EF migrations add new schema.

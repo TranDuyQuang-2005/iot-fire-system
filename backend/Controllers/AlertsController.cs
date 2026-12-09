@@ -11,8 +11,27 @@ namespace IotFire.Api.Controllers;
 public sealed class AlertsController(AppDbContext db) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> Get() =>
-        Ok(await db.Alerts.Include(x => x.Device).OrderByDescending(x => x.CreatedAt).Take(500).ToListAsync());
+    public async Task<IActionResult> Get(
+        [FromQuery] string? deviceId,
+        [FromQuery] string? severity,
+        [FromQuery] bool? acknowledged,
+        [FromQuery] DateTime? from,
+        [FromQuery] DateTime? to,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 100)
+    {
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 1, 500);
+        var q = db.Alerts.Include(x => x.Device).AsQueryable();
+        if (!string.IsNullOrWhiteSpace(deviceId)) q = q.Where(x => x.Device!.DeviceCode == deviceId);
+        if (!string.IsNullOrWhiteSpace(severity)) q = q.Where(x => x.Severity == severity);
+        if (acknowledged.HasValue) q = q.Where(x => x.IsAcknowledged == acknowledged.Value);
+        if (from.HasValue) q = q.Where(x => x.CreatedAt >= from.Value);
+        if (to.HasValue) q = q.Where(x => x.CreatedAt <= to.Value);
+        Response.Headers.Append("X-Total-Count", (await q.CountAsync()).ToString());
+        return Ok(await q.OrderByDescending(x => x.CreatedAt)
+            .Skip((page - 1) * pageSize).Take(pageSize).ToListAsync());
+    }
 
     [HttpPost("{id:long}/acknowledge")]
     public async Task<IActionResult> Acknowledge(long id)

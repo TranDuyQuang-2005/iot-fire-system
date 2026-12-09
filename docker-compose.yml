@@ -48,7 +48,7 @@ services:
         condition: service_started
     environment:
       ASPNETCORE_URLS: "http://+:8080"
-      ConnectionStrings__Default: "Server=sqlserver,1433;Database=IotFireDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=IotFireDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True"
       Jwt__Key: "${JWT_KEY}"
       Jwt__Issuer: "IotFire"
       Jwt__Audience: "IotFireClient"
@@ -64,6 +64,7 @@ services:
       FrontendOrigin: "http://localhost:4200"
       DeviceOfflineSeconds: "10"
       CommandTimeoutSeconds: "15"
+      TelemetryPersistence__IntervalSeconds: "${TELEMETRY_PERSISTENCE_INTERVAL_SECONDS:-2}"
       Firebase__Enabled: "${FIREBASE_ENABLED:-false}"
       Firebase__CredentialsPath: "${FIREBASE_CREDENTIALS_PATH:-/run/secrets/firebase-service-account.json}"
       Firebase__ProjectId: "${FIREBASE_PROJECT_ID:-}"

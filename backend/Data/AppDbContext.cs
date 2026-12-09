@@ -3,8 +3,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IotFire.Api.Data;
 
-public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext : DbContext
 {
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+
+    protected AppDbContext(DbContextOptions options) : base(options) { }
+
     public DbSet<User> Users => Set<User>();
     public DbSet<Device> Devices => Set<Device>();
     public DbSet<SensorReading> SensorReadings => Set<SensorReading>();
@@ -20,7 +24,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         modelBuilder.Entity<User>().Property(x => x.PasswordHash).HasMaxLength(500);
         modelBuilder.Entity<User>().Property(x => x.Role).HasMaxLength(30);
         modelBuilder.Entity<User>().HasIndex(x => x.Username).IsUnique();
-        // 450 Unicode characters remain within SQL Server's index key limit.
+        // This remains within SQL Server's index key limit and is also valid on PostgreSQL.
         modelBuilder.Entity<UserPushToken>().Property(x => x.Token).HasMaxLength(450);
         modelBuilder.Entity<UserPushToken>().Property(x => x.Platform).HasMaxLength(30);
         modelBuilder.Entity<UserPushToken>().Property(x => x.DeviceName).HasMaxLength(200);

@@ -5,6 +5,11 @@ const config: CapacitorConfig = {
   appName: 'IoT Fire Monitoring',
   webDir: 'dist/iot-fire-ui/browser',
   plugins: {
+    SystemBars: {
+      insetsHandling: 'css',
+      initialViewportFitValueHint: 'cover',
+      style: 'DARK'
+    },
     PushNotifications: {
       // Foreground messages are rendered by the Angular notification center/toast.
       presentationOptions: []

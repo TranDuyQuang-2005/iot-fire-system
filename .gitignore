@@ -9,10 +9,13 @@ arduino/IotFireSystem_ArduinoIDE/mqtt_ca.h
 backend/bin/
 backend/obj/
 backend/appsettings.Development.json
+tools/**/bin/
+tools/**/obj/
 
 # frontend
 frontend/node_modules/
 frontend/dist/
+frontend/.angular/
 frontend/android/app/google-services.json
 frontend/android/app/*.jks
 frontend/android/app/*.keystore
@@ -36,6 +39,13 @@ mosquitto/config/password_file
 
 # generic
 .env
+.env.production
+.env.cloud
+.env.gcp
+deploy/gcp/*.env
+deploy/gcp/*.log
+deploy/cloud/*.env
+deploy/cloud/*.log
 .vscode/
 .idea/
 

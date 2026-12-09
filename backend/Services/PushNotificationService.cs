@@ -9,6 +9,7 @@ namespace IotFire.Api.Services;
 
 public interface IPushNotificationService
 {
+    bool IsAvailable { get; }
     Task SendEventAsync(string eventType, string eventId, CancellationToken ct = default);
 }
 
@@ -18,6 +19,8 @@ public sealed class PushNotificationService : IPushNotificationService
     private readonly ILogger<PushNotificationService> _logger;
     private readonly FirebaseMessaging? _messaging;
     private readonly ConcurrentDictionary<string, DateTime> _recentEvents = new(StringComparer.Ordinal);
+
+    public bool IsAvailable => _messaging is not null;
 
     private static readonly IReadOnlyDictionary<string, PushContent> Content =
         new Dictionary<string, PushContent>(StringComparer.Ordinal)
@@ -141,6 +144,9 @@ public sealed class PushNotificationService : IPushNotificationService
             Notification = new Notification { Title = content.Title, Body = content.Body },
             Data = new Dictionary<string, string>
             {
+                // Intentionally omit event_time/createdAt. Android should display the
+                // notification receipt time instead of interpreting device uptime or
+                // an incorrectly scaled Unix timestamp (the former "2032 years" bug).
                 ["eventId"] = eventId,
                 ["eventType"] = eventType,
                 ["route"] = "/"

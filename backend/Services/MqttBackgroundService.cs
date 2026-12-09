@@ -1,4 +1,5 @@
 using System.Net.Security;
+using System.Collections.Concurrent;
 using System.Text;
 using System.Text.Json;
 using IotFire.Api.Data;
@@ -24,7 +25,14 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
     private readonly IConfiguration _config;
     private readonly ILogger<MqttBackgroundService> _logger;
     private readonly IPushNotificationService _push;
+    private readonly TelemetryPersistenceGate _persistenceGate;
     private readonly IMqttClient _client;
+    private readonly ConcurrentDictionary<string, DateTime> _lastTelemetryReceivedAt = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, byte> _onlineDevices = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, DateTime> _lastPersistenceErrorLoggedAt = new(StringComparer.Ordinal);
+    private int _reconnectAttempt;
+
+    public bool IsConnected => _client.IsConnected;
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         PropertyNameCaseInsensitive = true
@@ -43,14 +51,19 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
         IHubContext<IotHub> hub,
         IConfiguration config,
         IPushNotificationService push,
+        TelemetryPersistenceGate persistenceGate,
         ILogger<MqttBackgroundService> logger)
     {
         _scopeFactory = scopeFactory;
         _hub = hub;
         _config = config;
         _push = push;
+        _persistenceGate = persistenceGate;
         _logger = logger;
         _client = new MqttFactory().CreateMqttClient();
+
+        _logger.LogInformation("Raw telemetry persistence interval is {IntervalSeconds} seconds per device",
+            _persistenceGate.IntervalSeconds);
 
         _client.ApplicationMessageReceivedAsync += HandleMessageAsync;
         _client.DisconnectedAsync += args =>
@@ -69,15 +82,22 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
                 if (!_client.IsConnected)
                     await ConnectAsync(stoppingToken);
 
+                _reconnectAttempt = 0;
                 await MarkOfflineDevicesAsync(stoppingToken);
                 await MarkTimedOutCommandsAsync(stoppingToken);
+                await Task.Delay(TimeSpan.FromSeconds(3), stoppingToken);
+            }
+            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+            {
+                break;
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "MQTT/monitoring iteration failed; service will retry");
+                _reconnectAttempt = Math.Min(_reconnectAttempt + 1, 6);
+                var delay = TimeSpan.FromSeconds(Math.Min(60, Math.Pow(2, _reconnectAttempt)));
+                _logger.LogError(ex, "MQTT/monitoring iteration failed; retrying in {DelaySeconds}s", delay.TotalSeconds);
+                await Task.Delay(delay, stoppingToken);
             }
-
-            await Task.Delay(3000, stoppingToken);
         }
     }
 
@@ -196,77 +216,110 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
             return;
         }
 
-        await using var scope = _scopeFactory.CreateAsyncScope();
-        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        var device = await UpsertDeviceAsync(db, dto.DeviceId);
-        var wasOnline = device.Status == "ONLINE";
         var receivedAt = DateTime.UtcNow;
+        var monotonicTimestamp = TelemetryPersistenceGate.GetTimestamp();
+        _lastTelemetryReceivedAt[dto.DeviceId] = receivedAt;
+        var becameOnline = _onlineDevices.TryAdd(dto.DeviceId, 0);
 
-        device.Status = "ONLINE";
-        device.LastSeen = receivedAt;
-        device.CurrentState = dto.State;
-        device.CurrentMode = dto.Mode;
-        device.UpdatedAt = receivedAt;
-
-        var reading = new SensorReading
+        // Realtime is deliberately independent of database sampling and availability.
+        // A non-persisted packet has no database Id; the UI deduplicates it by time/uptime.
+        try
         {
-            DeviceId = device.Id,
-            Temperature = dto.Temperature,
-            Humidity = dto.Humidity,
-            TemperatureRate = dto.TemperatureRate,
-            SmokeRaw = dto.SmokeRaw,
-            SmokeLevel = dto.SmokeLevel,
-            FlameDetected = dto.FlameDetected,
-            FlameConfirmed = dto.FlameConfirmed,
-            SystemState = dto.State,
-            Mode = dto.Mode,
-            FanOn = dto.FanOn,
-            PumpOn = dto.PumpOn,
-            BuzzerOn = dto.BuzzerOn,
-            DhtOk = dto.DhtOk,
-            WifiRssi = dto.WifiRssi,
-            UptimeMs = dto.UptimeMs,
-            ReceivedAt = receivedAt
-        };
-        db.SensorReadings.Add(reading);
-
-        await db.SaveChangesAsync();
-        await _hub.Clients.All.SendAsync("TelemetryUpdated", new
-        {
-            reading.Id,
-            dto.DeviceId,
-            dto.Temperature,
-            dto.Humidity,
-            dto.TemperatureRate,
-            dto.SmokeRaw,
-            dto.SmokeLevel,
-            dto.FlameDetected,
-            dto.FlameConfirmed,
-            dto.State,
-            systemState = dto.State,
-            dto.Mode,
-            dto.FanOn,
-            dto.PumpOn,
-            dto.BuzzerOn,
-            dto.DhtOk,
-            dto.WifiRssi,
-            dto.UptimeMs,
-            receivedAt,
-            lastSeen = receivedAt,
-            status = "ONLINE"
-        });
-
-        if (!wasOnline)
-        {
-            _logger.LogInformation("Device {DeviceCode} is ONLINE", device.DeviceCode);
-            await _hub.Clients.All.SendAsync("DeviceConnectionChanged", new
+            await _hub.Clients.All.SendAsync("TelemetryUpdated", new
             {
-                deviceId = device.DeviceCode,
-                status = "ONLINE",
-                online = true,
-                lastSeen = receivedAt
+                id = (long?)null,
+                dto.DeviceId,
+                dto.Temperature,
+                dto.Humidity,
+                dto.TemperatureRate,
+                dto.SmokeRaw,
+                dto.SmokeLevel,
+                dto.FlameDetected,
+                dto.FlameConfirmed,
+                dto.State,
+                systemState = dto.State,
+                dto.Mode,
+                dto.FanOn,
+                dto.PumpOn,
+                dto.BuzzerOn,
+                dto.DhtOk,
+                dto.WifiRssi,
+                dto.UptimeMs,
+                receivedAt,
+                lastSeen = receivedAt,
+                status = "ONLINE"
             });
-            await _push.SendEventAsync("DEVICE_ONLINE", $"online-{device.Id}-{receivedAt.Ticks}");
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "SignalR telemetry broadcast failed for {DeviceCode}; persistence can continue", dto.DeviceId);
+        }
+
+        if (becameOnline)
+        {
+            _logger.LogInformation("Device {DeviceCode} is ONLINE", dto.DeviceId);
+            try
+            {
+                await _hub.Clients.All.SendAsync("DeviceConnectionChanged", new
+                {
+                    deviceId = dto.DeviceId,
+                    status = "ONLINE",
+                    online = true,
+                    lastSeen = receivedAt
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "SignalR online notification failed for {DeviceCode}", dto.DeviceId);
+            }
+            await _push.SendEventAsync("DEVICE_ONLINE", $"online-{dto.DeviceId}-{receivedAt.Ticks}");
+        }
+
+        if (!_persistenceGate.TryBeginPersistence(dto.DeviceId, dto.State, monotonicTimestamp, out var lease))
+            return;
+
+        var persisted = false;
+        try
+        {
+            await using var scope = _scopeFactory.CreateAsyncScope();
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var device = await UpsertDeviceAsync(db, dto.DeviceId);
+            device.Status = "ONLINE";
+            device.LastSeen = receivedAt;
+            device.CurrentState = dto.State;
+            device.CurrentMode = dto.Mode;
+            device.UpdatedAt = receivedAt;
+            db.SensorReadings.Add(new SensorReading
+            {
+                DeviceId = device.Id,
+                Temperature = dto.Temperature,
+                Humidity = dto.Humidity,
+                TemperatureRate = dto.TemperatureRate,
+                SmokeRaw = dto.SmokeRaw,
+                SmokeLevel = dto.SmokeLevel,
+                FlameDetected = dto.FlameDetected,
+                FlameConfirmed = dto.FlameConfirmed,
+                SystemState = dto.State,
+                Mode = dto.Mode,
+                FanOn = dto.FanOn,
+                PumpOn = dto.PumpOn,
+                BuzzerOn = dto.BuzzerOn,
+                DhtOk = dto.DhtOk,
+                WifiRssi = dto.WifiRssi,
+                UptimeMs = dto.UptimeMs,
+                ReceivedAt = receivedAt
+            });
+            await db.SaveChangesAsync();
+            persisted = true;
+            _logger.LogDebug("Persisted sampled telemetry for {DeviceCode} in state {State}", dto.DeviceId, dto.State);
+        }
+        catch (Exception ex)
+        {
+            LogPersistenceFailure(dto.DeviceId, ex);
+        }
+        finally
+        {
+            _persistenceGate.CompletePersistence(lease, persisted);
         }
     }
 
@@ -400,10 +453,13 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
 
         await using var scope = _scopeFactory.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        var devices = await db.Devices.Where(x => x.Status == "ONLINE" && x.LastSeen < cutoff).ToListAsync(ct);
+        var candidates = await db.Devices.Where(x => x.Status == "ONLINE" && x.LastSeen < cutoff).ToListAsync(ct);
+        var devices = candidates.Where(device =>
+            !_lastTelemetryReceivedAt.TryGetValue(device.DeviceCode, out var runtimeLastSeen) || runtimeLastSeen < cutoff).ToList();
         var offlineEvents = new Dictionary<int, EventRecord>();
         foreach (var d in devices)
         {
+            _onlineDevices.TryRemove(d.DeviceCode, out _);
             d.Status = "OFFLINE";
             d.UpdatedAt = DateTime.UtcNow;
             var offlineEvent = new EventRecord
@@ -433,6 +489,28 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
                 await _push.SendEventAsync("DEVICE_OFFLINE", offlineEvents[d.Id].Id.ToString(), ct);
             }
         }
+    }
+
+    private void LogPersistenceFailure(string deviceId, Exception exception)
+    {
+        var now = DateTime.UtcNow;
+        var logAtErrorLevel = false;
+        _lastPersistenceErrorLoggedAt.AddOrUpdate(deviceId,
+            _ => { logAtErrorLevel = true; return now; },
+            (_, previous) =>
+            {
+                if (now - previous < TimeSpan.FromMinutes(1)) return previous;
+                logAtErrorLevel = true;
+                return now;
+            });
+
+        if (logAtErrorLevel)
+            _logger.LogError(exception,
+                "Telemetry persistence failed for {DeviceCode}; MQTT and SignalR continue, and persistence will retry",
+                deviceId);
+        else
+            _logger.LogDebug("Telemetry persistence still unavailable for {DeviceCode}: {Message}",
+                deviceId, exception.Message);
     }
 
     private async Task MarkTimedOutCommandsAsync(CancellationToken ct)
