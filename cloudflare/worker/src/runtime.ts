@@ -13,10 +13,12 @@ export function acceptsSource(previous: RuntimeState | null, incoming: Telemetry
   const latest = previous?.latest;
   if (!latest?.bootId) return true;
   if (!incoming.bootId) return false;
-  if (latest.bootId === incoming.bootId) return incoming.sequence! > latest.sequence!;
-  return !previous?.retiredBoots?.includes(incoming.bootId) &&
-    !(latest.bootStartedAtUnix !== undefined && incoming.bootStartedAtUnix !== undefined &&
-      incoming.bootStartedAtUnix < latest.bootStartedAtUnix);
+  if (latest.bootId === incoming.bootId)
+    return incoming.bootEpoch === latest.bootEpoch && incoming.sequence! > latest.sequence!;
+  if (latest.bootEpoch !== undefined) return incoming.bootEpoch !== undefined && incoming.bootEpoch > latest.bootEpoch;
+  if (incoming.bootEpoch !== undefined) return true;
+  return !previous?.retiredBoots?.includes(incoming.bootId) && latest.bootStartedAtUnix !== undefined &&
+    incoming.bootStartedAtUnix !== undefined && incoming.bootStartedAtUnix > latest.bootStartedAtUnix;
 }
 
 export function decideTelemetry(

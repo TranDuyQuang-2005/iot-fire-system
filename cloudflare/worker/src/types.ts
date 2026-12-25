@@ -39,6 +39,8 @@ export interface Telemetry {
   pumpLimitReason?: string;
   droppedEvents?: number;
   bootId?: string;
+  bootEpoch?: number;
+  outboxHealth?: string;
   sequence?: number;
   bootStartedAtUnix?: number;
   sampledAtUnix?: number;
@@ -55,6 +57,7 @@ export interface DeviceEvent {
   uptimeMs: number;
   sourceEventId?: string;
   occurredAtUnix?: number;
+  sentAtUnix?: number;
   historical?: boolean;
   pumpOn?: boolean;
   pumpLimited?: boolean;

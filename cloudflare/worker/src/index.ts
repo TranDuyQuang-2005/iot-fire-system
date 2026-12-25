@@ -73,6 +73,7 @@ export async function webhook(request: Request, env: Env, type: "telemetry" | "e
     try {
       if (saved.inserted) {
         const data = { ...event, eventId: String(saved.id), createdAt: new Date().toISOString(),
+          sentAt: event.sentAtUnix === undefined ? null : new Date(event.sentAtUnix * 1000).toISOString(),
           occurredAt: event.occurredAtUnix === undefined ? null : new Date(event.occurredAtUnix * 1000).toISOString() };
         const coordinator = realtimeStub(env, event.deviceId);
         await coordinator.fetch("https://do/event", { method: "POST", body: JSON.stringify({ type: "AlertCreated", data }) });
@@ -130,9 +131,9 @@ async function login(request: Request, env: Env): Promise<Response> {
   return Response.json({ accessToken: jwt.token, expiresIn: jwt.expiresIn, role: user.Role, username: user.Username });
 }
 
-export async function publishCommand(env: Env, deviceId: string, commandId: string, command: string, bootId?: string, requestedAtMs = Date.now()): Promise<void> {
+export async function publishCommand(env: Env, deviceId: string, commandId: string, command: string, bootId?: string, requestedAtMs = Date.now(), verifiedOnSite = false): Promise<void> {
   const expiresAt = Math.floor((requestedAtMs + COMMAND_TIMEOUT_MS) / 1000);
-  await publishMqtt(env, deviceId, "command", JSON.stringify({ commandId, command, bootId, expiresAt }));
+  await publishMqtt(env, deviceId, "command", JSON.stringify({ commandId, command, bootId, expiresAt, verifiedOnSite }));
 }
 
 async function publishMqtt(env: Env, deviceId: string, suffix: "command" | "event-ack", payload: string): Promise<void> {
@@ -150,7 +151,7 @@ async function publishMqtt(env: Env, deviceId: string, suffix: "command" | "even
 async function sendCommand(request: Request, env: Env, principal: AuthPrincipal, deviceId: string, forcedCommand?: string): Promise<Response> {
   if (principal.role !== "ADMIN") throw new HttpError(403, "Admin role required");
   if (!validDeviceId(deviceId)) throw new HttpError(400, "Invalid deviceId");
-  const body = forcedCommand ? {} : await readJson(request) as Record<string, unknown>;
+  const body = forcedCommand && forcedCommand !== "RESET_ALARM" ? {} : await readJson(request) as Record<string, unknown>;
   const command = (forcedCommand ?? (typeof body.command === "string" ? body.command : "")).trim().toUpperCase();
   if (!ALLOWED_COMMANDS.has(command)) throw new HttpError(400, "Invalid command");
   const runtimeResponse = await realtimeStub(env, deviceId).fetch("https://do/status");
@@ -158,11 +159,14 @@ async function sendCommand(request: Request, env: Env, principal: AuthPrincipal,
   const offlineMs = Number(env.DEVICE_OFFLINE_SECONDS || "15") * 1000;
   if (!runtime?.online || Date.now() - runtime.lastTelemetryAt >= offlineMs) throw new HttpError(409, "DEVICE_OFFLINE");
   const device = await ensureDevice(env, deviceId);
+  const verifiedOnSite = command === "RESET_ALARM" && body.verifiedOnSite === true;
+  if (command === "RESET_ALARM" && (!verifiedOnSite || !runtime.latest?.bootId))
+    throw new HttpError(409, "RESET_VERIFICATION_REQUIRED");
   const state = runtime.latest?.state ?? device.CurrentState;
   const mode = runtime.latest?.mode ?? device.CurrentMode;
   if (command === "FAN_ON" && ["WARNING", "HIGH_RISK", "FIRE", "SUPPRESSING", "POST_FIRE"].includes(state)) throw new HttpError(409, "FAN_ON_NOT_ALLOWED_DURING_SAFETY_STATE");
   if (command === "PUMP_OFF" && ["FIRE", "SUPPRESSING"].includes(state)) throw new HttpError(409, "PUMP_OFF_NOT_ALLOWED_DURING_FIRE");
-  if (command === "PUMP_ON" && runtime.latest?.pumpLimited) throw new HttpError(409, "PUMP_MAX_RUNTIME");
+  if (command === "PUMP_ON" && runtime.latest?.pumpLimited) throw new HttpError(409, runtime.latest.pumpLimitReason ?? "PUMP_MAX_RUNTIME");
   if (command === "PUMP_ON" && state !== "NORMAL") throw new HttpError(409, "PUMP_ON_ONLY_ALLOWED_IN_NORMAL");
   if ((command === "BUZZER_ON" || command === "BUZZER_OFF") && mode !== "MANUAL") throw new HttpError(409, "BUZZER_MANUAL_MODE_REQUIRED");
   if (command === "BUZZER_OFF" && ["HIGH_RISK", "FIRE", "SUPPRESSING", "POST_FIRE"].includes(state)) throw new HttpError(409, "BUZZER_OFF_NOT_ALLOWED_DURING_SAFETY_STATE");
@@ -171,10 +175,10 @@ async function sendCommand(request: Request, env: Env, principal: AuthPrincipal,
   const requestedAtMs = Date.now();
   const inserted = await db.insert<{ Id: number }>("Commands", {
     CommandId: commandId, DeviceId: device.Id, CommandType: command, Status: "SENT", Reason: null,
-    RequestedBy: principal.username, RequestedAt: new Date(requestedAtMs).toISOString(), ExecutedAt: null
+    RequestedBy: principal.username, RequestedAt: new Date(requestedAtMs).toISOString(), ExecutedAt: null, VerifiedOnSite: verifiedOnSite
   });
   try {
-    await publishCommand(env, deviceId, commandId, command, runtime.latest?.bootId, requestedAtMs);
+    await publishCommand(env, deviceId, commandId, command, runtime.latest?.bootId, requestedAtMs, verifiedOnSite);
     return Response.json({ commandId, status: "SENT", commandType: command }, { status: 202 });
   } catch {
     if (inserted[0]) await db.update("Commands", new URLSearchParams({ Id: eq(inserted[0].Id), Status: PENDING_STATES }), { Status: "FAILED", Reason: "MQTT broker is unavailable" });

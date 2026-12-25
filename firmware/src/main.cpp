@@ -11,6 +11,7 @@
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
 #include <freertos/task.h>
+#include "durable_store.h"
 
 #include "config.h"
 #include "types.h"
@@ -105,6 +106,32 @@ QueueHandle_t responseQueue = nullptr;
 QueueHandle_t telemetryQueue = nullptr;
 QueueHandle_t eventQueue = nullptr;
 QueueHandle_t networkStatusQueue = nullptr;
+QueueHandle_t committedEventQueue = nullptr;
+QueueHandle_t committedAckQueue = nullptr;
+QueueHandle_t storageHealthQueue = nullptr;
+QueueHandle_t pumpFenceQueue = nullptr;
+DurableStore durableStore;
+StorageHealth localStorage{};
+bool storageInitialized = false;
+bool pumpFenceWanted = false;
+uint32_t pumpFenceRevision = 0;
+struct FenceRequest { bool armed; uint32_t revision; };
+uint32_t committedFenceRevision = 0;
+bool restoredIncidentEvent = false;
+void requestPumpFence(bool armed) {
+  if (!pumpFenceQueue || pumpFenceWanted == armed) return;
+  pumpFenceWanted = armed;
+  FenceRequest request{armed, ++pumpFenceRevision};
+  xQueueOverwrite(pumpFenceQueue, &request);
+}
+bool pumpRebootHold = false;
+bool storageTaskReady = false;
+bool storageBacklog = false;
+bool pendingManualPump = false;
+char pendingPumpId[64]{};
+struct EventReceipt { char id[96]; };
+struct StoredEvent { DurableAlarm record; bool recovered; };
+
 bool transportReady = false;
 uint32_t droppedEvents = 0;
 uint32_t eventSequence = 0;
@@ -117,6 +144,7 @@ unsigned long lastEventAttemptAt = 0;
 uint32_t disconnectGeneration = 0;
 TransportStatus transportStatus{};
 char pendingResetId[64]{};
+int64_t pendingResetExpiry = 0;
 char lastCommandId[8][64]{};
 const char* lastCommandResult[8]{};
 const char* lastCommandReason[8]{};
@@ -127,6 +155,11 @@ void serviceFlame(bool evaluate);
 void collectTelemetry();
 void serviceNetwork();
 void networkTask(void*);
+void storageTask(void*);
+void serviceStorage();
+void readStorageStatus();
+const char* resetBlockedReason();
+
 
 float previousTemperature = NAN;
 unsigned long previousTemperatureAt = 0;
@@ -158,8 +191,10 @@ void setState(SystemState nextState) {
   if ((nextState == SystemState::FIRE && previousState != SystemState::SUPPRESSING) ||
       nextState == SystemState::NORMAL || nextState == SystemState::HOT ||
       nextState == SystemState::WARNING || nextState == SystemState::HIGH_RISK) {
-    pumpSafetyLatchedOff = false;
-    pumpLimitReason = nullptr;
+    if (!pumpRebootHold) {
+      pumpSafetyLatchedOff = false;
+      pumpLimitReason = nullptr;
+    }
   }
 
   Serial.printf("[STATE] %s -> %s\n", stateToString(previousState), stateToString(systemState));
@@ -176,6 +211,9 @@ void fanOff() {
 }
 
 void pumpOn() {
+  requestPumpFence(true);
+  if (!storageInitialized || !localStorage.pumpArmed || pumpRebootHold ||
+      localStorage.pumpRevision != pumpFenceRevision) return;
   if (!actuators.pumpOn) {
     pumpStartedAt = millis();
     pumpClockRunning = true;
@@ -302,6 +340,14 @@ bool canResetAfterFire() {
          sensors.dhtOk && !sensors.gasDetected && isEnvironmentSafeAfterFire();
 }
 
+const char* resetBlockedReason() {
+  if (sensors.flameDetected || sensors.flameConfirmed) return "RESET_FLAME_ACTIVE";
+  if (sensors.smokeCritical || sensors.gasDetected) return "RESET_SMOKE_OR_GAS";
+  if (!sensors.dhtOk || !hasDhtSample) return "RESET_DHT_INVALID";
+  if (millis() - lastDhtSampleAt > SENSOR_FRESHNESS_MS) return "RESET_DHT_STALE";
+  return "RESET_WAIT_FLAME_CLEAR";
+}
+
 void evaluateStateMachine(bool freshEnvironmentalSample = true) {
   const unsigned long now = millis();
 
@@ -337,7 +383,10 @@ void evaluateStateMachine(bool freshEnvironmentalSample = true) {
     }
     if (resetRequested && freshEnvironmentalSample) {
       resetRequested = false;
-      if (canResetAfterFire()) setState(SystemState::NORMAL);
+      if (canResetAfterFire()) {
+        pumpRebootHold = false;
+        setState(SystemState::NORMAL);
+      }
     }
     return;
   }
@@ -564,7 +613,12 @@ void handleCommand(const String& body) {
     }
   } else if (pumpOnCommand || pumpOffCommand) {
     if (pumpOnCommand && systemState != SystemState::NORMAL) reason = "PUMP_ON_ONLY_ALLOWED_IN_NORMAL";
-    else if (pumpOnCommand && pumpSafetyLatchedOff) reason = "PUMP_MAX_RUNTIME";
+    else if (pumpOnCommand && pumpSafetyLatchedOff) reason = pumpLimitReason;
+    else if (pumpOnCommand && (!storageInitialized || localStorage.fault)) reason = "PUMP_STORAGE_UNAVAILABLE";
+    else if (pumpOnCommand && *pendingPumpId) {
+      if (strcmp(pendingPumpId, id) == 0) return;
+      reason = "PUMP_ALREADY_PENDING";
+    }
     else if (pumpOffCommand && (systemState == SystemState::FIRE || systemState == SystemState::SUPPRESSING))
       reason = "PUMP_OFF_NOT_ALLOWED_DURING_FIRE";
     else {
@@ -584,13 +638,17 @@ void handleCommand(const String& body) {
       manualBuzzerOverride = true;
     }
   } else if (strcmp(command, "RESET_ALARM") == 0) {
-    if (systemState != SystemState::POST_FIRE) reason = "RESET_ONLY_ALLOWED_IN_POST_FIRE";
-    else if (!canResetAfterFire()) reason = "ENVIRONMENT_NOT_SAFE";
+    if (!(doc["verifiedOnSite"] | false) || !*targetBoot || expiresAt <= 0)
+      reason = "RESET_VERIFICATION_REQUIRED";
+    else if (now < 1700000000) reason = "RESET_CLOCK_UNAVAILABLE";
+    else if (systemState != SystemState::POST_FIRE) reason = "RESET_ONLY_ALLOWED_IN_POST_FIRE";
+    else if (!canResetAfterFire()) reason = resetBlockedReason();
     else if (*pendingResetId) {
       if (strcmp(pendingResetId, id) == 0) return;
       reason = "RESET_ALREADY_PENDING";
     } else {
       snprintf(pendingResetId, sizeof(pendingResetId), "%s", id);
+      pendingResetExpiry = expiresAt;
       resetRequested = true;
       return; // Finish only after the next environmental sample and actuator pass.
     }
@@ -599,6 +657,11 @@ void handleCommand(const String& body) {
   }
   if (!reason) {
     applyActuators(false);
+    if (pumpOnCommand && !actuators.pumpOn && !pumpSafetyLatchedOff) {
+      snprintf(pendingPumpId, sizeof(pendingPumpId), "%s", id);
+      pendingManualPump = true;
+      return;
+    }
     if ((pumpOnCommand && !actuators.pumpOn) || (fanOnCommand && !actuators.fanOn) ||
         (buzzerOnCommand && !actuators.buzzerOn)) {
       reason = pumpLimitReason ? pumpLimitReason : "SAFETY_OUTPUT_LOCKED";
@@ -609,7 +672,9 @@ void handleCommand(const String& body) {
 
 void mqttCallback(char* topic, byte* payload, unsigned int length) {
   if (strcmp(topic, MQTT_EVENT_ACK_TOPIC) == 0) {
-    if (length >= sizeof(acknowledgedEvent)) return;
+    if (!length || length >= sizeof(acknowledgedEvent) || memchr(payload, '\0', length)) return;
+    if (strlen(DEVICE_ID) >= length || memcmp(payload, DEVICE_ID, strlen(DEVICE_ID)) != 0 ||
+        payload[strlen(DEVICE_ID)] != ':') return;
     memcpy(acknowledgedEvent, payload, length);
     acknowledgedEvent[length] = '\0';
     return;
@@ -632,6 +697,10 @@ void connectWiFi() {
 void connectMqtt() {
   if (WiFi.status() != WL_CONNECTED || mqtt.connected()) return;
 
+  if (!tlsClockSyncRequested) {
+    configTime(0, 0, "pool.ntp.org", "time.nist.gov");
+    tlsClockSyncRequested = true;
+  }
   if (MQTT_USE_TLS) {
     if (strlen(MQTT_ROOT_CA) == 0) {
       if (!tlsConfigurationErrorLogged) {
@@ -676,7 +745,8 @@ void publishEvent(const char* eventType, const char* severity, const char* messa
   event.unixSeconds = wallTime >= 1700000000 ? wallTime : 0;
   event.pumpOn = actuators.pumpOn;
   event.pumpLimited = pumpSafetyLatchedOff;
-  event.disconnectGeneration = transportStatus.disconnectGeneration;
+  event.disconnectGeneration = restoredIncidentEvent ? UINT32_MAX : transportStatus.disconnectGeneration;
+  restoredIncidentEvent = false;
   if (!eventQueue || xQueueSend(eventQueue, &event, 0) != pdPASS) ++droppedEvents;
 }
 
@@ -684,33 +754,127 @@ bool publishFrame(const char* topic, const WireFrame& frame) {
   return mqtt.publish(topic, reinterpret_cast<const uint8_t*>(frame.payload), strlen(frame.payload));
 }
 
+// Persist only stable event kinds. Their labels are reconstructed on reload.
+struct EventKind { const char* type; const char* severity; const char* message; };
+const EventKind eventKinds[] = {
+  {"SMOKE_WARNING","WARNING","Smoke/gas threshold exceeded"},
+  {"HIGH_RISK","HIGH","Critical smoke + rapid temperature rise"},
+  {"FIRE_DETECTED","CRITICAL","Fire condition confirmed"},
+  {"FIRE_SUPPRESSING","CRITICAL","Fire suppression state, fan forced OFF"},
+  {"FIRE_CLEARED","INFO","Flame cleared; waiting for reset"},
+  {"HIGH_TEMPERATURE","WARNING","High temperature detected"},
+  {"PUMP_RUNTIME_LIMIT","WARNING","Pump output reached its runtime limit"},
+};
+constexpr size_t eventKindCount = sizeof(eventKinds) / sizeof(eventKinds[0]);
+
+void readStorageStatus() {
+  if (!storageHealthQueue) return;
+  if (xQueuePeek(storageHealthQueue, &localStorage, 0) != pdPASS) return;
+  if (localStorage.ready && !storageInitialized) {
+    storageInitialized = true;
+    if (localStorage.pumpArmed) {
+      pumpRebootHold = true;
+      pumpFenceWanted = true;
+      pumpSafetyLatchedOff = true;
+      pumpLimitReason = "PUMP_REBOOT_HOLD";
+      restoredIncidentEvent = true;
+      // Recover the unresolved sequence while keeping GPIO off.
+      setState(SystemState::FIRE);
+    }
+  }
+}
+
+void serviceStorage() {
+  if (!durableStore.status().ready) return;
+  FenceRequest target{};
+  if (xQueuePeek(pumpFenceQueue, &target, 0) == pdPASS && target.revision != committedFenceRevision &&
+      durableStore.armPump(target.armed)) committedFenceRevision = target.revision;
+  EventReceipt ack{};
+  if (xQueuePeek(committedAckQueue, &ack, 0) == pdPASS) {
+    const auto* current = durableStore.head();
+    const bool matchingHead = current && strcmp(current->id, ack.id) == 0;
+    if (!matchingHead || durableStore.acknowledge(ack.id)) {
+      xQueueReceive(committedAckQueue, &ack, 0);
+      StoredEvent prior{};
+      if (matchingHead) xQueueReceive(committedEventQueue, &prior, 0);
+    }
+  }
+  AlarmEvent queued{};
+  if (xQueuePeek(eventQueue, &queued, 0) == pdPASS) {
+    size_t kind = 0;
+    while (kind < eventKindCount && strcmp(eventKinds[kind].type, queued.type) != 0) ++kind;
+    if (kind != eventKindCount) {
+      DurableAlarm item{};
+      snprintf(item.id, sizeof(item.id), "%s", queued.id);
+      item.kind = kind;
+      item.state = static_cast<uint8_t>(queued.state);
+      item.uptime = queued.uptimeMs;
+      item.occurred = queued.unixSeconds;
+      item.disconnected = queued.disconnectGeneration;
+      item.pumpOn = queued.pumpOn;
+      item.pumpLimited = queued.pumpLimited;
+      if (durableStore.enqueue(item)) xQueueReceive(eventQueue, &queued, 0);
+    } else {
+      // Producer types are fixed above. Keep invalid inputs observable and avoid head-of-line blocking.
+      xQueueReceive(eventQueue, &queued, 0);
+      storageBacklog = true;
+    }
+  }
+  auto status = durableStore.status();
+  status.pumpRevision = committedFenceRevision;
+  if (storageBacklog) status.fault = true;
+  xQueueOverwrite(storageHealthQueue, &status);
+  if (const auto* head = durableStore.head()) {
+    char prefix[120];
+    snprintf(prefix, sizeof(prefix), "%s:%s:", DEVICE_ID, bootId);
+    StoredEvent item{*head, strncmp(head->id, prefix, strlen(prefix)) != 0};
+    xQueueOverwrite(committedEventQueue, &item);
+  }
+}
+
+void storageTask(void*) {
+  durableStore.open();
+  auto status = durableStore.status();
+  xQueueOverwrite(storageHealthQueue, &status);
+  for (;;) {
+    serviceStorage();
+    vTaskDelay(pdMS_TO_TICKS(50));
+  }
+}
+
 void serviceEventDelivery() {
-  AlarmEvent event{};
-  if (xQueuePeek(eventQueue, &event, 0) != pdPASS) return;
+  if (!storageTaskReady) return;
+  StoredEvent item{};
+  if (xQueuePeek(committedEventQueue, &item, 0) != pdPASS) return;
+  const auto& event = item.record;
+  if (event.kind >= eventKindCount || event.state > static_cast<uint8_t>(SystemState::POST_FIRE)) return;
   if (strcmp(acknowledgedEvent, event.id) == 0) {
-    xQueueReceive(eventQueue, &event, 0);
+    EventReceipt ack{};
+    memcpy(ack.id, event.id, sizeof(ack.id));
+    xQueueOverwrite(committedAckQueue, &ack);
     acknowledgedEvent[0] = '\0';
-    attemptedEvent[0] = '\0';
-    return;
   }
   const unsigned long now = millis();
   const bool retry = strcmp(attemptedEvent, event.id) == 0;
   if (retry && now - lastEventAttemptAt < EVENT_RETRY_MS) return;
   snprintf(attemptedEvent, sizeof(attemptedEvent), "%s", event.id);
   lastEventAttemptAt = now;
-  StaticJsonDocument<700> doc;
+  const auto& details = eventKinds[event.kind];
+  StaticJsonDocument<780> doc;
   doc["deviceId"] = DEVICE_ID;
   doc["sourceEventId"] = event.id;
-  doc["eventType"] = event.type;
-  doc["severity"] = event.severity;
-  doc["state"] = stateToString(event.state);
-  doc["message"] = event.message;
-  doc["uptimeMs"] = event.uptimeMs;
-  if (event.unixSeconds) doc["occurredAtUnix"] = event.unixSeconds;
-  doc["historical"] = retry || event.disconnectGeneration != disconnectGeneration ||
-                      now - event.uptimeMs >= EVENT_RETRY_MS;
-  doc["pumpOn"] = event.pumpOn;
-  doc["pumpLimited"] = event.pumpLimited;
+  doc["eventType"] = details.type;
+  doc["severity"] = details.severity;
+  doc["state"] = stateToString(static_cast<SystemState>(event.state));
+  doc["message"] = details.message;
+  doc["uptimeMs"] = event.uptime;
+  if (event.occurred) doc["occurredAtUnix"] = event.occurred;
+  const int64_t sentAt = time(nullptr);
+  if (sentAt >= 1700000000) doc["sentAtUnix"] = sentAt;
+  doc["historical"] = item.recovered || retry || event.disconnected != disconnectGeneration ||
+                       now - event.uptime >= EVENT_RETRY_MS;
+  doc["pumpOn"] = event.pumpOn != 0;
+  doc["pumpLimited"] = event.pumpLimited != 0;
   WireFrame frame{};
   serializeJson(doc, frame.payload, sizeof(frame.payload));
   publishFrame(MQTT_EVENT_TOPIC, frame);
@@ -772,16 +936,24 @@ void collectTelemetry() {
   doc["buzzerOn"] = actuators.buzzerOn;
   doc["dhtOk"] = freshDht && sensors.dhtOk;
   doc["wifiRssi"] = transportStatus.rssi;
-  doc["pumpLimited"] = pumpSafetyLatchedOff;
+  const bool autoPump = systemState == SystemState::FIRE || systemState == SystemState::SUPPRESSING;
+  const bool storageInterlock = !actuators.pumpOn && autoPump && (!storageInitialized || localStorage.fault);
+  doc["pumpLimited"] = pumpSafetyLatchedOff || storageInterlock;
   if (pumpLimitReason) doc["pumpLimitReason"] = pumpLimitReason;
+  else if (storageInterlock) doc["pumpLimitReason"] = "PUMP_STORAGE_UNAVAILABLE";
   doc["droppedEvents"] = droppedEvents;
-  doc["bootId"] = bootId;
+  doc["outboxHealth"] = !storageTaskReady || localStorage.fault ? "FAULT"
+    : !localStorage.ready ? "STARTING" : localStorage.corrupt ? "CORRUPT"
+    : (localStorage.full || droppedEvents) ? "CAPACITY" : "OK";
+  doc["outboxCorrupt"] = localStorage.corrupt;
+  if (localStorage.epoch) doc["bootEpoch"] = localStorage.epoch;
+  if (localStorage.epoch) doc["bootId"] = bootId;
   // Capture once after system clock synchronization, independent of transport retries.
   const int64_t epoch = time(nullptr);
   if (bootStartedAtUnix == 0 && epoch >= 1700000000) bootStartedAtUnix = epoch - millis() / 1000;
-  if (bootStartedAtUnix >= 1700000000) doc["bootStartedAtUnix"] = bootStartedAtUnix;
+  if (localStorage.epoch && bootStartedAtUnix >= 1700000000) doc["bootStartedAtUnix"] = bootStartedAtUnix;
   if (epoch >= 1700000000) doc["sampledAtUnix"] = epoch;
-  doc["sequence"] = ++telemetrySequence;
+  if (localStorage.epoch) doc["sequence"] = ++telemetrySequence;
   doc["uptimeMs"] = millis();
 
   WireFrame frame{};
@@ -902,10 +1074,17 @@ void setup() {
   telemetryQueue = xQueueCreate(1, sizeof(WireFrame));
   eventQueue = xQueueCreate(EVENT_QUEUE_CAPACITY, sizeof(AlarmEvent));
   networkStatusQueue = xQueueCreate(1, sizeof(TransportStatus));
+  committedEventQueue = xQueueCreate(1, sizeof(StoredEvent));
+  committedAckQueue = xQueueCreate(1, sizeof(EventReceipt));
+  storageHealthQueue = xQueueCreate(1, sizeof(StorageHealth));
+  pumpFenceQueue = xQueueCreate(1, sizeof(FenceRequest));
+  if (eventQueue && committedEventQueue && committedAckQueue && storageHealthQueue && pumpFenceQueue)
+    storageTaskReady = xTaskCreatePinnedToCore(storageTask, "durable-io", 6144, nullptr, 1, nullptr, 0) == pdPASS;
   transportReady = commandQueue && responseQueue && telemetryQueue && eventQueue && networkStatusQueue;
   if (transportReady) {
     transportReady = xTaskCreatePinnedToCore(networkTask, "mqtt-io", 8192, nullptr, 1, nullptr, 0) == pdPASS;
   }
+  if (!storageTaskReady) Serial.println("[STORAGE] Durable store unavailable");
   if (!transportReady) Serial.println("[MQTT] Transport unavailable; local rules remain active");
   stateEnteredAt = millis();
 }
@@ -977,6 +1156,7 @@ void loop() {
     return;
   }
   lastLocalTickAt = now;
+  readStorageStatus();
   if (transportReady) {
     TransportStatus status{};
     if (xQueuePeek(networkStatusQueue, &status, 0) == pdPASS) {
@@ -988,6 +1168,7 @@ void loop() {
     }
   }
 
+  if (resetRequested && time(nullptr) >= pendingResetExpiry) resetRequested = false;
   serviceFlame(false);
   const bool sensorDue = !localTickStarted || now - previousSensorAt >= SENSOR_INTERVAL_MS;
   localTickStarted = true;
@@ -1002,10 +1183,24 @@ void loop() {
     evaluateStateMachine(sensorDue);
   }
   applyActuators(sensorDue);
+  const bool incident = systemState == SystemState::FIRE || systemState == SystemState::SUPPRESSING ||
+                        systemState == SystemState::POST_FIRE;
+  if (pumpFenceWanted && !actuators.pumpOn && !incident && !manualPumpRequest && !pumpRebootHold) {
+    requestPumpFence(false);
+  }
+  if (pendingManualPump && (actuators.pumpOn || !manualPumpRequest || localStorage.fault ||
+                            systemState != SystemState::NORMAL)) {
+    const bool applied = actuators.pumpOn && manualPumpRequest && systemState == SystemState::NORMAL;
+    finishCommand(pendingPumpId, "PUMP_ON", applied ? "APPLIED" : "REJECTED",
+                  applied ? nullptr : "SAFETY_OUTPUT_LOCKED");
+    pendingPumpId[0] = 0;
+    pendingManualPump = false;
+  }
   if (*pendingResetId && !resetRequested) {
     const bool applied = systemState == SystemState::NORMAL;
     finishCommand(pendingResetId, "RESET_ALARM", applied ? "APPLIED" : "REJECTED",
-                  applied ? nullptr : "ENVIRONMENT_NOT_SAFE");
+                  applied ? nullptr : time(nullptr) >= pendingResetExpiry ? "COMMAND_EXPIRED"
+                  : resetBlockedReason());
     pendingResetId[0] = '\0';
   }
   publishStateTransitionEvent();

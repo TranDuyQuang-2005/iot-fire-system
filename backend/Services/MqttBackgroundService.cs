@@ -15,7 +15,7 @@ namespace IotFire.Api.Services;
 
 public interface IIotCommandPublisher
 {
-    Task PublishCommandAsync(string deviceCode, string commandId, string command, string? bootId, DateTime deadline, CancellationToken ct = default);
+    Task PublishCommandAsync(string deviceCode, string commandId, string command, string? bootId, DateTime deadline, bool verifiedOnSite, CancellationToken ct = default);
 }
 
 public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublisher
@@ -27,6 +27,7 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
     private readonly IPushNotificationService _push;
     private readonly TelemetryPersistenceGate _persistenceGate;
     private readonly DeviceTelemetryState _telemetryState;
+    private readonly PersistentTelemetryWatermark _watermark;
     private readonly IMqttClient _client;
     private readonly ConcurrentDictionary<string, DateTime> _lastTelemetryReceivedAt = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, byte> _onlineDevices = new(StringComparer.Ordinal);
@@ -54,6 +55,7 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
         IPushNotificationService push,
         TelemetryPersistenceGate persistenceGate,
         DeviceTelemetryState telemetryState,
+        PersistentTelemetryWatermark watermark,
         ILogger<MqttBackgroundService> logger)
     {
         _scopeFactory = scopeFactory;
@@ -62,6 +64,7 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
         _push = push;
         _persistenceGate = persistenceGate;
         _telemetryState = telemetryState;
+        _watermark = watermark;
         _logger = logger;
         _client = new MqttFactory().CreateMqttClient();
 
@@ -245,12 +248,15 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
             if (Math.Abs(new DateTimeOffset(receivedAt).ToUnixTimeSeconds() - sampledAt) >
                 _config.GetValue("DeviceOfflineSeconds", 10)) return;
         }
-        if (!_telemetryState.Accept(dto, receivedAt)) return;
+        var acceptedAt = await _watermark.AcceptAsync(dto, receivedAt);
+        if (!acceptedAt.HasValue) return;
+        receivedAt = acceptedAt.Value;
+        _telemetryState.PublishAccepted(dto, receivedAt);
         var monotonicTimestamp = TelemetryPersistenceGate.GetTimestamp();
         _lastTelemetryReceivedAt[dto.DeviceId] = receivedAt;
         var becameOnline = _onlineDevices.TryAdd(dto.DeviceId, 0);
 
-        // Realtime is deliberately independent of database sampling and availability.
+        // Realtime depends on the durable ordering fence but not the sampled history gate.
         // A non-persisted packet has no database Id; the UI deduplicates it by time/uptime.
         try
         {
@@ -277,6 +283,9 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
                 dto.PumpLimitReason,
                 dto.DroppedEvents,
                 dto.BootId,
+                dto.BootEpoch,
+                dto.OutboxHealth,
+                dto.OutboxCorrupt,
                 dto.Sequence,
                 dto.BootStartedAtUnix,
                 dto.SampledAtUnix,
@@ -321,11 +330,10 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
             await using var scope = _scopeFactory.CreateAsyncScope();
             var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             var device = await UpsertDeviceAsync(db, dto.DeviceId);
-            device.Status = "ONLINE";
-            device.LastSeen = receivedAt;
-            device.CurrentState = dto.State;
-            device.CurrentMode = dto.Mode;
-            device.UpdatedAt = receivedAt;
+            await db.Devices.Where(x => x.Id == device.Id && (x.LastSeen == null || x.LastSeen < receivedAt))
+                .ExecuteUpdateAsync(set => set.SetProperty(x => x.Status, "ONLINE")
+                    .SetProperty(x => x.LastSeen, receivedAt).SetProperty(x => x.CurrentState, dto.State)
+                    .SetProperty(x => x.CurrentMode, dto.Mode).SetProperty(x => x.UpdatedAt, receivedAt));
             db.SensorReadings.Add(new SensorReading
             {
                 DeviceId = device.Id,
@@ -405,6 +413,8 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
             Message = dto.Message,
             SourceEventId = dto.SourceEventId,
             SourceUptimeMs = dto.UptimeMs,
+            SentAt = dto.SentAtUnix is >= 1700000000 and <= 253402300799L
+                ? DateTimeOffset.FromUnixTimeSeconds(dto.SentAtUnix.Value).UtcDateTime : null,
             Historical = dto.Historical || (occurredAt.HasValue &&
                 receivedAt - occurredAt.Value >= TimeSpan.FromSeconds(_config.GetValue("DeviceOfflineSeconds", 10))),
             PumpOn = dto.PumpOn,
@@ -440,6 +450,7 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
             dto.UptimeMs,
             record.CreatedAt,
             record.OccurredAt,
+            record.SentAt,
             record.Historical,
             dto.PumpOn,
             dto.PumpLimited
@@ -618,13 +629,13 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
         }
     }
 
-    public async Task PublishCommandAsync(string deviceCode, string commandId, string command, string? bootId, DateTime deadline,
+    public async Task PublishCommandAsync(string deviceCode, string commandId, string command, string? bootId, DateTime deadline, bool verifiedOnSite,
         CancellationToken ct = default)
     {
         if (!_client.IsConnected) throw new InvalidOperationException("MQTT broker is offline");
 
         var expiresAt = new DateTimeOffset(deadline).ToUnixTimeSeconds();
-        var payload = JsonSerializer.Serialize(new { commandId, command, bootId, expiresAt });
+        var payload = JsonSerializer.Serialize(new { commandId, command, bootId, expiresAt, verifiedOnSite });
         var message = new MqttApplicationMessageBuilder()
             .WithTopic($"iot/fire/device/{deviceCode}/command")
             .WithPayload(payload)

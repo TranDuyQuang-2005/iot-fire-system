@@ -23,10 +23,12 @@ export function parseTelemetry(value: unknown): Telemetry | null {
   for (const key of ["flameDetected", "flameConfirmed", "fanOn", "pumpOn", "buzzerOn", "dhtOk"] as const) if (typeof x[key] !== "boolean") return null;
   if ((x.smokeRaw as number) < 0 || (x.smokeRaw as number) > 100_000 || (x.uptimeMs as number) < 0) return null;
   if (x.bootId === undefined) {
-    if (x.sequence !== undefined || x.bootStartedAtUnix !== undefined) return null;
+    if (x.sequence !== undefined || x.bootStartedAtUnix !== undefined || x.bootEpoch !== undefined) return null;
   } else if (typeof x.bootId !== "string" || !/^[a-f\d]{16}$/i.test(x.bootId) ||
              !Number.isSafeInteger(x.sequence) || (x.sequence as number) < 1 || (x.sequence as number) > 0xffffffff ||
              (x.bootStartedAtUnix !== undefined && !validEventTime(x.bootStartedAtUnix))) return null;
+  if (x.bootEpoch !== undefined && (!Number.isSafeInteger(x.bootEpoch) ||
+      (x.bootEpoch as number) < 1 || (x.bootEpoch as number) > 0xffffffff)) return null;
   if (x.sampledAtUnix !== undefined && !validEventTime(x.sampledAtUnix)) return null;
   if (x.pumpLimited !== undefined && typeof x.pumpLimited !== "boolean") return null;
   if (x.pumpLimitReason !== undefined &&
@@ -65,6 +67,7 @@ export function parseEvent(value: unknown): DeviceEvent | null {
   if (x.sourceEventId !== undefined &&
       (typeof x.sourceEventId !== "string" || !x.sourceEventId.startsWith(x.deviceId + ":") || x.sourceEventId.length > 150)) return null;
   if (x.occurredAtUnix !== undefined && !validEventTime(x.occurredAtUnix)) return null;
+  if (x.sentAtUnix !== undefined && !validEventTime(x.sentAtUnix)) return null;
   for (const field of ["historical", "pumpOn", "pumpLimited"] as const)
     if (x[field] !== undefined && typeof x[field] !== "boolean") return null;
   return x as unknown as DeviceEvent;

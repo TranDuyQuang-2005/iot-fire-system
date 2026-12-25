@@ -12,6 +12,7 @@ public class AppDbContext : DbContext
 
     public DbSet<User> Users => Set<User>();
     public DbSet<Device> Devices => Set<Device>();
+    public DbSet<TelemetryWatermark> TelemetryWatermarks => Set<TelemetryWatermark>();
     public DbSet<SensorReading> SensorReadings => Set<SensorReading>();
     public DbSet<EventRecord> Events => Set<EventRecord>();
     public DbSet<Alert> Alerts => Set<Alert>();
@@ -36,6 +37,12 @@ public class AppDbContext : DbContext
             .WithMany(x => x.PushTokens)
             .HasForeignKey(x => x.UserId)
             .OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<TelemetryWatermark>(entity =>
+        {
+            entity.HasKey(x => x.DeviceCode);
+            entity.Property(x => x.DeviceCode).HasMaxLength(100);
+            entity.Property(x => x.BootId).HasMaxLength(16);
+        });
         modelBuilder.Entity<Device>().Property(x => x.DeviceCode).HasMaxLength(100);
         modelBuilder.Entity<Device>().Property(x => x.Name).HasMaxLength(200);
         modelBuilder.Entity<Device>().Property(x => x.Status).HasMaxLength(20);

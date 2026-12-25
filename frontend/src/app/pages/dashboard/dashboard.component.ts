@@ -310,7 +310,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   actuatorLabel(value: unknown, equipment?: string): string {
     if (equipment === 'pumpOn' && this.telemetryLive && value === false && this.latest?.pumpLimited === true)
-      return this.ui.text('Bơm đã đạt giới hạn vận hành');
+      return this.ui.text(this.latest.pumpLimitReason === 'PUMP_REBOOT_HOLD'
+        ? 'Bơm đang khóa sau khi khởi động lại'
+        : this.latest.pumpLimitReason === 'PUMP_STORAGE_UNAVAILABLE'
+          ? 'Bơm đang khóa vì lỗi lưu trữ' : 'Bơm đã đạt giới hạn vận hành');
     if (typeof value !== 'boolean') return this.ui.text('Chưa xác định');
     const label = this.ui.text(value ? 'Đang bật' : 'Đang tắt');
     return this.telemetryLive ? label : this.ui.text('Lần đo trước') + ' · ' + label;
@@ -791,6 +794,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   resetAlarm(): void {
+    if (!window.confirm(this.ui.text('Bạn đã kiểm tra hiện trường và muốn đặt lại cảnh báo?'))) return;
     const command = 'RESET_ALARM';
     this.beginCommand(command, device => this.api.resetAlarm(device));
   }

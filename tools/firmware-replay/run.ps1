@@ -2,7 +2,7 @@ param(
     [Parameter(Mandatory)][string]$ArduinoJsonSrc,
     [Parameter(Mandatory)][string]$OutputDir,
     [string]$BaselineFirmware,
-    [string]$ReplayInput
+    [string]$ReplayInput, [ValidateSet("replay.cpp","phase0c.cpp","twin_host.cpp")][string]$HostSource = "replay.cpp"
 )
 
 $ErrorActionPreference = 'Stop'
@@ -24,7 +24,7 @@ if (-not $vc -or -not $sdkVersion) { throw 'MSVC or Windows SDK includes unavail
 
 $firmware = if ($BaselineFirmware) { (Resolve-Path -LiteralPath $BaselineFirmware).Path }
     else { Join-Path $projectRoot 'firmware' }
-$source = if ($BaselineFirmware) { 'reproduce.cpp' } else { 'replay.cpp' }
+$source = if ($BaselineFirmware) { 'reproduce.cpp' } else { $HostSource }
 $binary = Join-Path $output ([IO.Path]::GetFileNameWithoutExtension($source) + '.exe')
 $object = [IO.Path]::ChangeExtension($binary, '.obj')
 $includes = @((Join-Path $vc.FullName 'include'), (Join-Path $sdkVersion.FullName 'ucrt'),

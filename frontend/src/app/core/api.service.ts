@@ -29,7 +29,7 @@ export class ApiService {
     return this.http.put<any>(`${environment.apiBaseUrl}/devices/${deviceId}/mode`, { mode });
   }
   resetAlarm(deviceId: string) {
-    return this.http.post<any>(`${environment.apiBaseUrl}/devices/${deviceId}/reset-alarm`, {});
+    return this.http.post<any>(`${environment.apiBaseUrl}/devices/${deviceId}/reset-alarm`, { verifiedOnSite: true });
   }
   registerPushToken(token: string, platform: string, deviceName: string) {
     return this.http.post(`${environment.apiBaseUrl}/push/register`, { token, platform, deviceName });

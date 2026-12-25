@@ -75,6 +75,7 @@ export async function persistEvent(env: Env, event: DeviceEvent): Promise<{ id: 
       p_device_id: device.Id, p_source_id: event.sourceEventId, p_event_type: event.eventType, p_severity: event.severity,
       p_state: event.state, p_message: event.message, p_uptime: event.uptimeMs,
       p_occurred_at: event.occurredAtUnix === undefined ? null : new Date(event.occurredAtUnix * 1000).toISOString(),
+      p_sent_at: event.sentAtUnix === undefined ? null : new Date(event.sentAtUnix * 1000).toISOString(),
       p_historical: event.historical ?? false, p_pump_on: event.pumpOn ?? null, p_pump_limited: event.pumpLimited ?? null
     });
     const saved = rows[0];

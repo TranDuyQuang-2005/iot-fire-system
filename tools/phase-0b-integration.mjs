@@ -250,6 +250,42 @@ try {
     }
     pass('I08/F02/F05','Worker RPC atomically deduplicates event and alert on test PostgreSQL');
 
+    operatingStage='F16 durable source watermark after restart';
+    await telemetry('FIRE',{bootId:idA,sequence:100,bootStartedAtUnix:1800000000,
+      sampledAtUnix:Math.floor(Date.now()/1000)});
+    await telemetry('FIRE',{bootId:idB,sequence:2,bootStartedAtUnix:1800000010});
+    await telemetry('FIRE');
+    await wait(180);
+    assert.equal(realtime.filter(e=>e.type==='TelemetryUpdated').length,0);
+    assert.equal((await send('FAN_ON')).status,409);
+    await telemetry('POST_FIRE',{bootId:idB,sequence:3,bootStartedAtUnix:1800000010});
+    await until(()=>realtime.some(e=>e.type==='TelemetryUpdated' && e.data.sequence===3));
+    const reset = (target, verified, authorized=true) => fetch(origin+'/api/devices/'+target+'/reset-alarm',{
+      method:'POST',headers:{'Content-Type':'application/json',...(authorized?headers:{})},
+      body:JSON.stringify({verifiedOnSite:verified})});
+    assert.equal((await reset(device,true,false)).status,401);
+    assert.equal((await reset(device+'-unknown',true)).status,404);
+    assert.equal((await reset(device,false)).status,409);
+    const acceptedReset=await reset(device,true);
+    assert.equal(acceptedReset.status,202);
+    const resetRecord=await acceptedReset.json();
+    const dispatched=await until(()=>published.find(x=>x.commandId===resetRecord.commandId));
+    assert.equal(dispatched.verifiedOnSite,true);
+    assert.equal(dispatched.bootId,idB);
+    assert.ok(dispatched.expiresAt>0);
+    await publish('command-response',{commandId:resetRecord.commandId,command:'RESET_ALARM',status:'REJECTED',reason:'RESET_FLAME_ACTIVE'});
+    await until(async()=> (await commandStatus(resetRecord.commandId))?.reason==='RESET_FLAME_ACTIVE');
+    pass('I11/F11/F16','persistent replay fence; reset requires permitted device and explicit field check; audited reason');
+    const records=pg.getPgClient('phase_0b');
+    await records.connect();
+    try {
+      const evidence=await records.query('SELECT "RequestedBy", "VerifiedOnSite", "Status" FROM "Commands" WHERE "CommandId"=$1',[resetRecord.commandId]);
+      assert.deepEqual(evidence.rows[0],{RequestedBy:'phase_0b',VerifiedOnSite:true,Status:'REJECTED'});
+      const water=await records.query('SELECT "BootId", "Sequence" FROM "TelemetryWatermarks" WHERE "DeviceCode"=$1',[device]);
+      assert.equal(water.rows[0].BootId,idB); assert.equal(Number(water.rows[0].Sequence),3);
+    } finally { await records.end(); }
+    pass('I12/F11/F16','command actor and verified attestation persisted; watermark remains per device');
+    await stopBackend(); await startBackend();
     operatingStage='F16 stale source after restart';
     assert.equal((await send('FAN_ON')).status,409);
     await telemetry('FIRE',{bootId:idA,sequence:3,bootStartedAtUnix:1800000000,

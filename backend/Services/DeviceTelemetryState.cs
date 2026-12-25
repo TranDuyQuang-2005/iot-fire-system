@@ -15,43 +15,27 @@ public sealed class DeviceTelemetryState
         lock (stream) return stream.Latest;
     }
 
-    public bool Accept(TelemetryDto reading, DateTime receivedAt)
+    public void PublishAccepted(TelemetryDto reading, DateTime receivedAt)
     {
-        if (!IsValidSource(reading)) return false;
         var stream = _streams.GetOrAdd(reading.DeviceId, _ => new DeviceStream());
         lock (stream)
         {
-            var previous = stream.Latest?.Reading;
-            if (previous?.BootId is not null)
-            {
-                if (reading.BootId is null) return false;
-                if (previous.BootId == reading.BootId && reading.Sequence <= previous.Sequence) return false;
-                if (previous.BootId != reading.BootId)
-                {
-                    if (stream.RetiredBoots.Contains(reading.BootId) ||
-                        (previous.BootStartedAtUnix is long oldStart && reading.BootStartedAtUnix is long newStart &&
-                         newStart < oldStart)) return false;
-
-                    if (stream.RetiredBoots.Count == 16) stream.RetiredBoots.Dequeue();
-                    stream.RetiredBoots.Enqueue(previous.BootId);
-                }
-            }
-            stream.Latest = new LiveTelemetry(reading, receivedAt);
-            return true;
+            if (stream.Latest is null || stream.Latest.ReceivedAt < receivedAt)
+                stream.Latest = new LiveTelemetry(reading, receivedAt);
         }
     }
 
-    private static bool IsValidSource(TelemetryDto reading) =>
+    internal static bool IsValidSource(TelemetryDto reading) =>
         reading.BootId is null
-            ? reading.Sequence is null && reading.BootStartedAtUnix is null
+            ? reading.Sequence is null && reading.BootStartedAtUnix is null && reading.BootEpoch is null
             : reading.BootId.Length == 16 && reading.BootId.All(Uri.IsHexDigit) &&
               reading.Sequence is > 0 and <= uint.MaxValue &&
+              reading.BootEpoch is null or (> 0 and <= uint.MaxValue) &&
               reading.BootStartedAtUnix is null or (>= 1700000000 and <= 253402300799L);
 
     private sealed class DeviceStream
     {
         public LiveTelemetry? Latest { get; set; }
-        public Queue<string> RetiredBoots { get; } = new();
     }
 }
 

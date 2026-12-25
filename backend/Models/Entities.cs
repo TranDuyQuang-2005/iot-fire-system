@@ -37,6 +37,17 @@ public sealed class Device
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 }
 
+public sealed class TelemetryWatermark
+{
+    public string DeviceCode { get; set; } = string.Empty;
+    public long Revision { get; set; }
+    public string? BootId { get; set; }
+    public long? BootEpoch { get; set; }
+    public long? Sequence { get; set; }
+    public long? BootStartedAtUnix { get; set; }
+    public DateTime AcceptedAt { get; set; }
+}
+
 public sealed class SensorReading
 {
     public long Id { get; set; }
@@ -75,6 +86,7 @@ public sealed class EventRecord
     public string? SourceEventId { get; set; }
     public DateTime? OccurredAt { get; set; }
     public long? SourceUptimeMs { get; set; }
+    public DateTime? SentAt { get; set; }
     public bool Historical { get; set; }
     public bool? PumpOn { get; set; }
     public bool? PumpLimited { get; set; }
@@ -105,6 +117,7 @@ public sealed class CommandRecord
     public string Status { get; set; } = "PENDING";
     public string? Reason { get; set; }
     public string RequestedBy { get; set; } = string.Empty;
+    public bool VerifiedOnSite { get; set; }
     public DateTime RequestedAt { get; set; } = DateTime.UtcNow;
     public DateTime? ExecutedAt { get; set; }
 }

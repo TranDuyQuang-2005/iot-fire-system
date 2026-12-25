@@ -136,6 +136,9 @@ namespace IotFire.Api.Data.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
+                    b.Property<bool>("VerifiedOnSite")
+                        .HasColumnType("bit");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CommandId")
@@ -231,6 +234,9 @@ namespace IotFire.Api.Data.Migrations
 
                     b.Property<bool?>("PumpOn")
                         .HasColumnType("bit");
+
+                    b.Property<DateTime?>("SentAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Severity")
                         .IsRequired()
@@ -341,6 +347,36 @@ namespace IotFire.Api.Data.Migrations
                     b.HasIndex("DeviceId", "ReceivedAt");
 
                     b.ToTable("SensorReadings");
+                });
+
+            modelBuilder.Entity("IotFire.Api.Models.TelemetryWatermark", b =>
+                {
+                    b.Property<string>("DeviceCode")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("AcceptedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("BootEpoch")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("BootId")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<long?>("BootStartedAtUnix")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("Revision")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("Sequence")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("DeviceCode");
+
+                    b.ToTable("TelemetryWatermarks");
                 });
 
             modelBuilder.Entity("IotFire.Api.Models.User", b =>

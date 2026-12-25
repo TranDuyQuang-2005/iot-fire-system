@@ -136,6 +136,9 @@ namespace IotFire.Api.Data.PostgresMigrations
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
 
+                    b.Property<bool>("VerifiedOnSite")
+                        .HasColumnType("boolean");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CommandId")
@@ -231,6 +234,9 @@ namespace IotFire.Api.Data.PostgresMigrations
 
                     b.Property<bool?>("PumpOn")
                         .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("SentAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Severity")
                         .IsRequired()
@@ -340,6 +346,36 @@ namespace IotFire.Api.Data.PostgresMigrations
                     b.HasIndex("DeviceId", "ReceivedAt");
 
                     b.ToTable("SensorReadings");
+                });
+
+            modelBuilder.Entity("IotFire.Api.Models.TelemetryWatermark", b =>
+                {
+                    b.Property<string>("DeviceCode")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("AcceptedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long?>("BootEpoch")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("BootId")
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<long?>("BootStartedAtUnix")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("Revision")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("Sequence")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("DeviceCode");
+
+                    b.ToTable("TelemetryWatermarks");
                 });
 
             modelBuilder.Entity("IotFire.Api.Models.User", b =>

@@ -48,7 +48,7 @@ public sealed class DevicesController(
                 readingDto.SmokeRaw, readingDto.SmokeLevel, readingDto.FlameDetected, readingDto.FlameConfirmed,
                 systemState = readingDto.State, readingDto.Mode, readingDto.FanOn, readingDto.PumpOn,
                 readingDto.BuzzerOn, readingDto.DhtOk, readingDto.DhtQuality, readingDto.PumpLimited,
-                readingDto.PumpLimitReason, readingDto.WifiRssi, readingDto.UptimeMs, receivedAt = live.ReceivedAt
+                readingDto.PumpLimitReason, readingDto.OutboxHealth, readingDto.OutboxCorrupt, readingDto.DroppedEvents, readingDto.WifiRssi, readingDto.UptimeMs, receivedAt = live.ReceivedAt
             } });
         }
         var reading = await db.SensorReadings
@@ -103,6 +103,8 @@ public sealed class DevicesController(
         if (live is null || live.ReceivedAt < DateTime.UtcNow.AddSeconds(-OfflineSeconds))
             return Conflict(new { code = "DEVICE_OFFLINE", message = "Không thể điều khiển khi thiết bị offline" });
 
+        if (commandType == "RESET_ALARM" && (!request.VerifiedOnSite || live.Reading.BootId is null))
+            return Conflict(new { code = "RESET_VERIFICATION_REQUIRED" });
         var state = live.Reading.State;
         var mode = live.Reading.Mode;
         if (commandType == "FAN_ON" && state is "FIRE" or "SUPPRESSING" or "HIGH_RISK" or "WARNING" or "POST_FIRE")
@@ -110,7 +112,7 @@ public sealed class DevicesController(
         if (commandType == "PUMP_OFF" && state is "FIRE" or "SUPPRESSING")
             return Conflict(new { code = "PUMP_OFF_NOT_ALLOWED_DURING_FIRE" });
         if (commandType == "PUMP_ON" && live.Reading.PumpLimited == true)
-            return Conflict(new { code = "PUMP_MAX_RUNTIME" });
+            return Conflict(new { code = live.Reading.PumpLimitReason ?? "PUMP_MAX_RUNTIME" });
         if (commandType == "PUMP_ON" && state != "NORMAL")
             return Conflict(new { code = "PUMP_ON_ONLY_ALLOWED_IN_NORMAL" });
         if ((commandType is "BUZZER_ON" or "BUZZER_OFF") && mode != "MANUAL")
@@ -137,7 +139,8 @@ public sealed class DevicesController(
             DeviceId = device.Id,
             CommandType = commandType,
             Status = "SENT",
-            RequestedBy = User.Identity?.Name ?? "unknown"
+            RequestedBy = User.Identity?.Name ?? "unknown",
+            VerifiedOnSite = commandType == "RESET_ALARM" && request.VerifiedOnSite
         };
         db.Commands.Add(record);
         await db.SaveChangesAsync(ct);
@@ -145,7 +148,7 @@ public sealed class DevicesController(
         try
         {
             var deadline = record.RequestedAt.AddSeconds(configuration.GetValue("CommandTimeoutSeconds", 15));
-            await publisher.PublishCommandAsync(deviceCode, record.CommandId, record.CommandType, live.Reading.BootId, deadline, ct);
+            await publisher.PublishCommandAsync(deviceCode, record.CommandId, record.CommandType, live.Reading.BootId, deadline, record.VerifiedOnSite, ct);
             return Accepted(new { record.CommandId, record.Status, record.CommandType });
         }
         catch (Exception ex)
@@ -188,6 +191,6 @@ public sealed class DevicesController(
 
     [HttpPost("{deviceCode}/reset-alarm")]
     [Authorize(Roles = "ADMIN")]
-    public Task<IActionResult> ResetAlarm(string deviceCode, CancellationToken ct) =>
-        SendCommand(deviceCode, new CommandRequest { Command = "RESET_ALARM" }, ct);
+    public Task<IActionResult> ResetAlarm(string deviceCode, ResetRequest request, CancellationToken ct) =>
+        SendCommand(deviceCode, new CommandRequest { Command = "RESET_ALARM", VerifiedOnSite = request.VerifiedOnSite }, ct);
 }

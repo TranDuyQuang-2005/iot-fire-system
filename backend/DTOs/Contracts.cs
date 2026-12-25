@@ -52,6 +52,9 @@ public sealed class TelemetryDto
     public long? Sequence { get; set; }
     public long? BootStartedAtUnix { get; set; }
     public long? SampledAtUnix { get; set; }
+    public long? BootEpoch { get; set; }
+    public string? OutboxHealth { get; set; }
+    public int? OutboxCorrupt { get; set; }
 }
 
 public sealed class EventDto
@@ -70,6 +73,7 @@ public sealed class EventDto
     public long UptimeMs { get; set; }
     public string? SourceEventId { get; set; }
     public long? OccurredAtUnix { get; set; }
+    public long? SentAtUnix { get; set; }
     public bool Historical { get; set; }
     public bool? PumpOn { get; set; }
     public bool? PumpLimited { get; set; }
@@ -79,7 +83,10 @@ public sealed class CommandRequest
 {
     [Required, StringLength(50)]
     public string Command { get; set; } = string.Empty;
+    public bool VerifiedOnSite { get; set; }
 }
+
+public sealed record ResetRequest(bool VerifiedOnSite);
 
 public sealed class ModeRequest
 {
