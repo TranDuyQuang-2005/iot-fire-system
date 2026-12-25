@@ -70,6 +70,20 @@ async function main() {
       assert.equal(await qa.page.locator('.equipment-row[data-device=pump].running').count(),0);
       await qa.page.getByText('Lỗi cảm biến',{exact:false}).first().waitFor();
     },{viewport:{width:390,height:845},touch:true});
+    if (!before) await run(browser,app.url,'F11 RESET sends attestation only after confirmation',async qa => {
+      await go(qa.page,'devices','Thiết bị');
+      qa.update('POST_FIRE');
+      const reset=qa.page.locator('.reset-button');
+      await qa.page.locator('.reset-button:enabled').waitFor();
+      qa.page.once('dialog',dialog => dialog.dismiss());
+      await reset.click();
+      assert.deepEqual(qa.commands,[]);
+      qa.page.once('dialog',dialog => dialog.accept());
+      const request=qa.page.waitForRequest(req => req.url().endsWith('/reset-alarm'));
+      await reset.click();
+      assert.deepEqual((await request).postDataJSON(),{verifiedOnSite:true});
+      assert.deepEqual(qa.commands,[['reset-alarm',{verifiedOnSite:true}]]);
+    });
     if (!before) await run(browser,app.url,'A10 52 C with NORMAL remains NORMAL and never sends a command',async qa => {
       qa.update('NORMAL',{temperature:52});
       await qa.page.waitForTimeout(150);

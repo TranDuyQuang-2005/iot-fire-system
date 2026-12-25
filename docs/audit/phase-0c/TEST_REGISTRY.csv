@@ -1,0 +1,67 @@
+test_id,group,environment,status,result,evidence
+C-HOST-01,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F05 atomic record append,evidence/FIRMWARE_HOST.log
+C-HOST-02,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F05 one NVS write per durable append,evidence/FIRMWARE_HOST.log
+C-HOST-03,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F05 failed erase retains ACKed head for retry,evidence/FIRMWARE_HOST.log
+C-HOST-04,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F05 simulated interrupted write does not publish,evidence/FIRMWARE_HOST.log
+C-HOST-05,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F05 reboot before ACK recovers stable ID,evidence/FIRMWARE_HOST.log
+C-HOST-06,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F05 wrong-device ACK rejected,evidence/FIRMWARE_HOST.log
+C-HOST-07,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F05 out-of-order ACK rejected,evidence/FIRMWARE_HOST.log
+C-HOST-08,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F05 duplicate ACK idempotent,evidence/FIRMWARE_HOST.log
+C-HOST-09,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F05 reboot after ACK does not resend,evidence/FIRMWARE_HOST.log
+C-HOST-10,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F05 full queue preserves committed history,evidence/FIRMWARE_HOST.log
+C-HOST-11,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F05 corrupt slot quarantined and later records recover,evidence/FIRMWARE_HOST.log
+C-HOST-12,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F02 must persist fence before energizing,evidence/FIRMWARE_HOST.log
+C-HOST-13,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F02 starts after durable fence,evidence/FIRMWARE_HOST.log
+C-HOST-14,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F02 transition to SUPPRESSING preserves runtime origin,evidence/FIRMWARE_HOST.log
+C-HOST-15,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F02 permits 29999 ms offline,evidence/FIRMWARE_HOST.log
+C-HOST-16,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F02 cutoff at 30000 keeps alarm,evidence/FIRMWARE_HOST.log
+C-HOST-17,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F02 duplicate manual request cannot rearm,evidence/FIRMWARE_HOST.log
+C-HOST-18,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F02 reboot preserves protection and unresolved alarm,evidence/FIRMWARE_HOST.log
+C-HOST-19,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F02 suppression on reboot remains pump OFF,evidence/FIRMWARE_HOST.log
+C-HOST-20,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F02 output independent of incident state,evidence/FIRMWARE_HOST.log
+C-HOST-21,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F11 on-site confirmation required,evidence/FIRMWARE_HOST.log
+C-HOST-22,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F11 raw flame blocks reset,evidence/FIRMWARE_HOST.log
+C-HOST-23,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F11 smoke blocks reset,evidence/FIRMWARE_HOST.log
+C-HOST-24,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F11 gas blocks reset,evidence/FIRMWARE_HOST.log
+C-HOST-25,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F11 invalid DHT blocks reset,evidence/FIRMWARE_HOST.log
+C-HOST-26,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F11 stale DHT blocks reset,evidence/FIRMWARE_HOST.log
+C-HOST-27,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F11 expired reset rejected,evidence/FIRMWARE_HOST.log
+C-HOST-28,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F11 accepted only as pending until fresh read,evidence/FIRMWARE_HOST.log
+C-HOST-29,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F11 duplicate pending command is not reapplied,evidence/FIRMWARE_HOST.log
+C-HOST-30,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F11 reset applied after a fresh sample,evidence/FIRMWARE_HOST.log
+C-HOST-31,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F02 new incident can arm after verified recovery,evidence/FIRMWARE_HOST.log
+C-HOST-32,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F11 verified reset awaits a new environment sample,evidence/FIRMWARE_HOST.log
+C-HOST-33,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F11 confirmed reignition cancels pending reset and wins priority,evidence/FIRMWARE_HOST.log
+C-HOST-34,Firmware,"C++ host / GPIO, MQTT và NVS giả",NEW_PASS,F11 reignition reports the flame rejection,evidence/FIRMWARE_HOST.log
+C-INT-01,Integration,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",REGRESSION_PASS,I01/F08/F09 live unsampled MANUAL controls precheck; APPLIED does not invent output,evidence/LOOPBACK.log
+C-INT-02,Integration,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",REGRESSION_PASS,I02/F02/F08 changed safety state blocks new request and simulated firmware rejects in-flight command,evidence/LOOPBACK.log
+C-INT-03,Integration,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",REGRESSION_PASS,"I03/F16 duplicate, delayed sequence, retired boot and version downgrade do not replace the new state",evidence/LOOPBACK.log
+C-INT-04,Integration,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",REGRESSION_PASS,I04/F13/F16 command status endpoint preserves terminal TIMEOUT against late ACK,evidence/LOOPBACK.log
+C-INT-05,Integration,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",REGRESSION_PASS,I05/F12 invalid DHT is null in SignalR and persisted readings,evidence/LOOPBACK.log
+C-INT-06,Integration,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",REGRESSION_PASS,I06/F05 replay persisted once per event and alert; confirmed by ACK; event time differs from receive,evidence/LOOPBACK.log
+C-INT-07,Integration,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",REGRESSION_PASS,I07/F05 persisted uniqueness survives backend restart and retransmission,evidence/LOOPBACK.log
+C-INT-08,Integration,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",REGRESSION_PASS,I08/F02/F05 Worker RPC atomically deduplicates event and alert on test PostgreSQL,evidence/LOOPBACK.log
+C-INT-09,Integration,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",NEW_PASS,I11/F11/F16 persistent replay fence; reset requires permitted device and explicit field check; audited reason,evidence/LOOPBACK.log
+C-INT-10,Integration,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",NEW_PASS,I13/F16 v3 boot counter and concurrently interleaved devices remain isolated; legacy still accepted separately,evidence/LOOPBACK.log
+C-INT-11,Integration,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",NEW_PASS,I14/F11 authenticated non-ADMIN cannot reset a device,evidence/LOOPBACK.log
+C-INT-12,Integration,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",NEW_PASS,I12/F11/F16 command actor and verified attestation persisted; watermark remains per device,evidence/LOOPBACK.log
+C-INT-13,Integration,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",REGRESSION_PASS,I10/F08/F16 expired source telemetry after backend restart cannot authorize a command,evidence/LOOPBACK.log
+C-WEB-01,Web,"Angular build, Edge Chromium và API stub",REGRESSION_PASS,F13 ignores unrelated response and distinguishes APPLIED output,evidence/ANGULAR_BROWSER.log
+C-WEB-02,Web,"Angular build, Edge Chromium và API stub",REGRESSION_PASS,F13 missing hub reply releases controls with reconciled TIMEOUT,evidence/ANGULAR_BROWSER.log
+C-WEB-03,Web,"Angular build, Edge Chromium và API stub",REGRESSION_PASS,F05 historical FIRE cannot raise a live banner or toast,evidence/ANGULAR_BROWSER.log
+C-WEB-04,Web,"Angular build, Edge Chromium và API stub",REGRESSION_PASS,F02/F12 reports cutoff and invalid DHT without inventing output,evidence/ANGULAR_BROWSER.log
+C-WEB-05,Web,"Angular build, Edge Chromium và API stub",NEW_PASS,F11 RESET sends attestation only after confirmation,evidence/ANGULAR_BROWSER.log
+C-WEB-06,Web,"Angular build, Edge Chromium và API stub",REGRESSION_PASS,A10 52 C with NORMAL remains NORMAL and never sends a command,evidence/ANGULAR_BROWSER.log
+C-ACL-01,Security,Aedes loopback với ACL fixture,NEW_PASS,"ACL API ACK delivered only to assigned device, wildcard and cross-device denied",evidence/MQTT_ACL.log
+C-WRK,Worker,Vitest / ba suite,REGRESSION_PASS,18 ca hồi quy và một ca v3 mới đạt; npx tsc --noEmit thành công,evidence/WORKER.log
+C-BLD-01,Build,Arduino CLI,NEW_PASS,Build ESP32 fixture,evidence/ARDUINO_BUILD.log
+C-BLD-02,Build,PlatformIO manifest hiện hành,NEW_PASS,Build ESP32 fixture,evidence/PLATFORMIO_BUILD.log
+C-SQL,Migration,SQL Server,UNVERIFIED,EF model và build đã kiểm tra; migration runtime chưa chạy,F16_PERSISTENT_WATERMARK_REPORT.md
+C-HW,Hardware,"ESP32, relay, Android",UNVERIFIED,Nghiệm thu vật lý chờ bàn thử được cho phép,HARDWARE_ACCEPTANCE_PLAN.md
+C-FULL,Storage,Quá sức chứa cả hai tầng,POLICY_APPROVAL_REQUIRED,Chính sách xử lý áp lực kéo dài,F05_DURABLE_OUTBOX_REPORT.md
+B-QA102-INH-04,Kế thừa,Chromium desktop và viewport App,INHERITED_PASS,Theo kết quả gốc,../phase-0b/TEST_REGISTRY.csv
+B-QA102-INH-05,Kế thừa,Chromium,INHERITED_PASS,Theo kết quả gốc,../phase-0b/TEST_REGISTRY.csv
+B-QA102-INH-08,Kế thừa,Chromium desktop và viewport App,INHERITED_PASS,Theo kết quả gốc,../phase-0b/TEST_REGISTRY.csv
+B-QA102-UI-05,Kế thừa,Chromium với fixture SignalR,INHERITED_PASS,"Sprite phản ứng theo trạng thái, không phát lệnh",../phase-0b/TEST_REGISTRY.csv
+B-QA102-UI-06,Kế thừa,Chromium Web/viewport App,INHERITED_PASS,Không có khung pet vượt làn hoặc giao cắt,../phase-0b/TEST_REGISTRY.csv
+B-QA102-PERF-01,Kế thừa,Chromium/CDP trên Windows,INHERITED_PASS,"So sánh CPU, RAM, frame, long task và layout",../phase-0b/TEST_REGISTRY.csv

@@ -102,6 +102,9 @@ void pumpAndReset() {
     check(actuators.pumpOn && fake::nvs.count("pump"),"F02 starts after durable fence");
     auto started=pumpStartedAt;
     fake::connected=false;
+    sampleAt(started+3500);
+    check(systemState==SystemState::SUPPRESSING && actuators.pumpOn && pumpStartedAt==started,
+          "F02 transition to SUPPRESSING preserves runtime origin");
     fake::now=started+29999; applyActuators();
     check(actuators.pumpOn,"F02 permits 29999 ms offline");
     fake::now=started+30000; applyActuators();
@@ -142,7 +145,29 @@ void pumpAndReset() {
     sampleAt(11100); sampleAt(12200); sampleAt(12300); sampleAt(12350);
     check(systemState==SystemState::FIRE && actuators.pumpOn,"F02 new incident can arm after verified recovery");
 }
+
+void reignitionCancelsPendingReset() {
+    fake::nvs.clear();
+    fake::now=1;
+    fake::flame=HIGH;
+    resetDevice();
+    sampleAt(100);
+    setState(SystemState::POST_FIRE);
+    flameClearStartedAt=100;
+    sampleAt(4500);
+    check(command("reignite","RESET_ALARM").empty() && resetRequested,
+          "F11 verified reset awaits a new environment sample");
+    fake::flame=LOW;
+    sampleAt(4600);
+    sampleAt(5750);
+    WireFrame response{};
+    check(systemState==SystemState::FIRE && !resetRequested,
+          "F11 confirmed reignition cancels pending reset and wins priority");
+    check(xQueueReceive(responseQueue,&response,0)==pdPASS &&
+          strstr(response.payload,"RESET_FLAME_ACTIVE"),"F11 reignition reports the flame rejection");
+}
+
 int main() {
-    try { outbox(); pumpAndReset(); }
+    try { outbox(); pumpAndReset(); reignitionCancelsPendingReset(); }
     catch(const std::exception& e) { std::cerr << "FAIL " << e.what() << '\n'; return 1; }
 }
