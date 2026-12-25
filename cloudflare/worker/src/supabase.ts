@@ -23,6 +23,10 @@ export class SupabaseRest {
     });
   }
 
+  async rpc<T>(name: string, body: unknown): Promise<T> {
+    return this.request<T>("rpc/" + name, new URLSearchParams(), { method: "POST", body: JSON.stringify(body) });
+  }
+
   async update<T>(table: string, filters: URLSearchParams, body: unknown): Promise<T[]> {
     return this.request<T[]>(table, filters, {
       method: "PATCH",
@@ -45,7 +49,7 @@ export class SupabaseRest {
     const keyHeaders: Record<string, string> = { apikey: this.env.SUPABASE_SECRET_KEY };
     if (!this.env.SUPABASE_SECRET_KEY.startsWith("sb_secret_"))
       keyHeaders.Authorization = `Bearer ${this.env.SUPABASE_SECRET_KEY}`;
-    const response = await fetch(`${this.env.SUPABASE_URL}/rest/v1/${encodeURIComponent(table)}?${query}`, {
+    const response = await fetch(`${this.env.SUPABASE_URL}/rest/v1/${table.split("/").map(encodeURIComponent).join("/")}?${query}`, {
       ...init,
       headers: {
         ...keyHeaders,

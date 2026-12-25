@@ -9,6 +9,7 @@ const CONTENT: Record<string, PushContent> = {
   FIRE: { title: "🔥 CẢNH BÁO CHÁY", body: "Hệ thống đã phát hiện cháy.", channelId: "fire_critical" },
   SUPPRESSING: { title: "🚨 Đang xử lý sự cố", body: "Hệ thống đang thực hiện xử lý cháy.", channelId: "fire_critical" },
   POST_FIRE: { title: "✅ Ngọn lửa đã được dập", body: "Hệ thống đang chờ xác nhận an toàn.", channelId: "warning" },
+  PUMP_RUNTIME_LIMIT: { title: "Bơm đã đạt giới hạn vận hành", body: "Thiết bị báo đã ngắt ngõ ra bơm theo giới hạn vận hành.", channelId: "warning" },
   DEVICE_OFFLINE: { title: "📡 Mất kết nối", body: "Thiết bị giám sát đã mất kết nối.", channelId: "system" },
   DEVICE_ONLINE: { title: "✅ Đã kết nối lại", body: "Thiết bị giám sát đã hoạt động trở lại.", channelId: "system" }
 };
@@ -62,8 +63,12 @@ export function fcmPayload(token: string, eventType: string, eventId: string, co
   };
 }
 
+export function pushContent(eventType: string): PushContent | undefined {
+  return Object.hasOwn(CONTENT, eventType) ? CONTENT[eventType] : undefined;
+}
+
 export async function sendPush(env: Env, eventType: string, eventId: string): Promise<void> {
-  const content = CONTENT[eventType];
+  const content = pushContent(eventType);
   if (!content) return;
   const db = new SupabaseRest(env);
   const query = new URLSearchParams({ select: "Id,Token", IsActive: eq(true), order: "Id.asc", limit: "25" });

@@ -46,7 +46,7 @@ describe("Worker integration units", () => {
     expect(String(url)).toBe("https://example.emqxsl.com/publish");
     const body = JSON.parse(String(init?.body));
     expect(body.topic).toBe("iot/fire/device/ESP32_001/command");
-    expect(JSON.parse(body.payload)).toEqual({ commandId: "a".repeat(32), command: "PUMP_ON" });
+    expect(JSON.parse(body.payload)).toMatchObject({ commandId: "a".repeat(32), command: "PUMP_ON", expiresAt: expect.any(Number) });
   });
 
   it("updates a correlated command response and broadcasts its result", async () => {
@@ -56,7 +56,7 @@ describe("Worker integration units", () => {
       get: vi.fn().mockReturnValue({ fetch: broadcast })
     } as unknown as DurableObjectNamespace;
     const fetchMock = vi.spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(Response.json([{ Id: 7, DeviceId: 1 }]))
+      .mockResolvedValueOnce(Response.json([{ Id: 7, DeviceId: 1, CommandType: "PUMP_ON", Status: "SENT", RequestedAt: new Date().toISOString() }]))
       .mockResolvedValueOnce(Response.json([{ Id: 1, DeviceCode: "ESP32_001", CurrentState: "NORMAL", CurrentMode: "AUTO" }]))
       .mockResolvedValueOnce(Response.json([{ Id: 7 }]));
     await handleCommandResponse(env({ REALTIME: namespace }), {

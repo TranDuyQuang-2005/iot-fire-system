@@ -18,6 +18,7 @@ export interface Reading {
   deviceId?: string | number;
   receivedAt: string;
   dhtOk?: boolean;
+  dhtQuality?: string;
   uptimeMs?: number;
   temperature?: number | null;
   humidity?: number | null;
@@ -48,7 +49,7 @@ export const metrics = {
 } satisfies Record<Metric, { label: string; unit: string; color: string }>;
 
 export function metricValue(reading: Reading | null | undefined, metric: Metric): number | null {
-  if (reading?.dhtOk === false && (metric === 'temperature' || metric === 'humidity' || metric === 'temperatureRate'))
+  if ((reading?.dhtOk === false || (reading?.dhtQuality && reading.dhtQuality !== 'OK')) && (metric === 'temperature' || metric === 'humidity' || metric === 'temperatureRate'))
     return null;
   const value = metric === 'flameConfirmed' && reading?.flameDetected === true && reading.flameConfirmed === false
     ? 1 : reading?.[metric];
@@ -57,6 +58,9 @@ export function metricValue(reading: Reading | null | undefined, metric: Metric)
 }
 
 const commandReasons: Readonly<Record<string, string>> = {
+  PUMP_MAX_RUNTIME: 'Bơm đã đạt giới hạn vận hành',
+  SAFETY_OUTPUT_LOCKED: 'Ngõ ra đang bị khóa an toàn',
+  COMMAND_EXPIRED: 'Lệnh đã hết thời gian hiệu lực',
   DEVICE_OFFLINE: 'Thiết bị giám sát đang mất kết nối',
   FAN_ON_NOT_ALLOWED_DURING_SAFETY_STATE: 'Không thể bật quạt khi hệ thống đang cảnh báo hoặc xử lý cháy.',
   PUMP_OFF_NOT_ALLOWED_DURING_FIRE: 'Không thể tắt bơm trong quá trình xử lý cháy.',

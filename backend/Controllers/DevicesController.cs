@@ -15,6 +15,7 @@ namespace IotFire.Api.Controllers;
 public sealed class DevicesController(
     AppDbContext db,
     IIotCommandPublisher publisher,
+    DeviceTelemetryState runtime,
     IConfiguration configuration,
     ILogger<DevicesController> logger) : ControllerBase
 {
@@ -35,6 +36,21 @@ public sealed class DevicesController(
         var device = await db.Devices.SingleOrDefaultAsync(x => x.DeviceCode == deviceCode);
         if (device is null) return NotFound();
 
+        var live = runtime.Latest(deviceCode);
+        if (live is not null && live.ReceivedAt >= DateTime.UtcNow.AddSeconds(-OfflineSeconds))
+        {
+            device.Status = "ONLINE";
+            device.LastSeen = live.ReceivedAt;
+            var readingDto = live.Reading;
+            return Ok(new { device, reading = new
+            {
+                readingDto.DeviceId, readingDto.Temperature, readingDto.Humidity, readingDto.TemperatureRate,
+                readingDto.SmokeRaw, readingDto.SmokeLevel, readingDto.FlameDetected, readingDto.FlameConfirmed,
+                systemState = readingDto.State, readingDto.Mode, readingDto.FanOn, readingDto.PumpOn,
+                readingDto.BuzzerOn, readingDto.DhtOk, readingDto.DhtQuality, readingDto.PumpLimited,
+                readingDto.PumpLimitReason, readingDto.WifiRssi, readingDto.UptimeMs, receivedAt = live.ReceivedAt
+            } });
+        }
         var reading = await db.SensorReadings
             .Where(x => x.DeviceId == device.Id)
             .OrderByDescending(x => x.ReceivedAt)
@@ -83,31 +99,33 @@ public sealed class DevicesController(
         var device = await db.Devices.SingleOrDefaultAsync(x => x.DeviceCode == deviceCode, ct);
         if (device is null) return NotFound();
 
-        var offlineSeconds = int.TryParse(configuration["DeviceOfflineSeconds"], out var timeout) ? timeout : 10;
-        var isStale = !device.LastSeen.HasValue || device.LastSeen.Value < DateTime.UtcNow.AddSeconds(-offlineSeconds);
-        if (device.Status != "ONLINE" || isStale)
+        var live = runtime.Latest(deviceCode);
+        if (live is null || live.ReceivedAt < DateTime.UtcNow.AddSeconds(-OfflineSeconds))
             return Conflict(new { code = "DEVICE_OFFLINE", message = "Không thể điều khiển khi thiết bị offline" });
 
-        if (commandType == "FAN_ON" &&
-            device.CurrentState is "FIRE" or "SUPPRESSING" or "HIGH_RISK" or "WARNING")
+        var state = live.Reading.State;
+        var mode = live.Reading.Mode;
+        if (commandType == "FAN_ON" && state is "FIRE" or "SUPPRESSING" or "HIGH_RISK" or "WARNING" or "POST_FIRE")
             return Conflict(new { code = "FAN_ON_NOT_ALLOWED_DURING_SAFETY_STATE" });
-        if (commandType == "PUMP_OFF" && device.CurrentState is "FIRE" or "SUPPRESSING")
+        if (commandType == "PUMP_OFF" && state is "FIRE" or "SUPPRESSING")
             return Conflict(new { code = "PUMP_OFF_NOT_ALLOWED_DURING_FIRE" });
-        if (commandType == "PUMP_ON" && device.CurrentState != "NORMAL")
+        if (commandType == "PUMP_ON" && live.Reading.PumpLimited == true)
+            return Conflict(new { code = "PUMP_MAX_RUNTIME" });
+        if (commandType == "PUMP_ON" && state != "NORMAL")
             return Conflict(new { code = "PUMP_ON_ONLY_ALLOWED_IN_NORMAL" });
-        if ((commandType is "BUZZER_ON" or "BUZZER_OFF") && device.CurrentMode != "MANUAL")
+        if ((commandType is "BUZZER_ON" or "BUZZER_OFF") && mode != "MANUAL")
             return Conflict(new
             {
                 code = "BUZZER_MANUAL_MODE_REQUIRED",
                 message = "Chuyển sang MANUAL để điều khiển còi"
             });
-        if (commandType == "BUZZER_OFF" && device.CurrentState is "HIGH_RISK" or "FIRE" or "SUPPRESSING")
+        if (commandType == "BUZZER_OFF" && state is "HIGH_RISK" or "FIRE" or "SUPPRESSING")
             return Conflict(new
             {
                 code = "BUZZER_OFF_NOT_ALLOWED_DURING_SAFETY_STATE",
-                message = $"Cannot disable buzzer during {device.CurrentState}"
+                message = $"Cannot disable buzzer during {state}"
             });
-        if (commandType == "BUZZER_OFF" && device.CurrentState == "POST_FIRE")
+        if (commandType == "BUZZER_OFF" && state == "POST_FIRE")
             return Conflict(new
             {
                 code = "BUZZER_OFF_NOT_ALLOWED_DURING_POST_FIRE",
@@ -126,17 +144,32 @@ public sealed class DevicesController(
 
         try
         {
-            await publisher.PublishCommandAsync(deviceCode, record.CommandId, record.CommandType, ct);
+            var deadline = record.RequestedAt.AddSeconds(configuration.GetValue("CommandTimeoutSeconds", 15));
+            await publisher.PublishCommandAsync(deviceCode, record.CommandId, record.CommandType, live.Reading.BootId, deadline, ct);
             return Accepted(new { record.CommandId, record.Status, record.CommandType });
         }
         catch (Exception ex)
         {
-            record.Status = "FAILED";
-            record.Reason = "MQTT broker is unavailable";
-            await db.SaveChangesAsync(ct);
+            await db.Commands.Where(x => x.Id == record.Id && x.Status == "SENT")
+                .ExecuteUpdateAsync(set => set.SetProperty(x => x.Status, "FAILED")
+                    .SetProperty(x => x.Reason, "MQTT broker is unavailable"), ct);
             logger.LogError(ex, "Failed to publish command {CommandId} to {DeviceCode}", record.CommandId, deviceCode);
             return StatusCode(503, new { message = "MQTT unavailable", record.CommandId });
         }
+    }
+
+    private int OfflineSeconds => configuration.GetValue("DeviceOfflineSeconds", 10);
+
+    [HttpGet("{deviceCode}/commands/{commandId}")]
+    [Authorize(Roles = "ADMIN")]
+    public async Task<IActionResult> GetCommand(string deviceCode, string commandId, CancellationToken ct)
+    {
+        var record = await db.Commands.AsNoTracking().SingleOrDefaultAsync(
+            item => item.CommandId == commandId && item.Device!.DeviceCode == deviceCode, ct);
+        return record is null ? NotFound() : Ok(new
+        {
+            deviceId = deviceCode, record.CommandId, command = record.CommandType, record.Status, record.Reason
+        });
     }
 
     [HttpPut("{deviceCode}/mode")]

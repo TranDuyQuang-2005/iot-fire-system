@@ -27,9 +27,10 @@ public sealed class PushNotificationService : IPushNotificationService
         {
             ["WARNING"] = new("⚠️ Có dấu hiệu bất thường", "Hệ thống phát hiện khói hoặc khí bất thường.", "warning"),
             ["HIGH_RISK"] = new("⚠️ Nguy cơ cháy cao", "Mức khói và nhiệt độ đang tăng nhanh. Vui lòng kiểm tra hệ thống.", "fire_critical"),
-            ["FIRE"] = new("🔥 CẢNH BÁO CHÁY", "Hệ thống đã phát hiện cháy. Bơm chữa cháy đang được kích hoạt.", "fire_critical"),
+            ["FIRE"] = new("🔥 CẢNH BÁO CHÁY", "Hệ thống đã phát hiện cháy.", "fire_critical"),
             ["SUPPRESSING"] = new("🚨 Đang xử lý sự cố", "Hệ thống đang thực hiện xử lý cháy.", "fire_critical"),
             ["POST_FIRE"] = new("✅ Ngọn lửa đã được dập", "Hệ thống đang chờ kiểm tra và xác nhận an toàn.", "warning"),
+            ["PUMP_RUNTIME_LIMIT"] = new("Bơm đã đạt giới hạn vận hành", "Thiết bị báo đã ngắt ngõ ra bơm theo giới hạn vận hành.", "warning"),
             ["DEVICE_OFFLINE"] = new("📡 Mất kết nối", "Thiết bị giám sát đã mất kết nối.", "system"),
             ["DEVICE_ONLINE"] = new("✅ Đã kết nối lại", "Thiết bị giám sát đã hoạt động trở lại.", "system")
         };

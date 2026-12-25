@@ -15,7 +15,7 @@ namespace IotFire.Api.Services;
 
 public interface IIotCommandPublisher
 {
-    Task PublishCommandAsync(string deviceCode, string commandId, string command, CancellationToken ct = default);
+    Task PublishCommandAsync(string deviceCode, string commandId, string command, string? bootId, DateTime deadline, CancellationToken ct = default);
 }
 
 public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublisher
@@ -26,6 +26,7 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
     private readonly ILogger<MqttBackgroundService> _logger;
     private readonly IPushNotificationService _push;
     private readonly TelemetryPersistenceGate _persistenceGate;
+    private readonly DeviceTelemetryState _telemetryState;
     private readonly IMqttClient _client;
     private readonly ConcurrentDictionary<string, DateTime> _lastTelemetryReceivedAt = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, byte> _onlineDevices = new(StringComparer.Ordinal);
@@ -52,6 +53,7 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
         IConfiguration config,
         IPushNotificationService push,
         TelemetryPersistenceGate persistenceGate,
+        DeviceTelemetryState telemetryState,
         ILogger<MqttBackgroundService> logger)
     {
         _scopeFactory = scopeFactory;
@@ -59,6 +61,7 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
         _config = config;
         _push = push;
         _persistenceGate = persistenceGate;
+        _telemetryState = telemetryState;
         _logger = logger;
         _client = new MqttFactory().CreateMqttClient();
 
@@ -73,7 +76,27 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
         };
     }
 
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    protected override Task ExecuteAsync(CancellationToken stoppingToken) =>
+        Task.WhenAll(ConnectLoopAsync(stoppingToken), MonitorLoopAsync(stoppingToken));
+
+    private async Task MonitorLoopAsync(CancellationToken ct)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(3));
+        while (await timer.WaitForNextTickAsync(ct))
+        {
+            try
+            {
+                await MarkOfflineDevicesAsync(ct);
+                await MarkTimedOutCommandsAsync(ct);
+            }
+            catch (Exception ex) when (!ct.IsCancellationRequested)
+            {
+                _logger.LogWarning(ex, "Monitoring sweep failed");
+            }
+        }
+    }
+
+    private async Task ConnectLoopAsync(CancellationToken stoppingToken)
     {
         while (!stoppingToken.IsCancellationRequested)
         {
@@ -83,8 +106,6 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
                     await ConnectAsync(stoppingToken);
 
                 _reconnectAttempt = 0;
-                await MarkOfflineDevicesAsync(stoppingToken);
-                await MarkTimedOutCommandsAsync(stoppingToken);
                 await Task.Delay(TimeSpan.FromSeconds(3), stoppingToken);
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
@@ -217,6 +238,14 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
         }
 
         var receivedAt = DateTime.UtcNow;
+        SensorQuality.Normalize(dto);
+        if (dto.SampledAtUnix is long sampledAt)
+        {
+            if (sampledAt is < 1700000000 or > 253402300799L) return;
+            if (Math.Abs(new DateTimeOffset(receivedAt).ToUnixTimeSeconds() - sampledAt) >
+                _config.GetValue("DeviceOfflineSeconds", 10)) return;
+        }
+        if (!_telemetryState.Accept(dto, receivedAt)) return;
         var monotonicTimestamp = TelemetryPersistenceGate.GetTimestamp();
         _lastTelemetryReceivedAt[dto.DeviceId] = receivedAt;
         var becameOnline = _onlineDevices.TryAdd(dto.DeviceId, 0);
@@ -243,6 +272,14 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
                 dto.PumpOn,
                 dto.BuzzerOn,
                 dto.DhtOk,
+                dto.DhtQuality,
+                dto.PumpLimited,
+                dto.PumpLimitReason,
+                dto.DroppedEvents,
+                dto.BootId,
+                dto.Sequence,
+                dto.BootStartedAtUnix,
+                dto.SampledAtUnix,
                 dto.WifiRssi,
                 dto.UptimeMs,
                 receivedAt,
@@ -305,6 +342,9 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
                 PumpOn = dto.PumpOn,
                 BuzzerOn = dto.BuzzerOn,
                 DhtOk = dto.DhtOk,
+                DhtQuality = dto.DhtQuality,
+                PumpLimited = dto.PumpLimited,
+                PumpLimitReason = dto.PumpLimitReason,
                 WifiRssi = dto.WifiRssi,
                 UptimeMs = dto.UptimeMs,
                 ReceivedAt = receivedAt
@@ -333,8 +373,19 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
             return;
         }
 
+        if (dto.SourceEventId is not null &&
+            (dto.SourceEventId.Length > 150 || !dto.SourceEventId.StartsWith(dto.DeviceId + ":", StringComparison.Ordinal)))
+            return;
+
         await using var scope = _scopeFactory.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        if (dto.SourceEventId is not null &&
+            await db.Events.AnyAsync(x => x.SourceEventId == dto.SourceEventId))
+        {
+            await AcknowledgeEventAsync(dto.DeviceId, dto.SourceEventId);
+            return;
+        }
+
         var device = await UpsertDeviceAsync(db, dto.DeviceId);
         var previousEventType = await db.Events
             .Where(x => x.DeviceId == device.Id)
@@ -342,57 +393,93 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
             .Select(x => x.EventType)
             .FirstOrDefaultAsync();
 
-        var eventRecord = new EventRecord
+        var receivedAt = DateTime.UtcNow;
+        var occurredAt = dto.OccurredAtUnix is >= 1700000000 and <= 253402300799L
+            ? DateTimeOffset.FromUnixTimeSeconds(dto.OccurredAtUnix.Value).UtcDateTime : (DateTime?)null;
+        var record = new EventRecord
         {
             DeviceId = device.Id,
             EventType = dto.EventType,
             Severity = dto.Severity,
             State = dto.State,
-            Message = dto.Message
+            Message = dto.Message,
+            SourceEventId = dto.SourceEventId,
+            SourceUptimeMs = dto.UptimeMs,
+            Historical = dto.Historical || (occurredAt.HasValue &&
+                receivedAt - occurredAt.Value >= TimeSpan.FromSeconds(_config.GetValue("DeviceOfflineSeconds", 10))),
+            PumpOn = dto.PumpOn,
+            PumpLimited = dto.PumpLimited,
+            CreatedAt = receivedAt,
+            OccurredAt = occurredAt
         };
-        db.Events.Add(eventRecord);
-
+        db.Events.Add(record);
         if (dto.Severity is "CRITICAL" or "HIGH" or "WARNING")
+            db.Alerts.Add(new Alert { DeviceId = device.Id, Type = dto.EventType, Severity = dto.Severity, Message = dto.Message });
+        try
         {
-            db.Alerts.Add(new Alert
-            {
-                DeviceId = device.Id,
-                Type = dto.EventType,
-                Severity = dto.Severity,
-                Message = dto.Message
-            });
+            await db.SaveChangesAsync();
+        }
+        catch (DbUpdateException) when (dto.SourceEventId is not null)
+        {
+            // A competing ingest is allowed to win the unique key. ACK only persisted events.
+            db.ChangeTracker.Clear();
+            if (!await db.Events.AnyAsync(x => x.SourceEventId == dto.SourceEventId)) throw;
+            await AcknowledgeEventAsync(dto.DeviceId, dto.SourceEventId);
+            return;
         }
 
-        await db.SaveChangesAsync();
         var realtimeEvent = new
         {
-            eventId = eventRecord.Id.ToString(),
+            eventId = record.Id.ToString(),
+            dto.SourceEventId,
             dto.DeviceId,
             dto.EventType,
             dto.Severity,
             dto.State,
             dto.Message,
             dto.UptimeMs,
-            eventRecord.CreatedAt
+            record.CreatedAt,
+            record.OccurredAt,
+            record.Historical,
+            dto.PumpOn,
+            dto.PumpLimited
         };
-        await _hub.Clients.All.SendAsync("DeviceStateChanged", realtimeEvent);
-        await _hub.Clients.All.SendAsync("AlertCreated", realtimeEvent);
-        if (dto.EventType == "FIRE_DETECTED")
-            await _hub.Clients.All.SendAsync("FireDetected", realtimeEvent);
-
-        var pushEventType = dto.EventType switch
+        try
         {
-            "SMOKE_WARNING" => "WARNING",
-            "HIGH_RISK" => "HIGH_RISK",
-            "FIRE_DETECTED" => "FIRE",
-            "FIRE_SUPPRESSING" => "SUPPRESSING",
-            "FIRE_CLEARED" => "POST_FIRE",
-            _ => null
-        };
-        // Firmware events are persisted as received, but repeated identical state events
-        // must not produce a new phone notification on every publish.
-        if (pushEventType is not null && !string.Equals(previousEventType, dto.EventType, StringComparison.Ordinal))
-            await _push.SendEventAsync(pushEventType, eventRecord.Id.ToString());
+            await _hub.Clients.All.SendAsync("DeviceStateChanged", realtimeEvent);
+            await _hub.Clients.All.SendAsync("AlertCreated", realtimeEvent);
+            if (record.Historical) return;
+            if (dto.EventType == "FIRE_DETECTED")
+                await _hub.Clients.All.SendAsync("FireDetected", realtimeEvent);
+            var pushEventType = dto.EventType switch
+            {
+                "SMOKE_WARNING" => "WARNING",
+                "HIGH_RISK" => "HIGH_RISK",
+                "FIRE_DETECTED" => "FIRE",
+                "FIRE_SUPPRESSING" => "SUPPRESSING",
+                "FIRE_CLEARED" => "POST_FIRE",
+                "PUMP_RUNTIME_LIMIT" => "PUMP_RUNTIME_LIMIT",
+                _ => null
+            };
+            if (pushEventType is not null && previousEventType != dto.EventType)
+                await _push.SendEventAsync(pushEventType, record.Id.ToString());
+        }
+        finally
+        {
+            if (dto.SourceEventId is not null)
+                await AcknowledgeEventAsync(dto.DeviceId, dto.SourceEventId);
+        }
+    }
+
+    private async Task AcknowledgeEventAsync(string deviceId, string sourceEventId)
+    {
+        if (!_client.IsConnected) return;
+        var message = new MqttApplicationMessageBuilder()
+            .WithTopic($"iot/fire/device/{deviceId}/event-ack")
+            .WithPayload(sourceEventId)
+            .WithQualityOfServiceLevel(MQTTnet.Protocol.MqttQualityOfServiceLevel.AtMostOnce)
+            .Build();
+        await _client.PublishAsync(message);
     }
 
     private async Task HandleCommandResponseAsync(string topicDeviceCode, string payload)
@@ -407,35 +494,21 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
 
         await using var scope = _scopeFactory.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        var command = await db.Commands.Include(x => x.Device).SingleOrDefaultAsync(x => x.CommandId == dto.CommandId);
         var normalizedStatus = dto.Status.Equals("EXECUTED", StringComparison.OrdinalIgnoreCase)
             ? "ACKNOWLEDGED"
             : dto.Status.ToUpperInvariant();
+        if (normalizedStatus is not ("ACKNOWLEDGED" or "APPLIED" or "REJECTED" or "FAILED")) return;
         var responseReason = dto.Reason ?? dto.Message;
-        if (normalizedStatus is not ("ACKNOWLEDGED" or "REJECTED" or "FAILED"))
-        {
-            _logger.LogWarning("Ignored invalid command status {Status} for {CommandId}", dto.Status, dto.CommandId);
-            return;
-        }
-        if (command is not null)
-        {
-            if (!string.Equals(command.Device?.DeviceCode, topicDeviceCode, StringComparison.Ordinal))
-            {
-                _logger.LogWarning("Ignored command response {CommandId} from wrong device {DeviceCode}", dto.CommandId, topicDeviceCode);
-                return;
-            }
-            command.Status = normalizedStatus;
-            command.Reason = responseReason;
-            command.ExecutedAt = DateTime.UtcNow;
-            await db.SaveChangesAsync();
-            _logger.LogInformation("Command {CommandId} {Status} by {DeviceCode}", dto.CommandId, normalizedStatus, topicDeviceCode);
-        }
-        else
-        {
-            _logger.LogWarning("Command response references unknown command {CommandId}", dto.CommandId);
-            return;
-        }
-
+        var now = DateTime.UtcNow;
+        var timeoutSeconds = _config.GetValue("CommandTimeoutSeconds", 15);
+        var cutoff = now.AddSeconds(-timeoutSeconds);
+        var updated = await db.Commands
+            .Where(x => x.CommandId == dto.CommandId && x.Device!.DeviceCode == topicDeviceCode &&
+                        x.CommandType == dto.Command && x.RequestedAt >= cutoff &&
+                        (x.Status == "SENT" || x.Status == "PENDING"))
+            .ExecuteUpdateAsync(changes => changes.SetProperty(x => x.Status, normalizedStatus)
+                .SetProperty(x => x.Reason, responseReason).SetProperty(x => x.ExecutedAt, now));
+        if (updated == 0) return;
         await _hub.Clients.All.SendAsync("CommandStatusChanged", new
         {
             dto.DeviceId,
@@ -525,34 +598,33 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
             .Where(x => (x.Status == "SENT" || x.Status == "PENDING") && x.RequestedAt < cutoff)
             .ToListAsync(ct);
 
-        if (commands.Count == 0) return;
         foreach (var command in commands)
         {
-            command.Status = "TIMEOUT";
-            command.Reason = "No command response received before timeout";
-            command.ExecutedAt = DateTime.UtcNow;
-        }
-        await db.SaveChangesAsync(ct);
-
-        foreach (var command in commands)
-        {
-            _logger.LogWarning("Command {CommandId} timed out", command.CommandId);
+            const string reason = "No command response received before timeout";
+            var now = DateTime.UtcNow;
+            var changed = await db.Commands
+                .Where(x => x.Id == command.Id && (x.Status == "SENT" || x.Status == "PENDING"))
+                .ExecuteUpdateAsync(set => set.SetProperty(x => x.Status, "TIMEOUT")
+                    .SetProperty(x => x.Reason, reason).SetProperty(x => x.ExecutedAt, now), ct);
+            if (changed == 0) continue;
             await _hub.Clients.All.SendAsync("CommandStatusChanged", new
             {
                 deviceId = command.Device?.DeviceCode,
                 commandId = command.CommandId,
                 command = command.CommandType,
-                status = command.Status,
-                reason = command.Reason
+                status = "TIMEOUT",
+                reason
             }, ct);
         }
     }
 
-    public async Task PublishCommandAsync(string deviceCode, string commandId, string command, CancellationToken ct = default)
+    public async Task PublishCommandAsync(string deviceCode, string commandId, string command, string? bootId, DateTime deadline,
+        CancellationToken ct = default)
     {
         if (!_client.IsConnected) throw new InvalidOperationException("MQTT broker is offline");
 
-        var payload = JsonSerializer.Serialize(new { commandId, command });
+        var expiresAt = new DateTimeOffset(deadline).ToUnixTimeSeconds();
+        var payload = JsonSerializer.Serialize(new { commandId, command, bootId, expiresAt });
         var message = new MqttApplicationMessageBuilder()
             .WithTopic($"iot/fire/device/{deviceCode}/command")
             .WithPayload(payload)

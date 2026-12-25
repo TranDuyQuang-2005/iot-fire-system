@@ -21,6 +21,10 @@ export class ApiService {
   command(deviceId: string, command: string) {
     return this.http.post<any>(`${environment.apiBaseUrl}/devices/${deviceId}/commands`, { command });
   }
+  commandStatus(deviceId: string, commandId: string) {
+    return this.http.get<import('./pending-commands').CommandResult>(
+      `${environment.apiBaseUrl}/devices/${encodeURIComponent(deviceId)}/commands/${encodeURIComponent(commandId)}`);
+  }
   setMode(deviceId: string, mode: 'AUTO' | 'MANUAL') {
     return this.http.put<any>(`${environment.apiBaseUrl}/devices/${deviceId}/mode`, { mode });
   }

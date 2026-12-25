@@ -33,7 +33,8 @@ export async function ensureDevice(env: Env, deviceCode: string): Promise<Device
 export async function persistTelemetry(env: Env, telemetry: Telemetry, receivedAt: string): Promise<void> {
   const db = new SupabaseRest(env);
   const device = await ensureDevice(env, telemetry.deviceId);
-  await db.update("Devices", new URLSearchParams({ Id: eq(device.Id) }), {
+  await db.update("Devices", new URLSearchParams({ Id: eq(device.Id),
+    or: "(LastSeen.is.null,LastSeen.lt." + receivedAt + ")" }), {
     Status: "ONLINE", CurrentState: telemetry.state, CurrentMode: telemetry.mode, LastSeen: receivedAt, UpdatedAt: receivedAt
   });
   await db.insert("SensorReadings", {
@@ -51,16 +52,35 @@ export async function persistTelemetry(env: Env, telemetry: Telemetry, receivedA
     PumpOn: telemetry.pumpOn,
     BuzzerOn: telemetry.buzzerOn,
     DhtOk: telemetry.dhtOk,
+    DhtQuality: telemetry.dhtQuality ?? null,
+    PumpLimited: telemetry.pumpLimited ?? null,
+    PumpLimitReason: telemetry.pumpLimitReason ?? null,
     WifiRssi: telemetry.wifiRssi,
     UptimeMs: telemetry.uptimeMs,
     ReceivedAt: receivedAt
   });
 }
 
-export async function persistEvent(env: Env, event: DeviceEvent): Promise<{ id: number; pushType: string | null }> {
+export async function persistEvent(env: Env, event: DeviceEvent): Promise<{ id: number; pushType: string | null; inserted: boolean }> {
   const db = new SupabaseRest(env);
   const device = await ensureDevice(env, event.deviceId);
   const now = new Date().toISOString();
+  const pushType: Record<string, string> = {
+    SMOKE_WARNING: "WARNING", HIGH_RISK: "HIGH_RISK", FIRE_DETECTED: "FIRE",
+    FIRE_SUPPRESSING: "SUPPRESSING", FIRE_CLEARED: "POST_FIRE",
+    PUMP_RUNTIME_LIMIT: "PUMP_RUNTIME_LIMIT", DEVICE_OFFLINE: "DEVICE_OFFLINE", DEVICE_ONLINE: "DEVICE_ONLINE"
+  };
+  if (event.sourceEventId) {
+    const rows = await db.rpc<{ event_id: number; inserted: boolean }[]>("ingest_iot_fire_event", {
+      p_device_id: device.Id, p_source_id: event.sourceEventId, p_event_type: event.eventType, p_severity: event.severity,
+      p_state: event.state, p_message: event.message, p_uptime: event.uptimeMs,
+      p_occurred_at: event.occurredAtUnix === undefined ? null : new Date(event.occurredAtUnix * 1000).toISOString(),
+      p_historical: event.historical ?? false, p_pump_on: event.pumpOn ?? null, p_pump_limited: event.pumpLimited ?? null
+    });
+    const saved = rows[0];
+    if (!saved) throw new Error("Event persistence returned no ID");
+    return { id: saved.event_id, inserted: saved.inserted, pushType: pushType[event.eventType] ?? null };
+  }
   const records = await db.insert<{ Id: number }>("Events", {
     DeviceId: device.Id, EventType: event.eventType, Severity: event.severity,
     State: event.state, Message: event.message, CreatedAt: now
@@ -73,12 +93,7 @@ export async function persistEvent(env: Env, event: DeviceEvent): Promise<{ id: 
       IsAcknowledged: false, CreatedAt: now, AcknowledgedAt: null, AcknowledgedBy: null
     });
   }
-  const pushType: Record<string, string> = {
-    SMOKE_WARNING: "WARNING", HIGH_RISK: "HIGH_RISK", FIRE_DETECTED: "FIRE",
-    FIRE_SUPPRESSING: "SUPPRESSING", FIRE_CLEARED: "POST_FIRE",
-    DEVICE_OFFLINE: "DEVICE_OFFLINE", DEVICE_ONLINE: "DEVICE_ONLINE"
-  };
-  return { id, pushType: pushType[event.eventType] ?? null };
+  return { id, inserted: true, pushType: pushType[event.eventType] ?? null };
 }
 
 export async function markDeviceOffline(env: Env, deviceCode: string, state: string): Promise<number> {

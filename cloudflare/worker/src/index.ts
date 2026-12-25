@@ -9,6 +9,8 @@ import { constantTimeEqual, parseCommandResponse, parseEvent, parseTelemetry, va
 export { RealtimeCoordinator };
 
 const MAX_BODY_BYTES = 64 * 1024;
+const COMMAND_TIMEOUT_MS = 15_000;
+const PENDING_STATES = "in.(SENT,PENDING)";
 const ALLOWED_COMMANDS = new Set(["FAN_ON", "FAN_OFF", "PUMP_ON", "PUMP_OFF", "BUZZER_ON", "BUZZER_OFF", "SET_AUTO_MODE", "SET_MANUAL_MODE", "RESET_ALARM"]);
 
 function corsHeaders(request: Request, env: Env): HeadersInit {
@@ -64,10 +66,23 @@ export async function webhook(request: Request, env: Env, type: "telemetry" | "e
   if (type === "event") {
     const event = parseEvent(body);
     if (!event) throw new HttpError(400, "Invalid event payload");
+    if (event.occurredAtUnix !== undefined &&
+        Date.now() - event.occurredAtUnix * 1000 >= Number(env.DEVICE_OFFLINE_SECONDS || "15") * 1000)
+      event.historical = true;
     const saved = await persistEvent(env, event);
-    const realtime = { type: event.eventType === "FIRE_DETECTED" ? "FireDetected" : "AlertCreated", data: { ...event, eventId: String(saved.id), createdAt: new Date().toISOString() } };
-    await realtimeStub(env, event.deviceId).fetch("https://do/event", { method: "POST", body: JSON.stringify(realtime) });
-    if (saved.pushType) await sendPush(env, saved.pushType, String(saved.id));
+    try {
+      if (saved.inserted) {
+        const data = { ...event, eventId: String(saved.id), createdAt: new Date().toISOString(),
+          occurredAt: event.occurredAtUnix === undefined ? null : new Date(event.occurredAtUnix * 1000).toISOString() };
+        const coordinator = realtimeStub(env, event.deviceId);
+        await coordinator.fetch("https://do/event", { method: "POST", body: JSON.stringify({ type: "AlertCreated", data }) });
+        if (!event.historical && event.eventType === "FIRE_DETECTED")
+          await coordinator.fetch("https://do/event", { method: "POST", body: JSON.stringify({ type: "FireDetected", data }) });
+        if (!event.historical && saved.pushType) await sendPush(env, saved.pushType, String(saved.id));
+      }
+    } finally {
+      if (event.sourceEventId) await publishMqtt(env, event.deviceId, "event-ack", event.sourceEventId);
+    }
     return Response.json({ accepted: true, eventId: saved.id });
   }
   const command = parseCommandResponse(body);
@@ -79,15 +94,18 @@ export async function webhook(request: Request, env: Env, type: "telemetry" | "e
 export async function handleCommandResponse(env: Env, response: CommandResponse): Promise<void> {
   const db = new SupabaseRest(env);
   const normalized = response.status.toUpperCase() === "EXECUTED" ? "ACKNOWLEDGED" : response.status.toUpperCase();
-  if (!["ACKNOWLEDGED", "REJECTED", "FAILED"].includes(normalized)) throw new HttpError(400, "Invalid command status");
-  const query = new URLSearchParams({ select: "Id,DeviceId", CommandId: eq(response.commandId), limit: "1" });
-  const rows = await db.select<{ Id: number; DeviceId: number }>("Commands", query);
-  if (!rows[0]) throw new HttpError(404, "Unknown command");
+  if (!["ACKNOWLEDGED", "APPLIED", "REJECTED", "FAILED"].includes(normalized)) throw new HttpError(400, "Invalid command status");
+  const query = new URLSearchParams({ select: "Id,DeviceId,CommandType,Status,RequestedAt", CommandId: eq(response.commandId), limit: "1" });
+  const rows = await db.select<{ Id: number; DeviceId: number; CommandType: string; Status: string; RequestedAt: string }>("Commands", query);
+  const record = rows[0];
+  if (!record) throw new HttpError(404, "Unknown command");
   const device = await ensureDevice(env, response.deviceId);
-  if (device.Id !== rows[0].DeviceId) throw new HttpError(409, "Command device mismatch");
-  await db.update("Commands", new URLSearchParams({ Id: eq(rows[0].Id) }), {
+  if (device.Id !== record.DeviceId || record.CommandType !== response.command) throw new HttpError(409, "Command mismatch");
+  if (!["SENT", "PENDING"].includes(record.Status) || Date.now() - Date.parse(record.RequestedAt) > COMMAND_TIMEOUT_MS) return;
+  const updated = await db.update("Commands", new URLSearchParams({ Id: eq(record.Id), Status: PENDING_STATES }), {
     Status: normalized, Reason: response.reason ?? response.message ?? null, ExecutedAt: new Date().toISOString()
   });
+  if (!updated.length) return;
   await realtimeStub(env, response.deviceId).fetch("https://do/command-response", {
     method: "POST",
     body: JSON.stringify({ type: "CommandStatusChanged", data: { ...response, status: normalized, reason: response.reason ?? response.message ?? null } })
@@ -112,14 +130,19 @@ async function login(request: Request, env: Env): Promise<Response> {
   return Response.json({ accessToken: jwt.token, expiresIn: jwt.expiresIn, role: user.Role, username: user.Username });
 }
 
-export async function publishCommand(env: Env, deviceId: string, commandId: string, command: string): Promise<void> {
+export async function publishCommand(env: Env, deviceId: string, commandId: string, command: string, bootId?: string, requestedAtMs = Date.now()): Promise<void> {
+  const expiresAt = Math.floor((requestedAtMs + COMMAND_TIMEOUT_MS) / 1000);
+  await publishMqtt(env, deviceId, "command", JSON.stringify({ commandId, command, bootId, expiresAt }));
+}
+
+async function publishMqtt(env: Env, deviceId: string, suffix: "command" | "event-ack", payload: string): Promise<void> {
   const response = await fetch(`${env.EMQX_API_URL.replace(/\/$/, "")}/publish`, {
     method: "POST",
     headers: {
       Authorization: `Basic ${btoa(`${env.EMQX_API_KEY}:${env.EMQX_API_SECRET}`)}`,
       "Content-Type": "application/json"
     },
-    body: JSON.stringify({ topic: `iot/fire/device/${deviceId}/command`, payload: JSON.stringify({ commandId, command }), qos: 1, retain: false })
+    body: JSON.stringify({ topic: `iot/fire/device/${deviceId}/${suffix}`, payload, qos: 1, retain: false })
   });
   if (!response.ok) throw new Error(`EMQX publish failed (${response.status})`);
 }
@@ -137,24 +160,35 @@ async function sendCommand(request: Request, env: Env, principal: AuthPrincipal,
   const device = await ensureDevice(env, deviceId);
   const state = runtime.latest?.state ?? device.CurrentState;
   const mode = runtime.latest?.mode ?? device.CurrentMode;
-  if (command === "FAN_ON" && ["WARNING", "HIGH_RISK", "FIRE", "SUPPRESSING"].includes(state)) throw new HttpError(409, "FAN_ON_NOT_ALLOWED_DURING_SAFETY_STATE");
+  if (command === "FAN_ON" && ["WARNING", "HIGH_RISK", "FIRE", "SUPPRESSING", "POST_FIRE"].includes(state)) throw new HttpError(409, "FAN_ON_NOT_ALLOWED_DURING_SAFETY_STATE");
   if (command === "PUMP_OFF" && ["FIRE", "SUPPRESSING"].includes(state)) throw new HttpError(409, "PUMP_OFF_NOT_ALLOWED_DURING_FIRE");
+  if (command === "PUMP_ON" && runtime.latest?.pumpLimited) throw new HttpError(409, "PUMP_MAX_RUNTIME");
   if (command === "PUMP_ON" && state !== "NORMAL") throw new HttpError(409, "PUMP_ON_ONLY_ALLOWED_IN_NORMAL");
   if ((command === "BUZZER_ON" || command === "BUZZER_OFF") && mode !== "MANUAL") throw new HttpError(409, "BUZZER_MANUAL_MODE_REQUIRED");
   if (command === "BUZZER_OFF" && ["HIGH_RISK", "FIRE", "SUPPRESSING", "POST_FIRE"].includes(state)) throw new HttpError(409, "BUZZER_OFF_NOT_ALLOWED_DURING_SAFETY_STATE");
   const db = new SupabaseRest(env);
   const commandId = crypto.randomUUID().replaceAll("-", "");
+  const requestedAtMs = Date.now();
   const inserted = await db.insert<{ Id: number }>("Commands", {
     CommandId: commandId, DeviceId: device.Id, CommandType: command, Status: "SENT", Reason: null,
-    RequestedBy: principal.username, RequestedAt: new Date().toISOString(), ExecutedAt: null
+    RequestedBy: principal.username, RequestedAt: new Date(requestedAtMs).toISOString(), ExecutedAt: null
   });
   try {
-    await publishCommand(env, deviceId, commandId, command);
+    await publishCommand(env, deviceId, commandId, command, runtime.latest?.bootId, requestedAtMs);
     return Response.json({ commandId, status: "SENT", commandType: command }, { status: 202 });
   } catch {
-    if (inserted[0]) await db.update("Commands", new URLSearchParams({ Id: eq(inserted[0].Id) }), { Status: "FAILED", Reason: "MQTT broker is unavailable" });
+    if (inserted[0]) await db.update("Commands", new URLSearchParams({ Id: eq(inserted[0].Id), Status: PENDING_STATES }), { Status: "FAILED", Reason: "MQTT broker is unavailable" });
     throw new HttpError(503, "MQTT unavailable");
   }
+}
+
+interface CommandStatusRow {
+  Id: number;
+  CommandId: string;
+  CommandType: string;
+  Status: string;
+  Reason: string | null;
+  RequestedAt: string;
 }
 
 async function api(request: Request, env: Env, url: URL): Promise<Response> {
@@ -164,6 +198,23 @@ async function api(request: Request, env: Env, url: URL): Promise<Response> {
   const db = new SupabaseRest(env);
   if (url.pathname === "/api/devices" && request.method === "GET")
     return Response.json(camelize(await db.select("Devices", new URLSearchParams({ select: "*", order: "DeviceCode.asc" }))));
+  const commandStatus = url.pathname.match(/^\/api\/devices\/([^/]+)\/commands\/([A-Fa-f0-9]{32})$/);
+  if (commandStatus && request.method === "GET") {
+    if (principal.role !== "ADMIN") throw new HttpError(403, "Admin role required");
+    const deviceId = decodeURIComponent(commandStatus[1]!);
+    if (!validDeviceId(deviceId)) throw new HttpError(400, "Invalid deviceId");
+    const filters = new URLSearchParams({ CommandId: eq(commandStatus[2]!), "Device.DeviceCode": eq(deviceId),
+      select: "Id,CommandId,CommandType,Status,Reason,RequestedAt,Device:Devices!inner(DeviceCode)" });
+    const read = async () => (await db.select<CommandStatusRow>("Commands", filters))[0];
+    let row = await read();
+    if (!row) throw new HttpError(404, "Unknown command");
+    if (["SENT", "PENDING"].includes(row.Status) && Date.now() - Date.parse(row.RequestedAt) > COMMAND_TIMEOUT_MS) {
+      const changes = { Status: "TIMEOUT", Reason: "No command response received before timeout", ExecutedAt: new Date().toISOString() };
+      const updated = await db.update("Commands", new URLSearchParams({ Id: eq(row.Id), Status: PENDING_STATES }), changes);
+      row = updated.length ? { ...row, ...changes } : await read() ?? row;
+    }
+    return Response.json({ deviceId, commandId: row.CommandId, command: row.CommandType, status: row.Status, reason: row.Reason });
+  }
   const deviceMatch = url.pathname.match(/^\/api\/devices\/([^/]+)(?:\/(latest|readings|commands|mode|reset-alarm))?$/);
   if (deviceMatch) {
     const deviceId = decodeURIComponent(deviceMatch[1]!); const action = deviceMatch[2];

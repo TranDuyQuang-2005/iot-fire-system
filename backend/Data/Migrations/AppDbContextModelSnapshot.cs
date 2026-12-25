@@ -215,15 +215,34 @@ namespace IotFire.Api.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<bool>("Historical")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Message")
                         .IsRequired()
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
+                    b.Property<DateTime?>("OccurredAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool?>("PumpLimited")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("PumpOn")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Severity")
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("SourceEventId")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<long?>("SourceUptimeMs")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("State")
                         .IsRequired()
@@ -231,6 +250,10 @@ namespace IotFire.Api.Data.Migrations
                         .HasColumnType("nvarchar(30)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SourceEventId")
+                        .IsUnique()
+                        .HasFilter("[SourceEventId] IS NOT NULL");
 
                     b.HasIndex("DeviceId", "CreatedAt");
 
@@ -254,6 +277,10 @@ namespace IotFire.Api.Data.Migrations
                     b.Property<bool>("DhtOk")
                         .HasColumnType("bit");
 
+                    b.Property<string>("DhtQuality")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
                     b.Property<bool>("FanOn")
                         .HasColumnType("bit");
 
@@ -270,6 +297,13 @@ namespace IotFire.Api.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("PumpLimitReason")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<bool?>("PumpLimited")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("PumpOn")
                         .HasColumnType("bit");
@@ -293,7 +327,7 @@ namespace IotFire.Api.Data.Migrations
                     b.Property<double?>("Temperature")
                         .HasColumnType("float");
 
-                    b.Property<double>("TemperatureRate")
+                    b.Property<double?>("TemperatureRate")
                         .HasColumnType("float");
 
                     b.Property<long>("UptimeMs")

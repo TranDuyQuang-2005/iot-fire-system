@@ -305,7 +305,8 @@ Hiện giữ dữ liệu bạn đã test:
 ```text
 GAS_ON_THRESHOLD  = 2000
 GAS_OFF_THRESHOLD = 2600
-TEMP_FAN_ON        = 40°C
+TEMP_FAN_ON        = 32°C
+TEMP_FAN_OFF       = 30°C
 TEMP_DANGER        = 50°C
 FLAME_CONFIRM_MS   = 1000ms
 ```

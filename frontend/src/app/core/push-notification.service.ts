@@ -135,13 +135,14 @@ export class PushNotificationService {
 
   private defaultSeverity(type: string): string {
     if (['FIRE', 'HIGH_RISK', 'SUPPRESSING'].includes(type)) return 'CRITICAL';
-    if (['WARNING', 'POST_FIRE', 'DEVICE_OFFLINE'].includes(type)) return 'WARNING';
+    if (['WARNING', 'POST_FIRE', 'DEVICE_OFFLINE', 'PUMP_RUNTIME_LIMIT'].includes(type)) return 'WARNING';
     return 'INFO';
   }
 
   private defaultTitle(type: string): string {
     const titles: Record<string, string> = {
       WARNING: '⚠️ Có dấu hiệu bất thường', HIGH_RISK: '⚠️ Nguy cơ cháy cao', FIRE: '🔥 CẢNH BÁO CHÁY',
+      PUMP_RUNTIME_LIMIT: 'Bơm đã đạt giới hạn vận hành',
       SUPPRESSING: '🚨 Đang xử lý sự cố', POST_FIRE: '✅ Ngọn lửa đã được dập',
       DEVICE_OFFLINE: '📡 Mất kết nối', DEVICE_ONLINE: '✅ Đã kết nối lại'
     };

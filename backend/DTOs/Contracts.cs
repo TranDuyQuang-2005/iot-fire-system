@@ -17,12 +17,9 @@ public sealed class TelemetryDto
 {
     [JsonRequired]
     public string DeviceId { get; set; } = string.Empty;
-    [JsonRequired]
     public double? Temperature { get; set; }
-    [JsonRequired]
     public double? Humidity { get; set; }
-    [JsonRequired]
-    public double TemperatureRate { get; set; }
+    public double? TemperatureRate { get; set; }
     [JsonRequired]
     public int SmokeRaw { get; set; }
     [JsonRequired]
@@ -47,6 +44,14 @@ public sealed class TelemetryDto
     public int WifiRssi { get; set; }
     [JsonRequired]
     public long UptimeMs { get; set; }
+    public string? DhtQuality { get; set; }
+    public bool? PumpLimited { get; set; }
+    public string? PumpLimitReason { get; set; }
+    public uint? DroppedEvents { get; set; }
+    public string? BootId { get; set; }
+    public long? Sequence { get; set; }
+    public long? BootStartedAtUnix { get; set; }
+    public long? SampledAtUnix { get; set; }
 }
 
 public sealed class EventDto
@@ -63,6 +68,11 @@ public sealed class EventDto
     public string Message { get; set; } = string.Empty;
     [JsonRequired]
     public long UptimeMs { get; set; }
+    public string? SourceEventId { get; set; }
+    public long? OccurredAtUnix { get; set; }
+    public bool Historical { get; set; }
+    public bool? PumpOn { get; set; }
+    public bool? PumpLimited { get; set; }
 }
 
 public sealed class CommandRequest

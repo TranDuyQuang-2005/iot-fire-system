@@ -41,8 +41,8 @@ constexpr int GAS_ON_THRESHOLD = 2000;
 constexpr int GAS_OFF_THRESHOLD = 2600;
 constexpr int SMOKE_CRITICAL_THRESHOLD = 1300;
 
-constexpr float TEMP_FAN_ON = 40.0f;
-constexpr float TEMP_FAN_OFF = 37.0f;
+constexpr float TEMP_FAN_ON = 32.0f;
+constexpr float TEMP_FAN_OFF = 30.0f;
 constexpr float TEMP_DANGER = 50.0f;
 constexpr float TEMP_RATE_HIGH = 0.35f; // °C/s, cần hiệu chỉnh thực tế
 
@@ -67,3 +67,4 @@ constexpr char MQTT_TELEMETRY_TOPIC[] = "iot/fire/device/ESP32_001/telemetry";
 constexpr char MQTT_EVENT_TOPIC[] = "iot/fire/device/ESP32_001/event";
 constexpr char MQTT_COMMAND_TOPIC[] = "iot/fire/device/ESP32_001/command";
 constexpr char MQTT_COMMAND_RESPONSE_TOPIC[] = "iot/fire/device/ESP32_001/command-response";
+constexpr char MQTT_EVENT_ACK_TOPIC[] = "iot/fire/device/ESP32_001/event-ack";

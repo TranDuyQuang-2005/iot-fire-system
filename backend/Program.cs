@@ -67,6 +67,7 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddScoped<JwtTokenService>();
 builder.Services.AddSingleton<IPushNotificationService, PushNotificationService>();
 builder.Services.AddSingleton<TelemetryPersistenceGate>();
+builder.Services.AddSingleton<DeviceTelemetryState>();
 
 builder.Services.AddSingleton<MqttBackgroundService>();
 builder.Services.AddSingleton<IIotCommandPublisher>(sp => sp.GetRequiredService<MqttBackgroundService>());

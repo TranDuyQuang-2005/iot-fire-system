@@ -1,6 +1,6 @@
 import { markDeviceOffline, persistEvent, persistTelemetry } from "./data";
 import { sendPush } from "./fcm";
-import { decideTelemetry, isOffline } from "./runtime";
+import { acceptsSource, decideTelemetry, isOffline } from "./runtime";
 import type { DeviceEvent, Env, RuntimeState, Telemetry } from "./types";
 
 const STATE_KEY = "runtime";
@@ -61,8 +61,12 @@ export class RealtimeCoordinator implements DurableObject {
   }
 
   private async telemetry(payload: Telemetry): Promise<Response> {
-    const now = Date.now();
     const previous = await this.state.storage.get<RuntimeState>(STATE_KEY) ?? null;
+    const now = Math.max(Date.now(), (previous?.lastTelemetryAt ?? 0) + 1);
+    if (payload.sampledAtUnix !== undefined &&
+        Math.abs(Math.floor(now / 1000) - payload.sampledAtUnix) > Number(this.env.DEVICE_OFFLINE_SECONDS || "15"))
+      return Response.json({ accepted: false, reason: "STALE_SOURCE" });
+    if (!acceptsSource(previous, payload)) return Response.json({ accepted: false, reason: "OLD_OR_DUPLICATE" });
     const decision = decideTelemetry(previous, payload, now, Number(this.env.TELEMETRY_PERSIST_SECONDS || "10") * 1000);
     await this.state.storage.put(STATE_KEY, decision.next);
     await this.state.storage.setAlarm(now + Number(this.env.DEVICE_OFFLINE_SECONDS || "15") * 1000);

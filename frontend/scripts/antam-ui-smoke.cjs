@@ -84,6 +84,10 @@ async function setup(browser, host, options = {}) {
       return route.fulfill(toJson({ accessToken: token, role, username: 'qa-local', expiresIn: 3600 }));
     }
     if (endpoint === '/api/devices') return route.fulfill(toJson([device]));
+    if (/\/commands\/[a-f0-9]{32}$/.test(endpoint)) {
+      const commandId = endpoint.split('/').at(-1);
+      return route.fulfill(toJson(options.commandStatus?.(commandId) ?? { commandId, deviceId: deviceCode, status: 'SENT' }));
+    }
     if (endpoint.endsWith('/latest')) return route.fulfill(toJson({ device, reading: empty ? null : { ...telemetry, id: 1, deviceId: 1 } }));
     if (endpoint.endsWith('/readings')) {
       queries.push(url.search);
@@ -104,7 +108,8 @@ async function setup(browser, host, options = {}) {
     if (/\/(commands|mode|reset-alarm)$/.test(endpoint)) {
       assert.equal(role, 'ADMIN');
       commands.push([endpoint.split('/').at(-1), route.request().postDataJSON()]);
-      return route.fulfill(toJson({ status: 'SENT' }));
+      const next = commands.length.toString(16).padStart(32, '0');
+      return route.fulfill(toJson({ status: 'SENT', commandId: next }));
     }
     return route.abort();
   });
@@ -474,4 +479,5 @@ async function main() {
   if (results.includes(false)) process.exitCode = 1;
 }
 
-main().catch(error => { console.error(error); process.exitCode = 1; });
+module.exports = { serve, setup, go, reading, deviceCode, instant };
+if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
