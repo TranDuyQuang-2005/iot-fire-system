@@ -1,0 +1,515 @@
+﻿name,value,unit,use,mutability,status,sources,source_excerpts
+GPIO_MQ2_AO,34,GPIO,ADC MQ2,compile,FOUND,"firmware/include/config.h:6
+arduino/IotFireSystem_ArduinoIDE/config.h:6
+firmware/src/main.cpp:141
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:141
+firmware/src/main.cpp:761–762
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:761–762","firmware/include/config.h:6 #define MQ2_AO 34
+firmware/src/main.cpp:141 total += analogRead(MQ2_AO);
+firmware/src/main.cpp:761 analogReadResolution(12);"
+GPIO_MQ2_DO,35,GPIO,Digital MQ2 đọc và log,compile,FOUND,"firmware/include/config.h:7
+arduino/IotFireSystem_ArduinoIDE/config.h:7
+firmware/src/main.cpp:183
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:183
+firmware/src/main.cpp:729–731
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:729–731","firmware/include/config.h:7 #define MQ2_DO 35
+firmware/src/main.cpp:183 sensors.mq2Digital = digitalRead(MQ2_DO);
+firmware/src/main.cpp:729 Serial.printf(""MQ2_AO=%d MQ2_DO=%d GAS=%s CRITICAL=%s\n"","
+GPIO_DHT,18,GPIO,DHT22,compile,FOUND,"firmware/include/config.h:8
+arduino/IotFireSystem_ArduinoIDE/config.h:8
+firmware/include/config.h:30
+arduino/IotFireSystem_ArduinoIDE/config.h:30
+firmware/src/main.cpp:20
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:20","firmware/include/config.h:8 #define DHT_PIN 18
+firmware/include/config.h:30 #define DHT_TYPE DHT22
+firmware/src/main.cpp:20 DHT dht(DHT_PIN, DHT_TYPE);"
+GPIO_FLAME,23,GPIO,Digital LOW là phát hiện lửa,compile,FOUND,"firmware/include/config.h:9
+arduino/IotFireSystem_ArduinoIDE/config.h:9
+firmware/src/main.cpp:198–200
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:198–200","firmware/include/config.h:9 #define FLAME_PIN 23
+firmware/src/main.cpp:198 sensors.flameDigital = digitalRead(FLAME_PIN);"
+GPIO_BUZZER,19,GPIO,Ngõ ra còi,compile,FOUND,"firmware/include/config.h:10
+arduino/IotFireSystem_ArduinoIDE/config.h:10
+firmware/src/main.cpp:118–125
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:118–125","firmware/include/config.h:10 #define BUZZER_PIN 19
+firmware/src/main.cpp:118 void buzzerOn() {
+firmware/src/main.cpp:119 digitalWrite(BUZZER_PIN, BUZZER_OUTPUT_ON);"
+GPIO_PUMP,21,GPIO,Relay bơm,compile,FOUND,"firmware/include/config.h:11
+arduino/IotFireSystem_ArduinoIDE/config.h:11
+firmware/src/main.cpp:107–115
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:107–115","firmware/include/config.h:11 #define BOM 21       // GPIO21 -> relay bơm (đã test thực tế)
+firmware/src/main.cpp:107 void pumpOn() {
+firmware/src/main.cpp:108 if (!actuators.pumpOn) pumpStartedAt = millis();"
+GPIO_FAN,25,GPIO,Relay quạt,compile,FOUND,"firmware/include/config.h:12
+arduino/IotFireSystem_ArduinoIDE/config.h:12
+firmware/src/main.cpp:97–105
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:97–105","firmware/include/config.h:12 #define QUAT 25      // GPIO25 -> relay quạt (đã test thực tế)
+firmware/src/main.cpp:97 void fanOn() {
+firmware/src/main.cpp:98 digitalWrite(QUAT, RELAY_ON);"
+GPIO_LED_RED,13,GPIO,LED đỏ,compile,FOUND,"firmware/include/config.h:13
+arduino/IotFireSystem_ArduinoIDE/config.h:13
+firmware/src/main.cpp:128–131
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:128–131","firmware/include/config.h:13 #define LED_RED 13
+firmware/src/main.cpp:128 void redLed(bool on) {
+firmware/src/main.cpp:129 digitalWrite(LED_RED, on ? HIGH : LOW);"
+GPIO_LED_GREEN,14,GPIO,LED xanh,compile,FOUND,"firmware/include/config.h:14
+arduino/IotFireSystem_ArduinoIDE/config.h:14
+firmware/src/main.cpp:133–136
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:133–136","firmware/include/config.h:14 #define LED_GREEN 14
+firmware/src/main.cpp:133 void greenLed(bool on) {
+firmware/src/main.cpp:134 digitalWrite(LED_GREEN, on ? HIGH : LOW);"
+GPIO_OLED_SDA,32,GPIO,I2C SDA,compile,FOUND,"firmware/include/config.h:15
+arduino/IotFireSystem_ArduinoIDE/config.h:15
+firmware/src/main.cpp:771
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:771","firmware/include/config.h:15 #define OLED_SDA 32
+firmware/src/main.cpp:771 Wire.begin(OLED_SDA, OLED_SCL);"
+GPIO_OLED_SCL,33,GPIO,I2C SCL,compile,FOUND,"firmware/include/config.h:16
+arduino/IotFireSystem_ArduinoIDE/config.h:16
+firmware/src/main.cpp:771
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:771","firmware/include/config.h:16 #define OLED_SCL 33
+firmware/src/main.cpp:771 Wire.begin(OLED_SDA, OLED_SCL);"
+RELAY_POLARITY,"HIGH=ON, LOW=OFF",logic,Quạt/bơm,compile,FOUND,"firmware/include/config.h:19–20
+arduino/IotFireSystem_ArduinoIDE/config.h:19–20
+firmware/src/main.cpp:97–115
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:97–115","firmware/include/config.h:19 #define RELAY_ON HIGH
+firmware/src/main.cpp:97 void fanOn() {
+firmware/src/main.cpp:98 digitalWrite(QUAT, RELAY_ON);"
+BUZZER_POLARITY,"HIGH=ON, LOW=OFF",logic,Còi,compile,FOUND,"firmware/include/config.h:24–25
+arduino/IotFireSystem_ArduinoIDE/config.h:24–25
+firmware/src/main.cpp:118–125
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:118–125","firmware/include/config.h:24 #define BUZZER_OUTPUT_ON HIGH
+firmware/src/main.cpp:118 void buzzerOn() {
+firmware/src/main.cpp:119 digitalWrite(BUZZER_PIN, BUZZER_OUTPUT_ON);"
+LED_POLARITY,"HIGH=ON, LOW=OFF",logic,Đỏ/xanh,hardcode,FOUND,"firmware/src/main.cpp:128–135
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:128–135","firmware/src/main.cpp:128 void redLed(bool on) {
+firmware/src/main.cpp:129 digitalWrite(LED_RED, on ? HIGH : LOW);"
+FLAME_DIGITAL_ACTIVE,LOW,logic,Có lửa raw,hardcode,FOUND,"firmware/src/main.cpp:198–199
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:198–199",firmware/src/main.cpp:198 sensors.flameDigital = digitalRead(FLAME_PIN);
+DHT_TYPE,DHT22,loại,Nhiệt độ/độ ẩm,compile,FOUND,"firmware/include/config.h:30
+arduino/IotFireSystem_ArduinoIDE/config.h:30
+firmware/src/main.cpp:20
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:20","firmware/include/config.h:30 #define DHT_TYPE DHT22
+firmware/src/main.cpp:20 DHT dht(DHT_PIN, DHT_TYPE);"
+OLED_DRIVER,SH1106G,loại,Màn hình OLED,hardcode,FOUND,"firmware/src/main.cpp:21
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:21","firmware/src/main.cpp:21 Adafruit_SH1106G display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);"
+OLED_ADDRESS,0x3C,I2C,Địa chỉ màn hình,compile,FOUND,"firmware/include/config.h:31
+arduino/IotFireSystem_ArduinoIDE/config.h:31
+firmware/src/main.cpp:772
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:772","firmware/include/config.h:31 #define OLED_ADDRESS 0x3C
+firmware/src/main.cpp:772 oledOk = display.begin(OLED_ADDRESS, true);"
+OLED_DIMENSIONS,128×64,px,Kích thước màn hình,compile,FOUND,"firmware/include/config.h:32–33
+arduino/IotFireSystem_ArduinoIDE/config.h:32–33
+firmware/src/main.cpp:21
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:21","firmware/include/config.h:32 #define SCREEN_WIDTH 128
+firmware/src/main.cpp:21 Adafruit_SH1106G display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);"
+OLED_RESET,-1,GPIO,Không dùng GPIO reset riêng trong constructor,compile,FOUND,"firmware/include/config.h:34
+arduino/IotFireSystem_ArduinoIDE/config.h:34
+firmware/src/main.cpp:21
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:21","firmware/include/config.h:34 #define OLED_RESET -1
+firmware/src/main.cpp:21 Adafruit_SH1106G display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);"
+GAS_ON_THRESHOLD,2000,ADC,ADC < 2000 khi gasDetected=false,compile,FOUND,"firmware/include/config.h:40
+arduino/IotFireSystem_ArduinoIDE/config.h:40
+firmware/src/main.cpp:185–188
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:185–188","firmware/include/config.h:40 constexpr int GAS_ON_THRESHOLD = 2000;
+firmware/src/main.cpp:186 if (!sensors.gasDetected) {"
+GAS_OFF_THRESHOLD,2600,ADC,ADC > 2600 khi gasDetected=true,compile,FOUND,"firmware/include/config.h:41
+arduino/IotFireSystem_ArduinoIDE/config.h:41
+firmware/src/main.cpp:188–190
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:188–190","firmware/include/config.h:41 constexpr int GAS_OFF_THRESHOLD = 2600;
+firmware/src/main.cpp:188 } else {"
+SMOKE_CRITICAL_THRESHOLD,1300,ADC,ADC <= 1300,compile,FOUND,"firmware/include/config.h:42
+arduino/IotFireSystem_ArduinoIDE/config.h:42
+firmware/src/main.cpp:191
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:191","firmware/include/config.h:42 constexpr int SMOKE_CRITICAL_THRESHOLD = 1300;
+firmware/src/main.cpp:191 sensors.smokeCritical = sensors.mq2Analog <= SMOKE_CRITICAL_THRESHOLD;"
+TEMP_FAN_ON,40.0,°C,"T >= 40, DHT hợp lệ, sau lửa/gas/HIGH_RISK",compile,FOUND,"firmware/include/config.h:44
+arduino/IotFireSystem_ArduinoIDE/config.h:44
+firmware/src/main.cpp:280–294
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:280–294","firmware/include/config.h:44 constexpr float TEMP_FAN_ON = 40.0f;
+firmware/src/main.cpp:281 if (sensors.gasDetected) {"
+TEMP_FAN_OFF,37.0,°C,"HOT giữ nếu >37, DHT hợp lệ và qua guard trước",compile,FOUND,"firmware/include/config.h:45
+arduino/IotFireSystem_ArduinoIDE/config.h:45
+firmware/src/main.cpp:287–294
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:287–294","firmware/include/config.h:45 constexpr float TEMP_FAN_OFF = 37.0f;
+firmware/src/main.cpp:287 if (sensors.dhtOk) {"
+TEMP_DANGER,50.0,°C,Có khai báo; không có chỗ đọc runtime trong firmware hai bản,compile · không dùng,FOUND,"firmware/include/config.h:46
+arduino/IotFireSystem_ArduinoIDE/config.h:46
+firmware/src/main.cpp:206–298
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:206–298","firmware/include/config.h:46 constexpr float TEMP_DANGER = 50.0f;
+firmware/src/main.cpp:206 bool isHighRiskCondition() {
+firmware/src/main.cpp:207 return sensors.smokeCritical &&"
+TEMP_RATE_HIGH,0.35,°C/s,"Rate >= 0.35, smokeCritical và DHT hợp lệ",compile,FOUND,"firmware/include/config.h:47
+arduino/IotFireSystem_ArduinoIDE/config.h:47
+firmware/src/main.cpp:206–210
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:206–210","firmware/include/config.h:47 constexpr float TEMP_RATE_HIGH = 0.35f; // °C/s, cần hiệu chỉnh thực tế
+firmware/src/main.cpp:206 bool isHighRiskCondition() {
+firmware/src/main.cpp:207 return sensors.smokeCritical &&"
+TEMP_RATE_INVALID_DEFAULT,0.0,°C/s,"DHT invalid, hoặc snapshot mới",hardcode,FOUND,"firmware/src/main.cpp:162–166
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:162–166
+firmware/include/types.h:19–24
+arduino/IotFireSystem_ArduinoIDE/types.h:19–24","firmware/src/main.cpp:162 void updateTemperatureRate(unsigned long now) {
+firmware/src/main.cpp:163 if (!sensors.dhtOk) {
+firmware/include/types.h:19 struct SensorSnapshot {"
+TEMP_RATE_TIME_DIVISOR,1000.0,ms/s,"Đổi khoảng millis sang giây, mẫu trước hợp lệ và now > prev",hardcode,FOUND,"firmware/src/main.cpp:168–176
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:168–176",firmware/src/main.cpp:168 if (!isnan(previousTemperature) && previousTemperatureAt > 0 && now > previousTemperatureAt) {
+FLAME_CONFIRM_MS,1000,ms,"Raw lửa tại mẫu, elapsed >=1000 từ mẫu đầu",compile,FOUND,"firmware/include/config.h:49
+arduino/IotFireSystem_ArduinoIDE/config.h:49
+firmware/src/main.cpp:150–159
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:150–159","firmware/include/config.h:49 constexpr unsigned long FLAME_CONFIRM_MS = 1000;
+firmware/src/main.cpp:150 void updateFlameConfirmation(unsigned long now) {
+firmware/src/main.cpp:151 if (sensors.flameDetected) {"
+FLAME_CLEAR_MS,3000,ms,Raw không lửa và elapsed >=3000 ms từ mẫu hết lửa đầu,compile,FOUND,"firmware/include/config.h:50
+arduino/IotFireSystem_ArduinoIDE/config.h:50
+firmware/src/main.cpp:212–216
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:212–216","firmware/include/config.h:50 constexpr unsigned long FLAME_CLEAR_MS = 3000;
+firmware/src/main.cpp:212 bool isEnvironmentSafeAfterFire() {
+firmware/src/main.cpp:213 const bool flameClearedLongEnough = !sensors.flameDetected &&"
+HIGH_RISK_CONFIRM_MS,5000,ms,Điều kiện phối hợp đạt ở các tick và elapsed >=5000,compile,FOUND,"firmware/include/config.h:51
+arduino/IotFireSystem_ArduinoIDE/config.h:51
+firmware/src/main.cpp:268–278
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:268–278","firmware/include/config.h:51 constexpr unsigned long HIGH_RISK_CONFIRM_MS = 5000;
+firmware/src/main.cpp:268 if (isHighRiskCondition()) {"
+FIRE_TO_SUPPRESSING_MS,1000,ms,"FIRE, có raw/confirmed, elapsed >=1000",compile,FOUND,"firmware/include/config.h:52
+arduino/IotFireSystem_ArduinoIDE/config.h:52
+firmware/src/main.cpp:232–237
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:232–237","firmware/include/config.h:52 constexpr unsigned long FIRE_TO_SUPPRESSING_MS = 1000;
+firmware/src/main.cpp:232 if (systemState == SystemState::FIRE) {"
+PUMP_MAX_RUNTIME_MS,30000,ms,"pumpOn, pumpStartedAt>0 và elapsed >=30000 tại tick",compile,FOUND,"firmware/include/config.h:53
+arduino/IotFireSystem_ArduinoIDE/config.h:53
+firmware/src/main.cpp:306–312
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:306–312","firmware/include/config.h:53 constexpr unsigned long PUMP_MAX_RUNTIME_MS = 30000;
+firmware/src/main.cpp:308 if (actuators.pumpOn && pumpStartedAt > 0 &&"
+SENSOR_INTERVAL_MS,2000,ms,elapsed >=2000 tại scheduler,compile,FOUND,"firmware/include/config.h:55
+arduino/IotFireSystem_ArduinoIDE/config.h:55
+firmware/src/main.cpp:814–820
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:814–820","firmware/include/config.h:55 constexpr unsigned long SENSOR_INTERVAL_MS = 2000; // DHT22 nên đọc khoảng >= 2 giây/lần
+firmware/src/main.cpp:814 if (now - previousSensorAt >= SENSOR_INTERVAL_MS) {"
+TELEMETRY_INTERVAL_MS,2000,ms,"elapsed >=2000, publish khi MQTT connected",compile,FOUND,"firmware/include/config.h:56
+arduino/IotFireSystem_ArduinoIDE/config.h:56
+firmware/src/main.cpp:822–825
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:822–825
+firmware/src/main.cpp:650–651
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:650–651","firmware/include/config.h:56 constexpr unsigned long TELEMETRY_INTERVAL_MS = 2000;
+firmware/src/main.cpp:822 if (now - previousTelemetryAt >= TELEMETRY_INTERVAL_MS) {
+firmware/src/main.cpp:650 void publishTelemetry() {
+firmware/src/main.cpp:651 if (!mqtt.connected()) return;"
+SERIAL_INTERVAL_MS,2000,ms,elapsed >=2000,compile,FOUND,"firmware/include/config.h:57
+arduino/IotFireSystem_ArduinoIDE/config.h:57
+firmware/src/main.cpp:832–835
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:832–835","firmware/include/config.h:57 constexpr unsigned long SERIAL_INTERVAL_MS = 2000;
+firmware/src/main.cpp:832 if (now - previousSerialAt >= SERIAL_INTERVAL_MS) {"
+OLED_INTERVAL_MS,500,ms,elapsed >=500; yêu cầu oledOk,compile,FOUND,"firmware/include/config.h:58
+arduino/IotFireSystem_ArduinoIDE/config.h:58
+firmware/src/main.cpp:827–830
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:827–830
+firmware/src/main.cpp:684–685
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–685","firmware/include/config.h:58 constexpr unsigned long OLED_INTERVAL_MS = 500;
+firmware/src/main.cpp:827 if (now - previousOledAt >= OLED_INTERVAL_MS) {
+firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;"
+GREEN_BLINK_INTERVAL_MS,2000,ms/đổi pha,"NORMAL/HOT, chu kỳ danh định 4000 ms; theo tick",compile,FOUND,"firmware/include/config.h:59
+arduino/IotFireSystem_ArduinoIDE/config.h:59
+firmware/src/main.cpp:382–390
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–390","firmware/include/config.h:59 constexpr unsigned long GREEN_BLINK_INTERVAL_MS = 2000;
+firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {"
+WARNING_BLINK_INTERVAL_MS,600,ms/đổi pha,WARNING không override và POST_FIRE; thực thi theo tick sensor,compile,FOUND,"firmware/include/config.h:60
+arduino/IotFireSystem_ArduinoIDE/config.h:60
+firmware/src/main.cpp:339–351
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:339–351
+firmware/src/main.cpp:370–378
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:370–378","firmware/include/config.h:60 constexpr unsigned long WARNING_BLINK_INTERVAL_MS = 600;
+firmware/src/main.cpp:339 case SystemState::WARNING:
+firmware/src/main.cpp:340 fanOff();
+firmware/src/main.cpp:370 case SystemState::POST_FIRE:
+firmware/src/main.cpp:371 fanOff();"
+MQ2_AVERAGE_SAMPLE_COUNT,10,mẫu,Trung bình integer,hardcode,FOUND,"firmware/src/main.cpp:138–145
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:138–145",firmware/src/main.cpp:138 int readMQ2Average() {
+MQ2_AVERAGE_SAMPLE_DELAY,5,ms,"Delay sau mỗi lần ADC, kể cả lần cuối",hardcode,FOUND,"firmware/src/main.cpp:138–144
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:138–144",firmware/src/main.cpp:138 int readMQ2Average() {
+MQ2_ADC_RESOLUTION,12,bit,"Khởi tạo ADC, mã 0–4095",hardcode,FOUND,"firmware/src/main.cpp:761–762
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:761–762
+firmware/include/types.h:23
+arduino/IotFireSystem_ArduinoIDE/types.h:23","firmware/src/main.cpp:761 analogReadResolution(12);
+firmware/include/types.h:23 int mq2Analog = 4095;"
+MQ2_ADC_ATTENUATION,ADC_11db,enum,Attenuation cho MQ2,hardcode,FOUND,"firmware/src/main.cpp:762
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:762","firmware/src/main.cpp:762 analogSetPinAttenuation(MQ2_AO, ADC_11db);"
+MQ2_INITIAL_ANALOG,4095,ADC,Snapshot mặc định trước khi đọc,hardcode,FOUND,"firmware/include/types.h:23
+arduino/IotFireSystem_ArduinoIDE/types.h:23",firmware/include/types.h:23 int mq2Analog = 4095;
+MQ2_AND_FLAME_INITIAL_DIGITAL,"MQ2=0, FLAME=1",logic,Đầu vào default trong snapshot,hardcode,FOUND,"firmware/include/types.h:24–25
+arduino/IotFireSystem_ArduinoIDE/types.h:24–25",firmware/include/types.h:24 int mq2Digital = 0;
+SERIAL_BAUD,115200,baud,Serial và monitor PlatformIO,compile/hardcode,FOUND,"firmware/src/main.cpp:750
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:750
+firmware/platformio.ini:5","firmware/src/main.cpp:750 Serial.begin(115200);
+firmware/platformio.ini:5 monitor_speed = 115200"
+BOOT_DELAY_MS,1500,ms,Delay sau nhánh kết nối setup,hardcode,FOUND,"firmware/src/main.cpp:795–800
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:795–800",firmware/src/main.cpp:795 connectWiFi();
+RECONNECT_INTERVAL_MS,5000,ms,Kiểm tra Wi-Fi/MQTT trong loop,hardcode,FOUND,"firmware/src/main.cpp:805–812
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:805–812",firmware/src/main.cpp:806 static unsigned long previousReconnectAt = 0;
+TLS_CLOCK_MIN_UNIX,1700000000,epoch s,Chờ NTP khi nhỏ hơn giá trị này,hardcode,FOUND,"firmware/src/main.cpp:578–586
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:578–586",firmware/src/main.cpp:580 if (time(nullptr) < 1700000000) {
+MQTT_SOCKET_TIMEOUT,1,s,"PubSubClient socket timeout, ghi đè default lib",hardcode,FOUND,"firmware/src/main.cpp:787–793
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:787–793
+firmware/.pio/libdeps/esp32dev/PubSubClient/src/PubSubClient.cpp:255–260","firmware/src/main.cpp:787 mqtt.setServer(MQTT_HOST, MQTT_PORT);
+firmware/.pio/libdeps/esp32dev/PubSubClient/src/PubSubClient.cpp:255 lastInActivity = lastOutActivity = millis();"
+MQTT_KEEPALIVE_LIB,15,s,"Default cache PubSubClient 2.8, app không setKeepAlive; Arduino binary chưa xác minh",phụ thuộc build,FOUND,"firmware/.pio/libdeps/esp32dev/PubSubClient/src/PubSubClient.h:29–32
+firmware/src/main.cpp:787–793
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:787–793","firmware/.pio/libdeps/esp32dev/PubSubClient/src/PubSubClient.h:30 #ifndef MQTT_KEEPALIVE
+firmware/src/main.cpp:787 mqtt.setServer(MQTT_HOST, MQTT_PORT);"
+MQTT_PACKET_BUFFER,1024,byte,PubSubClient buffer setup,hardcode,FOUND,"firmware/src/main.cpp:793
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:793",firmware/src/main.cpp:793 mqtt.setBufferSize(1024);
+MQTT_JSON_CAPACITIES,"command=512, command-response=384, event=512, telemetry=768",byte danh nghĩa,Template StaticJsonDocument và buffer output tương ứng; command input không có char buffer riêng,hardcode,FOUND,"firmware/src/main.cpp:403–413
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:403–413
+firmware/src/main.cpp:424
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:424
+firmware/src/main.cpp:601–611
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:601–611
+firmware/src/main.cpp:653–677
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:653–677","firmware/src/main.cpp:403 StaticJsonDocument<384> doc;
+firmware/src/main.cpp:424 StaticJsonDocument<512> doc;
+firmware/src/main.cpp:601 StaticJsonDocument<512> doc;
+firmware/src/main.cpp:653 StaticJsonDocument<768> doc;"
+MQTT_FIRMWARE_QOS,"publish 0, subscribe 0",QoS,Các overload mặc định PubSubClient cache; publish non-retained,phụ thuộc build,FOUND,"firmware/.pio/libdeps/esp32dev/PubSubClient/src/PubSubClient.cpp:436–470
+firmware/.pio/libdeps/esp32dev/PubSubClient/src/PubSubClient.cpp:605–609
+firmware/src/main.cpp:590–612
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:590–612
+firmware/src/main.cpp:678
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:678","firmware/.pio/libdeps/esp32dev/PubSubClient/src/PubSubClient.cpp:436 boolean PubSubClient::publish(const char* topic, const char* payload) {
+firmware/.pio/libdeps/esp32dev/PubSubClient/src/PubSubClient.cpp:605 boolean PubSubClient::subscribe(const char* topic) {
+firmware/src/main.cpp:590 String clientId = String(DEVICE_ID) + ""-"" + String((uint32_t)ESP.getEfuseMac(), HEX);
+firmware/src/main.cpp:678 mqtt.publish(MQTT_TELEMETRY_TOPIC, payload, n);"
+DHT_MIN_INTERVAL_LIB,2000,ms,"Cache DHT 1.4.7 trong .pio, khi đọc không force và chưa đủ interval",phụ thuộc build,FOUND,"firmware/.pio/libdeps/esp32dev/DHT sensor library/DHT.cpp:28
+firmware/.pio/libdeps/esp32dev/DHT sensor library/DHT.cpp:236–244
+firmware/src/main.cpp:193–194
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:193–194","firmware/.pio/libdeps/esp32dev/DHT sensor library/DHT.cpp:28 #define MIN_INTERVAL 2000 /**< min interval value */
+firmware/.pio/libdeps/esp32dev/DHT sensor library/DHT.cpp:238 uint32_t currenttime = millis();
+firmware/src/main.cpp:193 sensors.temperature = dht.readTemperature();"
+MQTT_CLOUD_PORT,8883,TCP port,Mẫu firmware và mặc định GCP với TLS,compile/biến môi trường,FOUND,"firmware/include/secrets.example.h:10–11
+arduino/IotFireSystem_ArduinoIDE/secrets.example.h:10–11
+docker-compose.gcp.yml:18–21","firmware/include/secrets.example.h:10 #define MQTT_PORT 8883
+docker-compose.gcp.yml:18 Mqtt__Mode: ""${Mqtt__Mode:-cloud}"""
+MQTT_LOCAL_PORT,1883,TCP port,"Backend local/Mosquitto, override được",cấu hình,FOUND,"backend/appsettings.json:15–19
+backend/Services/MqttBackgroundService.cs:106–109
+mosquitto/config/mosquitto.conf:6
+docker-compose.yml:56–59","backend/appsettings.json:15 ""Mode"": ""local"",
+backend/Services/MqttBackgroundService.cs:106 var mode = _config[""Mqtt:Mode""] ?? ""local"";
+mosquitto/config/mosquitto.conf:6 listener 1883 0.0.0.0
+docker-compose.yml:56 Mqtt__Mode: ""${MQTT_MODE:-local}"""
+MQTT_COMMAND_QOS_SERVER,1,QoS,"ASP.NET AtLeastOnce, Worker qos 1 retain false",hardcode,FOUND,"backend/Services/MqttBackgroundService.cs:555–560
+cloudflare/worker/src/index.ts:115–123","backend/Services/MqttBackgroundService.cs:555 var payload = JsonSerializer.Serialize(new { commandId, command });
+cloudflare/worker/src/index.ts:115 export async function publishCommand(env: Env, deviceId: string, commandId: string, command: string): Promise<void> {
+cloudflare/worker/src/index.ts:116 const response = await fetch(`${env.EMQX_API_URL.replace(/\/$/, """")}/publish`, {"
+ASP_OFFLINE_SECONDS,10,s,"Mặc định; sweep <cutoff, controller stale nếu null hoặc < cutoff",cấu hình,FOUND,"backend/appsettings.json:26
+backend/Services/MqttBackgroundService.cs:449–458
+backend/Controllers/DevicesController.cs:86–89
+docker-compose.gcp.yml:32","backend/appsettings.json:26 ""DeviceOfflineSeconds"": 10,
+backend/Services/MqttBackgroundService.cs:449 private async Task MarkOfflineDevicesAsync(CancellationToken ct)
+backend/Services/MqttBackgroundService.cs:451 var timeoutSeconds = int.TryParse(_config[""DeviceOfflineSeconds""], out var s) ? s : 10;
+backend/Controllers/DevicesController.cs:86 var offlineSeconds = int.TryParse(configuration[""DeviceOfflineSeconds""], out var timeout) ? timeout : 10;
+docker-compose.gcp.yml:32 DeviceOfflineSeconds: ""${DeviceOfflineSeconds:-10}"""
+ASP_COMMAND_TIMEOUT_SECONDS,15,s,Mặc định; PENDING/SENT với RequestedAt < cutoff,cấu hình,FOUND,"backend/appsettings.json:27
+backend/Services/MqttBackgroundService.cs:516–535
+docker-compose.gcp.yml:33","backend/appsettings.json:27 ""CommandTimeoutSeconds"": 15,
+backend/Services/MqttBackgroundService.cs:516 private async Task MarkTimedOutCommandsAsync(CancellationToken ct)
+backend/Services/MqttBackgroundService.cs:518 var timeoutSeconds = int.TryParse(_config[""CommandTimeoutSeconds""], out var s) ? s : 15;
+docker-compose.gcp.yml:33 CommandTimeoutSeconds: ""${CommandTimeoutSeconds:-15}"""
+ASP_MONITOR_POLL_SECONDS,3,s,Delay vòng thành công sau offline + timeout sweeps,hardcode,FOUND,backend/Services/MqttBackgroundService.cs:82–88,backend/Services/MqttBackgroundService.cs:82 if (!_client.IsConnected)
+ASP_MONITOR_RETRY,"2^attempt, max 60; attempt max 6",s,"Backoff lỗi toàn vòng: 2,4,8,16,32,60",hardcode,FOUND,backend/Services/MqttBackgroundService.cs:94–99,backend/Services/MqttBackgroundService.cs:94 catch (Exception ex)
+ASP_TELEMETRY_PERSISTENCE,10,s/device,"Lấy mẫu ổn định, ngoại lệ critical hoặc đổi state",cấu hình,FOUND,"backend/appsettings.json:37–39
+backend/Services/TelemetryPersistenceGate.cs:28–59
+docker-compose.yml:67
+docker-compose.gcp.yml:29","backend/appsettings.json:37 ""TelemetryPersistence"": {
+backend/Services/TelemetryPersistenceGate.cs:28 public bool TryBeginPersistence(string deviceId, string state, long monotonicTimestamp,
+backend/Services/TelemetryPersistenceGate.cs:29 out TelemetryPersistenceLease lease)
+docker-compose.yml:67 TelemetryPersistence__IntervalSeconds: ""${TELEMETRY_PERSISTENCE_INTERVAL_SECONDS:-10}""
+docker-compose.gcp.yml:29 TelemetryPersistence__IntervalSeconds: ""${TelemetryPersistence__IntervalSeconds:-10}"""
+ASP_TELEMETRY_PERSISTENCE_RANGE,1..3600,s,Fail nếu thiếu config hoặc ngoài khoảng,hardcode,FOUND,backend/Services/TelemetryPersistenceGate.cs:15–24,"backend/Services/TelemetryPersistenceGate.cs:15 public TelemetryPersistenceGate(IConfiguration configuration)
+backend/Services/TelemetryPersistenceGate.cs:16 : this(configuration.GetValue<int?>(""TelemetryPersistence:IntervalSeconds"")"
+ASP_PERSIST_LOG_ERROR_INTERVAL,60,s/device,Chỉ log error mức cao nếu chưa có hoặc >=60 s,hardcode,FOUND,backend/Services/MqttBackgroundService.cs:494–513,"backend/Services/MqttBackgroundService.cs:494 private void LogPersistenceFailure(string deviceId, Exception exception)
+backend/Services/MqttBackgroundService.cs:496 var now = DateTime.UtcNow;"
+ASP_RETENTION_ENABLED,false local / true GCP,bool,"Các default, production runtime UNVERIFIED",cấu hình,FOUND,"backend/appsettings.json:33–36
+docker-compose.gcp.yml:27
+backend/Services/TelemetryRetentionService.cs:13–17","backend/appsettings.json:33 ""TelemetryRetention"": {
+docker-compose.gcp.yml:27 TelemetryRetention__Enabled: ""${TelemetryRetention__Enabled:-true}""
+backend/Services/TelemetryRetentionService.cs:13 if (!configuration.GetValue(""TelemetryRetention:Enabled"", false))"
+ASP_RETENTION_RAW_DAYS,"30, tối thiểu 1",ngày,Xóa reading trước cutoff,cấu hình,FOUND,"backend/appsettings.json:33–36
+docker-compose.gcp.yml:28
+backend/Services/TelemetryRetentionService.cs:19–35","backend/appsettings.json:33 ""TelemetryRetention"": {
+docker-compose.gcp.yml:28 TelemetryRetention__RawDays: ""${TelemetryRetention__RawDays:-30}""
+backend/Services/TelemetryRetentionService.cs:19 var rawDays = configuration.GetValue(""TelemetryRetention:RawDays"", 30);"
+ASP_RETENTION_SCHEDULE,"trễ đầu 2 phút, sau đó 1 ngày",thời lượng,Chạy job retention khi bật,hardcode,FOUND,backend/Services/TelemetryRetentionService.cs:24–48,"backend/Services/TelemetryRetentionService.cs:24 await Task.Delay(TimeSpan.FromMinutes(2), stoppingToken);"
+ASP_JWT_EXPIRY,60,phút,"Mặc định thời hạn JWT, cấu hình override",cấu hình,FOUND,"backend/appsettings.json:8–13
+backend/Services/JwtTokenService.cs:15–29","backend/appsettings.json:8 ""Jwt"": {
+backend/Services/JwtTokenService.cs:15 var expiresMinutes = int.TryParse(config[""Jwt:ExpiresMinutes""], out var m) ? m : 60;"
+ASP_DEVICE_ID_MAX,100,ký tự,Guard telemetry và model DeviceCode,hardcode,FOUND,"backend/Services/MqttBackgroundService.cs:212–216
+backend/Data/AppDbContext.cs:38","backend/Services/MqttBackgroundService.cs:212 if (dto.DeviceId.Length > 100 || !ValidStates.Contains(dto.State) ||
+backend/Data/AppDbContext.cs:38 modelBuilder.Entity<Device>().Property(x => x.DeviceCode).HasMaxLength(100);"
+ASP_LOGIN_REQUEST_LIMITS,"username <=100, password <=200",required string length,Data annotations API login,hardcode,FOUND,backend/DTOs/Contracts.cs:6–14,"backend/DTOs/Contracts.cs:6 public sealed class LoginRequest
+backend/DTOs/Contracts.cs:8 [Required, StringLength(100)]"
+ASP_COMMAND_REQUEST_LIMITS,"command <=50, mode <=20",required string length,Data annotations API lệnh,hardcode,FOUND,backend/DTOs/Contracts.cs:68–78,"backend/DTOs/Contracts.cs:68 public sealed class CommandRequest
+backend/DTOs/Contracts.cs:70 [Required, StringLength(50)]"
+ASP_PUSH_REQUEST_LIMITS,"token 20..450, platform <=30, tên <=200",ký tự,DTO register/unregister,hardcode,FOUND,backend/DTOs/Contracts.cs:94–109,"backend/DTOs/Contracts.cs:94 public sealed class PushTokenRegisterRequest
+backend/DTOs/Contracts.cs:96 [Required, StringLength(450, MinimumLength = 20)]"
+ASP_API_PAGE_LIMITS,page min 1 default 1; size 1..500 default 100,bản ghi/trang,Readings/alerts/events,hardcode,FOUND,"backend/Controllers/DevicesController.cs:47–55
+backend/Controllers/AlertsController.cs:14–24
+backend/Controllers/EventsController.cs:14–24","backend/Controllers/DevicesController.cs:47 public async Task<IActionResult> GetReadings(
+backend/Controllers/DevicesController.cs:48 string deviceCode,
+backend/Controllers/AlertsController.cs:14 public async Task<IActionResult> Get(
+backend/Controllers/AlertsController.cs:15 [FromQuery] string? deviceId,
+backend/Controllers/EventsController.cs:14 public async Task<IActionResult> Get(
+backend/Controllers/EventsController.cs:15 [FromQuery] string? deviceId,"
+ASP_PUSH_DEDUPE_TIME,60,s,Drop cùng eventType:eventId nếu <60 s,hardcode,FOUND,backend/Services/PushNotificationService.cs:88–93,"backend/Services/PushNotificationService.cs:88 if (_messaging is null || !Content.TryGetValue(eventType, out var content)) return;"
+ASP_PUSH_DEDUPE_PRUNE,3600,s,Xóa entry đã >1 giờ tại lần xử lý push tiếp,hardcode,FOUND,backend/Services/PushNotificationService.cs:92–95,"backend/Services/PushNotificationService.cs:92 if (_recentEvents.TryGetValue(dedupeKey, out var lastSent) && now - lastSent < TimeSpan.FromMinutes(1)) return;"
+ASP_DB_FIELD_LIMITS,"state 30, mode 20, device status 20, command status 30, event type 100, commandId 64, reason 500",ký tự,"EF model limits, xem toàn bộ cấu hình tại nguồn",hardcode,FOUND,backend/Data/AppDbContext.cs:38–62,backend/Data/AppDbContext.cs:38 modelBuilder.Entity<Device>().Property(x => x.DeviceCode).HasMaxLength(100);
+WORKER_JSON_BODY_MAX,65536,byte,Cả Content-Length và byte sau decode/encode,hardcode,FOUND,"cloudflare/worker/src/index.ts:11
+cloudflare/worker/src/index.ts:31–36","cloudflare/worker/src/index.ts:11 const MAX_BODY_BYTES = 64 * 1024;
+cloudflare/worker/src/index.ts:31 async function readJson(request: Request): Promise<unknown> {"
+WORKER_DEVICE_ID_LIMIT,1..100,ký tự ASCII allowlist,Regex ID thiết bị,hardcode,FOUND,cloudflare/worker/src/validation.ts:3–9,"cloudflare/worker/src/validation.ts:3 const DEVICE_ID = /^[A-Za-z0-9_-]{1,100}$/;"
+WORKER_SMOKE_RAW_RANGE,0..100000,giá trị số,Guards telemetry; không bắt buộc nguyên,hardcode,FOUND,cloudflare/worker/src/validation.ts:20–24,cloudflare/worker/src/validation.ts:20 if (!(x.temperature === null || finiteNumber(x.temperature)) || !(x.humidity === null || finiteNumber(x.humidity))) return null;
+WORKER_UPTIME_MIN,0,ms,"Telemetry uptime >=0, finite",hardcode,FOUND,cloudflare/worker/src/validation.ts:21–23,"cloudflare/worker/src/validation.ts:21 for (const key of [""temperatureRate"", ""smokeRaw"", ""wifiRssi"", ""uptimeMs""] as const) if (!finiteNumber(x[key])) return null;"
+WORKER_EVENT_FIELD_LIMITS,"type 100, severity 30, state 30, message 1000",ký tự,Event chuỗi nonempty,hardcode,FOUND,cloudflare/worker/src/validation.ts:27–38,"cloudflare/worker/src/validation.ts:27 export function parseEvent(value: unknown): DeviceEvent | null {
+cloudflare/worker/src/validation.ts:28 if (!value || typeof value !== ""object"") return null;"
+WORKER_COMMAND_ID_LENGTH,32 hex,ký tự,"Command-response, cùng định dạng UUID bỏ gạch của sender",hardcode,FOUND,"cloudflare/worker/src/validation.ts:41–48
+cloudflare/worker/src/index.ts:145–149","cloudflare/worker/src/validation.ts:41 export function parseCommandResponse(value: unknown): CommandResponse | null {
+cloudflare/worker/src/validation.ts:42 if (!value || typeof value !== ""object"") return null;
+cloudflare/worker/src/index.ts:145 const db = new SupabaseRest(env);"
+WORKER_LOGIN_FORMAT,username 1..100; password 1..200,ký tự,Username regex ASCII,hardcode,FOUND,cloudflare/worker/src/index.ts:97–102,"cloudflare/worker/src/index.ts:97 async function login(request: Request, env: Env): Promise<Response> {"
+WORKER_LOGIN_RATE,5 request / 60000 ms,request theo IP và username,"DO fixed window, cấm từ lần thứ 6",hardcode,FOUND,"cloudflare/worker/src/index.ts:102–106
+cloudflare/worker/src/realtime.ts:88–94","cloudflare/worker/src/index.ts:102 const ip = request.headers.get(""CF-Connecting-IP"") ?? ""unknown"";
+cloudflare/worker/src/realtime.ts:88 private async rateLimit(input: { now: number }): Promise<Response> {
+cloudflare/worker/src/realtime.ts:90 const current = await this.state.storage.get<{ start: number; count: number }>(key);"
+WORKER_RETRY_AFTER,60,s,Header cho HTTP 429,hardcode,FOUND,cloudflare/worker/src/index.ts:285–286,cloudflare/worker/src/index.ts:285 } catch (error) {
+WORKER_JWT_EXPIRY,3600,s,Default khi thiếu cấu hình,cấu hình,FOUND,"cloudflare/worker/src/auth.ts:19–33
+cloudflare/worker/wrangler.jsonc:11","cloudflare/worker/src/auth.ts:19 export async function createJwt(env: Env, principal: AuthPrincipal): Promise<{ token: string; expiresIn: number }> {
+cloudflare/worker/src/auth.ts:20 const expiresIn = Number(env.JWT_EXPIRES_SECONDS || ""3600"");
+cloudflare/worker/wrangler.jsonc:11 ""JWT_EXPIRES_SECONDS"": ""3600"","
+WORKER_TELEMETRY_INTERVAL,10,s/device,"DO state gate, vượt nếu critical/thay đổi",cấu hình,FOUND,"cloudflare/worker/wrangler.jsonc:14
+cloudflare/worker/src/realtime.ts:63–70
+cloudflare/worker/src/runtime.ts:17–31","cloudflare/worker/wrangler.jsonc:14 ""TELEMETRY_PERSIST_SECONDS"": ""10"",
+cloudflare/worker/src/realtime.ts:63 private async telemetry(payload: Telemetry): Promise<Response> {
+cloudflare/worker/src/realtime.ts:64 const now = Date.now();
+cloudflare/worker/src/runtime.ts:17 ): TelemetryDecision {"
+WORKER_OFFLINE_SECONDS,15,s,DO alarm và command offline với >=,cấu hình,FOUND,"cloudflare/worker/wrangler.jsonc:15
+cloudflare/worker/src/realtime.ts:28–35
+cloudflare/worker/src/index.ts:133–136
+cloudflare/worker/src/runtime.ts:36–37","cloudflare/worker/wrangler.jsonc:15 ""DEVICE_OFFLINE_SECONDS"": ""15"",
+cloudflare/worker/src/realtime.ts:28 async alarm(): Promise<void> {
+cloudflare/worker/src/index.ts:134 const runtime = await runtimeResponse.json<RuntimeState | null>();
+cloudflare/worker/src/runtime.ts:36 export function isOffline(state: RuntimeState, nowMs: number, timeoutMs: number): boolean {
+cloudflare/worker/src/runtime.ts:37 return state.online && nowMs - state.lastTelemetryAt >= timeoutMs;"
+WORKER_RAW_RETENTION_DAYS,"30, tối thiểu 1",ngày,Cron remove SensorReadings < cutoff,cấu hình,FOUND,"cloudflare/worker/wrangler.jsonc:16
+cloudflare/worker/src/index.ts:292–296","cloudflare/worker/wrangler.jsonc:16 ""RAW_RETENTION_DAYS"": ""30""
+cloudflare/worker/src/index.ts:292 async scheduled(_controller, env): Promise<void> {"
+WORKER_RETENTION_CRON,17 3 * * *,cron UTC,Daily scheduled handler,cấu hình,FOUND,"cloudflare/worker/wrangler.jsonc:39
+cloudflare/worker/src/index.ts:292–296","cloudflare/worker/wrangler.jsonc:39 ""crons"": [""17 3 * * *""]
+cloudflare/worker/src/index.ts:292 async scheduled(_controller, env): Promise<void> {"
+WORKER_READ_API_PAGE_LIMIT,"page default/min 1; pageSize default 100, min 1 max 500",bản ghi/trang,readings/event/alert/command,hardcode,FOUND,cloudflare/worker/src/index.ts:186–223,"cloudflare/worker/src/index.ts:186 if (action === ""readings"" && request.method === ""GET"") {"
+WORKER_FCM_TOKEN_LIMIT,25,token/lần push,Active theo Id asc,hardcode,FOUND,cloudflare/worker/src/fcm.ts:65–73,"cloudflare/worker/src/fcm.ts:65 export async function sendPush(env: Env, eventType: string, eventId: string): Promise<void> {
+cloudflare/worker/src/fcm.ts:66 const content = CONTENT[eventType];"
+WORKER_FCM_TOKEN_FIELDS,"token 20..450, platform <=30, device name <=200",ký tự,register backend legacy,hardcode,FOUND,cloudflare/worker/src/index.ts:241–251,"cloudflare/worker/src/index.ts:241 async function registerPush(request: Request, env: Env, principal: AuthPrincipal): Promise<Response> {"
+WORKER_FCM_OAUTH_CACHE_MARGIN,60000,ms,Tái dùng OAuth nếu expiresAt > now+margin,hardcode,FOUND,"cloudflare/worker/src/fcm.ts:29–30
+cloudflare/worker/src/fcm.ts:49–51","cloudflare/worker/src/fcm.ts:29 async function accessToken(env: Env): Promise<string> {
+cloudflare/worker/src/fcm.ts:49 const result = await response.json<{ access_token: string; expires_in: number }>();"
+WORKER_FCM_ASSERTION_TTL,3600,s,JWT assertion exp=now+3600,hardcode,FOUND,cloudflare/worker/src/fcm.ts:31–39,cloudflare/worker/src/fcm.ts:31 const now = Math.floor(Date.now() / 1000);
+UI_SIGNALR_AUTO_RETRY,"0,2000,5000,10000",ms,Lịch reconnect của client,hardcode,FOUND,frontend/src/app/core/realtime.service.ts:41–47,"frontend/src/app/core/realtime.service.ts:41 private createConnection(): signalR.HubConnection {
+frontend/src/app/core/realtime.service.ts:42 const connection = new signalR.HubConnectionBuilder()"
+UI_SIGNALR_MANUAL_RETRY,5000,ms,Sau start lỗi hoặc onclose nếu chưa stop,hardcode,FOUND,"frontend/src/app/core/realtime.service.ts:30–37
+frontend/src/app/core/realtime.service.ts:54–72","frontend/src/app/core/realtime.service.ts:30 this.startPromise = this.connection.start()
+frontend/src/app/core/realtime.service.ts:54 connection.onreconnecting(() => this.presentationConnection.next('interrupted'));"
+UI_HUMIDITY_DISPLAY_RANGE,0..100,%,"Thanh biểu diễn ẩm, không ảnh hưởng state",hardcode,FOUND,frontend/src/app/pages/dashboard/dashboard.component.ts:277–285,frontend/src/app/pages/dashboard/dashboard.component.ts:277 const temperature = data?.dhtOk === false ? null : data?.temperature;
+UI_PET_WARMTH_C,35,°C,"NORMAL và live, avatar warm khi >=35",hardcode UI,FOUND,"frontend/src/app/presentation/appearance.ts:13
+frontend/src/app/presentation/dashboard-view.ts:6–14","frontend/src/app/presentation/appearance.ts:13 export const PET_WARMTH_C = 35;
+frontend/src/app/presentation/dashboard-view.ts:6 export function petMood(state: string, live: boolean, temperature: unknown): PetMood {
+frontend/src/app/presentation/dashboard-view.ts:7 if (!live) return 'off';"
+UI_CHART_FLAME_SCALE,0=no; 1=raw; 2=confirmed,chỉ số,Hiển thị trục lửa,hardcode UI,FOUND,frontend/src/app/presentation/dashboard-view.ts:50–57,"frontend/src/app/presentation/dashboard-view.ts:50 export function metricValue(reading: Reading | null | undefined, metric: Metric): number | null {
+frontend/src/app/presentation/dashboard-view.ts:51 if (reading?.dhtOk === false && (metric === 'temperature' || metric === 'humidity' || metric === 'temperatureRate'))"
+UI_CHART_GAP,25000,ms,Ngắt đường chart giữa điểm cách nhau >25 giây,hardcode UI,FOUND,"frontend/src/app/presentation/sensor-chart.component.ts:9
+frontend/src/app/presentation/sensor-chart.component.ts:75–83","frontend/src/app/presentation/sensor-chart.component.ts:9 const DISPLAY_GAP_MS = 25_000;
+frontend/src/app/presentation/sensor-chart.component.ts:75 const data: Point[] = [];"
+UI_HISTORY_RANGE,"recent, 1, 24, 168",giờ,"Neo historyAnchor lúc đổi range, from/to query",hardcode UI,FOUND,"frontend/src/app/pages/dashboard/dashboard.component.ts:17–19
+frontend/src/app/pages/dashboard/dashboard.component.ts:517–551","frontend/src/app/pages/dashboard/dashboard.component.ts:17 type HistoryRange = 'recent' | '1h' | '24h' | '7d';
+frontend/src/app/pages/dashboard/dashboard.component.ts:517 selectRange(range: HistoryRange): void {"
+UI_HISTORY_POINTS,"100 recent/overview, 500 history/merge",mẫu,Lịch sử query và giới hạn merge theo timestamp+uptime,hardcode UI,FOUND,"frontend/src/app/pages/dashboard/dashboard.component.ts:88–94
+frontend/src/app/pages/dashboard/dashboard.component.ts:545–572
+frontend/src/app/presentation/dashboard-view.ts:30–37","frontend/src/app/pages/dashboard/dashboard.component.ts:88 historyLoading = false;
+frontend/src/app/pages/dashboard/dashboard.component.ts:545 const hours = historyHours[this.historyRange];
+frontend/src/app/presentation/dashboard-view.ts:30 export function mergeReadings(stored: Reading[], recent: Reading[]): Reading[] {
+frontend/src/app/presentation/dashboard-view.ts:31 const unique = new Map<string, Reading>();"
+UI_ACTIVITY_PAGE_SIZE,5,mục/trang,Phân trang activity trong client,hardcode UI,FOUND,"frontend/src/app/pages/dashboard/dashboard.component.ts:135–142
+frontend/src/app/pages/dashboard/dashboard.component.ts:360–367","frontend/src/app/pages/dashboard/dashboard.component.ts:135 chartMetric: Metric = 'temperature';
+frontend/src/app/pages/dashboard/dashboard.component.ts:360 get activityTotalPages(): number {"
+UI_RECENT_EVENT_IDS,100,ID,Khử trùng thông báo client,hardcode UI,FOUND,frontend/src/app/pages/dashboard/dashboard.component.ts:656–662,"frontend/src/app/pages/dashboard/dashboard.component.ts:656 private receiveNotification(event: any): void {
+frontend/src/app/pages/dashboard/dashboard.component.ts:657 const eventId = String(event.eventId ?? event.id ?? '');"
+UI_LOCAL_READ_IDS,500,ID,Số ID lưu localStorage,hardcode UI,FOUND,frontend/src/app/pages/dashboard/dashboard.component.ts:692–716,frontend/src/app/pages/dashboard/dashboard.component.ts:692 markNotificationRead(item: NotificationItem): void {
+UI_TOAST_DISPLAY,tối đa 3; CRITICAL=9000; khác=5500,mục và ms,Duyệt thứ tự/push toast rồi timeout tự đóng,hardcode UI,FOUND,frontend/src/app/pages/dashboard/dashboard.component.ts:718–722,"frontend/src/app/pages/dashboard/dashboard.component.ts:718 showToast(title: string, message: ToastMessage, severity: Exclude<ActivitySeverity, 'ALL'>): void {"
+ANDROID_PUSH_IMPORTANCE,"fire_critical=5, warning=4, system=3",importance,Các kênh push native,hardcode,FOUND,frontend/src/app/core/push-notification.service.ts:103–109,"frontend/src/app/core/push-notification.service.ts:103 private async createChannels(): Promise<void> {
+frontend/src/app/core/push-notification.service.ts:104 const channels = ["
+TEMP_ABSOLUTE_FIRE_RUNTIME,NOT_FOUND,°C,TEMP_DANGER có khai báo nhưng eval kiểm T cho HOT và rate cho HIGH_RISK,không có,NOT_FOUND,"firmware/include/config.h:44–47
+arduino/IotFireSystem_ArduinoIDE/config.h:44–47
+firmware/src/main.cpp:206–298
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:206–298","firmware/include/config.h:44 constexpr float TEMP_FAN_ON = 40.0f;
+firmware/src/main.cpp:206 bool isHighRiskCondition() {
+firmware/src/main.cpp:207 return sensors.smokeCritical &&"
+HUMIDITY_FIRE_THRESHOLD,NOT_FOUND,%,Chỉ dhtOk NaN check; không có guard độ ẩm riêng,không có,NOT_FOUND,"firmware/src/main.cpp:193–196
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:193–196
+firmware/src/main.cpp:206–216
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:206–216
+firmware/src/main.cpp:287–295
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:287–295","firmware/src/main.cpp:193 sensors.temperature = dht.readTemperature();
+firmware/src/main.cpp:206 bool isHighRiskCondition() {
+firmware/src/main.cpp:207 return sensors.smokeCritical &&
+firmware/src/main.cpp:287 if (sensors.dhtOk) {"
+MQ2_DO_FIRE_THRESHOLD,NOT_FOUND,logic,MQ2 digital chỉ đọc/log,không có,NOT_FOUND,"firmware/src/main.cpp:182–191
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:182–191
+firmware/src/main.cpp:729–733
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:729–733","firmware/src/main.cpp:182 sensors.mq2Analog = readMQ2Average();
+firmware/src/main.cpp:729 Serial.printf(""MQ2_AO=%d MQ2_DO=%d GAS=%s CRITICAL=%s\n"","
+GAS_RATE_THRESHOLD,NOT_FOUND,ADC/s,Không có đạo hàm AO; chỉ trung bình và hysteresis,không có,NOT_FOUND,"firmware/src/main.cpp:138–145
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:138–145
+firmware/src/main.cpp:162–196
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:162–196","firmware/src/main.cpp:138 int readMQ2Average() {
+firmware/src/main.cpp:162 void updateTemperatureRate(unsigned long now) {
+firmware/src/main.cpp:163 if (!sensors.dhtOk) {"
+SENSOR_STUCK_TIMEOUT,NOT_FOUND,ms,Không kiểm kẹt/độ tuổi độc lập trong read/evaluate,không có,NOT_FOUND,"firmware/src/main.cpp:138–298
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:138–298",firmware/src/main.cpp:138 int readMQ2Average() {
+POST_FIRE_COOLDOWN_TIMER,NOT_FOUND,ms,"FLAME_CLEAR_MS vẫn áp, POST_FIRE không timer tự thoát hoặc threshold T/ẩm",không có,NOT_FOUND,"firmware/src/main.cpp:212–216
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:212–216
+firmware/src/main.cpp:245–257
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:245–257","firmware/src/main.cpp:212 bool isEnvironmentSafeAfterFire() {
+firmware/src/main.cpp:213 const bool flameClearedLongEnough = !sensors.flameDetected &&
+firmware/src/main.cpp:246 if (systemState == SystemState::POST_FIRE) {"
+FIRMWARE_COMMAND_TTL,NOT_FOUND,ms,Không TTL/expiry/watermark trong payload và handler,không có,NOT_FOUND,"firmware/src/main.cpp:423–554
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:423–554
+backend/Services/MqttBackgroundService.cs:555–560
+cloudflare/worker/src/index.ts:115–123","firmware/src/main.cpp:423 void handleCommand(const String& body) {
+firmware/src/main.cpp:424 StaticJsonDocument<512> doc;
+backend/Services/MqttBackgroundService.cs:555 var payload = JsonSerializer.Serialize(new { commandId, command });
+cloudflare/worker/src/index.ts:115 export async function publishCommand(env: Env, deviceId: string, commandId: string, command: string): Promise<void> {
+cloudflare/worker/src/index.ts:116 const response = await fetch(`${env.EMQX_API_URL.replace(/\/$/, """")}/publish`, {"
+FIRMWARE_OFFLINE_STATE_TIMEOUT,NOT_FOUND,ms,"Loop local vẫn evaluate và reconnect, không đổi state riêng do mạng",không có,NOT_FOUND,"firmware/include/types.h:4–12
+arduino/IotFireSystem_ArduinoIDE/types.h:4–12
+firmware/src/main.cpp:802–825
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:802–825","firmware/include/types.h:4 enum class SystemState {
+firmware/src/main.cpp:802 void loop() {
+firmware/src/main.cpp:803 const unsigned long now = millis();"
+WORKER_COMMAND_TIMEOUT,NOT_FOUND,s,Không quét SENT/PENDING trong Worker,không có,NOT_FOUND,"cloudflare/worker/src/index.ts:79–95
+cloudflare/worker/src/index.ts:127–157
+cloudflare/worker/src/index.ts:292–299","cloudflare/worker/src/index.ts:79 export async function handleCommandResponse(env: Env, response: CommandResponse): Promise<void> {
+cloudflare/worker/src/index.ts:80 const db = new SupabaseRest(env);
+cloudflare/worker/src/index.ts:127 async function sendCommand(request: Request, env: Env, principal: AuthPrincipal, deviceId: string, forcedCommand?: string): Promise<Response> {
+cloudflare/worker/src/index.ts:292 async scheduled(_controller, env): Promise<void> {"
+UI_COMMAND_TIMEOUT,NOT_FOUND,ms,"Busy chờ hub response hoặc lỗi HTTP, không timer/đối soát command",không có,NOT_FOUND,"frontend/src/app/pages/dashboard/dashboard.component.ts:422–436
+frontend/src/app/pages/dashboard/dashboard.component.ts:760–811","frontend/src/app/pages/dashboard/dashboard.component.ts:422 this.subs.push(this.realtime.commandStatus$.subscribe(response => {
+frontend/src/app/pages/dashboard/dashboard.component.ts:760 send(command: string): void {"
+UI_AGE_BASED_TELEMETRY_TIMEOUT,NOT_FOUND,ms,"telemetryLive dựa status và transport, không kiểm Date.now−receivedAt",không có,NOT_FOUND,"frontend/src/app/pages/dashboard/dashboard.component.ts:227–233
+frontend/src/app/pages/dashboard/dashboard.component.ts:394–414
+frontend/src/app/pages/dashboard/dashboard.component.ts:486–514","frontend/src/app/pages/dashboard/dashboard.component.ts:227 get telemetryLive(): boolean {
+frontend/src/app/pages/dashboard/dashboard.component.ts:394 this.subs.push(this.realtime.telemetry$.subscribe(reading => {
+frontend/src/app/pages/dashboard/dashboard.component.ts:486 reloadDevice(): void {"
+ASP_DB_INIT_RETRY,"10 lần thử, delay 3 giây",lần & s,Startup migration/seed fail trước lần cuối retry,hardcode,FOUND,backend/Program.cs:154–189,backend/Program.cs:154 const int databaseAttempts = 10;
+ASP_JWT_SIGNING_KEY_MIN_LENGTH,32,ký tự,Startup fail nếu thiếu hoặc dưới chiều dài này,hardcode,FOUND,backend/Program.cs:76–78,"backend/Program.cs:76 var jwtKey = builder.Configuration[""Jwt:Key""];"
+WORKER_RETENTION_MS_PER_DAY,86400000,ms/ngày,Đổi raw days sang milliseconds để tính cutoff,hardcode,FOUND,cloudflare/worker/src/index.ts:292–295,"cloudflare/worker/src/index.ts:292 async scheduled(_controller, env): Promise<void> {"
+UI_RECENT_ACTIVITIES_LIMIT,3,mục,Home recent activities sau sort CreatedAt giảm,hardcode UI,FOUND,frontend/src/app/pages/dashboard/dashboard.component.ts:602–604,"frontend/src/app/pages/dashboard/dashboard.component.ts:602 private updateRecentActivities(): void {
+frontend/src/app/pages/dashboard/dashboard.component.ts:603 this.recentActivities = [...this.activities].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, 3);"
+UI_CHART_TEMP_RATE_PRECISION,4,số chữ số thập phân tối đa,Chỉ format hiển thị trend cho temperatureRate,hardcode UI,FOUND,"frontend/src/app/presentation/sensor-chart.component.ts:26
+frontend/src/app/presentation/sensor-chart.component.ts:39–44","frontend/src/app/presentation/sensor-chart.component.ts:26 private readonly rateNumbers = computed(() => new Intl.NumberFormat(this.ui.locale(), { maximumFractionDigits: 4 }));
+frontend/src/app/presentation/sensor-chart.component.ts:39 display(value: number | null): string {"

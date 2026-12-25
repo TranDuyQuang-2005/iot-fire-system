@@ -1,15 +1,20 @@
 <div class="login-page">
   <form class="login-card" (ngSubmit)="login()">
-    <h1>Giám sát an toàn</h1>
-    <p>Đăng nhập hệ thống cảnh báo cháy</p>
-    <label>Tài khoản</label>
-    <input name="username" [(ngModel)]="username" required>
-    <label>Mật khẩu</label>
-    <input name="password" type="password" [(ngModel)]="password" required>
-    <div class="notification-explanation">
-      Sau khi đăng nhập, Android sẽ hỏi quyền thông báo để bạn vẫn nhận được cảnh báo cháy khi ứng dụng chạy nền hoặc đã đóng. Bạn vẫn có thể dùng ứng dụng nếu từ chối.
+    <div class="login-brand">An Tâm</div>
+    <h1>{{ ui.text('Giám sát an toàn') }}</h1>
+    <p>{{ ui.text('Đăng nhập hệ thống cảnh báo cháy') }}</p>
+    <div class="login-languages" role="group" [attr.aria-label]="ui.text('Ngôn ngữ')">
+      <button type="button" [attr.aria-pressed]="ui.language() === 'vi'" (click)="ui.setLanguage('vi')"><img src="assets/antam/vi.svg" alt="" width="21" height="14"><span lang="vi">Tiếng Việt</span></button>
+      <button type="button" [attr.aria-pressed]="ui.language() === 'en'" (click)="ui.setLanguage('en')"><img src="assets/antam/en.svg" alt="" width="21" height="14"><span lang="en">English</span></button>
     </div>
-    <button [disabled]="loading">{{ loading ? 'Đang đăng nhập...' : 'Đăng nhập' }}</button>
-    <div class="error" *ngIf="error">{{ error }}</div>
+    <label for="username">{{ ui.text('Tài khoản') }}</label>
+    <input id="username" name="username" autocomplete="username" [(ngModel)]="username" required>
+    <label for="password">{{ ui.text('Mật khẩu') }}</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" [(ngModel)]="password" required>
+    <div class="notification-explanation">
+      {{ ui.text('Sau khi đăng nhập, Android sẽ hỏi quyền thông báo để bạn vẫn nhận được cảnh báo cháy khi ứng dụng chạy nền hoặc đã đóng. Bạn vẫn có thể dùng ứng dụng nếu từ chối.') }}
+    </div>
+    <button type="submit" [disabled]="loading">{{ ui.text(loading ? 'Đang đăng nhập...' : 'Đăng nhập') }}</button>
+    <div class="error" role="alert" *ngIf="error">{{ ui.text(error) }}</div>
   </form>
 </div>

@@ -1,0 +1,41 @@
+stateDiagram-v2
+    direction LR
+    %% Chỉ các đường có thể tới được; SENSOR_INTERVAL_MS chi phối các tick.
+    [*] --> NORMAL: T001 Boot hoặc reboot, AUTO và GPIO OFF
+    NORMAL --> FIRE: T002 P1 lửa xác nhận
+    NORMAL --> FIRE: T003 P2 tổ hợp đủ 5 s với timer còn từ sự cố trước
+    NORMAL --> HIGH_RISK: T004 P3 tổ hợp chưa đủ 5 s
+    NORMAL --> WARNING: T005 P4 gas, thiếu tổ hợp
+    NORMAL --> HOT: T006 P5 DHT tốt và T từ 40
+    NORMAL --> NORMAL: T007 P6 không gas, DHT lỗi hoặc T dưới 40
+    HOT --> FIRE: T008 P1 lửa xác nhận
+    HOT --> HIGH_RISK: T009 P3 tổ hợp chưa đủ 5 s
+    HOT --> WARNING: T010 P4 gas, thiếu tổ hợp
+    HOT --> HOT: T011 P5 DHT tốt và T trên 37
+    HOT --> NORMAL: T012 P6 không gas, DHT lỗi hoặc T đến 37
+    WARNING --> FIRE: T013 P1 lửa xác nhận
+    WARNING --> HIGH_RISK: T014 P3 tổ hợp chưa đủ 5 s
+    WARNING --> WARNING: T015 P4 gas, thiếu tổ hợp
+    WARNING --> HOT: T016 P5 DHT tốt và T từ 40
+    WARNING --> NORMAL: T017 P6 không gas, DHT lỗi hoặc T dưới 40
+    HIGH_RISK --> FIRE: T018 P1 lửa xác nhận
+    HIGH_RISK --> FIRE: T019 P2 tổ hợp đủ 5 s
+    HIGH_RISK --> HIGH_RISK: T020 P3 tổ hợp chưa đủ 5 s
+    HIGH_RISK --> WARNING: T021 P4 gas, thiếu tổ hợp
+    HIGH_RISK --> HOT: T022 P5 DHT tốt và T từ 40
+    HIGH_RISK --> NORMAL: T023 P6 không gas, DHT lỗi hoặc T dưới 40
+    FIRE --> SUPPRESSING: T024 P1 có lửa, đã đủ 1 s trong FIRE
+    FIRE --> FIRE: T025 P2 có lửa, chưa đủ 1 s
+    FIRE --> POST_FIRE: T026 P3 hết lửa đủ 3 s và hết khói critical
+    FIRE --> FIRE: T027 P4 hết lửa nhưng chưa an toàn
+    SUPPRESSING --> SUPPRESSING: T028 P1 còn lửa raw hoặc confirmed
+    SUPPRESSING --> POST_FIRE: T029 P2 hết lửa đủ 3 s và hết khói critical
+    SUPPRESSING --> SUPPRESSING: T030 P3 hết lửa nhưng chưa an toàn
+    POST_FIRE --> FIRE: T031 P1 xác nhận tái cháy, hủy RESET
+    POST_FIRE --> NORMAL: T032 P2 RESET đã nhận và còn an toàn
+    POST_FIRE --> POST_FIRE: T033 P3 chưa RESET hoặc chưa an toàn
+    note right of POST_FIRE
+        RESET_ALARM hợp lệ đặt cờ, sau đó tick kiểm lại.
+        Tái cháy xác nhận ưu tiên hơn reset.
+        An toàn khi hết lửa đủ 3000 ms và AO trên 1300.
+    end note

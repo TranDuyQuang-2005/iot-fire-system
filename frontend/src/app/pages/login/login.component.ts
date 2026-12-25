@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject } from '@angular/core';
+import { Appearance } from '../../presentation/appearance';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
@@ -13,6 +14,7 @@ import { PushNotificationService } from '../../core/push-notification.service';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
+  readonly ui = inject(Appearance);
   username = '';
   password = '';
   error = '';

@@ -1,0 +1,20 @@
+<article class="trend-card">
+  <div class="trend-title"><span>{{ ui.text(config().label) }} @if (config().unit) { · {{ config().unit }} }</span>
+    <strong>{{ display(metricValue(latest(), metric())) }}</strong></div>
+  @if (!compact() && extent(); as range) {
+    <div class="trend-stats"><span>{{ ui.text("Thấp nhất") }} <b>{{ display(range.min) }}</b></span>
+      <span>{{ ui.text("Cao nhất") }} <b>{{ display(range.max) }}</b></span></div>
+  }
+  @if (extent()) {
+    <div class="trend-plot" [class.compact]="compact()">
+      <canvas #plot role="img" [attr.aria-label]="ui.text(config().label) + ' · ' + ui.text('Xu hướng theo thời gian')"></canvas>
+    </div>
+    @if (!compact()) {
+      <label class="chart-inspect">{{ ui.text("Xem giá trị theo thời điểm") }}
+        <input type="range" min="0" [max]="readings().length - 1" [value]="cursor() ?? readings().length - 1"
+          (input)="inspect($any($event.target).valueAsNumber)" [attr.aria-valuetext]="sampleLabel()">
+        <output>{{ sampleLabel() }}</output>
+      </label>
+    }
+  } @else { <p class="chart-empty">{{ ui.text("Chưa có dữ liệu biểu đồ.") }}</p> }
+</article>
