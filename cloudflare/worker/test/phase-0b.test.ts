@@ -55,17 +55,33 @@ it("F16 orders v2 telemetry and retains compatibility before a v2 stream starts"
   expect(acceptsSource(rebooted, { ...first, sequence: 3 })).toBe(false);
 });
 
+it("F16 rejects a retired v3 boot and v2 downgrade with newer clock evidence", () => {
+  const first = { ...telemetry, bootId: "a".repeat(16), sequence: 5, bootEpoch: 1 };
+  const second = { ...telemetry, bootId: "b".repeat(16), sequence: 1, bootEpoch: 2 };
+  const state = decideTelemetry(null, first, 10000, 10000).next;
+  expect(acceptsSource(state, second)).toBe(true);
+  const persisted = JSON.parse(JSON.stringify(decideTelemetry(state, second, 12000, 10000).next));
+  expect(acceptsSource(persisted, { ...first, sequence: 999 })).toBe(false);
+  const downgraded = { ...telemetry, bootId: first.bootId, sequence: 999, bootStartedAtUnix: 1800000080 };
+  expect(acceptsSource(persisted, downgraded)).toBe(false);
+  expect(acceptsSource(persisted, second)).toBe(false);
+  expect(acceptsSource(persisted, { ...second, sequence: 2 })).toBe(true);
+});
+
 it("F05 acknowledges an idempotent stored occurrence without re-emitting a live FIRE", async () => {
   let inserts = 0;
   const sent: { topic: string; payload: string; retain: boolean }[] = [];
+  const eventTimes: { p_occurred_at?: string; p_sent_at?: string }[] = [];
   const realtime = vi.fn(async () => new Response(null, { status: 204 }));
   const namespace = { idFromName: () => "fixture", get: () => ({ fetch: realtime }) } as unknown as DurableObjectNamespace;
   const config = env({ REALTIME: namespace });
   vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
     const url = new URL(String(input));
     if (url.pathname.endsWith("/Devices")) return Response.json([{ Id: 1, DeviceCode: "ESP32_001" }]);
-    if (url.pathname.endsWith("/rpc/ingest_iot_fire_event"))
+    if (url.pathname.endsWith("/rpc/ingest_iot_fire_event")) {
+      eventTimes.push(JSON.parse(String(init?.body)));
       return Response.json([{ event_id: 5, inserted: ++inserts === 1 }]);
+    }
     if (url.pathname.endsWith("/publish")) {
       sent.push(JSON.parse(String(init?.body)));
       return new Response(null, { status: 202 });
@@ -73,7 +89,8 @@ it("F05 acknowledges an idempotent stored occurrence without re-emitting a live 
     throw new Error("Unexpected external call");
   });
   const input = { deviceId: "ESP32_001", eventType: "FIRE_DETECTED", severity: "CRITICAL", state: "FIRE",
-    message: "fixture", uptimeMs: 2000, sourceEventId: "ESP32_001:fixture:1", occurredAtUnix: 1700000100 };
+    message: "fixture", uptimeMs: 2000, sourceEventId: "ESP32_001:fixture:1",
+    occurredAtUnix: 1700000100, sentAtUnix: 1700000160 };
   for (let i = 0; i < 2; i++) {
     const result = await webhook(new Request("https://worker.test/event", {
       method: "POST", headers: { "X-EMQX-Webhook-Secret": config.EMQX_WEBHOOK_SECRET }, body: JSON.stringify(input)
@@ -83,6 +100,11 @@ it("F05 acknowledges an idempotent stored occurrence without re-emitting a live 
   expect(realtime).toHaveBeenCalledOnce();
   expect(sent).toHaveLength(2);
   expect(sent.every(p => p.topic.endsWith("/event-ack") && !p.retain && p.payload === input.sourceEventId)).toBe(true);
+  expect(eventTimes).toHaveLength(2);
+  for (const times of eventTimes) {
+    expect(times.p_sent_at).toBe(new Date(input.sentAtUnix * 1000).toISOString());
+    expect(times.p_occurred_at).toBe(new Date(input.occurredAtUnix * 1000).toISOString());
+  }
 });
 
 it("F15 uses neutral fire notifications and a separate, explicit pump cutoff message", () => {
