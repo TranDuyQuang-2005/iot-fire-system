@@ -1,0 +1,5 @@
+PASS TWIN replay deterministic, cooling/fire/cutoff/reboot/reset, namespaces
+PASS TWIN warning/high-risk/fire and invalid DHT
+PASS TWIN stale environmental sample blocks RESET and fast flame can reignite
+PASS TWIN adapter parity on 4 timestamps (state, timing, actuator)
+PASS TWIN real-device namespace denied

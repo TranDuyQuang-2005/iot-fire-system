@@ -1,0 +1,1993 @@
+{
+  "schemaVersion": 1,
+  "source": "SIMULATED",
+  "ruleSourceSha256": "a6a32099078e96abe900bdb9616d73130639134908948dd121c8dce21af26e02",
+  "deviceId": "SIM-verify",
+  "logicalMs": 53000,
+  "physicalOutputConfirmed": false,
+  "nvsWrites": 11,
+  "eventRetries": 8,
+  "timeline": [
+    {
+      "atMs": 51,
+      "before": "NORMAL",
+      "after": "NORMAL",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 31.9,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": null
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 1,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 51
+    },
+    {
+      "atMs": 2051,
+      "before": "NORMAL",
+      "after": "NORMAL",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 31.9,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 1,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": true,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "temperature": 31.9,
+            "humidity": 55,
+            "temperatureRate": 0,
+            "dhtQuality": "OK",
+            "smokeRaw": 3000,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "NORMAL",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": false,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 1,
+            "bootId": "0000000000000001",
+            "bootStartedAtUnix": 1800000000,
+            "sampledAtUnix": 1800000002,
+            "sequence": 1,
+            "uptimeMs": 2051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 2051
+    },
+    {
+      "atMs": 2201,
+      "before": "NORMAL",
+      "after": "NORMAL",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 31.9,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 200,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 1,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": true,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 2201
+    },
+    {
+      "atMs": 4051,
+      "before": "NORMAL",
+      "after": "HOT",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 32,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 0.05
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": true,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 4051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": true,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [
+        {
+          "channel": "event",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "sourceEventId": "SIM-verify:0000000000000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "High temperature detected",
+            "uptimeMs": 4051,
+            "occurredAtUnix": 1800000004,
+            "sentAtUnix": 1800000004,
+            "historical": false,
+            "pumpOn": false,
+            "pumpLimited": false,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/event"
+        },
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "temperature": 32,
+            "humidity": 55,
+            "temperatureRate": 0.05,
+            "dhtQuality": "OK",
+            "smokeRaw": 3000,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "HOT",
+            "mode": "AUTO",
+            "fanOn": true,
+            "pumpOn": false,
+            "buzzerOn": false,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 1,
+            "bootId": "0000000000000001",
+            "bootStartedAtUnix": 1800000000,
+            "sampledAtUnix": 1800000004,
+            "sequence": 2,
+            "uptimeMs": 4051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": "T006",
+      "ruleId": "R022",
+      "sourceTimestampMs": 4051
+    },
+    {
+      "atMs": 4201,
+      "before": "HOT",
+      "after": "HOT",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 32,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 200,
+        "dhtFresh": true,
+        "rate": 0.05
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": true,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 4051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": true,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 4201
+    },
+    {
+      "atMs": 4601,
+      "before": "HOT",
+      "after": "HOT",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 32,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 600,
+        "dhtFresh": true,
+        "rate": 0.05
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": true,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 4051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 4601,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 0
+      },
+      "output": {
+        "fan": true,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 4601
+    },
+    {
+      "atMs": 5601,
+      "before": "HOT",
+      "after": "FIRE",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 32,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 1600,
+        "dhtFresh": true,
+        "rate": 0.05
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": true,
+        "flameConfirmed": true,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 5601,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 4601,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 0
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": "T008",
+      "ruleId": "R019",
+      "sourceTimestampMs": 5601
+    },
+    {
+      "atMs": 5621,
+      "before": "FIRE",
+      "after": "FIRE",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 32,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 1620,
+        "dhtFresh": true,
+        "rate": 0.05
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": true,
+        "flameConfirmed": true,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 5601,
+        "pumpStartedAt": 5621,
+        "flameFirstDetectedAt": 4601,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 0
+      },
+      "output": {
+        "fan": false,
+        "pump": true,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 5621
+    },
+    {
+      "atMs": 6051,
+      "before": "FIRE",
+      "after": "FIRE",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": -1
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": true,
+        "flameConfirmed": true,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 5601,
+        "pumpStartedAt": 5621,
+        "flameFirstDetectedAt": 4601,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 0
+      },
+      "output": {
+        "fan": false,
+        "pump": true,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [
+        {
+          "channel": "event",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "sourceEventId": "SIM-verify:0000000000000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "High temperature detected",
+            "uptimeMs": 4051,
+            "occurredAtUnix": 1800000004,
+            "sentAtUnix": 1800000006,
+            "historical": true,
+            "pumpOn": false,
+            "pumpLimited": false,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/event"
+        },
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "temperature": 30,
+            "humidity": 55,
+            "temperatureRate": -1,
+            "dhtQuality": "OK",
+            "smokeRaw": 3000,
+            "smokeLevel": "NORMAL",
+            "flameDetected": true,
+            "flameConfirmed": true,
+            "state": "FIRE",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": true,
+            "buzzerOn": true,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 1,
+            "bootId": "0000000000000001",
+            "bootStartedAtUnix": 1800000000,
+            "sampledAtUnix": 1800000006,
+            "sequence": 3,
+            "uptimeMs": 6051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 6051
+    },
+    {
+      "atMs": 6601,
+      "before": "FIRE",
+      "after": "SUPPRESSING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 600,
+        "dhtFresh": true,
+        "rate": -1
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": true,
+        "flameConfirmed": true,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 6601,
+        "pumpStartedAt": 5621,
+        "flameFirstDetectedAt": 4601,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 0
+      },
+      "output": {
+        "fan": false,
+        "pump": true,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": "T024",
+      "ruleId": "R015",
+      "sourceTimestampMs": 6601
+    },
+    {
+      "atMs": 8051,
+      "before": "SUPPRESSING",
+      "after": "SUPPRESSING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": true,
+        "flameConfirmed": true,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 6601,
+        "pumpStartedAt": 5621,
+        "flameFirstDetectedAt": 4601,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 0
+      },
+      "output": {
+        "fan": false,
+        "pump": true,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [
+        {
+          "channel": "event",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "sourceEventId": "SIM-verify:0000000000000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "High temperature detected",
+            "uptimeMs": 4051,
+            "occurredAtUnix": 1800000004,
+            "sentAtUnix": 1800000008,
+            "historical": true,
+            "pumpOn": false,
+            "pumpLimited": false,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/event"
+        },
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "temperature": 30,
+            "humidity": 55,
+            "temperatureRate": 0,
+            "dhtQuality": "OK",
+            "smokeRaw": 3000,
+            "smokeLevel": "NORMAL",
+            "flameDetected": true,
+            "flameConfirmed": true,
+            "state": "SUPPRESSING",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": true,
+            "buzzerOn": true,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 1,
+            "bootId": "0000000000000001",
+            "bootStartedAtUnix": 1800000000,
+            "sampledAtUnix": 1800000008,
+            "sequence": 4,
+            "uptimeMs": 8051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 8051
+    },
+    {
+      "atMs": 8201,
+      "before": "SUPPRESSING",
+      "after": "SUPPRESSING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 200,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": true,
+        "flameConfirmed": true,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 6601,
+        "pumpStartedAt": 5621,
+        "flameFirstDetectedAt": 4601,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 0
+      },
+      "output": {
+        "fan": false,
+        "pump": true,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": false,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 8201
+    },
+    {
+      "atMs": 35621,
+      "before": "SUPPRESSING",
+      "after": "SUPPRESSING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 1620,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": true,
+        "flameConfirmed": true,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 6601,
+        "pumpStartedAt": 5621,
+        "flameFirstDetectedAt": 4601,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 0
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": true,
+        "limitReason": "PUMP_MAX_RUNTIME"
+      },
+      "network": false,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 35621
+    },
+    {
+      "atMs": 39251,
+      "before": "NORMAL",
+      "after": "FIRE",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": null
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": true,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": true
+      },
+      "timer": {
+        "stateEnteredAt": 1,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 1,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 0
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": true,
+        "limitReason": "PUMP_REBOOT_HOLD"
+      },
+      "network": false,
+      "epoch": 2,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": "T034",
+      "ruleId": "R137",
+      "sourceTimestampMs": 39251
+    },
+    {
+      "atMs": 40201,
+      "before": "FIRE",
+      "after": "SUPPRESSING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 1000,
+        "dhtFresh": true,
+        "rate": null
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": true,
+        "flameConfirmed": true,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": true
+      },
+      "timer": {
+        "stateEnteredAt": 1001,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 1,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 0
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": true,
+        "limitReason": "PUMP_REBOOT_HOLD"
+      },
+      "network": false,
+      "epoch": 2,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": "T024",
+      "ruleId": "R015",
+      "sourceTimestampMs": 40201
+    },
+    {
+      "atMs": 42201,
+      "before": "SUPPRESSING",
+      "after": "SUPPRESSING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 1000,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": true,
+        "flameConfirmed": true,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": true
+      },
+      "timer": {
+        "stateEnteredAt": 1001,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 1,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 0
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": true,
+        "limitReason": "PUMP_REBOOT_HOLD"
+      },
+      "network": true,
+      "epoch": 2,
+      "frames": [
+        {
+          "channel": "event",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "sourceEventId": "SIM-verify:0000000000000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "High temperature detected",
+            "uptimeMs": 4051,
+            "occurredAtUnix": 1800000004,
+            "sentAtUnix": 1800000042,
+            "historical": true,
+            "pumpOn": false,
+            "pumpLimited": false,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/event"
+        },
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "temperature": 30,
+            "humidity": 55,
+            "temperatureRate": 0,
+            "dhtQuality": "OK",
+            "smokeRaw": 3000,
+            "smokeLevel": "NORMAL",
+            "flameDetected": true,
+            "flameConfirmed": true,
+            "state": "SUPPRESSING",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": true,
+            "dhtOk": true,
+            "wifiRssi": 0,
+            "pumpLimited": true,
+            "pumpLimitReason": "PUMP_REBOOT_HOLD",
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 2,
+            "bootId": "0000992000000001",
+            "bootStartedAtUnix": 1800000039,
+            "sampledAtUnix": 1800000041,
+            "sequence": 1,
+            "uptimeMs": 2051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 42201
+    },
+    {
+      "atMs": 43251,
+      "before": "SUPPRESSING",
+      "after": "SUPPRESSING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": true,
+        "flameConfirmed": true,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": true
+      },
+      "timer": {
+        "stateEnteredAt": 1001,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 1,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 0
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": true,
+        "limitReason": "PUMP_REBOOT_HOLD"
+      },
+      "network": true,
+      "epoch": 2,
+      "frames": [
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "temperature": 30,
+            "humidity": 55,
+            "temperatureRate": 0,
+            "dhtQuality": "OK",
+            "smokeRaw": 3000,
+            "smokeLevel": "NORMAL",
+            "flameDetected": true,
+            "flameConfirmed": true,
+            "state": "SUPPRESSING",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": true,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": true,
+            "pumpLimitReason": "PUMP_REBOOT_HOLD",
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 2,
+            "bootId": "0000992000000001",
+            "bootStartedAtUnix": 1800000039,
+            "sampledAtUnix": 1800000043,
+            "sequence": 2,
+            "uptimeMs": 4051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 43251
+    },
+    {
+      "atMs": 44201,
+      "before": "SUPPRESSING",
+      "after": "SUPPRESSING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 1000,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": true,
+        "flameConfirmed": true,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": true
+      },
+      "timer": {
+        "stateEnteredAt": 1001,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 1,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 0
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": true,
+        "limitReason": "PUMP_REBOOT_HOLD"
+      },
+      "network": true,
+      "epoch": 2,
+      "frames": [
+        {
+          "channel": "event",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "sourceEventId": "SIM-verify:0000000000000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "High temperature detected",
+            "uptimeMs": 4051,
+            "occurredAtUnix": 1800000004,
+            "sentAtUnix": 1800000044,
+            "historical": true,
+            "pumpOn": false,
+            "pumpLimited": false,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/event"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 44201
+    },
+    {
+      "atMs": 44501,
+      "before": "SUPPRESSING",
+      "after": "SUPPRESSING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 1300,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": true
+      },
+      "timer": {
+        "stateEnteredAt": 1001,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 5301
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": true,
+        "limitReason": "PUMP_REBOOT_HOLD"
+      },
+      "network": true,
+      "epoch": 2,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 44501
+    },
+    {
+      "atMs": 45251,
+      "before": "SUPPRESSING",
+      "after": "SUPPRESSING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": true
+      },
+      "timer": {
+        "stateEnteredAt": 1001,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 5301
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": true,
+        "limitReason": "PUMP_REBOOT_HOLD"
+      },
+      "network": true,
+      "epoch": 2,
+      "frames": [
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "temperature": 30,
+            "humidity": 55,
+            "temperatureRate": 0,
+            "dhtQuality": "OK",
+            "smokeRaw": 3000,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "SUPPRESSING",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": true,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": true,
+            "pumpLimitReason": "PUMP_REBOOT_HOLD",
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 2,
+            "bootId": "0000992000000001",
+            "bootStartedAtUnix": 1800000039,
+            "sampledAtUnix": 1800000045,
+            "sequence": 3,
+            "uptimeMs": 6051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 45251
+    },
+    {
+      "atMs": 46201,
+      "before": "SUPPRESSING",
+      "after": "SUPPRESSING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 1000,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": true
+      },
+      "timer": {
+        "stateEnteredAt": 1001,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 5301
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": true,
+        "limitReason": "PUMP_REBOOT_HOLD"
+      },
+      "network": true,
+      "epoch": 2,
+      "frames": [
+        {
+          "channel": "event",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "sourceEventId": "SIM-verify:0000000000000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "High temperature detected",
+            "uptimeMs": 4051,
+            "occurredAtUnix": 1800000004,
+            "sentAtUnix": 1800000046,
+            "historical": true,
+            "pumpOn": false,
+            "pumpLimited": false,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/event"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 46201
+    },
+    {
+      "atMs": 47251,
+      "before": "SUPPRESSING",
+      "after": "SUPPRESSING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": true
+      },
+      "timer": {
+        "stateEnteredAt": 1001,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 5301
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": true,
+        "limitReason": "PUMP_REBOOT_HOLD"
+      },
+      "network": true,
+      "epoch": 2,
+      "frames": [
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "temperature": 30,
+            "humidity": 55,
+            "temperatureRate": 0,
+            "dhtQuality": "OK",
+            "smokeRaw": 3000,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "SUPPRESSING",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": true,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": true,
+            "pumpLimitReason": "PUMP_REBOOT_HOLD",
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 2,
+            "bootId": "0000992000000001",
+            "bootStartedAtUnix": 1800000039,
+            "sampledAtUnix": 1800000047,
+            "sequence": 4,
+            "uptimeMs": 8051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 47251
+    },
+    {
+      "atMs": 48201,
+      "before": "SUPPRESSING",
+      "after": "SUPPRESSING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 1000,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": true,
+        "resetPending": false,
+        "recoveredPumpFence": true
+      },
+      "timer": {
+        "stateEnteredAt": 1001,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 5301
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": true,
+        "limitReason": "PUMP_REBOOT_HOLD"
+      },
+      "network": true,
+      "epoch": 2,
+      "frames": [
+        {
+          "channel": "event",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "sourceEventId": "SIM-verify:0000000000000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "High temperature detected",
+            "uptimeMs": 4051,
+            "occurredAtUnix": 1800000004,
+            "sentAtUnix": 1800000048,
+            "historical": true,
+            "pumpOn": false,
+            "pumpLimited": false,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/event"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 48201
+    },
+    {
+      "atMs": 48401,
+      "before": "SUPPRESSING",
+      "after": "SUPPRESSING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 1200,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": true,
+        "resetPending": false,
+        "recoveredPumpFence": true
+      },
+      "timer": {
+        "stateEnteredAt": 1001,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 5301
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": true,
+        "limitReason": "PUMP_REBOOT_HOLD"
+      },
+      "network": true,
+      "epoch": 2,
+      "frames": [
+        {
+          "channel": "command-response",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "commandId": "phase1a-5",
+            "command": "RESET_ALARM",
+            "status": "REJECTED",
+            "reason": "RESET_VERIFICATION_REQUIRED",
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/command-response"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 48401
+    },
+    {
+      "atMs": 49251,
+      "before": "SUPPRESSING",
+      "after": "POST_FIRE",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": true,
+        "resetPending": false,
+        "recoveredPumpFence": true
+      },
+      "timer": {
+        "stateEnteredAt": 10051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 5301
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": true,
+        "limitReason": "PUMP_REBOOT_HOLD"
+      },
+      "network": true,
+      "epoch": 2,
+      "frames": [
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "temperature": 30,
+            "humidity": 55,
+            "temperatureRate": 0,
+            "dhtQuality": "OK",
+            "smokeRaw": 3000,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "POST_FIRE",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": true,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": true,
+            "pumpLimitReason": "PUMP_REBOOT_HOLD",
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 2,
+            "bootId": "0000992000000001",
+            "bootStartedAtUnix": 1800000039,
+            "sampledAtUnix": 1800000049,
+            "sequence": 5,
+            "uptimeMs": 10051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": "T029",
+      "ruleId": "R014",
+      "sourceTimestampMs": 49251
+    },
+    {
+      "atMs": 50001,
+      "before": "POST_FIRE",
+      "after": "POST_FIRE",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 800,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": true,
+        "resetPending": true,
+        "recoveredPumpFence": true
+      },
+      "timer": {
+        "stateEnteredAt": 10051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 5301
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": true,
+        "limitReason": "PUMP_REBOOT_HOLD"
+      },
+      "network": true,
+      "epoch": 2,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 50001
+    },
+    {
+      "atMs": 50201,
+      "before": "POST_FIRE",
+      "after": "POST_FIRE",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 1000,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": true,
+        "resetPending": true,
+        "recoveredPumpFence": true
+      },
+      "timer": {
+        "stateEnteredAt": 10051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 5301
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": true,
+        "limitReason": "PUMP_REBOOT_HOLD"
+      },
+      "network": true,
+      "epoch": 2,
+      "frames": [
+        {
+          "channel": "event",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "sourceEventId": "SIM-verify:0000000000000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "High temperature detected",
+            "uptimeMs": 4051,
+            "occurredAtUnix": 1800000004,
+            "sentAtUnix": 1800000050,
+            "historical": true,
+            "pumpOn": false,
+            "pumpLimited": false,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/event"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 50201
+    },
+    {
+      "atMs": 51251,
+      "before": "POST_FIRE",
+      "after": "NORMAL",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": true,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 12051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 5301
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": true,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 2,
+      "frames": [
+        {
+          "channel": "command-response",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "commandId": "phase1a-6",
+            "command": "RESET_ALARM",
+            "status": "APPLIED",
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/command-response"
+        },
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "temperature": 30,
+            "humidity": 55,
+            "temperatureRate": 0,
+            "dhtQuality": "OK",
+            "smokeRaw": 3000,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "NORMAL",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": false,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 2,
+            "bootId": "0000992000000001",
+            "bootStartedAtUnix": 1800000039,
+            "sampledAtUnix": 1800000051,
+            "sequence": 6,
+            "uptimeMs": 12051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": "T032",
+      "ruleId": "R018",
+      "sourceTimestampMs": 51251
+    },
+    {
+      "atMs": 52201,
+      "before": "NORMAL",
+      "after": "NORMAL",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 55,
+        "adc": 3000,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 1000,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": true,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 12051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 5301
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": true,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 2,
+      "frames": [
+        {
+          "channel": "event",
+          "payload": {
+            "deviceId": "SIM-verify",
+            "sourceEventId": "SIM-verify:0000000000000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "High temperature detected",
+            "uptimeMs": 4051,
+            "occurredAtUnix": 1800000004,
+            "sentAtUnix": 1800000052,
+            "historical": true,
+            "pumpOn": false,
+            "pumpLimited": false,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-verify/event"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-verify",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 52201
+    }
+  ]
+}

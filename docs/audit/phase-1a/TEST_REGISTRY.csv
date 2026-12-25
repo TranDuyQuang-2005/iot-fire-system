@@ -1,0 +1,12 @@
+test_id,group,environment,status,result,evidence
+T-VERIFY-01,Twin,C++ host + Python,NEW_PASS,"TWIN replay deterministic, cooling/fire/cutoff/reboot/reset, namespaces",evidence/TWIN_VERIFY.log
+T-VERIFY-02,Twin,C++ host + Python,NEW_PASS,TWIN warning/high-risk/fire and invalid DHT,evidence/TWIN_VERIFY.log
+T-VERIFY-03,Twin,C++ host + Python,NEW_PASS,TWIN stale environmental sample blocks RESET and fast flame can reignite,evidence/TWIN_VERIFY.log
+T-VERIFY-04,Twin,C++ host + Python,NEW_PASS,"TWIN adapter parity on 4 timestamps (state, timing, actuator)",evidence/TWIN_VERIFY.log
+T-VERIFY-05,Twin,C++ host + Python,NEW_PASS,TWIN real-device namespace denied,evidence/TWIN_VERIFY.log
+T-MULTI-001,Multi-device,SQLite / dispatch trong tiến trình,NEW_PASS,"6 telemetry; 4 event riêng; xác minh restart, ACL và ACK",evidence/MULTI_DEVICE_METRICS.json
+T-MULTI-005,Multi-device,SQLite / dispatch trong tiến trình,NEW_PASS,"30 telemetry; 20 event riêng; xác minh restart, ACL và ACK",evidence/MULTI_DEVICE_METRICS.json
+T-MULTI-020,Multi-device,SQLite / dispatch trong tiến trình,NEW_PASS,"120 telemetry; 80 event riêng; xác minh restart, ACL và ACK",evidence/MULTI_DEVICE_METRICS.json
+T-MULTI-100,Multi-device,SQLite / dispatch trong tiến trình,NEW_PASS,"600 telemetry; 400 event riêng; xác minh restart, ACL và ACK",evidence/MULTI_DEVICE_METRICS.json
+T-PHYSICAL,Physical,ESP32 thật,UNVERIFIED,Không có đối chiếu vật lý nhiều ESP32,REMAINING_ISSUES.md
+T-NET,Realtime,MQTT / SignalR end-to-end 100 thiết bị,UNVERIFIED,Benchmark là dispatch nội bộ,MULTI_DEVICE_SIMULATION_REPORT.md

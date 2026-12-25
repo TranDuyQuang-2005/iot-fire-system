@@ -1,0 +1,1042 @@
+{
+  "schemaVersion": 1,
+  "source": "SIMULATED",
+  "ruleSourceSha256": "a6a32099078e96abe900bdb9616d73130639134908948dd121c8dce21af26e02",
+  "deviceId": "SIM-ESP32-001",
+  "logicalMs": 15000,
+  "physicalOutputConfirmed": false,
+  "nvsWrites": 8,
+  "eventRetries": 0,
+  "timeline": [
+    {
+      "atMs": 51,
+      "before": "NORMAL",
+      "after": "NORMAL",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 25,
+        "humidity": 50,
+        "adc": 4095,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": null
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 1,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-ESP32-001",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 51
+    },
+    {
+      "atMs": 2051,
+      "before": "NORMAL",
+      "after": "NORMAL",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 25,
+        "humidity": 50,
+        "adc": 4095,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 1,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": true,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-ESP32-001",
+            "temperature": 25,
+            "humidity": 50,
+            "temperatureRate": 0,
+            "dhtQuality": "OK",
+            "smokeRaw": 4095,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "NORMAL",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": false,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 1,
+            "bootId": "0000000000000001",
+            "bootStartedAtUnix": 1800000000,
+            "sampledAtUnix": 1800000002,
+            "sequence": 1,
+            "uptimeMs": 2051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-ESP32-001/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-ESP32-001",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 2051
+    },
+    {
+      "atMs": 2301,
+      "before": "NORMAL",
+      "after": "NORMAL",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 25,
+        "humidity": 50,
+        "adc": 4095,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 300,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 1,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": true,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-ESP32-001",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 2301
+    },
+    {
+      "atMs": 4051,
+      "before": "NORMAL",
+      "after": "WARNING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 25,
+        "humidity": 50,
+        "adc": 1700,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": true,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 4051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [
+        {
+          "channel": "event",
+          "payload": {
+            "deviceId": "SIM-ESP32-001",
+            "sourceEventId": "SIM-ESP32-001:0000000000000001:1",
+            "eventType": "SMOKE_WARNING",
+            "severity": "WARNING",
+            "state": "WARNING",
+            "message": "Smoke/gas threshold exceeded",
+            "uptimeMs": 4051,
+            "occurredAtUnix": 1800000004,
+            "sentAtUnix": 1800000004,
+            "historical": false,
+            "pumpOn": false,
+            "pumpLimited": false,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-ESP32-001/event"
+        },
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-ESP32-001",
+            "temperature": 25,
+            "humidity": 50,
+            "temperatureRate": 0,
+            "dhtQuality": "OK",
+            "smokeRaw": 1700,
+            "smokeLevel": "WARNING",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "WARNING",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": true,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 1,
+            "bootId": "0000000000000001",
+            "bootStartedAtUnix": 1800000000,
+            "sampledAtUnix": 1800000004,
+            "sequence": 2,
+            "uptimeMs": 4051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-ESP32-001/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-ESP32-001",
+      "ruleTraceId": "T005",
+      "ruleId": "R021",
+      "sourceTimestampMs": 4051
+    },
+    {
+      "atMs": 4101,
+      "before": "WARNING",
+      "after": "WARNING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 25,
+        "humidity": 50,
+        "adc": 1700,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 100,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": true,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 4051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-ESP32-001",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 4101
+    },
+    {
+      "atMs": 4661,
+      "before": "WARNING",
+      "after": "WARNING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 25,
+        "humidity": 50,
+        "adc": 1700,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 660,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": true,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 4051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-ESP32-001",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 4661
+    },
+    {
+      "atMs": 5261,
+      "before": "WARNING",
+      "after": "WARNING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 25,
+        "humidity": 50,
+        "adc": 1700,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 1260,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": true,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 4051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-ESP32-001",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 5261
+    },
+    {
+      "atMs": 5861,
+      "before": "WARNING",
+      "after": "WARNING",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 25,
+        "humidity": 50,
+        "adc": 1700,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 1860,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": true,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 4051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-ESP32-001",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 5861
+    },
+    {
+      "atMs": 6051,
+      "before": "WARNING",
+      "after": "HIGH_RISK",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 28,
+        "humidity": 50,
+        "adc": 1290,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 1.5
+      },
+      "guard": {
+        "gas": true,
+        "smokeCritical": true,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": true,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 6051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 6051,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [
+        {
+          "channel": "event",
+          "payload": {
+            "deviceId": "SIM-ESP32-001",
+            "sourceEventId": "SIM-ESP32-001:0000000000000001:2",
+            "eventType": "HIGH_RISK",
+            "severity": "HIGH",
+            "state": "HIGH_RISK",
+            "message": "Critical smoke + rapid temperature rise",
+            "uptimeMs": 6051,
+            "occurredAtUnix": 1800000006,
+            "sentAtUnix": 1800000006,
+            "historical": false,
+            "pumpOn": false,
+            "pumpLimited": false,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-ESP32-001/event"
+        },
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-ESP32-001",
+            "temperature": 28,
+            "humidity": 50,
+            "temperatureRate": 1.5,
+            "dhtQuality": "OK",
+            "smokeRaw": 1290,
+            "smokeLevel": "CRITICAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "HIGH_RISK",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": true,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 1,
+            "bootId": "0000000000000001",
+            "bootStartedAtUnix": 1800000000,
+            "sampledAtUnix": 1800000006,
+            "sequence": 3,
+            "uptimeMs": 6051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-ESP32-001/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-ESP32-001",
+      "ruleTraceId": "T014",
+      "ruleId": "R020",
+      "sourceTimestampMs": 6051
+    },
+    {
+      "atMs": 8051,
+      "before": "HIGH_RISK",
+      "after": "HIGH_RISK",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 50,
+        "adc": 1290,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 1
+      },
+      "guard": {
+        "gas": true,
+        "smokeCritical": true,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": true,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 6051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 6051,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-ESP32-001",
+            "temperature": 30,
+            "humidity": 50,
+            "temperatureRate": 1,
+            "dhtQuality": "OK",
+            "smokeRaw": 1290,
+            "smokeLevel": "CRITICAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "HIGH_RISK",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": true,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 1,
+            "bootId": "0000000000000001",
+            "bootStartedAtUnix": 1800000000,
+            "sampledAtUnix": 1800000008,
+            "sequence": 4,
+            "uptimeMs": 8051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-ESP32-001/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-ESP32-001",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 8051
+    },
+    {
+      "atMs": 10051,
+      "before": "HIGH_RISK",
+      "after": "HIGH_RISK",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 32,
+        "humidity": 50,
+        "adc": 1290,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 1
+      },
+      "guard": {
+        "gas": true,
+        "smokeCritical": true,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": true,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 6051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 6051,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-ESP32-001",
+            "temperature": 32,
+            "humidity": 50,
+            "temperatureRate": 1,
+            "dhtQuality": "OK",
+            "smokeRaw": 1290,
+            "smokeLevel": "CRITICAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "HIGH_RISK",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": true,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 1,
+            "bootId": "0000000000000001",
+            "bootStartedAtUnix": 1800000000,
+            "sampledAtUnix": 1800000010,
+            "sequence": 5,
+            "uptimeMs": 10051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-ESP32-001/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-ESP32-001",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 10051
+    },
+    {
+      "atMs": 12051,
+      "before": "HIGH_RISK",
+      "after": "FIRE",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 34,
+        "humidity": 50,
+        "adc": 1290,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 1
+      },
+      "guard": {
+        "gas": true,
+        "smokeCritical": true,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": true,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 12051,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [
+        {
+          "channel": "event",
+          "payload": {
+            "deviceId": "SIM-ESP32-001",
+            "sourceEventId": "SIM-ESP32-001:0000000000000001:3",
+            "eventType": "FIRE_DETECTED",
+            "severity": "CRITICAL",
+            "state": "FIRE",
+            "message": "Fire condition confirmed",
+            "uptimeMs": 12051,
+            "occurredAtUnix": 1800000012,
+            "sentAtUnix": 1800000012,
+            "historical": false,
+            "pumpOn": false,
+            "pumpLimited": false,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-ESP32-001/event"
+        },
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-ESP32-001",
+            "temperature": 34,
+            "humidity": 50,
+            "temperatureRate": 1,
+            "dhtQuality": "OK",
+            "smokeRaw": 1290,
+            "smokeLevel": "CRITICAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "FIRE",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": true,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 1,
+            "bootId": "0000000000000001",
+            "bootStartedAtUnix": 1800000000,
+            "sampledAtUnix": 1800000012,
+            "sequence": 6,
+            "uptimeMs": 12051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-ESP32-001/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-ESP32-001",
+      "ruleTraceId": "T019",
+      "ruleId": "R020",
+      "sourceTimestampMs": 12051
+    },
+    {
+      "atMs": 12051,
+      "before": "FIRE",
+      "after": "FIRE",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 34,
+        "humidity": 50,
+        "adc": 1290,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 1
+      },
+      "guard": {
+        "gas": true,
+        "smokeCritical": true,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": true,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 12051,
+        "pumpStartedAt": 12051,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": true,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-ESP32-001",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 12051
+    },
+    {
+      "atMs": 12501,
+      "before": "FIRE",
+      "after": "FIRE",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 34,
+        "humidity": 50,
+        "adc": 1290,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 500,
+        "dhtFresh": true,
+        "rate": 1
+      },
+      "guard": {
+        "gas": true,
+        "smokeCritical": true,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": true,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 12051,
+        "pumpStartedAt": 12051,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": true,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-ESP32-001",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 12501
+    },
+    {
+      "atMs": 14051,
+      "before": "FIRE",
+      "after": "FIRE",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": null,
+        "humidity": 50,
+        "adc": 1290,
+        "dhtOk": false,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": null
+      },
+      "guard": {
+        "gas": true,
+        "smokeCritical": true,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 12051,
+        "pumpStartedAt": 12051,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": true,
+        "buzzer": true,
+        "red": true,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-ESP32-001",
+            "temperature": null,
+            "humidity": null,
+            "temperatureRate": null,
+            "dhtQuality": "INVALID",
+            "smokeRaw": 1290,
+            "smokeLevel": "CRITICAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "FIRE",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": true,
+            "buzzerOn": true,
+            "dhtOk": false,
+            "wifiRssi": -45,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 1,
+            "bootId": "0000000000000001",
+            "bootStartedAtUnix": 1800000000,
+            "sampledAtUnix": 1800000014,
+            "sequence": 7,
+            "uptimeMs": 14051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-ESP32-001/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-ESP32-001",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 14051
+    }
+  ]
+}

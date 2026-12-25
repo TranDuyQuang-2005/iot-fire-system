@@ -1,0 +1,16 @@
+{"atMs": 2000, "temperature": 31.9, "humidity": 48, "adc": 2800, "flame": false, "mqtt": true}
+{"atMs": 4000, "temperature": 32}
+{"atMs": 6000, "temperature": 31}
+{"atMs": 8000, "temperature": 30}
+{"atMs": 10000, "temperature": 27, "command": "PUMP_ON", "commandId": "trace-manual-1"}
+{"atMs": 10400, "flame": true}
+{"atMs": 10940, "flame": true}
+{"atMs": 11400, "flame": true}
+{"atMs": 12400, "adc": 2800, "mqtt": false}
+{"atMs": 36000, "mqtt": false}
+{"atMs": 40020, "mqtt": false}
+{"atMs": 42000, "flame": false, "mqtt": false}
+{"atMs": 45020, "flame": false, "mqtt": false}
+{"atMs": 46000, "mqtt": true}
+{"atMs": 48000, "command": "RESET_ALARM", "commandId": "trace-reset-1"}
+{"atMs": 50000, "temperature": null}
