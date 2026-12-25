@@ -59,6 +59,7 @@ void run(JsonDocument& spec,JsonDocument& output) {
     fake::connected=true;
     auto steps=spec["steps"].as<JsonArrayConst>();
     size_t index=0;
+    bool environmentalSamplingPaused=false;
     auto frames=output["frames"].to<JsonArray>();
     setup();
     // Reproducible unique boot token per scenario segment, independent of host RNG.
@@ -71,6 +72,7 @@ void run(JsonDocument& spec,JsonDocument& output) {
         while(index<steps.size() && (steps[index]["atMs"]|0UL)<=t) {
             auto action=steps[index++].as<JsonObjectConst>();
             sampleInput(action); tag=true;
+            environmentalSamplingPaused=action["pauseEnvironmentalSampling"]|environmentalSamplingPaused;
             if (const char* cmd=action["command"]|static_cast<const char*>(nullptr)) {
                 JsonDocument message;
                 message["commandId"]=action["commandId"]|std::string("phase1a-"+std::to_string(index));
@@ -85,6 +87,8 @@ void run(JsonDocument& spec,JsonDocument& output) {
         const auto before=systemState;
         const auto oldOutputs=actuators;
         serviceStorage();
+        // Simulate environmental sample delivery stopping while the local flame tick still runs.
+        if(environmentalSamplingPaused) previousSensorAt=fake::now;
         loop();
         serviceStorage();
         serviceNetwork();
@@ -99,6 +103,11 @@ void run(JsonDocument& spec,JsonDocument& output) {
             f["sensor"]["humidity"]=sensors.humidity;
             f["sensor"]["adc"]=sensors.mq2Analog;
             f["sensor"]["dhtOk"]=sensors.dhtOk;
+            f["sensor"]["environmentalSamplingPaused"]=environmentalSamplingPaused;
+            if(hasDhtSample) {
+                f["sensor"]["dhtAgeMs"]=fake::now-lastDhtSampleAt;
+                f["sensor"]["dhtFresh"]=fake::now-lastDhtSampleAt<=SENSOR_FRESHNESS_MS;
+            }
             f["sensor"]["rate"]=sensors.temperatureRate;
             f["guard"]["gas"]=sensors.gasDetected; f["guard"]["smokeCritical"]=sensors.smokeCritical;
             f["guard"]["flame"]=sensors.flameDetected; f["guard"]["flameConfirmed"]=sensors.flameConfirmed;

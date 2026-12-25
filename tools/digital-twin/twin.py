@@ -128,7 +128,8 @@ def run(executable, scenario, device="SIM-ESP32-001"):
             pending=[{"atMs":1,**previous_inputs}]
         incoming={k:v for k,v in change.items() if k not in ("reboot","powerLoss","atMs")}
         previous_inputs.update({k:v for k,v in incoming.items() if k in
-                                ("temperature","humidity","adc","flame","wifi","publishSucceeds","storageFault")})
+                                ("temperature","humidity","adc","flame","wifi","publishSucceeds",
+                                 "storageFault","pauseEnvironmentalSampling")})
         pending.append({"atMs":max(1,change["atMs"]-segment_offset),**incoming})
     seen=set()
     tally=Counter()

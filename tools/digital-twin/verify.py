@@ -42,6 +42,22 @@ def validate(host: Path):
     assert any(not r["sensor"]["dhtOk"] for r in case["timeline"])
     print("PASS TWIN warning/high-risk/fire and invalid DHT")
 
+    stale=twin.run(host,{"untilMs":20000,"steps":[
+        {"atMs":0,"temperature":26,"adc":3000},
+        {"atMs":2500,"flame":True},
+        {"atMs":6000,"flame":False},
+        {"atMs":11250,"pauseEnvironmentalSampling":True},
+        {"atMs":15200,"command":"RESET_ALARM","verifiedOnSite":True},
+        {"atMs":16800,"flame":True},
+    ]})
+    assert any(r["sensor"].get("dhtFresh") is False and r["sensor"]["dhtOk"]
+               for r in stale["timeline"])
+    assert any(frame["payload"].get("reason")=="RESET_DHT_STALE"
+               for row in stale["timeline"] for frame in row["frames"])
+    assert any(row["before"]=="POST_FIRE" and row["after"]=="FIRE"
+               for row in stale["timeline"])
+    print("PASS TWIN stale environmental sample blocks RESET and fast flame can reignite")
+
     parity_spec={"untilMs":6000,"steps":[{"atMs":0,"temperature":25},{"atMs":2350,"temperature":32},{"atMs":4000,"temperature":30}]}
     scenario=twin.scenario_setup(parity_spec)
     native=twin.call_host(host,[{"atMs":max(1,p["atMs"]),**{k:v for k,v in p.items() if k!="atMs"}}
@@ -54,7 +70,7 @@ def validate(host: Path):
     try: twin.run(host,{"steps":[]},"ESP32_001")
     except ValueError: print("PASS TWIN real-device namespace denied")
     else: raise AssertionError("real-device identifier accepted")
-    return one,case,rendered
+    return one,case,rendered,stale
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
@@ -62,6 +78,6 @@ if __name__=="__main__":
     parser.add_argument("--out",type=Path,required=True)
     args=parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
-    for name,trace in zip(("incident","risk","parity"),validate(args.host.resolve())):
+    for name,trace in zip(("incident","risk","parity","stale"),validate(args.host.resolve())):
         twin.export(trace,args.out/(name+".json"))
         if name=="incident": twin.export(trace,args.out/(name+".csv"))
