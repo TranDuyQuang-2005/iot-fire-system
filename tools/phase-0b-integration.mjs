@@ -107,7 +107,8 @@ async function stopBackend() {
   backend=undefined;
 }
 async function publish(suffix, data) {
-  await mqtt.publishAsync(baseTopic+'/'+suffix,JSON.stringify({deviceId:device,...data}),{qos:1,retain:false});
+  const target = data.deviceId ?? device;
+  await mqtt.publishAsync('iot/fire/device/'+target+'/'+suffix,JSON.stringify({deviceId:target,...data}),{qos:1,retain:false});
 }
 let uptime=0;
 const telemetry=(state,extra={}) => publish('telemetry',{
@@ -251,12 +252,13 @@ try {
     pass('I08/F02/F05','Worker RPC atomically deduplicates event and alert on test PostgreSQL');
 
     operatingStage='F16 durable source watermark after restart';
+    const durableStart=realtime.length;
     await telemetry('FIRE',{bootId:idA,sequence:100,bootStartedAtUnix:1800000000,
       sampledAtUnix:Math.floor(Date.now()/1000)});
     await telemetry('FIRE',{bootId:idB,sequence:2,bootStartedAtUnix:1800000010});
     await telemetry('FIRE');
     await wait(180);
-    assert.equal(realtime.filter(e=>e.type==='TelemetryUpdated').length,0);
+    assert.equal(realtime.slice(durableStart).filter(e=>e.type==='TelemetryUpdated').length,0);
     assert.equal((await send('FAN_ON')).status,409);
     await telemetry('POST_FIRE',{bootId:idB,sequence:3,bootStartedAtUnix:1800000010});
     await until(()=>realtime.some(e=>e.type==='TelemetryUpdated' && e.data.sequence===3));
@@ -283,15 +285,42 @@ try {
       assert.deepEqual(evidence.rows[0],{RequestedBy:'phase_0b',VerifiedOnSite:true,Status:'REJECTED'});
       const water=await records.query('SELECT "BootId", "Sequence" FROM "TelemetryWatermarks" WHERE "DeviceCode"=$1',[device]);
       assert.equal(water.rows[0].BootId,idB); assert.equal(Number(water.rows[0].Sequence),3);
+      operatingStage='F11 provision authenticated non-admin fixture';
+      await records.query('INSERT INTO "Users" ("Username","PasswordHash","Role","CreatedAt") SELECT $1,"PasswordHash",$2,now() FROM "Users" WHERE "Username"=$3',
+        ['phase_reader','USER','phase_0b']);
+      operatingStage='F16 interleaved v3 and legacy telemetry';
+      await Promise.all([telemetry('HOT',{deviceId:'PHASE_0C_OTHER',bootId:idA,bootEpoch:1,sequence:1}),
+        telemetry('POST_FIRE',{bootId:'0000000000000003',bootEpoch:1,sequence:1}),
+        telemetry('NORMAL',{deviceId:'PHASE_0C_LEGACY'})]);
+      const readDevice=async code => read('/api/devices/'+code+'/latest');
+      await until(async()=> (await readDevice('PHASE_0C_OTHER'))?.reading?.systemState==='HOT');
+      await until(async()=> (await readDevice('PHASE_0C_LEGACY'))?.reading?.systemState==='NORMAL');
+      await telemetry('NORMAL',{deviceId:'PHASE_0C_OTHER',bootId:idB,bootEpoch:2,sequence:1});
+      await until(async()=> (await readDevice('PHASE_0C_OTHER'))?.reading?.systemState==='NORMAL');
+      await telemetry('FIRE',{deviceId:'PHASE_0C_OTHER',bootId:idA,bootEpoch:1,sequence:900});
+      await wait(120);
+      assert.equal((await readDevice('PHASE_0C_OTHER')).reading.systemState,'NORMAL');
+      assert.equal((await readDevice(device)).reading.systemState,'POST_FIRE');
+      pass('I13/F16','v3 boot counter and concurrently interleaved devices remain isolated; legacy still accepted separately');
+      operatingStage='F11 authenticated non-admin reset';
+      const viewer=await fetch(origin+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({username:'phase_reader',password:testValue})});
+      assert.equal(viewer.status,200);
+      const viewerSession=await viewer.json();
+      const forbidden=await fetch(origin+endpoint+'/reset-alarm',{method:'POST',headers:{
+        Authorization:'Bearer '+viewerSession.accessToken,'Content-Type':'application/json'},body:JSON.stringify({verifiedOnSite:true})});
+      assert.equal(forbidden.status,403);
+      pass('I14/F11','authenticated non-ADMIN cannot reset a device');
     } finally { await records.end(); }
     pass('I12/F11/F16','command actor and verified attestation persisted; watermark remains per device');
     await stopBackend(); await startBackend();
     operatingStage='F16 stale source after restart';
+    const staleStart=realtime.length;
     assert.equal((await send('FAN_ON')).status,409);
     await telemetry('FIRE',{bootId:idA,sequence:3,bootStartedAtUnix:1800000000,
       sampledAtUnix:Math.floor(Date.now()/1000)-30});
     await wait(180);
-    assert.equal(realtime.filter(e=>e.type==='TelemetryUpdated' && e.data.sequence===3).length,0);
+    assert.equal(realtime.slice(staleStart).filter(e=>e.type==='TelemetryUpdated' && e.data.sequence===3).length,0);
     assert.equal((await send('FAN_ON')).status,409);
     pass('I10/F08/F16','expired source telemetry after backend restart cannot authorize a command');
 
