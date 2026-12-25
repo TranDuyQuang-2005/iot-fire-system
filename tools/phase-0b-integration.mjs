@@ -251,12 +251,13 @@ try {
     pass('I08/F02/F05','Worker RPC atomically deduplicates event and alert on test PostgreSQL');
 
     operatingStage='F16 durable source watermark after restart';
+    const durableStart=realtime.length;
     await telemetry('FIRE',{bootId:idA,sequence:100,bootStartedAtUnix:1800000000,
       sampledAtUnix:Math.floor(Date.now()/1000)});
     await telemetry('FIRE',{bootId:idB,sequence:2,bootStartedAtUnix:1800000010});
     await telemetry('FIRE');
     await wait(180);
-    assert.equal(realtime.filter(e=>e.type==='TelemetryUpdated').length,0);
+    assert.equal(realtime.slice(durableStart).filter(e=>e.type==='TelemetryUpdated').length,0);
     assert.equal((await send('FAN_ON')).status,409);
     await telemetry('POST_FIRE',{bootId:idB,sequence:3,bootStartedAtUnix:1800000010});
     await until(()=>realtime.some(e=>e.type==='TelemetryUpdated' && e.data.sequence===3));
@@ -287,11 +288,12 @@ try {
     pass('I12/F11/F16','command actor and verified attestation persisted; watermark remains per device');
     await stopBackend(); await startBackend();
     operatingStage='F16 stale source after restart';
+    const staleStart=realtime.length;
     assert.equal((await send('FAN_ON')).status,409);
     await telemetry('FIRE',{bootId:idA,sequence:3,bootStartedAtUnix:1800000000,
       sampledAtUnix:Math.floor(Date.now()/1000)-30});
     await wait(180);
-    assert.equal(realtime.filter(e=>e.type==='TelemetryUpdated' && e.data.sequence===3).length,0);
+    assert.equal(realtime.slice(staleStart).filter(e=>e.type==='TelemetryUpdated' && e.data.sequence===3).length,0);
     assert.equal((await send('FAN_ON')).status,409);
     pass('I10/F08/F16','expired source telemetry after backend restart cannot authorize a command');
 
