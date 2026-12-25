@@ -1,0 +1,20 @@
+[
+  {
+    "target": "Arduino CLI",
+    "tool": "Arduino CLI 1.5.1 / ESP32 core 3.3.12",
+    "artifact": "IotFireSystem_ArduinoIDE.ino.bin",
+    "bytes": 1076080,
+    "sha256": "154713b37129830553e916cd4bf2970159bcc69cca767927f6126b60661386d0",
+    "programBytes": 1075930,
+    "staticRamBytes": 55052
+  },
+  {
+    "target": "PlatformIO",
+    "tool": "espressif32 6.12.0 / ESP32 core 2.0.17",
+    "artifact": "firmware.bin",
+    "bytes": 974624,
+    "sha256": "ddd90ee8c105de9807ffd002033e5b972e6651c1149b9e63a40e0586d0a89f13",
+    "programBytes": 968049,
+    "staticRamBytes": 52288
+  }
+]
