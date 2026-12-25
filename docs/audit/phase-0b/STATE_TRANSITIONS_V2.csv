@@ -1,0 +1,219 @@
+﻿id,from,to,kind,priority,predicate_keys,condition,timer,effect,rule_id,sources,source_excerpts,label,audit_v1_sources
+T001,BOOT,NORMAL,BOOT,0,boot,Khởi động hoặc reboot; chưa đánh giá sensor.,Boot không chờ MQTT/1500 ms,"AUTO, GPIO OFF",R001,"firmware/src/main.cpp:860
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:860",firmware/src/main.cpp:860 void setup() {,"Boot hoặc reboot, AUTO và GPIO OFF","firmware/src/main.cpp:32–59
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:32–59
+firmware/src/main.cpp:749–800
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:749–800"
+T002,NORMAL,FIRE,CHANGE,1,confirmed,"flameConfirmed; độc lập gas, DHT và mode.",FLAME_CONFIRM_MS >=1000 ms từ mẫu raw có lửa đầu,"Vào FIRE, xóa mốc HIGH_RISK cũ và manual request. Giữ mốc lần bơm đang ON.",R019,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P1 lửa xác nhận,"firmware/src/main.cpp:150–159
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:150–159
+firmware/src/main.cpp:259–265
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:259–265
+firmware/src/main.cpp:69–81
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:69–81"
+T004,NORMAL,HIGH_RISK,CHANGE,3,"!confirmed
+risk
+!risk_elapsed",!flameConfirmed && smokeCritical && dhtOk && temperatureRate>=0.35 && elapsedRisk<5000 sau khi khởi tạo timer nếu bằng 0.,Bắt đầu hoặc giữ highRiskStartedAt,setState(HIGH_RISK); giữ timer risk.,R020,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P3 tổ hợp chưa đủ 5 s,"firmware/src/main.cpp:206–210
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:206–210
+firmware/src/main.cpp:261–278
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:261–278"
+T005,NORMAL,WARNING,CHANGE,4,"!confirmed
+!risk
+gas",!flameConfirmed && !risk && gasDetected.,Hysteresis gas; không timer riêng,"Xóa highRiskStartedAt, setState(WARNING).",R021,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,"P4 gas, thiếu tổ hợp","firmware/src/main.cpp:185–191
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:185–191
+firmware/src/main.cpp:259–284
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:259–284"
+T006,NORMAL,HOT,CHANGE,5,"!confirmed
+!risk
+!gas
+dht_ok
+temp_gte_32",!flameConfirmed && !risk && !gasDetected && dhtOk && temperature>=32 °C.,Hysteresis state trước,"Xóa highRiskStartedAt; return nếu HOT, nếu khác thì setState(HOT).",R022,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P5 DHT tốt và T từ 32,"firmware/src/main.cpp:278–295
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:278–295
+firmware/include/config.h:44–45
+arduino/IotFireSystem_ArduinoIDE/config.h:44–45"
+T007,NORMAL,NORMAL,HOLD,6,"!confirmed
+!risk
+!gas
+!eligible_hot",!flameConfirmed && !risk && !gasDetected && (!dhtOk hoặc temperature<32 °C).,Không timer riêng,"Xóa highRiskStartedAt, setState(NORMAL) no-op nếu cùng state.",R023,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,"P6 không gas, DHT lỗi hoặc T dưới 32","firmware/src/main.cpp:259–297
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:259–297"
+T008,HOT,FIRE,CHANGE,1,confirmed,"flameConfirmed; độc lập gas, DHT và mode.",FLAME_CONFIRM_MS >=1000 ms từ mẫu raw có lửa đầu,"Vào FIRE, xóa mốc HIGH_RISK cũ và manual request. Giữ mốc lần bơm đang ON.",R019,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P1 lửa xác nhận,"firmware/src/main.cpp:150–159
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:150–159
+firmware/src/main.cpp:259–265
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:259–265
+firmware/src/main.cpp:69–81
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:69–81"
+T009,HOT,HIGH_RISK,CHANGE,3,"!confirmed
+risk
+!risk_elapsed",!flameConfirmed && smokeCritical && dhtOk && temperatureRate>=0.35 && elapsedRisk<5000 sau khi khởi tạo timer nếu bằng 0.,Bắt đầu hoặc giữ highRiskStartedAt,setState(HIGH_RISK); giữ timer risk.,R020,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P3 tổ hợp chưa đủ 5 s,"firmware/src/main.cpp:206–210
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:206–210
+firmware/src/main.cpp:261–278
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:261–278"
+T010,HOT,WARNING,CHANGE,4,"!confirmed
+!risk
+gas",!flameConfirmed && !risk && gasDetected.,Hysteresis gas; không timer riêng,"Xóa highRiskStartedAt, setState(WARNING).",R021,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,"P4 gas, thiếu tổ hợp","firmware/src/main.cpp:185–191
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:185–191
+firmware/src/main.cpp:259–284
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:259–284"
+T011,HOT,HOT,HOLD,5,"!confirmed
+!risk
+!gas
+dht_ok
+temp_gt_30",!flameConfirmed && !risk && !gasDetected && dhtOk && temperature>30 °C.,Hysteresis state trước,"Xóa highRiskStartedAt; return nếu HOT, nếu khác thì setState(HOT).",R022,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P5 DHT tốt và T trên 30,"firmware/src/main.cpp:278–295
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:278–295
+firmware/include/config.h:44–45
+arduino/IotFireSystem_ArduinoIDE/config.h:44–45"
+T012,HOT,NORMAL,CHANGE,6,"!confirmed
+!risk
+!gas
+!eligible_hot",!flameConfirmed && !risk && !gasDetected && (!dhtOk hoặc temperature<=30 °C).,Không timer riêng,"Xóa highRiskStartedAt, setState(NORMAL) no-op nếu cùng state.",R023,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,"P6 không gas, DHT lỗi hoặc T đến 30","firmware/src/main.cpp:259–297
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:259–297"
+T013,WARNING,FIRE,CHANGE,1,confirmed,"flameConfirmed; độc lập gas, DHT và mode.",FLAME_CONFIRM_MS >=1000 ms từ mẫu raw có lửa đầu,"Vào FIRE, xóa mốc HIGH_RISK cũ và manual request. Giữ mốc lần bơm đang ON.",R019,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P1 lửa xác nhận,"firmware/src/main.cpp:150–159
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:150–159
+firmware/src/main.cpp:259–265
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:259–265
+firmware/src/main.cpp:69–81
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:69–81"
+T014,WARNING,HIGH_RISK,CHANGE,3,"!confirmed
+risk
+!risk_elapsed",!flameConfirmed && smokeCritical && dhtOk && temperatureRate>=0.35 && elapsedRisk<5000 sau khi khởi tạo timer nếu bằng 0.,Bắt đầu hoặc giữ highRiskStartedAt,setState(HIGH_RISK); giữ timer risk.,R020,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P3 tổ hợp chưa đủ 5 s,"firmware/src/main.cpp:206–210
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:206–210
+firmware/src/main.cpp:261–278
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:261–278"
+T015,WARNING,WARNING,HOLD,4,"!confirmed
+!risk
+gas",!flameConfirmed && !risk && gasDetected.,Hysteresis gas; không timer riêng,"Xóa highRiskStartedAt, setState(WARNING).",R021,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,"P4 gas, thiếu tổ hợp","firmware/src/main.cpp:185–191
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:185–191
+firmware/src/main.cpp:259–284
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:259–284"
+T016,WARNING,HOT,CHANGE,5,"!confirmed
+!risk
+!gas
+dht_ok
+temp_gte_32",!flameConfirmed && !risk && !gasDetected && dhtOk && temperature>=32 °C.,Hysteresis state trước,"Xóa highRiskStartedAt; return nếu HOT, nếu khác thì setState(HOT).",R022,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P5 DHT tốt và T từ 32,"firmware/src/main.cpp:278–295
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:278–295
+firmware/include/config.h:44–45
+arduino/IotFireSystem_ArduinoIDE/config.h:44–45"
+T017,WARNING,NORMAL,CHANGE,6,"!confirmed
+!risk
+!gas
+!eligible_hot",!flameConfirmed && !risk && !gasDetected && (!dhtOk hoặc temperature<32 °C).,Không timer riêng,"Xóa highRiskStartedAt, setState(NORMAL) no-op nếu cùng state.",R023,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,"P6 không gas, DHT lỗi hoặc T dưới 32","firmware/src/main.cpp:259–297
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:259–297"
+T018,HIGH_RISK,FIRE,CHANGE,1,confirmed,"flameConfirmed; độc lập gas, DHT và mode.",FLAME_CONFIRM_MS >=1000 ms từ mẫu raw có lửa đầu,"Vào FIRE, xóa mốc HIGH_RISK cũ và manual request. Giữ mốc lần bơm đang ON.",R019,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P1 lửa xác nhận,"firmware/src/main.cpp:150–159
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:150–159
+firmware/src/main.cpp:259–265
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:259–265
+firmware/src/main.cpp:69–81
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:69–81"
+T019,HIGH_RISK,FIRE,CHANGE,2,"!confirmed
+risk
+risk_elapsed",!flameConfirmed && smokeCritical && dhtOk && temperatureRate>=0.35 && elapsedRisk>=5000 sau khi khởi tạo timer nếu bằng 0.,HIGH_RISK_CONFIRM_MS >=5000 ms,"Vào FIRE, xóa mốc HIGH_RISK cũ và manual request. Giữ mốc lần bơm đang ON.",R020,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P2 tổ hợp đủ 5 s,"firmware/src/main.cpp:206–209
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:206–209
+firmware/src/main.cpp:245–276
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:245–276"
+T020,HIGH_RISK,HIGH_RISK,HOLD,3,"!confirmed
+risk
+!risk_elapsed",!flameConfirmed && smokeCritical && dhtOk && temperatureRate>=0.35 && elapsedRisk<5000 sau khi khởi tạo timer nếu bằng 0.,Bắt đầu hoặc giữ highRiskStartedAt,setState(HIGH_RISK); giữ timer risk.,R020,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P3 tổ hợp chưa đủ 5 s,"firmware/src/main.cpp:206–210
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:206–210
+firmware/src/main.cpp:261–278
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:261–278"
+T021,HIGH_RISK,WARNING,CHANGE,4,"!confirmed
+!risk
+gas",!flameConfirmed && !risk && gasDetected.,Hysteresis gas; không timer riêng,"Xóa highRiskStartedAt, setState(WARNING).",R021,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,"P4 gas, thiếu tổ hợp","firmware/src/main.cpp:185–191
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:185–191
+firmware/src/main.cpp:259–284
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:259–284"
+T022,HIGH_RISK,HOT,CHANGE,5,"!confirmed
+!risk
+!gas
+dht_ok
+temp_gte_32",!flameConfirmed && !risk && !gasDetected && dhtOk && temperature>=32 °C.,Hysteresis state trước,"Xóa highRiskStartedAt; return nếu HOT, nếu khác thì setState(HOT).",R022,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P5 DHT tốt và T từ 32,"firmware/src/main.cpp:278–295
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:278–295
+firmware/include/config.h:44–45
+arduino/IotFireSystem_ArduinoIDE/config.h:44–45"
+T023,HIGH_RISK,NORMAL,CHANGE,6,"!confirmed
+!risk
+!gas
+!eligible_hot",!flameConfirmed && !risk && !gasDetected && (!dhtOk hoặc temperature<32 °C).,Không timer riêng,"Xóa highRiskStartedAt, setState(NORMAL) no-op nếu cùng state.",R023,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,"P6 không gas, DHT lỗi hoặc T dưới 32","firmware/src/main.cpp:259–297
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:259–297"
+T024,FIRE,SUPPRESSING,CHANGE,1,"any_flame
+fire_elapsed",(flameConfirmed || flameDetected) && elapsed từ stateEnteredAt>=1000 ms.,FIRE_TO_SUPPRESSING_MS >=1000 ms,Chuyển state; giữ latch trong chuỗi.,R015,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,"P1 có lửa, đã đủ 1 s trong FIRE","firmware/src/main.cpp:231–238
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:231–238
+firmware/include/config.h:52
+arduino/IotFireSystem_ArduinoIDE/config.h:52"
+T025,FIRE,FIRE,HOLD,2,"any_flame
+!fire_elapsed",(flameConfirmed || flameDetected) && elapsed từ stateEnteredAt<1000 ms.,FIRE_TO_SUPPRESSING_MS <1000 ms,"Vào FIRE, xóa mốc HIGH_RISK cũ và manual request. Giữ mốc lần bơm đang ON.",R015,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,"P2 có lửa, chưa đủ 1 s","firmware/src/main.cpp:231–238
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:231–238"
+T026,FIRE,POST_FIRE,CHANGE,3,"!any_flame
+safe_after_fire
+fresh_environment_sample",!flameConfirmed && !flameDetected && safeAfterFire. Tại lượt có mẫu môi trường mới.,FLAME_CLEAR_MS >=3000 ms và AO>1300,Mở POST_FIRE; bơm tắt tại applyActuators.,R016,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P3 hết lửa đủ 3 s và hết khói critical,"firmware/src/main.cpp:212–216
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:212–216
+firmware/src/main.cpp:232–242
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:232–242"
+T027,FIRE,FIRE,HOLD,4,"!any_flame
+!safe_at_new_sample",Không raw/confirmed và (chưa có mẫu môi trường mới hoặc không đạt safeAfterFire).,Chưa đủ FLAME_CLEAR_MS hoặc smokeCritical,"Vào FIRE, xóa mốc HIGH_RISK cũ và manual request. Giữ mốc lần bơm đang ON.",R016,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P4 hết lửa nhưng chưa an toàn,"firmware/src/main.cpp:212–216
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:212–216
+firmware/src/main.cpp:232–242
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:232–242"
+T028,SUPPRESSING,SUPPRESSING,HOLD,1,any_flame,flameConfirmed || flameDetected.,Giữ ngay,Return; runtime bơm vẫn xét riêng.,R014,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P1 còn lửa raw hoặc confirmed,"firmware/src/main.cpp:222–228
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:222–228
+firmware/src/main.cpp:306–312
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:306–312"
+T029,SUPPRESSING,POST_FIRE,CHANGE,2,"!any_flame
+safe_after_fire
+fresh_environment_sample",!flameConfirmed && !flameDetected && safeAfterFire. Tại lượt có mẫu môi trường mới.,FLAME_CLEAR_MS >=3000 ms và AO>1300,setState(POST_FIRE).,R014,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P2 hết lửa đủ 3 s và hết khói critical,"firmware/src/main.cpp:212–216
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:212–216
+firmware/src/main.cpp:222–228
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:222–228"
+T030,SUPPRESSING,SUPPRESSING,HOLD,3,"!any_flame
+!safe_at_new_sample",Không raw/confirmed và (chưa có mẫu môi trường mới hoặc không đạt safeAfterFire).,Chưa đủ FLAME_CLEAR_MS hoặc smokeCritical,Return; không timeout riêng.,R014,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P3 hết lửa nhưng chưa an toàn,"firmware/src/main.cpp:212–216
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:212–216
+firmware/src/main.cpp:222–228
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:222–228"
+T031,POST_FIRE,FIRE,CHANGE,1,confirmed,"flameConfirmed, xét trước reset.",FLAME_CONFIRM_MS,"Vào FIRE, xóa mốc HIGH_RISK cũ và manual request. Giữ mốc lần bơm đang ON.",R017,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,"P1 xác nhận tái cháy, hủy RESET","firmware/src/main.cpp:245–251
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:245–251
+firmware/src/main.cpp:75–81
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:75–81
+firmware/src/main.cpp:150–159
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:150–159"
+T032,POST_FIRE,NORMAL,CHANGE,2,"!confirmed
+ready_to_reset","Không confirmed, reset pending, mẫu môi trường mới và canReset.","clear 3000 ms, kiểm tại mẫu môi trường kế tiếp","Xóa reset, vào NORMAL giữ mode, áp output, trả APPLIED.",R018,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P2 RESET đã nhận và còn an toàn,"firmware/src/main.cpp:252–257
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:252–257
+firmware/src/main.cpp:529–541
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:529–541
+firmware/src/main.cpp:212–216
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:212–216"
+T033,POST_FIRE,POST_FIRE,HOLD,3,"!confirmed
+!ready_to_reset","Không confirmed, thiếu reset / mẫu mới / canReset.",Không tự thoát theo thời gian,Giữ POST_FIRE. Lần kiểm bằng mẫu mới thất bại hủy cờ pending và trả REJECTED.,R018,"firmware/src/main.cpp:305
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:305",firmware/src/main.cpp:305 void evaluateStateMachine(bool freshEnvironmentalSample = true) {,P3 chưa RESET hoặc chưa an toàn,"firmware/src/main.cpp:245–257
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:245–257
+firmware/src/main.cpp:212–216
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:212–216"

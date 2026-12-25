@@ -1,0 +1,114 @@
+PASS A01 31.9 remains NORMAL
+PASS A02 32 enters HOT in AUTO
+PASS A03 31 holds HOT
+PASS A04 30.01 holds HOT
+PASS A05 30 exits HOT
+PASS A06 29.99 stays NORMAL
+PASS A07 rising below 32 does not chatter
+PASS A08 MANUAL HOT respects fan request
+PASS A09 WARNING overrides cooling
+PASS B01 ADC 2000 does not switch gas on
+PASS B02 ADC 1999 switches gas on
+PASS B03 ADC 2600 retains gas flag
+PASS B04 ADC 2601 switches gas off
+PASS B05 ADC 1301 is warning
+PASS B06 ADC 1300 is critical
+PASS B07 ADC 1299 is critical
+PASS B08 just below rate threshold
+PASS B09 rate at threshold
+PASS B10 risk holds at 4999 ms
+PASS B11 risk confirms at 5000 ms
+PASS B12 flame confirmation excludes 999 ms
+PASS B13 flame confirmation includes 1000 ms
+PASS B14 clear excludes 2999 ms
+PASS B15 clear includes 3000 ms
+PASS B16 continuous runtime 29999 ms is permitted
+PASS F02 cutoff at 30000 retains FIRE and emits a reason
+PASS F02-event cutoff observation reflects output
+PASS C-BOOT boot default
+PASS C-NORMAL-FIRE ordered branch with simultaneous candidate inputs
+PASS C-NORMAL-HIGH_RISK ordered branch with simultaneous candidate inputs
+PASS C-NORMAL-WARNING ordered branch with simultaneous candidate inputs
+PASS C-NORMAL-HOT ordered branch with simultaneous candidate inputs
+PASS C-NORMAL-NORMAL ordered branch with simultaneous candidate inputs
+PASS C-HOT-FIRE ordered branch with simultaneous candidate inputs
+PASS C-HOT-HIGH_RISK ordered branch with simultaneous candidate inputs
+PASS C-HOT-WARNING ordered branch with simultaneous candidate inputs
+PASS C-HOT-HOT ordered branch with simultaneous candidate inputs
+PASS C-HOT-NORMAL ordered branch with simultaneous candidate inputs
+PASS C-WARNING-FIRE ordered branch with simultaneous candidate inputs
+PASS C-WARNING-HIGH_RISK ordered branch with simultaneous candidate inputs
+PASS C-WARNING-WARNING ordered branch with simultaneous candidate inputs
+PASS C-WARNING-HOT ordered branch with simultaneous candidate inputs
+PASS C-WARNING-NORMAL ordered branch with simultaneous candidate inputs
+PASS C-HIGH_RISK-FIRE ordered branch with simultaneous candidate inputs
+PASS C-HIGH_RISK-HIGH_RISK ordered branch with simultaneous candidate inputs
+PASS C-HIGH_RISK-WARNING ordered branch with simultaneous candidate inputs
+PASS C-HIGH_RISK-HOT ordered branch with simultaneous candidate inputs
+PASS C-HIGH_RISK-NORMAL ordered branch with simultaneous candidate inputs
+PASS C-INCIDENT-1 incident hold, clear, reset or re-entry
+PASS C-INCIDENT-2 incident hold, clear, reset or re-entry
+PASS C-INCIDENT-3 incident hold, clear, reset or re-entry
+PASS C-INCIDENT-4 incident hold, clear, reset or re-entry
+PASS C-INCIDENT-5 incident hold, clear, reset or re-entry
+PASS C-INCIDENT-6 incident hold, clear, reset or re-entry
+PASS C-INCIDENT-7 incident hold, clear, reset or re-entry
+PASS C-INCIDENT-8 incident hold, clear, reset or re-entry
+PASS C-INCIDENT-9 incident hold, clear, reset or re-entry
+PASS C-INCIDENT-10 incident hold, clear, reset or re-entry
+PASS F01 continuous timestamp crosses FIRE and SUPPRESSING
+PASS F01-cutoff continuous manual-to-fire runtime still capped
+PASS F10-suppressing manual requests invalidated at incident
+PASS F09-fire command lock at actual incident state
+PASS F14-lock buzzer cannot be turned off in suppression
+PASS F01-cycle restart after a real OFF records a new timestamp
+PASS F14 warning LED phase advances with buzzer overridden
+PASS F11-gas active gas blocks reset
+PASS F11-invalid invalid DHT blocks reset
+PASS F11-stale stale DHT blocks reset
+PASS F09-post-fire POST_FIRE rejects a non-effective fan request
+PASS F11-pending reset remains pending until new environmental sample
+PASS F11-safe fresh valid quiet sensors allow firmware reset
+PASS F06 new incident starts its own timer after reset
+PASS R003 MQ2 digital is observable without driving state
+PASS R026-off GPIO OFF uses active-high polarity
+PASS R026-on fan and green GPIO follow HOT AUTO
+PASS R032 HIGH_RISK output matrix
+PASS R033 FIRE bơm HIGH with latch open
+PASS R034 POST_FIRE output matrix
+PASS R036 OLED and Serial run with fake peripheral
+PASS R036-missing OLED init guard suppresses writes
+PASS R037-topic wrong topic does not enqueue
+PASS R037-json malformed JSON rejects
+PASS R038 AUTO revokes active manual requests
+PASS R037-retry duplicate ID replays result without applying request again
+PASS F16-boot command for an old boot is rejected
+PASS F11-race gas on next sample cancels pending reset
+PASS F03-short short signal stays below confirmation
+PASS F03-gap a sampled break restarts confirmation
+MEASURE flame phase=120 confirmationMs=1000
+PASS F03-phase stable phase reaches firmware confirmation
+MEASURE flame phase=377 confirmationMs=1003
+PASS F03-phase stable phase reaches firmware confirmation
+MEASURE flame phase=946 confirmationMs=1014
+PASS F03-phase stable phase reaches firmware confirmation
+MEASURE flame phase=1834 confirmationMs=1006
+PASS F03-phase stable phase reaches firmware confirmation
+MEASURE flame phase=2035 confirmationMs=1005
+PASS F03-phase stable phase reaches firmware confirmation
+PASS F04-local local loop has no Wi-Fi/TLS/MQTT connect dependency
+PASS F04-network same connection fault confined to network service
+PASS F04-recovery local scheduler executes after fault
+PASS F04-DNS flame and environmental ticks progress while simulated I/O waits 8000 ms
+PASS F04-TCP flame and environmental ticks progress while simulated I/O waits 8000 ms
+PASS F04-TLS flame and environmental ticks progress while simulated I/O waits 8000 ms
+PASS F04-MQTT flame and environmental ticks progress while simulated I/O waits 8000 ms
+PASS F05-offline queues incident and recovery while disconnected
+PASS F05-send-fail publish failure keeps both events
+PASS F05-replay event replays as non-retained historical
+PASS F05-retry same event ID survives retry
+PASS F05-ack matching ACK releases exactly one entry
+PASS F05-capacity queue limit preserves existing entries and counts rejected enqueue
+PASS F12 invalid DHT is explicit and not zero-filled
+PASS F12-recovery first recovered sample does not span the bad interval
+Checks passed: 108

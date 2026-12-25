@@ -1,0 +1,13 @@
+F01 REPRODUCED continuous pump misses cutoff
+F02 REPRODUCED pump cutoff with FIRE retained
+F03 REPRODUCED stable active from 3400 to 4600 appears in one 2-second sample
+F04 REPRODUCED 8 seconds injected in synchronous connect before sensor read
+F05 REPRODUCED FIRE and cleared event lost offline
+F06 REPRODUCED old risk timer confirms new incident
+F09 REPRODUCED ACK with output still off
+F10 REPRODUCED old manual request reactivates on reset
+F11 REPRODUCED gas active and DHT invalid still reset
+F12 REPRODUCED invalid temperature rate is emitted as 0
+N01 REPRODUCED three-argument char-buffer publish selects retain overload
+F14 REPRODUCED WARNING LED stops changing under override
+F15 REPRODUCED event asserts pump active while GPIO output off

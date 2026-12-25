@@ -1,0 +1,5 @@
+PASS F13 ignores unrelated response and distinguishes APPLIED output
+PASS F13 missing hub reply releases controls with reconciled TIMEOUT
+PASS F05 historical FIRE cannot raise a live banner or toast
+PASS F02/F12 reports cutoff and invalid DHT without inventing output
+PASS A10 52 C with NORMAL remains NORMAL and never sends a command
