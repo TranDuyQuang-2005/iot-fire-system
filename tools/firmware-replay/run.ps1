@@ -2,7 +2,9 @@ param(
     [Parameter(Mandatory)][string]$ArduinoJsonSrc,
     [Parameter(Mandatory)][string]$OutputDir,
     [string]$BaselineFirmware,
-    [string]$ReplayInput, [ValidateSet("replay.cpp","phase0c.cpp","twin_host.cpp")][string]$HostSource = "replay.cpp"
+    [string]$ReplayInput,
+    [ValidateSet("replay.cpp","phase0c.cpp","twin_host.cpp")][string]$HostSource = "replay.cpp",
+    [switch]$CompileOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -44,6 +46,7 @@ try {
         (Join-Path $PSScriptRoot $source),"/Fo:$object","/Fe:$binary")
     & $compiler @compileArgs
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    if ($CompileOnly) { exit 0 }
     if ($replayPath) { Get-Content -Encoding UTF8 -LiteralPath $replayPath | & $binary --replay }
     else { & $binary }
     exit $LASTEXITCODE
