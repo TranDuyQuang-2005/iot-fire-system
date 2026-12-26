@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "An Tam research observations v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","source_type","dataset_id","group_id","row_id","clock","sensor_quality","data_flags","label_source","features"],
+  "properties": {
+    "schema_version": {"const":1},
+    "source_type": {"enum":["PUBLIC_REAL","AN_TAM_REAL","SIMULATED"]},
+    "dataset_id": {"type":"string","minLength":1},
+    "group_id": {"type":"string","minLength":1},
+    "row_id": {"type":"string","minLength":1},
+    "scenario_id": {"type":["string","null"]},
+    "incident_id": {"type":["string","null"]},
+    "device_id": {"type":["string","null"]},
+    "firmware_version": {"type":["string","null"]},
+    "rule_version": {"type":["string","null"]},
+    "rule_fingerprint": {"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "boot_id": {"type":["string","null"]},
+    "boot_epoch": {"type":["integer","null"],"minimum":1},
+    "sequence": {"type":["integer","null"],"minimum":1},
+    "timestamp": {"type":["string","null"]},
+    "receive_timestamp": {"type":["string","null"]},
+    "simulation_ms": {"type":["integer","null"],"minimum":0},
+    "clock": {"enum":["UNKNOWN","UTC","SOURCE_LOCAL_UNSPECIFIED_ZONE","SIMULATION_MONOTONIC"]},
+    "temperature": {"type":["number","null"],"description":"degrees Celsius when available"},
+    "humidity": {"type":["number","null"],"minimum":0,"maximum":100,"description":"relative percent"},
+    "gas_adc": {"type":["integer","null"],"minimum":0,"maximum":4095,"description":"An Tam MQ-2 raw ADC count, not ppm"},
+    "flame_raw": {"type":["boolean","null"]},
+    "flame_confirmed": {"type":["boolean","null"]},
+    "sensor_quality": {"type":"object","additionalProperties":{"enum":["OK","MISSING","INVALID","STALE","UNKNOWN"]}},
+    "device_state": {"enum":[null,"NORMAL","HOT","WARNING","HIGH_RISK","FIRE","SUPPRESSING","POST_FIRE"]},
+    "operation_mode": {"enum":[null,"AUTO","MANUAL"]},
+    "fan_output": {"type":["boolean","null"]},
+    "pump_output": {"type":["boolean","null"]},
+    "buzzer_output": {"type":["boolean","null"]},
+    "led_output": {"type":["object","null"],"additionalProperties":{"type":"boolean"}},
+    "rule_id": {"type":["string","null"]},
+    "event_id": {"type":["string","null"]},
+    "event_type": {"type":["string","null"]},
+    "label": {"type":["string","integer","null"]},
+    "label_source": {"enum":["UNLABELED","INDEPENDENT_BENCH","INDEPENDENT_INCIDENT","SOURCE_OCCUPANCY_CAMERA","SOURCE_GAS_CLASS","FIRMWARE_RULE","INJECTED_FAULT"]},
+    "data_flags": {"type":"array","uniqueItems":true,"items":{"enum":["DUPLICATE","DUPLICATE_TIMESTAMP","OUT_OF_ORDER","MISSING_TIMESTAMP","MISSING","INVALID","STALE"]}},
+    "features": {"type":"object"}
+  },
+  "allOf": [
+    {
+      "if":{"properties":{"source_type":{"const":"SIMULATED"}}},
+      "then":{"required":["device_id","simulation_ms","scenario_id","firmware_version","rule_version","rule_fingerprint"],
+        "properties":{"device_id":{"type":"string","pattern":"^SIM-"},"simulation_ms":{"type":"integer"},"clock":{"const":"SIMULATION_MONOTONIC"},"scenario_id":{"type":"string"},"firmware_version":{"type":"string"},"rule_version":{"type":"string"},
+          "label_source":{"enum":["UNLABELED","FIRMWARE_RULE","INJECTED_FAULT"]}}}
+    },
+    {
+      "if":{"properties":{"source_type":{"const":"AN_TAM_REAL"}}},
+      "then":{"required":["device_id","firmware_version","rule_version"],"properties":{
+        "device_id":{"type":"string","minLength":1,"not":{"pattern":"^SIM-"}},"firmware_version":{"type":"string"},"rule_version":{"type":"string"},
+        "clock":{"enum":["UNKNOWN","UTC"]},"label_source":{"enum":["UNLABELED","INDEPENDENT_BENCH","INDEPENDENT_INCIDENT","FIRMWARE_RULE"]}}}
+    }
+  ]
+}
