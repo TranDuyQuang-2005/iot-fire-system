@@ -1,23 +1,12 @@
-# IOT FIRE SYSTEM – ESP32 + MQTT + ASP.NET Core + SQL Server + Angular
+# An Tâm · IoT Fire System
 
-Bộ source này bám theo đề cương của nhóm: thiết bị biên ESP32 xử lý an toàn cục bộ, MQTT truyền Telemetry/Event/Command, ASP.NET Core + SQL Server xử lý/lưu trữ, SignalR phát realtime và Angular làm Dashboard.
+Bộ mã nguồn cho hệ thống giám sát và cảnh báo cháy. ESP32 xử lý an toàn cục bộ và dùng MQTT để truyền dữ liệu cảm biến, sự kiện và lệnh. Angular cung cấp giao diện Web và Android qua Capacitor.
 
-## Current GCP/realtime status
+## An Tâm 1.1.0
 
-- Both firmware variants publish telemetry every 2 seconds.
-- ASP.NET Core exposes authenticated SignalR at `/iotHub`; Angular and
-  Capacitor no longer use the legacy Cloudflare Worker `/realtime` protocol.
-- Normal raw telemetry persistence is gated per device at 10 seconds. Critical
-  states and state transitions persist immediately; GCP raw retention is 30
-  days.
-- Local Angular development continues to use relative `/api` and `/iotHub`
-  through `frontend/proxy.conf.json`.
-- Full source, build, local integration and fault-injection evidence is in
-  [`AUDIT_GCP_REALTIME_2026-12-09.md`](AUDIT_GCP_REALTIME_2026-12-09.md).
+Web production chạy trên Firebase Hosting. Web và Android gọi REST `/api` của Cloudflare Worker và nhận dữ liệu trực tiếp qua WebSocket `/realtime` theo thiết bị. Worker tích hợp EMQX Serverless, Supabase PostgreSQL và Firebase Cloud Messaging. [Mở An Tâm](https://iot-fire-monitoring-85448.web.app/login) · [Changelog 1.1.0](CHANGELOG.md)
 
-This audit is not a GCP deployment acceptance. The committed web/mobile cloud
-origin is deliberately `.invalid` until a real GCP Funnel URL passes the cloud,
-physical-device and laptop-powered-off checks.
+Khi chạy Angular local, `frontend/proxy.conf.json` chuyển tiếp `/api` và SignalR `/iotHub` đến ASP.NET Core. Kế hoạch triển khai ASP.NET Core trên GCP và bằng chứng kiểm thử riêng nằm trong [hướng dẫn GCP](GOOGLE_CLOUD_DEPLOYMENT.md) và [báo cáo realtime](AUDIT_GCP_REALTIME_2026-12-09.md).
 
 ## 1. PIN MAP ĐÃ KHÓA THEO CODE BẠN ĐÃ TEST
 
@@ -154,7 +143,7 @@ docker run --rm -it -v "$(pwd)/mosquitto/config:/mosquitto/config" eclipse-mosqu
 
 Đặt password trùng với `firmware/include/secrets.h` và `docker-compose.yml`.
 
-## 6. Backend
+## 6. Backend ASP.NET Core cho môi trường local
 
 Công nghệ:
 - ASP.NET Core Web API
@@ -217,12 +206,12 @@ Migration hiện có: `InitialCreate` và `AddUserPushTokens`.
 
 Chức năng hiện có:
 - Login JWT
-- Giao diện một thiết bị, không hiển thị mã kỹ thuật trên Dashboard
-- Realtime telemetry qua SignalR
+- Dashboard theo thiết bị, hiển thị tên thân thiện
+- Telemetry qua WebSocket trên production và SignalR khi chạy local
 - FIRE ALERT
 - Cards Temperature/Humidity/MQ2/Flame/State/Fan/Pump
-- Chart nhiệt độ và MQ-2
-- Alert history
+- Biểu đồ cảm biến và lịch sử phân trang theo khoảng thời gian
+- Lịch sử cảnh báo và hoạt động
 - AUTO/MANUAL
 - Fan/Pump commands
 - Reset Alarm

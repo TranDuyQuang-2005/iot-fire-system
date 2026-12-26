@@ -1,15 +1,23 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
-import { Chart } from 'chart.js/auto';
+import { NavigationEnd, Router } from '@angular/router';
+import { Capacitor } from '@capacitor/core';
+import { Appearance } from '../../presentation/appearance';
+import { HouseComponent, SensorView } from '../../presentation/house.component';
+import { SensorChartComponent } from '../../presentation/sensor-chart.component';
+import { chartMetrics, commandReasonLabel, mergeReadings, metrics, Metric, petMood, Reading } from '../../presentation/dashboard-view';
 import { Subscription } from 'rxjs';
 import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
 import { RealtimeService } from '../../core/realtime.service';
 import { PushNotificationService } from '../../core/push-notification.service';
 
-type ChartMetric = 'temperature' | 'humidity' | 'smoke';
+type Page = 'home' | 'charts' | 'devices' | 'history' | 'notifications' | 'appearance';
+type HistoryRange = 'recent' | '1h' | '24h' | '7d';
+const HOUR_MS = 3_600_000;
+const historyHours = { recent: 0, '1h': 1, '24h': 24, '7d': 168 };
+type ToastMessage = string | { command: string; status: string };
 type ActivityType = 'ALL' | 'ALERT' | 'SYSTEM' | 'CONTROL';
 type ActivitySeverity = 'ALL' | 'NORMAL' | 'INFO' | 'WARNING' | 'CRITICAL';
 type ActivitySort = 'NEWEST' | 'OLDEST' | 'SEVERITY';
@@ -28,6 +36,7 @@ interface ActivityItem {
   message: string;
   createdAt: string;
   deviceName: string;
+  deviceCode?: string;
   expanded?: boolean;
 }
 
@@ -35,7 +44,7 @@ interface NotificationItem extends ActivityItem { read: boolean; }
 interface ToastItem {
   id: number;
   title: string;
-  message: string;
+  message: ToastMessage;
   severity: Exclude<ActivitySeverity, 'ALL'>;
 }
 
@@ -50,12 +59,48 @@ function loadReadNotificationIds(): string[] {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, HouseComponent, SensorChartComponent],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
-export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
-  @ViewChild('metricChart') metricCanvas?: ElementRef<HTMLCanvasElement>;
+export class DashboardComponent implements OnInit, OnDestroy {
+  readonly ui = inject(Appearance);
+  readonly native = Capacitor.isNativePlatform();
+  readonly metrics = metrics;
+  readonly chartMetrics = chartMetrics;
+  readonly ranges: HistoryRange[] = ['recent', '1h', '24h', '7d'];
+  readonly languages = ['vi', 'en'] as const;
+  readonly themes = ['light', 'dark', 'system'] as const;
+  readonly petKinds = ['dog', 'cat'] as const;
+  readonly navigation = [
+    { page: 'home', icon: 'home', label: 'Trang chủ' },
+    { page: 'charts', icon: 'trend', label: 'Biểu đồ' },
+    { page: 'devices', icon: 'device', label: 'Thiết bị' },
+    { page: 'history', icon: 'history', label: 'Lịch sử' },
+    { page: 'notifications', icon: 'bell', label: 'Thông báo' }
+  ] as const;
+  compactLayout = this.native || matchMedia('(max-width: 767px)').matches;
+  @HostListener('window:resize')
+  onResize(): void { this.compactLayout = this.native || matchMedia('(max-width: 767px)').matches; }
+
+  page: Page = 'home';
+  historyRange: HistoryRange = 'recent';
+  historyLoading = false;
+  historyError = false;
+  historyTotal = 0;
+  historyPage = 1;
+  readonly historyPageSize = 500;
+  private historyAnchor = Date.now();
+  transport: 'connecting' | 'live' | 'interrupted' = 'connecting';
+  private historyRequest?: Subscription;
+  private activitiesRequest?: Subscription;
+  private hasConnected = false;
+  private latestRequest?: Subscription;
+  private latestUnavailable = false;
+  private liveReadings: Reading[] = [];
+  private historyRows: Reading[] = [];
+  private overviewRows: Reading[] = [];
+  private readonly pageFromLocation = () => this.page = this.urlPage();
 
   private api = inject(ApiService);
   private auth = inject(AuthService);
@@ -63,16 +108,18 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   private push = inject(PushNotificationService);
   private router = inject(Router);
   private subs: Subscription[] = [];
-  private metricChart?: Chart;
   private toastSequence = 0;
-  private toastTimers: ReturnType<typeof setTimeout>[] = [];
+  private readonly toastTimers = new Map<number, ReturnType<typeof setTimeout>>();
   private readonly readNotificationIds = new Set<string>(loadReadNotificationIds());
   private readonly recentEventIds = new Set<string>();
 
   devices: any[] = [];
   selectedDevice = 'ESP32_001';
   latest: any = null;
-  readings: any[] = [];
+  readings: Reading[] = [];
+  overviewReadings: Reading[] = [];
+  chartEvents: ActivityItem[] = [];
+  recentActivities: ActivityItem[] = [];
   alerts: any[] = [];
   activities: ActivityItem[] = [];
   notifications: NotificationItem[] = [];
@@ -84,9 +131,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   loading = true;
   commandBusy = false;
   notificationPermissionDenied = false;
-  notificationOpen = false;
   importantNotificationsOnly = false;
-  chartMetric: ChartMetric = 'temperature';
+  chartMetric: Metric = 'temperature';
   activityType: ActivityType = 'ALL';
   activitySeverity: ActivitySeverity = 'ALL';
   activitySort: ActivitySort = 'NEWEST';
@@ -120,45 +166,36 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.latest?.mode ?? this.device?.currentMode ?? 'UNKNOWN';
   }
 
-  get stateLabel(): string {
-    if (!this.isOnline) return 'Mất kết nối';
+  stateLabel(state: string): string {
     const labels: Record<string, string> = {
       NORMAL: 'Bình thường', HOT: 'Nhiệt độ cao', WARNING: 'Cảnh báo',
       HIGH_RISK: 'Nguy cơ cao', FIRE: 'Phát hiện cháy',
-      SUPPRESSING: 'Đang xử lý', POST_FIRE: 'Sau sự cố', UNKNOWN: 'Chưa xác định'
+      SUPPRESSING: 'Đang xử lý', POST_FIRE: 'Sau sự cố', UNKNOWN: 'Chưa xác định', OFFLINE: 'Mất kết nối'
     };
-    return labels[this.currentState] ?? labels['UNKNOWN'];
+    return this.ui.text(labels[state] ?? labels['UNKNOWN']);
   }
 
   get modeLabel(): string {
     return this.currentMode === 'AUTO' ? 'Tự động' : this.currentMode === 'MANUAL' ? 'Thủ công' : 'Chưa xác định';
   }
 
-  get stateTone(): string {
-    if (!this.isOnline) return 'state-offline';
-    if (['FIRE', 'SUPPRESSING'].includes(this.currentState)) return 'state-danger';
-    if (['WARNING', 'HIGH_RISK'].includes(this.currentState)) return 'state-warning';
-    if (this.currentState === 'HOT' || this.currentState === 'POST_FIRE') return 'state-caution';
-    if (this.currentState === 'NORMAL') return 'state-normal';
-    return 'state-neutral';
-  }
-
   get isCriticalState(): boolean {
     return ['HIGH_RISK', 'FIRE', 'SUPPRESSING'].includes(this.currentState);
   }
 
-  get stateDescription(): string {
+  stateDescription(state: string): string {
     const descriptions: Record<string, string> = {
-      NORMAL: 'Mọi chỉ số đang trong ngưỡng an toàn.',
+      NORMAL: 'Chưa phát hiện cảnh báo từ thiết bị.',
       HOT: 'Nhiệt độ cao hơn bình thường, hãy tiếp tục theo dõi.',
       WARNING: 'Hệ thống phát hiện dấu hiệu bất thường cần chú ý.',
-      HIGH_RISK: 'Nguy cơ cháy đang ở mức cao, còi cảnh báo được duy trì.',
+      HIGH_RISK: 'Hệ thống ghi nhận nguy cơ cháy ở mức cao.',
       FIRE: 'Đã phát hiện cháy. Hệ thống đang ưu tiên các biện pháp an toàn.',
       SUPPRESSING: 'Hệ thống đang thực hiện quy trình xử lý cháy.',
       POST_FIRE: 'Sự cố đã giảm, cần kiểm tra trước khi đặt lại cảnh báo.',
-      UNKNOWN: 'Chưa nhận được dữ liệu trạng thái.'
+      UNKNOWN: 'Chưa nhận được dữ liệu trạng thái mới.',
+      OFFLINE: 'Không nhận được dữ liệu mới từ thiết bị giám sát.'
     };
-    return !this.isOnline ? 'Không nhận được dữ liệu mới từ thiết bị giám sát.' : descriptions[this.currentState] ?? descriptions['UNKNOWN'];
+    return this.ui.text(descriptions[state] ?? descriptions['UNKNOWN']);
   }
 
   get isSafetyState(): boolean {
@@ -187,68 +224,106 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.username.trim().charAt(0).toUpperCase() || 'U';
   }
 
-  get temperatureTone(): string {
-    const value = this.latest?.temperature;
-    if (value == null) return 'metric-neutral';
-    if (value >= 50) return 'metric-danger';
-    if (value >= 40) return 'metric-warning';
-    return 'metric-normal';
+  get telemetryLive(): boolean {
+    return this.isOnline && this.transport === 'live' && !!this.latest && !this.latestUnavailable;
   }
 
-  get smokeTone(): string {
-    const level = this.latest?.smokeLevel;
-    if (level === 'CRITICAL') return 'metric-danger';
-    if (level === 'WARNING') return 'metric-warning';
-    return 'metric-normal';
+  get visibleState(): string {
+    if (this.telemetryLive) return this.currentState;
+    return !this.device || this.isOnline ? 'UNKNOWN' : 'OFFLINE';
   }
 
-  get flameTone(): string {
-    if (this.latest?.flameConfirmed) return 'metric-danger';
-    if (this.latest?.flameDetected) return 'metric-warning';
-    return 'metric-normal';
+  get dangerVisible(): boolean {
+    return this.isCriticalState || this.currentState === 'WARNING' || this.hasNewFireEvent;
   }
 
-  get chartTitle(): string {
-    return this.chartMetric === 'temperature'
-      ? 'Nhiệt độ'
-      : this.chartMetric === 'humidity'
-        ? 'Độ ẩm'
-        : 'Khói / khí';
+  get hasNewFireEvent(): boolean {
+    if (!this.fireAlert) return false;
+    const eventTime = Date.parse(this.fireAlert.createdAt ?? '');
+    const readingTime = Date.parse(this.latest?.receivedAt ?? '');
+    return !Number.isFinite(readingTime) || eventTime >= readingTime;
   }
 
-  get chartCurrentValue(): string {
-    if (!this.latest) return '--';
-    if (this.chartMetric === 'temperature') return `${this.latest.temperature ?? '--'} °C`;
-    if (this.chartMetric === 'humidity') return `${this.latest.humidity ?? '--'} %`;
-    return `${this.latest.smokeRaw ?? '--'}`;
+  get bannerState(): string {
+    if (this.hasNewFireEvent && !this.isCriticalState) return 'FIRE';
+    return this.dangerVisible ? this.currentState : this.visibleState;
   }
 
-  get temperatureDescription(): string {
-    const value = this.latest?.temperature;
-    if (value == null) return 'Chưa có dữ liệu';
-    if (value >= 50) return 'Nhiệt độ nguy hiểm';
-    if (value >= 40) return 'Cao hơn bình thường';
-    return 'Trong ngưỡng an toàn';
+  get bannerTone(): string {
+    if (['HIGH_RISK', 'FIRE', 'SUPPRESSING'].includes(this.bannerState)) return 'state-danger';
+    if (this.bannerState === 'WARNING') return 'state-warning';
+    if (this.bannerState === 'POST_FIRE' || this.bannerState === 'HOT') return 'state-caution';
+    return this.bannerState === 'NORMAL' ? 'state-normal' : 'state-offline';
   }
 
-  get smokeDescription(): string {
-    if (this.latest?.smokeLevel === 'CRITICAL') return 'Mức khói/khí nguy hiểm';
-    if (this.latest?.smokeLevel === 'WARNING') return 'Có dấu hiệu bất thường';
-    return 'Không phát hiện bất thường';
+  get visualMood() {
+    return petMood(this.bannerState, this.telemetryLive, this.latest?.dhtOk === false ? null : this.latest?.temperature);
   }
 
-  get flameDescription(): string {
-    if (this.latest?.flameConfirmed) return 'Đã xác nhận có lửa';
-    if (this.latest?.flameDetected) return 'Có tín hiệu nghi ngờ';
-    return 'Không phát hiện lửa';
-  }
-
-  get heatRateDescription(): string {
+  get temperatureRate(): string {
     const rate = this.latest?.temperatureRate;
-    if (rate == null) return 'Chưa có dữ liệu';
-    if (rate >= 0.35) return 'Đang tăng nhanh';
-    if (rate > 0.1) return 'Đang tăng nhẹ';
-    return 'Ổn định';
+    return this.latest?.dhtOk !== false && typeof rate === 'number' && Number.isFinite(rate)
+      ? (rate > 0 ? '+' : '') + this.ui.number(rate) + ' °C/s' : '—';
+  }
+
+  get sensors(): SensorView[] {
+    const data = this.latest;
+    const missing = this.ui.text('Chưa có dữ liệu');
+    const stale = data && !this.telemetryLive ? this.ui.text('Dữ liệu cũ') + ' · ' + this.ui.date(data.receivedAt, true) + ' · ' : '';
+    const historical = stale ? this.ui.text('Lần đo trước') + ' · ' : '';
+    const smokeLabel = { NORMAL: 'Bình thường', WARNING: 'Cần chú ý', CRITICAL: 'Nguy hiểm' }[String(data?.smokeLevel)] ?? 'Chưa có dữ liệu';
+    const flameLabel = data?.flameConfirmed === true ? 'Có lửa' : data?.flameDetected === true ? 'Nghi ngờ'
+      : data?.flameConfirmed === false && data?.flameDetected === false ? 'Không phát hiện' : 'Chưa có dữ liệu';
+    const temperature = data?.dhtOk === false ? null : data?.temperature;
+    const humidity = data?.dhtOk === false ? null : data?.humidity;
+    const format = (value: unknown, unit: string) => Number.isFinite(value) ? this.ui.number(value) + unit : '—';
+    return [
+      { icon: 'temp', label: 'Nhiệt độ', value: format(temperature, '°C'), tone: 'temperature',
+        detail: stale + (this.temperatureRate === '—' ? missing : this.temperatureRate) },
+      { icon: 'drop', label: 'Độ ẩm', value: format(humidity, '%'), tone: 'humidity',
+        humidityFill: Number.isFinite(humidity) && humidity >= 0 && humidity <= 100 ? humidity : undefined,
+        detail: stale + (Number.isFinite(humidity) ? this.ui.text('Độ ẩm không khí') : missing) },
+      { icon: 'smoke', label: 'Khói / khí', value: (smokeLabel === 'Chưa có dữ liệu' ? '' : historical) + this.ui.text(smokeLabel), tone: 'smoke',
+        alert: this.telemetryLive && (data?.smokeLevel === 'CRITICAL' || data?.smokeLevel === 'WARNING'),
+        detail: stale + (Number.isFinite(data?.smokeRaw) ? this.ui.number(data.smokeRaw) + ' ADC' : missing) },
+      { icon: 'flame', label: 'Cảm biến lửa', value: (flameLabel === 'Chưa có dữ liệu' ? '' : historical) + this.ui.text(flameLabel), tone: 'flame',
+        alert: this.telemetryLive && (data?.flameDetected === true || data?.flameConfirmed === true),
+        detail: stale + (flameLabel === 'Chưa có dữ liệu' ? missing : this.ui.text('Theo cảm biến')) }
+    ];
+  }
+
+  actuatorLabel(value: unknown): string {
+    if (typeof value !== 'boolean') return this.ui.text('Chưa xác định');
+    const label = this.ui.text(value ? 'Đang bật' : 'Đang tắt');
+    return this.telemetryLive ? label : this.ui.text('Lần đo trước') + ' · ' + label;
+  }
+
+  readonly equipment = [
+    { key: 'fanOn', icon: 'fan', label: 'Quạt thông gió' },
+    { key: 'pumpOn', icon: 'pump', label: 'Bơm chữa cháy' },
+    { key: 'buzzerOn', icon: 'bell', label: 'Còi cảnh báo' }
+  ] as const;
+
+  private urlPage(): Page {
+    const section = new URLSearchParams(location.search).get('view') as Page | null;
+    if (section === 'appearance' || this.navigation.some(item => item.page === section)) return section!;
+    return 'home';
+  }
+
+  navigate(page: Page, moveFocus = false): void {
+    if (page === this.page) return;
+    this.page = page;
+    const url = new URL(location.href);
+    if (page === 'home') url.searchParams.delete('view');
+    else url.searchParams.set('view', page);
+    history.pushState(history.state, '', url);
+    window.scrollTo({ top: 0 });
+    if (moveFocus) requestAnimationFrame(() => document.getElementById('main-heading')?.focus());
+  }
+
+  showStatusDetails(): void {
+    if (this.dangerVisible) this.navigate('notifications', true);
+    else this.navigate('devices', true);
   }
 
   get unreadNotificationCount(): number {
@@ -263,12 +338,13 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   get filteredActivities(): ActivityItem[] {
-    const term = this.activitySearch.trim().toLocaleLowerCase('vi');
+    const term = this.activitySearch.trim().toLocaleLowerCase(this.ui.locale());
     const severityRank: Record<ActivityItem['severity'], number> = { CRITICAL: 4, WARNING: 3, INFO: 2, NORMAL: 1 };
     const items = this.activities.filter(item => {
       const typeMatches = this.activityType === 'ALL' || item.category === this.activityType;
       const severityMatches = this.activitySeverity === 'ALL' || item.severity === this.activitySeverity;
-      const searchMatches = !term || `${item.title} ${item.message} ${item.deviceName}`.toLocaleLowerCase('vi').includes(term);
+      const translations = [this.ui.text(item.title), this.ui.text(item.message), this.ui.text(item.deviceName)].join(' ');
+      const searchMatches = !term || translations.toLocaleLowerCase(this.ui.locale()).includes(term) || `${item.title} ${item.message} ${item.deviceName}`.toLocaleLowerCase('vi').includes(term);
       return typeMatches && severityMatches && searchMatches;
     });
     return items.sort((a, b) => {
@@ -291,8 +367,15 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.ui.useAccount(localStorage.getItem('username'));
+    this.page = this.urlPage();
+    window.addEventListener('popstate', this.pageFromLocation);
     this.bindRealtime();
+    this.subs.push(this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) this.page = this.urlPage();
+    }));
     void this.push.initializeAfterLogin(false);
+    this.realtime.selectDevice(this.selectedDevice);
     this.loadInitial();
     this.realtime.start().catch(() => {
       this.realtimeError = 'Kết nối trực tiếp đang gián đoạn. Hệ thống sẽ tự thử lại.';
@@ -300,19 +383,24 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private bindRealtime(): void {
+    this.subs.push(this.realtime.presentationConnection$.subscribe(status => this.transport = status));
     this.subs.push(this.push.permissionDenied$.subscribe(denied => this.notificationPermissionDenied = denied));
     this.subs.push(this.push.foregroundNotification$.subscribe(event => this.receiveNotification(event)));
     this.subs.push(this.realtime.connected$.subscribe(() => {
       this.realtimeError = '';
       if (this.devices.length) this.reloadDevice();
+      if (this.hasConnected) this.loadActivities();
+      this.hasConnected = true;
     }));
     this.subs.push(this.realtime.telemetry$.subscribe(reading => {
       if (reading.deviceId !== this.selectedDevice) return;
+      this.appendReading(reading);
+      if (this.olderThanCurrent(reading.receivedAt)) return;
       this.updateDeviceConnection('ONLINE', reading.lastSeen ?? reading.receivedAt);
       this.latest = reading;
+      this.latestUnavailable = false;
       this.loading = false;
       this.apiError = '';
-      this.appendReading(reading);
     }));
     this.subs.push(this.realtime.connection$.subscribe(connection => {
       const status = connection.status ?? (connection.online ? 'ONLINE' : 'OFFLINE');
@@ -343,21 +431,20 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       this.addCommandActivity(response);
       this.showToast(
         response.status === 'ACKNOWLEDGED' ? 'Đã thực hiện thao tác' : 'Không thể thực hiện thao tác',
-        `${this.commandLabel(response.command)}: ${this.commandStatusLabel(response.status)}`,
+        { command: response.command, status: response.status },
         response.status === 'ACKNOWLEDGED' ? 'INFO' : 'WARNING'
       );
     }));
   }
 
-  ngAfterViewInit(): void {
-    this.renderChart();
-  }
-
   ngOnDestroy(): void {
+    window.removeEventListener('popstate', this.pageFromLocation);
+    this.historyRequest?.unsubscribe();
+    this.activitiesRequest?.unsubscribe();
+    this.latestRequest?.unsubscribe();
     this.subs.forEach(subscription => subscription.unsubscribe());
     this.toastTimers.forEach(timer => clearTimeout(timer));
     void this.realtime.stop();
-    this.metricChart?.destroy();
   }
 
   loadInitial(): void {
@@ -367,7 +454,10 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         this.devices = devices;
         if (devices.length && !devices.some(device => device.deviceCode === this.selectedDevice))
           this.selectedDevice = devices[0].deviceCode;
-        if (devices.length) this.reloadDevice();
+        if (devices.length) {
+          this.realtime.selectDevice(this.selectedDevice);
+          this.reloadDevice();
+        }
         else {
           this.loading = false;
           this.apiError = 'Chưa có thiết bị giám sát. Dữ liệu sẽ xuất hiện khi thiết bị kết nối.';
@@ -383,8 +473,18 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   onDeviceChange(): void {
+    this.realtime.selectDevice(this.selectedDevice);
     this.fireAlert = null;
     this.lastCommand = null;
+    this.latest = null;
+    this.liveReadings = [];
+    this.historyRows = [];
+    this.overviewRows = [];
+    this.historyPage = 1;
+    this.historyAnchor = Date.now();
+    this.readings = [];
+    this.overviewReadings = [];
+    this.updateChartEvents();
     this.reloadDevice();
   }
 
@@ -392,28 +492,89 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     if (!this.selectedDevice) return;
     this.loading = true;
     this.apiError = '';
-    this.api.latest(this.selectedDevice).subscribe({
+    this.latestRequest?.unsubscribe();
+    this.latestRequest = this.api.latest(this.selectedDevice).subscribe({
       next: response => {
-        this.mergeDevice(response.device);
-        this.latest = response.reading
-          ? { ...response.reading, status: response.device.status, lastSeen: response.device.lastSeen }
-          : null;
+        if (!this.latest || !this.olderThanCurrent(response.reading?.receivedAt)) {
+          this.mergeDevice(response.device);
+          this.latest = response.reading
+            ? { ...response.reading, status: response.device.status, lastSeen: response.device.lastSeen }
+            : null;
+          this.latestUnavailable = false;
+        }
         this.loading = false;
       },
       error: () => {
         this.loading = false;
+        this.latestUnavailable = true;
         this.apiError = 'Không thể tải dữ liệu mới nhất. Dữ liệu đang hiển thị có thể đã cũ.';
       }
     });
-    this.api.readings(this.selectedDevice, 100).subscribe({
+    this.reloadHistory();
+  }
+
+  private olderThanCurrent(receivedAt: string | undefined): boolean {
+    const current = Date.parse(this.latest?.receivedAt ?? '');
+    const next = Date.parse(receivedAt ?? '');
+    return Number.isFinite(current) && (!Number.isFinite(next) || next < current);
+  }
+
+  selectRange(range: HistoryRange): void {
+    if (this.historyRange === range) return;
+    this.historyRange = range;
+    this.historyPage = 1;
+    this.historyAnchor = Date.now();
+    this.historyRows = [];
+    this.historyTotal = 0;
+    this.updateChartRows();
+    this.reloadHistory();
+  }
+
+  get historyPages(): number {
+    return Math.max(1, Math.ceil(this.historyTotal / this.historyPageSize));
+  }
+
+  selectHistoryPage(page: number): void {
+    if (page < 1 || page > this.historyPages || page === this.historyPage) return;
+    this.historyPage = page;
+    this.historyRows = [];
+    this.updateChartRows();
+    this.reloadHistory();
+  }
+
+  reloadHistory(): void {
+    this.historyRequest?.unsubscribe();
+    if (!this.device) return;
+    this.historyLoading = true;
+    this.historyError = false;
+    const hours = historyHours[this.historyRange];
+    const options = hours ? {
+      from: new Date(this.historyAnchor - hours * HOUR_MS).toISOString(),
+      to: new Date(this.historyAnchor).toISOString(),
+      page: this.historyPage
+    } : undefined;
+    this.historyRequest = this.api.readings(this.selectedDevice, options ? this.historyPageSize : 100, options).subscribe({
       next: response => {
-        this.readings = [...(response.items ?? [])]
-          .sort((a, b) => new Date(a.receivedAt).getTime() - new Date(b.receivedAt).getTime())
-          .slice(-100);
-        this.renderChart();
+        this.historyRows = response.items ?? [];
+        if (this.historyPage === 1 && this.historyRows.length) this.overviewRows = this.historyRows.slice(0, 100);
+        this.historyTotal = response.total ?? this.historyRows.length;
+        this.historyLoading = false;
+        this.updateChartRows();
       },
-      error: () => this.apiError = 'Không thể tải dữ liệu biểu đồ.'
+      error: () => {
+        this.historyLoading = false;
+        this.historyError = true;
+      }
     });
+  }
+
+  private updateChartRows(): void {
+    const hours = historyHours[this.historyRange];
+    const cutoff = this.historyAnchor - hours * HOUR_MS;
+    const live = this.historyPage === 1 ? this.liveReadings : [];
+    this.overviewReadings = mergeReadings(this.overviewRows, this.liveReadings).slice(-100);
+    const rows = mergeReadings(this.historyRows, live);
+    this.readings = hours ? rows.filter(row => Date.parse(row.receivedAt) >= cutoff) : this.overviewReadings;
   }
 
   loadAlerts(): void {
@@ -430,14 +591,25 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   loadActivities(): void {
-    this.api.events().subscribe({
+    this.activitiesRequest?.unsubscribe();
+    this.activitiesRequest = this.api.events().subscribe({
       next: events => {
         const commands = this.activities.filter(item => item.category === 'CONTROL');
         this.activities = [...commands, ...events.map(event => this.mapEventToActivity(event))];
+        this.updateChartEvents();
+        this.updateRecentActivities();
         this.activityPage = Math.min(this.activityPage, this.activityTotalPages);
       },
       error: () => this.apiError ||= 'Không thể tải lịch sử hoạt động.'
     });
+  }
+
+  private updateRecentActivities(): void {
+    this.recentActivities = [...this.activities].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, 3);
+  }
+
+  private updateChartEvents(): void {
+    this.chartEvents = this.activities.filter(item => item.deviceCode === this.selectedDevice && item.category === 'ALERT');
   }
 
   private mergeDevice(updated: any): void {
@@ -472,7 +644,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       title: this.eventTitle(event.eventType),
       message: this.friendlyMessage(event.message, event.eventType),
       createdAt: event.createdAt ?? new Date().toISOString(),
-      deviceName: this.friendlyDeviceName(event.device ?? { deviceCode: event.deviceId })
+      deviceName: this.friendlyDeviceName(event.device ?? { deviceCode: event.deviceId }),
+      deviceCode: event.device?.deviceCode ?? (typeof event.deviceId === 'string' ? event.deviceId : undefined)
     };
   }
 
@@ -513,84 +686,12 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       deviceName: this.selectedDeviceName
     };
     this.activities = [item, ...this.activities.filter(activity => activity.id !== item.id)];
+    this.updateRecentActivities();
   }
 
-  appendReading(reading: any): void {
-    const duplicate = this.readings.some(item =>
-      (reading.id && item.id === reading.id) ||
-      (!reading.id && item.receivedAt === reading.receivedAt && item.uptimeMs === reading.uptimeMs));
-    if (!duplicate) this.readings.push(reading);
-    this.readings = this.readings
-      .sort((a, b) => new Date(a.receivedAt).getTime() - new Date(b.receivedAt).getTime())
-      .slice(-100);
-    this.renderChart();
-  }
-
-  selectChartMetric(metric: ChartMetric): void {
-    if (this.chartMetric === metric) return;
-    this.chartMetric = metric;
-    this.renderChart();
-  }
-
-  renderChart(): void {
-    if (!this.metricCanvas) return;
-
-    const metricConfig = {
-      temperature: { field: 'temperature', label: 'Nhiệt độ (°C)', color: '#f04438', soft: 'rgba(240,68,56,.12)' },
-      humidity: { field: 'humidity', label: 'Độ ẩm (%)', color: '#1677ff', soft: 'rgba(22,119,255,.12)' },
-      smoke: { field: 'smokeRaw', label: 'Mức khói / khí', color: '#7a5af8', soft: 'rgba(122,90,248,.12)' }
-    }[this.chartMetric];
-
-    const labels = this.readings.map(reading => new Date(reading.receivedAt).toLocaleTimeString([], {
-      hour: '2-digit', minute: '2-digit', second: '2-digit'
-    }));
-    const values = this.readings.map(reading => reading[metricConfig.field]);
-
-    this.metricChart?.destroy();
-    this.metricChart = new Chart(this.metricCanvas.nativeElement, {
-      type: 'line',
-      data: {
-        labels,
-        datasets: [{
-          label: metricConfig.label,
-          data: values,
-          borderColor: metricConfig.color,
-          backgroundColor: metricConfig.soft,
-          borderWidth: 2,
-          pointRadius: 0,
-          pointHoverRadius: 4,
-          tension: 0.35,
-          spanGaps: true,
-          fill: true
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        animation: false,
-        interaction: { intersect: false, mode: 'index' },
-        plugins: {
-          legend: { display: false },
-          tooltip: { displayColors: false }
-        },
-        scales: {
-          x: {
-            grid: { display: false },
-            ticks: { color: '#667085', maxTicksLimit: 7, maxRotation: 0 }
-          },
-          y: {
-            beginAtZero: this.chartMetric === 'smoke',
-            border: { display: false },
-            grid: { color: 'rgba(16,24,40,.06)' },
-            ticks: { color: '#667085', maxTicksLimit: 5 }
-          }
-        }
-      }
-    });
-  }
-
-  toggleNotificationCenter(): void {
-    this.notificationOpen = !this.notificationOpen;
+  appendReading(reading: Reading): void {
+    this.liveReadings = mergeReadings(this.liveReadings, [reading]);
+    this.updateChartRows();
   }
 
   markNotificationRead(item: NotificationItem): void {
@@ -609,24 +710,34 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
   openNotification(item: NotificationItem): void {
     this.markNotificationRead(item);
-    this.notificationOpen = false;
     this.activityType = 'ALERT';
     this.activitySearch = item.title;
     this.activityPage = 1;
-    document.getElementById('activity-center')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    this.navigate('history', true);
   }
 
   private persistReadNotifications(): void {
     localStorage.setItem('iot-fire-read-notifications', JSON.stringify([...this.readNotificationIds].slice(-500)));
   }
 
-  showToast(title: string, message: string, severity: Exclude<ActivitySeverity, 'ALL'>): void {
+  showToast(title: string, message: ToastMessage, severity: Exclude<ActivitySeverity, 'ALL'>): void {
     const toast: ToastItem = { id: ++this.toastSequence, title, message, severity };
     this.toasts = [...this.toasts.slice(-2), toast];
-    this.toastTimers.push(setTimeout(() => this.dismissToast(toast.id), severity === 'CRITICAL' ? 9000 : 5500));
+    this.toastTimers.set(toast.id, setTimeout(() => this.dismissToast(toast.id), severity === 'CRITICAL' ? 9000 : 5500));
+  }
+
+  toastMessage(message: ToastMessage): string {
+    return typeof message === 'string' ? this.commandFeedback(message)
+      : this.ui.text(this.commandLabel(message.command)) + ' · ' + this.ui.text(this.commandStatusLabel(message.status));
+  }
+
+  commandFeedback(reason: string): string {
+    return this.ui.text(commandReasonLabel(reason));
   }
 
   dismissToast(id: number): void {
+    clearTimeout(this.toastTimers.get(id));
+    this.toastTimers.delete(id);
     this.toasts = this.toasts.filter(toast => toast.id !== id);
   }
 
@@ -838,6 +949,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     await this.push.unregister();
     await this.realtime.stop();
     this.auth.logout();
+    this.ui.useAccount(null);
     await this.router.navigateByUrl('/login');
   }
 }

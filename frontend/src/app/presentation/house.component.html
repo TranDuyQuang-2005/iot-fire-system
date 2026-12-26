@@ -1,0 +1,41 @@
+<section class="house-visual" [attr.data-mood]="mood()" [attr.data-pumping]="pumping()" [attr.data-hazard]="hazard()" [attr.data-smoke]="smoky()" [attr.data-burning]="burning()" [class.page-hidden]="hidden() || !inView()" [class.compact-house]="compact()">
+  <div class="house-heading"><strong>{{ ui.text("Không gian ngôi nhà") }}</strong><span>{{ ui.text("Nhà của tôi") }}</span></div>
+  <div class="house-scene">
+    <div class="scene">
+      <span class="scene-cloud first" aria-hidden="true"></span><span class="scene-cloud second" aria-hidden="true"></span>
+      <span class="scene-rings" aria-hidden="true"></span>
+      <img class="house-art" src="assets/antam/antam-house.webp" alt="" width="800" height="650" fetchpriority="high">
+      <span class="scene-effect" aria-hidden="true"></span>
+      @for (sensor of sensors(); track sensor.icon; let index = $index) {
+        <button type="button" class="sensor-pin" [attr.data-pin]="sensor.icon" [class.selected]="selected() === index" [class.reported-alert]="sensor.alert"
+          [attr.aria-label]="ui.text(sensor.label) + ' · ' + sensor.value" [attr.aria-pressed]="selected() === index"
+          (focus)="selected.set(index)" (mouseenter)="selected.set(index)" (click)="selected.set(index)">
+          <svg aria-hidden="true"><use [attr.href]="'#icon-' + sensor.icon"></use></svg>
+          @if (index === 0) { <span>{{ sensor.value }}</span> }
+          @else if (index > 1) { <span>{{ ui.text(sensor.label) }}</span> }
+        </button>
+      }
+    </div>
+    @if (sensors()[selected()]; as sensor) {
+      <div class="sensor-detail" aria-live="polite">
+        <span class="metric-icon" [attr.data-tone]="sensor.tone"><svg aria-hidden="true"><use [attr.href]="'#icon-' + sensor.icon"></use></svg></span>
+        <div><strong>{{ ui.text(sensor.label) }}</strong><small>{{ sensor.detail }}</small></div>
+        <b>{{ sensor.value }}</b>
+      </div>
+    }
+  </div>
+  @if (ui.showPets() && ui.animate() && visiblePets().length && mood() !== "off") {
+    <div #petTrack class="pet-track" [class.rail-hidden]="!railInView()" aria-hidden="true">
+      @for (pet of visiblePets(); track $index; let index = $index) {
+        <span class="pet-lane">
+          <span class="pet-path" [attr.data-pet]="pet.kind" [attr.data-lane]="index" [style.--variation]="variations[index]">
+            <span class="pet-facing">
+              <span class="pet-frame"><span class="pet-atlas"></span></span>
+              <i class="pet-effect"></i>
+            </span>
+          </span>
+        </span>
+      }
+    </div>
+  }
+</section>

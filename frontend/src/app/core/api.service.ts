@@ -8,8 +8,13 @@ export class ApiService {
 
   devices() { return this.http.get<any[]>(`${environment.apiBaseUrl}/devices`); }
   latest(deviceId: string) { return this.http.get<any>(`${environment.apiBaseUrl}/devices/${deviceId}/latest`); }
-  readings(deviceId: string, pageSize = 100) {
-    return this.http.get<any>(`${environment.apiBaseUrl}/devices/${deviceId}/readings?page=1&pageSize=${pageSize}`);
+  readings(deviceId: string, pageSize = 100, options?: { from: string; to: string; page: number }) {
+    const query = new URLSearchParams({ page: String(options?.page ?? 1), pageSize: String(pageSize) });
+    if (options) {
+      query.set('from', options.from);
+      query.set('to', options.to);
+    }
+    return this.http.get<any>(`${environment.apiBaseUrl}/devices/${deviceId}/readings?${query}`);
   }
   events() { return this.http.get<any[]>(`${environment.apiBaseUrl}/events`); }
   alerts() { return this.http.get<any[]>(`${environment.apiBaseUrl}/alerts`); }

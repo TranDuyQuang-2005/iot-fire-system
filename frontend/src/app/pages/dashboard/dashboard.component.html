@@ -14,151 +14,329 @@
   <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
   <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   <symbol id="icon-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/></symbol>
+
+  <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22s7-3.8 7-10V5l-7-3-7 3v7c0 6.2 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></symbol>
+  <symbol id="icon-device" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h2m4 0h4M7 12h6m4 0h1M7 16h3m4 0h3"/></symbol>
+  <symbol id="icon-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 6.2M3 5v6h6m3-4v5l3 2"/></symbol>
+  <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M9 3v6m6 0v6m-5 0v6"/></symbol>
+  <symbol id="icon-paw" viewBox="0 0 24 24"><path d="M7 17c0-1.5 3-5 5-5s5 3.5 5 5a2 2 0 0 1-2 2c-1.3 0-2-.8-3-.8s-1.7.8-3 .8a2 2 0 0 1-2-2Z"/><ellipse cx="5" cy="10" rx="1.6" ry="2"/><ellipse cx="9.5" cy="6" rx="1.6" ry="2"/><ellipse cx="14.5" cy="6" rx="1.6" ry="2"/><ellipse cx="19" cy="10" rx="1.6" ry="2"/></symbol>
 </svg>
+<ng-template #navItems>
+  @for (item of navigation; track item.page) {
+    <button type="button" class="nav-item" [class.selected]="page === item.page" [attr.aria-current]="page === item.page ? 'page' : null" (click)="navigate(item.page, true)">
+      <svg aria-hidden="true"><use [attr.href]="'#icon-' + item.icon"></use></svg>
+      <span>{{ ui.text(item.label) }}</span>
+      @if (item.page === 'notifications' && unreadNotificationCount) { <i class="nav-unread" aria-hidden="true">{{ unreadNotificationCount > 99 ? '99+' : unreadNotificationCount }}</i> }
+    </button>
+  }
+</ng-template>
 
-<div class="app-shell" (click)="notificationOpen = false">
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark"><svg><use href="#icon-brand"></use></svg></span>
-      <span class="brand-copy"><strong>An Tâm</strong><small>Giám sát an toàn cháy</small></span>
-    </div>
+<ng-template #languageChoices>
+  <div class="language-choices" role="group" [attr.aria-label]="ui.text('Ngôn ngữ')">
+    @for (language of languages; track language) {
+      <button type="button" [attr.aria-pressed]="ui.language() === language" (click)="ui.setLanguage(language)">
+        <img [src]="'assets/antam/' + language + '.svg'" alt="" width="21" height="14">
+        <span [attr.lang]="language">{{ language === 'vi' ? 'Tiếng Việt' : 'English' }}</span>
+      </button>
+    }
+  </div>
+</ng-template>
 
-    <div class="header-actions">
-      <span class="overall-status" [ngClass]="stateTone"><i></i>{{ stateLabel }}</span>
-      <div class="notification-wrap" (click)="$event.stopPropagation()">
-        <button class="icon-button notification-button" type="button" (click)="toggleNotificationCenter()"
-                [attr.aria-expanded]="notificationOpen" aria-label="Mở trung tâm thông báo">
-          <svg><use href="#icon-bell"></use></svg>
-          <span class="notification-count" *ngIf="unreadNotificationCount">{{ unreadNotificationCount > 99 ? '99+' : unreadNotificationCount }}</span>
-        </button>
-
-        <aside class="notification-center" *ngIf="notificationOpen" aria-label="Trung tâm thông báo">
-          <div class="notification-heading">
-            <div><strong>Thông báo</strong><small>{{ unreadNotificationCount }} chưa xem</small></div>
-            <button type="button" (click)="markAllNotificationsRead()" [disabled]="!unreadNotificationCount">Đánh dấu đã đọc</button>
-          </div>
-          <label class="important-toggle">
-            <input type="checkbox" [(ngModel)]="importantNotificationsOnly">
-            <span>Chỉ xem cảnh báo quan trọng</span>
-          </label>
-          <div class="notification-list" *ngIf="visibleNotifications.length; else noNotifications">
-            <button class="notification-item" type="button" *ngFor="let item of visibleNotifications"
-                    [class.unread]="!item.read" [ngClass]="severityTone(item.severity)" (click)="openNotification(item)">
-              <span class="notification-icon"><svg><use [attr.href]="item.severity === 'CRITICAL' ? '#icon-flame' : '#icon-bell'"></use></svg></span>
-              <span><strong>{{ item.title }}</strong><small>{{ item.message }}</small><time>{{ item.createdAt | date:'dd/MM, HH:mm' }}</time></span>
-              <i *ngIf="!item.read"></i>
-            </button>
-          </div>
-          <ng-template #noNotifications><div class="notification-empty">Chưa có thông báo phù hợp.</div></ng-template>
-        </aside>
+<ng-template #equipmentList>
+  <div class="equipment-list">
+    @for (item of equipment; track item.key) {
+      <div class="equipment-row" [attr.data-device]="item.icon" [class.running]="telemetryLive && latest?.[item.key] === true">
+        <span class="metric-icon"><svg aria-hidden="true"><use [attr.href]="'#icon-' + item.icon"></use></svg></span>
+        <div><strong>{{ ui.text(item.label) }}</strong><small>{{ actuatorLabel(latest?.[item.key]) }}</small></div>
       </div>
-      <div class="user-chip"><span>{{ userInitial }}</span><div><strong>{{ username }}</strong><small>{{ role === 'ADMIN' ? 'Quản trị viên' : 'Người theo dõi' }}</small></div></div>
-      <button class="icon-button" type="button" (click)="logout()" aria-label="Đăng xuất" title="Đăng xuất"><svg><use href="#icon-logout"></use></svg></button>
+    }
+  </div>
+</ng-template>
+
+<ng-template #banner>
+  <section class="system-banner" [ngClass]="bannerTone" [attr.role]="dangerVisible ? 'alert' : 'status'">
+    <span class="banner-icon"><svg aria-hidden="true"><use [attr.href]="dangerVisible ? '#icon-alert' : '#icon-shield'"></use></svg></span>
+    <div class="banner-copy">
+      @if (page === 'home') {
+        <span class="status-tag"><svg aria-hidden="true"><use [attr.href]="dangerVisible ? '#icon-alert' : '#icon-shield'"></use></svg>{{ stateLabel(bannerState) }}</span>
+      }
+      <h2>{{ bannerState === 'NORMAL' ? ui.text('Mọi thứ bình thường') : stateLabel(bannerState) }}</h2>
+      <p>{{ stateDescription(bannerState) }}</p>
+      @if (!telemetryLive && dangerVisible) { <p class="stale-warning">{{ ui.text('Trạng thái gần nhất · Chưa có dữ liệu mới') }}</p> }
+    </div>
+    <div class="banner-actions">
+      @if (lastSeen) { <span><svg aria-hidden="true"><use href="#icon-history"></use></svg>{{ ui.text('Cập nhật') }} {{ ui.date(lastSeen) }}</span> }
+      @if (page === 'home') {
+        <button class="primary-button" type="button" (click)="showStatusDetails()">{{ ui.text('Xem chi tiết') }} <span aria-hidden="true">›</span></button>
+      }
+    </div>
+  </section>
+</ng-template>
+
+<div class="app-shell" [class.compact-layout]="compactLayout">
+  <header class="topbar">
+    <button type="button" class="brand" (click)="navigate('home', true)">
+      <span class="brand-mark"><svg aria-hidden="true"><use href="#icon-shield"></use></svg></span><strong>An Tâm</strong>
+    </button>
+    <nav class="desktop-nav" [attr.aria-label]="ui.text('Điều hướng chính')"><ng-container *ngTemplateOutlet="navItems"></ng-container></nav>
+    <div class="top-actions">
+      <div class="header-language"><ng-container *ngTemplateOutlet="languageChoices"></ng-container></div>
+      <button type="button" class="icon-button" [attr.aria-label]="ui.text('Cài đặt giao diện')" [attr.title]="ui.text('Cài đặt giao diện')" (click)="navigate('appearance', true)">
+        <svg aria-hidden="true"><use href="#icon-settings"></use></svg>
+      </button>
+      <div class="user-chip"><span>{{ userInitial }}</span><div><strong>{{ username === 'Người dùng' ? ui.text('Người dùng') : username }}</strong><small>{{ ui.text(role === 'ADMIN' ? 'Quản trị viên' : 'Người theo dõi') }}</small></div></div>
     </div>
   </header>
 
-  <div class="toast-stack" aria-live="polite" aria-atomic="false">
-    <article class="toast" *ngFor="let toast of toasts" [ngClass]="severityTone(toast.severity)">
-      <span class="toast-icon"><svg><use [attr.href]="toast.severity === 'CRITICAL' ? '#icon-flame' : '#icon-bell'"></use></svg></span>
-      <div><strong>{{ toast.title }}</strong><p>{{ toast.message }}</p></div>
-      <button type="button" (click)="dismissToast(toast.id)" aria-label="Đóng thông báo"><svg><use href="#icon-close"></use></svg></button>
-    </article>
-  </div>
-
   <main class="dashboard">
-    <section class="critical-banner" *ngIf="isCriticalState" role="alert">
-      <span class="critical-icon"><svg><use href="#icon-flame"></use></svg></span>
-      <div><strong>{{ stateLabel }}</strong><p>{{ stateDescription }}</p></div>
-      <span class="critical-area">{{ selectedDeviceName }}</span>
-    </section>
-
-    <section class="notice error-notice" *ngIf="apiError"><svg><use href="#icon-alert"></use></svg><span>{{ apiError }}</span></section>
-    <section class="notice reconnect-notice" *ngIf="realtimeError"><svg><use href="#icon-activity"></use></svg><span>{{ realtimeError }}</span></section>
-    <section class="notice permission-notice" *ngIf="notificationPermissionDenied"><svg><use href="#icon-bell"></use></svg><span>Thông báo hệ thống đang tắt. Hãy bật thông báo cho “Giám sát an toàn” trong Cài đặt Android để nhận cảnh báo khi app đóng.</span></section>
-    <section class="loading-card" *ngIf="loading"><span class="spinner"></span><span>Đang cập nhật dữ liệu an toàn...</span></section>
-
-    <section class="status-card card" [ngClass]="stateTone" *ngIf="device as selected">
-      <div class="status-copy">
-        <div class="status-kicker"><span class="live-dot" [class.online]="isOnline"></span>{{ selectedDeviceName }}</div>
-        <h1>{{ stateLabel }}</h1>
-        <p>{{ stateDescription }}</p>
-        <span class="last-update" *ngIf="lastSeen">Cập nhật gần nhất {{ lastSeen | date:'HH:mm:ss, dd/MM/yyyy' }}</span>
-        <span class="last-update" *ngIf="!lastSeen">Chưa nhận được dữ liệu</span>
+    <div class="page-heading">
+      <div>
+        <h1 id="main-heading" tabindex="-1">
+          @if (page === 'home') { <span class="web-home-title">{{ ui.text('Tổng quan nhà') }}</span><span class="mobile-home-title">{{ ui.text('Nhà của tôi') }}</span> }
+          @else if (page === 'appearance') { {{ ui.text('Cài đặt giao diện') }} }
+          @else { {{ ui.text(page === 'charts' ? 'Biểu đồ' : page === 'devices' ? 'Thiết bị' : page === 'history' ? 'Lịch sử' : 'Thông báo') }} }
+        </h1>
+        @if (page === 'home') { <p>{{ ui.text('Giám sát an toàn cháy') }}</p> }
       </div>
-      <div class="status-overview">
-        <div class="mode-summary"><small>Chế độ vận hành</small><strong>{{ modeLabel }}</strong></div>
-        <div class="actuator-grid">
-          <div class="actuator" [class.active]="latest?.fanOn"><span><svg><use href="#icon-fan"></use></svg></span><div><small>Quạt thông gió</small><strong>{{ latest?.fanOn ? 'Đang bật' : 'Đang tắt' }}</strong></div></div>
-          <div class="actuator pump" [class.active]="latest?.pumpOn"><span><svg><use href="#icon-pump"></use></svg></span><div><small>Bơm chữa cháy</small><strong>{{ latest?.pumpOn ? 'Đang bật' : 'Đang tắt' }}</strong></div></div>
-          <div class="actuator alarm" [class.active]="latest?.buzzerOn"><span><svg><use href="#icon-bell"></use></svg></span><div><small>Còi báo</small><strong>{{ latest?.buzzerOn ? 'Đang bật' : 'Đang tắt' }}</strong></div></div>
+      <div class="heading-actions">
+        <span class="connection-pill" [class.online]="telemetryLive">
+          <i></i>{{ ui.text(telemetryLive ? 'Đã kết nối' : loading || transport === 'connecting' ? 'Đang kết nối' : isOnline ? 'Chưa có dữ liệu mới' : 'Mất kết nối') }}
+        </span>
+        <button type="button" class="icon-button mobile-action" [attr.aria-label]="ui.text('Cài đặt giao diện')" (click)="navigate('appearance', true)">
+          <svg aria-hidden="true"><use href="#icon-settings"></use></svg>
+        </button>
+        <button type="button" class="icon-button" [attr.aria-label]="ui.text('Mở trung tâm thông báo')" (click)="navigate('notifications', true)">
+          <svg aria-hidden="true"><use href="#icon-bell"></use></svg>
+          @if (unreadNotificationCount) { <i class="bell-dot"></i> }
+        </button>
+      </div>
+    </div>
+
+    @if (page !== 'home' && dangerVisible) { <ng-container *ngTemplateOutlet="banner"></ng-container> }
+    @if (compactLayout && page !== 'home' && toasts.length) { <ng-container *ngTemplateOutlet="toastStack"></ng-container> }
+    @if (apiError) { <p class="notice error-notice" role="status">{{ ui.text(apiError) }}</p> }
+    @if (transport === 'interrupted' || realtimeError) { <p class="notice" role="status">{{ ui.text('Kết nối trực tiếp đang gián đoạn. Hệ thống sẽ tự thử lại.') }}</p> }
+    @if (notificationPermissionDenied) { <p class="notice" role="status">{{ ui.text('Thông báo hệ thống đang tắt. Hãy bật thông báo cho “Giám sát an toàn” trong Cài đặt Android để nhận cảnh báo khi app đóng.') }}</p> }
+    @if (loading) { <p class="notice" role="status">{{ ui.text('Đang cập nhật dữ liệu an toàn...') }}</p> }
+
+    @switch (page) {
+      @case ('home') {
+        <div class="home-grid" [class.has-toasts]="compactLayout && toasts.length">
+          <div class="home-status"><ng-container *ngTemplateOutlet="banner"></ng-container></div>
+          <section class="sensor-panel" [attr.aria-label]="ui.text('Cảm biến trực tiếp')">
+            <div class="section-heading"><h2><span class="web-home-title">{{ ui.text('Cảm biến trực tiếp') }}</span><span class="mobile-home-title">{{ ui.text('Không khí trong nhà') }}</span></h2><small>{{ ui.text(telemetryLive ? 'Dữ liệu hiện tại' : 'Chưa có dữ liệu mới') }}</small></div>
+            <div class="sensor-grid">
+              @for (sensor of sensors; track sensor.icon) {
+                <article class="sensor-card card" [attr.data-tone]="sensor.tone" [class.reported-alert]="sensor.alert" [class.warm]="sensor.icon === 'temp' && visualMood === 'warm'">
+                  <div class="sensor-label"><svg aria-hidden="true"><use [attr.href]="'#icon-' + sensor.icon"></use></svg>{{ ui.text(sensor.label) }}</div>
+                  <strong [class.numeric]="sensor.icon === 'temp' || sensor.icon === 'drop'">{{ sensor.value }}</strong>
+                  <span class="sensor-illustration" aria-hidden="true"><svg><use [attr.href]="'#icon-' + sensor.icon"></use></svg></span>
+                  @if (sensor.humidityFill !== undefined) {
+                    <span class="humidity-meter" aria-hidden="true" [style.--humidity-fill.%]="sensor.humidityFill"></span>
+                  }
+                  <small>{{ sensor.detail }}</small>
+                </article>
+              }
+            </div>
+          </section>
+          <div class="house-panel">
+            <antam-house [compact]="compactLayout" [hazard]="bannerTone === 'state-danger'" [sensors]="sensors" [mood]="visualMood" [pumping]="telemetryLive && latest?.pumpOn === true"
+              [smoky]="telemetryLive && (latest?.smokeLevel === 'WARNING' || latest?.smokeLevel === 'CRITICAL')"
+              [burning]="telemetryLive && (latest?.flameConfirmed === true || bannerState === 'FIRE')"></antam-house>
+            <button type="button" class="quick-pets" [attr.aria-pressed]="ui.showPets()" [attr.title]="ui.text('Hiện thú cưng')" [attr.aria-label]="ui.text('Hiện thú cưng')" (click)="ui.togglePets()"><svg aria-hidden="true"><use href="#icon-paw"></use></svg></button>
+          </div>
+          @if (compactLayout && toasts.length) { <ng-container *ngTemplateOutlet="toastStack"></ng-container> }
+          <div class="side-panel">
+            <section class="card equipment-panel">
+              <div class="section-heading"><h2>{{ ui.text('Thiết bị bảo vệ') }}</h2><span class="mode-chip">{{ ui.text(modeLabel) }}</span></div>
+              <ng-container *ngTemplateOutlet="equipmentList"></ng-container>
+              <button type="button" class="text-button" (click)="navigate('devices', true)">{{ ui.text('Xem thiết bị') }} <span aria-hidden="true">→</span></button>
+            </section>
+            <section class="card recent-panel">
+              <div class="section-heading"><h2>{{ ui.text('Hoạt động gần đây') }}</h2><button type="button" class="text-button" (click)="navigate('history', true)">{{ ui.text('Xem tất cả') }} <span aria-hidden="true">→</span></button></div>
+              <ng-container *ngTemplateOutlet="recentEvents"></ng-container>
+            </section>
+          </div>
+          @if (!compactLayout) {
+          <section class="card overview-trends">
+            <div class="section-heading"><h2>{{ ui.text('Xu hướng cảm biến') }}</h2><button type="button" class="text-button" (click)="navigate('charts', true)">{{ ui.text('Xem biểu đồ') }} <span aria-hidden="true">→</span></button></div>
+            @if (historyError) { <p class="notice error-notice">{{ ui.text('Không thể tải dữ liệu biểu đồ.') }}</p> }
+            @if (!telemetryLive && overviewReadings.length) { <p class="notice">{{ ui.text('Dữ liệu lịch sử · Chưa có dữ liệu mới') }}</p> }
+            <div class="mini-charts">
+              <antam-chart metric="temperature" [readings]="overviewReadings" [latest]="telemetryLive ? latest : null" [compact]="true"></antam-chart>
+              <antam-chart metric="humidity" [readings]="overviewReadings" [latest]="telemetryLive ? latest : null" [compact]="true"></antam-chart>
+            </div>
+          </section>
+          }
         </div>
-      </div>
-    </section>
+      }
+      @case ('charts') {
+        <section class="card charts-page">
+          <div class="section-heading"><h2>{{ ui.text('Xu hướng cảm biến') }}</h2>
+            <div class="segmented" role="group" [attr.aria-label]="ui.text('Khoảng thời gian')">
+              @for (range of ranges; track range) {
+                <button type="button" [attr.aria-pressed]="historyRange === range" (click)="selectRange(range)">{{ ui.text(range === 'recent' ? 'Gần đây' : range === '1h' ? '1 giờ' : range === '24h' ? '24 giờ' : '7 ngày') }}</button>
+              }
+            </div>
+          </div>
+          @if (historyLoading) { <p class="notice" role="status">{{ ui.text('Đang tải dữ liệu biểu đồ…') }}</p> }
+          @if (historyError) { <p class="notice error-notice" role="status">{{ ui.text('Không thể tải dữ liệu biểu đồ.') }} <button class="text-button" type="button" (click)="reloadHistory()">{{ ui.text('Thử lại') }}</button></p> }
+          @if (!telemetryLive) { <p class="notice" role="status">{{ ui.text('Dữ liệu lịch sử · Chưa có dữ liệu mới') }}</p> }
 
-    <section class="empty-state card" *ngIf="!loading && device && !latest">
-      <svg><use href="#icon-activity"></use></svg><div><strong>Đang chờ dữ liệu</strong><p>Thông tin sẽ xuất hiện khi thiết bị giám sát kết nối.</p></div>
-    </section>
-
-    <section class="section-block" *ngIf="latest as data">
-      <div class="section-heading"><div><span>Tổng quan môi trường</span><h2>Các chỉ số quan trọng</h2></div><span class="quality-pill" [class.error]="!data.dhtOk"><i></i>{{ data.dhtOk ? 'Dữ liệu ổn định' : 'Thiếu dữ liệu nhiệt độ' }}</span></div>
-      <div class="sensor-grid" [class.stale]="!isOnline">
-        <article class="sensor-card" [ngClass]="temperatureTone"><span class="sensor-icon"><svg><use href="#icon-temp"></use></svg></span><div><small>Nhiệt độ</small><strong>{{ data.temperature ?? '--' }}<em>°C</em></strong><p>{{ temperatureDescription }}</p></div></article>
-        <article class="sensor-card metric-info"><span class="sensor-icon"><svg><use href="#icon-drop"></use></svg></span><div><small>Độ ẩm</small><strong>{{ data.humidity ?? '--' }}<em>%</em></strong><p>{{ data.humidity == null ? 'Chưa có dữ liệu' : 'Độ ẩm môi trường' }}</p></div></article>
-        <article class="sensor-card" [ngClass]="smokeTone"><span class="sensor-icon"><svg><use href="#icon-smoke"></use></svg></span><div><small>Khói / khí</small><strong class="word-value">{{ data.smokeLevel === 'CRITICAL' ? 'Nguy hiểm' : data.smokeLevel === 'WARNING' ? 'Cần chú ý' : 'An toàn' }}</strong><p>{{ smokeDescription }}</p></div></article>
-        <article class="sensor-card" [ngClass]="flameTone"><span class="sensor-icon"><svg><use href="#icon-flame"></use></svg></span><div><small>Cảm biến lửa</small><strong class="word-value">{{ data.flameConfirmed ? 'Có lửa' : data.flameDetected ? 'Nghi ngờ' : 'An toàn' }}</strong><p>{{ flameDescription }}</p></div></article>
-        <article class="sensor-card metric-purple"><span class="sensor-icon"><svg><use href="#icon-trend"></use></svg></span><div><small>Xu hướng nhiệt</small><strong>{{ data.temperatureRate ?? '--' }}<em>°C/s</em></strong><p>{{ heatRateDescription }}</p></div></article>
-      </div>
-    </section>
-
-    <section class="workspace-grid" [class.chart-only]="role !== 'ADMIN'">
-      <article class="control-panel card" *ngIf="role === 'ADMIN'">
-        <div class="card-heading"><div><span>Điều khiển</span><h2>Thiết bị an toàn</h2></div><span class="ready-pill" [class.ready]="isOnline && !commandBusy">{{ commandBusy ? 'Đang gửi...' : isOnline ? 'Sẵn sàng' : 'Mất kết nối' }}</span></div>
-        <div class="control-hint" *ngIf="!isOnline"><svg><use href="#icon-alert"></use></svg><span>Không thể điều khiển khi thiết bị đang mất kết nối.</span></div>
-        <div class="control-hint safety" *ngIf="isOnline && buzzerSafetyMessage"><svg><use href="#icon-bell"></use></svg><span>{{ buzzerSafetyMessage }}</span></div>
+          @if (historyRange !== 'recent' && historyPages > 1) {
+            <div class="pagination">
+              <span>{{ ui.text('Trang') }} {{ ui.number(historyPage) }} / {{ ui.number(historyPages) }}</span>
+              <div class="segmented">
+                <button type="button" (click)="selectHistoryPage(historyPage - 1)" [disabled]="historyLoading || historyPage <= 1">{{ ui.text('Mẫu mới hơn') }}</button>
+                <button type="button" (click)="selectHistoryPage(historyPage + 1)" [disabled]="historyLoading || historyPage >= historyPages">{{ ui.text('Mẫu cũ hơn') }}</button>
+              </div>
+            </div>
+          }
+          @if (chartEvents.length && readings.length) {
+            <p class="charts-legend"><i aria-hidden="true"></i>{{ ui.text('Mốc cảnh báo từ hệ thống') }}</p>
+          }
+          @if (compactLayout) {
+            <label class="field">{{ ui.text('Chỉ số') }}
+              <select [(ngModel)]="chartMetric">
+                @for (metric of chartMetrics; track metric) { <option [value]="metric">{{ ui.text(metrics[metric].label) }}</option> }
+              </select>
+            </label>
+            <antam-chart [metric]="chartMetric" [readings]="readings" [latest]="telemetryLive ? latest : null" [events]="chartEvents"></antam-chart>
+          } @else {
+            <div class="charts-grid">
+              @for (metric of chartMetrics; track metric) {
+                <antam-chart [metric]="metric" [readings]="readings" [latest]="telemetryLive ? latest : null" [events]="chartEvents"></antam-chart>
+              }
+            </div>
+          }
+        </section>
+        <section class="card recent-panel"><div class="section-heading"><h2>{{ ui.text('Hoạt động gần đây') }}</h2><button type="button" class="text-button" (click)="navigate('history', true)">{{ ui.text('Xem tất cả') }}</button></div><ng-container *ngTemplateOutlet="recentEvents"></ng-container></section>
+      }
+      @case ('devices') {
+        <section class="card equipment-panel"><div class="section-heading"><h2>{{ ui.text('Thiết bị bảo vệ') }}</h2><span class="mode-chip">{{ ui.text(modeLabel) }}</span></div><ng-container *ngTemplateOutlet="equipmentList"></ng-container></section>
+        <article class="control-panel card" *ngIf="role === 'ADMIN'">
+        <div class="card-heading"><div><span>{{ ui.text('Điều khiển') }}</span><h2>{{ ui.text('Thiết bị an toàn') }}</h2></div><span class="ready-pill" [class.ready]="isOnline && !commandBusy">{{ ui.text(commandBusy ? 'Đang gửi...' : isOnline ? 'Sẵn sàng' : 'Mất kết nối') }}</span></div>
+        <div class="control-hint" *ngIf="!isOnline"><svg><use href="#icon-alert"></use></svg><span>{{ ui.text('Không thể điều khiển khi thiết bị đang mất kết nối.') }}</span></div>
+        <div class="control-hint safety" *ngIf="isOnline && buzzerSafetyMessage"><svg><use href="#icon-bell"></use></svg><span>{{ ui.text(buzzerSafetyMessage) }}</span></div>
 
         <div class="control-list">
-          <div class="control-row"><div class="control-name"><span class="control-icon mode">A</span><div><strong>Chế độ vận hành</strong><small>Chọn cách hệ thống hoạt động</small></div></div><div class="toggle-group"><button type="button" (click)="setMode('AUTO')" [class.active]="currentMode === 'AUTO'" [disabled]="controlsDisabled">Tự động</button><button type="button" (click)="setMode('MANUAL')" [class.active]="currentMode === 'MANUAL'" [disabled]="controlsDisabled">Thủ công</button></div></div>
-          <div class="control-row"><div class="control-name"><span class="control-icon"><svg><use href="#icon-fan"></use></svg></span><div><strong>Quạt thông gió</strong><small>{{ latest?.fanOn ? 'Đang hoạt động' : 'Đang tắt' }}</small></div></div><div class="toggle-group"><button type="button" (click)="send('FAN_ON')" [class.active]="latest?.fanOn" [disabled]="fanOnDisabled()">Bật</button><button type="button" (click)="send('FAN_OFF')" [class.active]="latest && !latest.fanOn" [disabled]="controlsDisabled">Tắt</button></div></div>
-          <div class="control-row"><div class="control-name"><span class="control-icon pump"><svg><use href="#icon-pump"></use></svg></span><div><strong>Bơm chữa cháy</strong><small>{{ latest?.pumpOn ? 'Đang hoạt động' : 'Đang tắt' }}</small></div></div><div class="toggle-group"><button type="button" (click)="send('PUMP_ON')" [class.active]="latest?.pumpOn" [disabled]="pumpOnDisabled()">Bật</button><button type="button" (click)="send('PUMP_OFF')" [class.active]="latest && !latest.pumpOn" [disabled]="pumpOffDisabled()">Tắt</button></div></div>
-          <div class="control-row"><div class="control-name"><span class="control-icon alarm"><svg><use href="#icon-bell"></use></svg></span><div><strong>Còi cảnh báo</strong><small>{{ latest?.buzzerOn ? 'Đang hoạt động' : 'Đang tắt' }}</small></div></div><div class="toggle-group" [attr.title]="buzzerTooltip('BUZZER_OFF') || buzzerTooltip('BUZZER_ON')"><button type="button" (click)="send('BUZZER_ON')" [class.active]="latest?.buzzerOn" [disabled]="buzzerOnDisabled()">Bật</button><button type="button" (click)="send('BUZZER_OFF')" [class.active]="latest && !latest.buzzerOn" [disabled]="buzzerOffDisabled()">Tắt</button></div></div>
+          <div class="control-row"><div class="control-name"><span class="control-icon mode">A</span><div><strong>{{ ui.text('Chế độ vận hành') }}</strong><small>{{ ui.text('Chọn cách hệ thống hoạt động') }}</small></div></div><div class="toggle-group"><button type="button" (click)="setMode('AUTO')" [class.active]="currentMode === 'AUTO'" [disabled]="controlsDisabled">{{ ui.text('Tự động') }}</button><button type="button" (click)="setMode('MANUAL')" [class.active]="currentMode === 'MANUAL'" [disabled]="controlsDisabled">{{ ui.text('Thủ công') }}</button></div></div>
+          <div class="control-row"><div class="control-name"><span class="control-icon"><svg><use href="#icon-fan"></use></svg></span><div><strong>{{ ui.text('Quạt thông gió') }}</strong><small>{{ actuatorLabel(latest?.fanOn) }}</small></div></div><div class="toggle-group"><button type="button" (click)="send('FAN_ON')" [class.active]="latest?.fanOn" [disabled]="fanOnDisabled()">{{ ui.text('Bật') }}</button><button type="button" (click)="send('FAN_OFF')" [class.active]="latest && !latest.fanOn" [disabled]="controlsDisabled">{{ ui.text('Tắt') }}</button></div></div>
+          <div class="control-row"><div class="control-name"><span class="control-icon pump"><svg><use href="#icon-pump"></use></svg></span><div><strong>{{ ui.text('Bơm chữa cháy') }}</strong><small>{{ actuatorLabel(latest?.pumpOn) }}</small></div></div><div class="toggle-group"><button type="button" (click)="send('PUMP_ON')" [class.active]="latest?.pumpOn" [disabled]="pumpOnDisabled()">{{ ui.text('Bật') }}</button><button type="button" (click)="send('PUMP_OFF')" [class.active]="latest && !latest.pumpOn" [disabled]="pumpOffDisabled()">{{ ui.text('Tắt') }}</button></div></div>
+          <div class="control-row"><div class="control-name"><span class="control-icon alarm"><svg><use href="#icon-bell"></use></svg></span><div><strong>{{ ui.text('Còi cảnh báo') }}</strong><small>{{ actuatorLabel(latest?.buzzerOn) }}</small></div></div><div class="toggle-group" [attr.title]="ui.text(buzzerTooltip('BUZZER_OFF') || buzzerTooltip('BUZZER_ON'))"><button type="button" (click)="send('BUZZER_ON')" [class.active]="latest?.buzzerOn" [disabled]="buzzerOnDisabled()">{{ ui.text('Bật') }}</button><button type="button" (click)="send('BUZZER_OFF')" [class.active]="latest && !latest.buzzerOn" [disabled]="buzzerOffDisabled()">{{ ui.text('Tắt') }}</button></div></div>
         </div>
 
-        <button class="reset-button" type="button" (click)="resetAlarm()" [disabled]="controlsDisabled || currentState !== 'POST_FIRE'"><svg><use href="#icon-bell"></use></svg><span><strong>Đặt lại cảnh báo</strong><small>Chỉ dùng sau khi đã xác nhận hệ thống an toàn</small></span></button>
-        <div class="command-status" *ngIf="lastCommand as command" [ngClass]="commandTone(command.status)" aria-live="polite"><i></i><div><small>Thao tác gần nhất</small><strong>{{ commandLabel(command.command) }} · {{ commandStatusLabel(command.status) }}</strong><p *ngIf="command.reason">{{ command.reason }}</p></div></div>
+        <button class="reset-button" type="button" (click)="resetAlarm()" [disabled]="controlsDisabled || currentState !== 'POST_FIRE'"><svg><use href="#icon-bell"></use></svg><span><strong>{{ ui.text('Đặt lại cảnh báo') }}</strong><small>{{ ui.text('Chỉ dùng sau khi đã xác nhận hệ thống an toàn') }}</small></span></button>
+        <div class="command-status" *ngIf="lastCommand as command" [ngClass]="commandTone(command.status)" aria-live="polite"><i></i><div><small>{{ ui.text('Thao tác gần nhất') }}</small><strong>{{ ui.text(commandLabel(command.command)) }} · {{ ui.text(commandStatusLabel(command.status)) }}</strong><p *ngIf="command.reason">{{ commandFeedback(command.reason) }}</p></div></div>
       </article>
-
-      <article class="chart-panel card">
-        <div class="card-heading"><div><span>Biến động gần đây</span><h2>Xu hướng theo thời gian</h2></div><div class="chart-current"><small>Hiện tại</small><strong>{{ chartCurrentValue }}</strong></div></div>
-        <div class="chart-tabs" role="tablist"><button type="button" (click)="selectChartMetric('temperature')" [class.active]="chartMetric === 'temperature'">Nhiệt độ</button><button type="button" (click)="selectChartMetric('humidity')" [class.active]="chartMetric === 'humidity'">Độ ẩm</button><button type="button" (click)="selectChartMetric('smoke')" [class.active]="chartMetric === 'smoke'">Khói / khí</button></div>
-        <div class="chart-meta"><span><i [ngClass]="chartMetric"></i>{{ chartTitle }}</span><small>{{ readings.length }} lần cập nhật gần nhất</small></div>
-        <div class="chart-canvas"><canvas #metricChart></canvas></div>
-        <div class="chart-empty" *ngIf="!readings.length">Chưa có đủ dữ liệu để hiển thị biểu đồ.</div>
-      </article>
-    </section>
-
-    <section class="activity-panel card" id="activity-center">
-      <div class="card-heading activity-heading"><div><span>Hoạt động gần đây</span><h2>Cảnh báo và lịch sử</h2><p>Hiển thị tối đa 5 mục mỗi trang để bạn dễ theo dõi.</p></div><span class="activity-count">{{ filteredActivities.length }} mục</span></div>
-      <div class="activity-tabs" role="tablist" aria-label="Lọc loại hoạt động">
-        <button type="button" (click)="setActivityType('ALL')" [class.active]="activityType === 'ALL'">Tất cả</button>
-        <button type="button" (click)="setActivityType('ALERT')" [class.active]="activityType === 'ALERT'">Cảnh báo</button>
-        <button type="button" (click)="setActivityType('SYSTEM')" [class.active]="activityType === 'SYSTEM'">Hệ thống</button>
-        <button type="button" (click)="setActivityType('CONTROL')" [class.active]="activityType === 'CONTROL'">Điều khiển</button>
+      }
+      @case ('history') { <section class="activity-panel card" id="activity-center">
+      <div class="card-heading activity-heading"><div><span>{{ ui.text('Hoạt động gần đây') }}</span><h2>{{ ui.text('Cảnh báo và lịch sử') }}</h2><p>{{ ui.text('Hiển thị tối đa 5 mục mỗi trang để bạn dễ theo dõi.') }}</p></div><span class="activity-count">{{ ui.number(filteredActivities.length) }} {{ ui.text('mục') }}</span></div>
+      <div class="activity-tabs" role="group" [attr.aria-label]="ui.text('Lọc loại hoạt động')">
+        <button type="button" (click)="setActivityType('ALL')" [class.active]="activityType === 'ALL'">{{ ui.text('Tất cả') }}</button>
+        <button type="button" (click)="setActivityType('ALERT')" [class.active]="activityType === 'ALERT'">{{ ui.text('Cảnh báo') }}</button>
+        <button type="button" (click)="setActivityType('SYSTEM')" [class.active]="activityType === 'SYSTEM'">{{ ui.text('Hệ thống') }}</button>
+        <button type="button" (click)="setActivityType('CONTROL')" [class.active]="activityType === 'CONTROL'">{{ ui.text('Điều khiển') }}</button>
       </div>
       <div class="activity-tools">
-        <label class="search-field"><svg><use href="#icon-search"></use></svg><input type="search" [(ngModel)]="activitySearch" (ngModelChange)="activityFiltersChanged()" placeholder="Tìm nội dung lịch sử" aria-label="Tìm kiếm lịch sử"></label>
-        <select [(ngModel)]="activitySeverity" (change)="activityFiltersChanged()" aria-label="Lọc mức độ"><option value="ALL">Mọi mức độ</option><option value="NORMAL">Bình thường</option><option value="INFO">Thông báo</option><option value="WARNING">Cảnh báo</option><option value="CRITICAL">Nguy hiểm</option></select>
-        <select [(ngModel)]="activitySort" (change)="activityFiltersChanged()" aria-label="Sắp xếp"><option value="NEWEST">Mới nhất</option><option value="OLDEST">Cũ nhất</option><option value="SEVERITY">Mức độ cao trước</option></select>
+        <label class="search-field"><svg><use href="#icon-search"></use></svg><input type="search" [(ngModel)]="activitySearch" (ngModelChange)="activityFiltersChanged()" [attr.placeholder]="ui.text('Tìm nội dung lịch sử')" [attr.aria-label]="ui.text('Tìm kiếm lịch sử')"></label>
+        <select [(ngModel)]="activitySeverity" (change)="activityFiltersChanged()" [attr.aria-label]="ui.text('Lọc mức độ')"><option value="ALL">{{ ui.text('Mọi mức độ') }}</option><option value="NORMAL">{{ ui.text('Bình thường') }}</option><option value="INFO">{{ ui.text('Thông báo') }}</option><option value="WARNING">{{ ui.text('Cảnh báo') }}</option><option value="CRITICAL">{{ ui.text('Nguy hiểm') }}</option></select>
+        <select [(ngModel)]="activitySort" (change)="activityFiltersChanged()" [attr.aria-label]="ui.text('Sắp xếp')"><option value="NEWEST">{{ ui.text('Mới nhất') }}</option><option value="OLDEST">{{ ui.text('Cũ nhất') }}</option><option value="SEVERITY">{{ ui.text('Mức độ cao trước') }}</option></select>
       </div>
 
       <div class="activity-list" *ngIf="pagedActivities.length; else noActivities">
         <article class="activity-item" *ngFor="let item of pagedActivities; trackBy: trackByActivity" [ngClass]="severityTone(item.severity)">
           <span class="activity-icon"><svg><use [attr.href]="item.category === 'CONTROL' ? '#icon-activity' : item.severity === 'CRITICAL' ? '#icon-flame' : '#icon-bell'"></use></svg></span>
-          <div class="activity-content"><div class="activity-title"><strong>{{ item.title }}</strong><span class="severity-badge" [ngClass]="severityTone(item.severity)">{{ severityLabel(item.severity) }}</span></div><p [class.expanded]="item.expanded">{{ item.message }}</p><div class="activity-meta"><span>{{ item.deviceName }}</span><time>{{ item.createdAt | date:'HH:mm, dd/MM/yyyy' }}</time><span>{{ categoryLabel(item.category) }}</span></div></div>
-          <button class="expand-button" type="button" (click)="toggleActivity(item)" [attr.aria-expanded]="item.expanded" aria-label="Xem chi tiết"><svg [class.rotated]="item.expanded"><use href="#icon-chevron"></use></svg></button>
+          <div class="activity-content"><div class="activity-title"><strong>{{ ui.text(item.title) }}</strong><span class="severity-badge" [ngClass]="severityTone(item.severity)">{{ ui.text(severityLabel(item.severity)) }}</span></div><p [class.expanded]="item.expanded">{{ item.category === "CONTROL" ? commandFeedback(item.message) : ui.text(item.message) }}</p><div class="activity-meta"><span>{{ ui.text(item.deviceName) }}</span><time>{{ ui.date(item.createdAt) }}</time><span>{{ ui.text(categoryLabel(item.category)) }}</span></div></div>
+          <button class="expand-button" type="button" (click)="toggleActivity(item)" [attr.aria-expanded]="item.expanded" [attr.aria-label]="ui.text('Xem chi tiết')"><svg [class.rotated]="item.expanded"><use href="#icon-chevron"></use></svg></button>
         </article>
       </div>
-      <ng-template #noActivities><div class="activity-empty"><svg><use href="#icon-search"></use></svg><strong>Không tìm thấy hoạt động phù hợp</strong><span>Thử thay đổi bộ lọc hoặc từ khóa.</span></div></ng-template>
-      <div class="pagination" *ngIf="filteredActivities.length"><span>Trang {{ activityPage }} / {{ activityTotalPages }}</span><div><button type="button" (click)="previousActivityPage()" [disabled]="activityPage <= 1">Trước</button><button type="button" (click)="nextActivityPage()" [disabled]="activityPage >= activityTotalPages">Sau</button></div></div>
-    </section>
+      <ng-template #noActivities><div class="activity-empty"><svg><use href="#icon-search"></use></svg><strong>{{ ui.text('Không tìm thấy hoạt động phù hợp') }}</strong><span>{{ ui.text('Thử thay đổi bộ lọc hoặc từ khóa.') }}</span></div></ng-template>
+      <div class="pagination" *ngIf="filteredActivities.length"><span>{{ ui.text('Trang') }} {{ ui.number(activityPage) }} / {{ ui.number(activityTotalPages) }}</span><div><button type="button" (click)="previousActivityPage()" [disabled]="activityPage <= 1">{{ ui.text('Trước') }}</button><button type="button" (click)="nextActivityPage()" [disabled]="activityPage >= activityTotalPages">{{ ui.text('Sau') }}</button></div></div>
+    </section> }
+      @case ('notifications') {
+        <section class="card notifications-page">
+          <div class="section-heading"><div><h2>{{ ui.text('Trung tâm thông báo') }}</h2><small>{{ ui.number(unreadNotificationCount) }} {{ ui.text('chưa xem') }}</small></div><button class="text-button" type="button" (click)="markAllNotificationsRead()" [disabled]="!unreadNotificationCount">{{ ui.text('Đánh dấu đã đọc') }}</button></div>
+          <label class="switch-row"><input type="checkbox" [(ngModel)]="importantNotificationsOnly"><span>{{ ui.text('Chỉ xem cảnh báo quan trọng') }}</span></label>
+          @for (item of visibleNotifications; track item.id) {
+            <button class="notification-item" type="button" [class.unread]="!item.read" [ngClass]="severityTone(item.severity)" (click)="openNotification(item)">
+              <span class="metric-icon"><svg aria-hidden="true"><use [attr.href]="item.severity === 'CRITICAL' ? '#icon-flame' : '#icon-bell'"></use></svg></span>
+              <span><strong>{{ ui.text(item.title) }}</strong><small>{{ item.category === "CONTROL" ? commandFeedback(item.message) : ui.text(item.message) }}</small><time>{{ ui.date(item.createdAt) }}</time></span>
+            </button>
+          } @empty { <p class="empty-state">{{ ui.text('Chưa có thông báo phù hợp.') }}</p> }
+        </section>
+      }
+      @case ('appearance') {
+        <section class="card settings-card">
+          <h2>{{ ui.text('Ngôn ngữ') }}</h2><ng-container *ngTemplateOutlet="languageChoices"></ng-container>
+        </section>
+        <section class="card settings-card">
+          <h2>{{ ui.text('Chủ đề') }}</h2>
+          <div class="theme-choices" role="group" [attr.aria-label]="ui.text('Chủ đề')">
+            @for (theme of themes; track theme) {
+              <button type="button" [attr.aria-pressed]="ui.theme() === theme" (click)="ui.setTheme(theme)">
+                <span class="theme-preview" [attr.data-preview]="theme" aria-hidden="true"><i></i><b></b><b></b></span>
+                {{ ui.text(theme === 'light' ? 'An Tâm sáng' : theme === 'dark' ? 'An Tâm tối' : 'Theo hệ thống') }}
+              </button>
+            }
+          </div>
+          <label class="switch-row"><input type="checkbox" [checked]="ui.motion()" (change)="ui.setMotion($any($event.target).checked)"><span>{{ ui.text('Hiệu ứng chuyển động') }}</span></label>
+        </section>
+        <section class="card settings-card">
+          <div class="section-heading"><h2>{{ ui.text('Thú cưng') }}</h2><small>{{ ui.number(ui.pets().length) }} / 4</small></div>
+          <label class="switch-row"><input type="checkbox" [checked]="ui.showPets()" (change)="ui.togglePets()"><span>{{ ui.text('Hiện thú cưng') }}</span></label>
+          @for (pet of ui.pets(); track $index; let index = $index) {
+            <div class="pet-option">
+              <span class="pet-preview" [attr.data-pet]="pet.kind" aria-hidden="true"></span>
+              <label class="field">{{ ui.text('Loại thú cưng') }} {{ index + 1 }}
+                <select [ngModel]="pet.kind" (ngModelChange)="ui.changePet(index, {kind: $event})">
+                  @for (kind of petKinds; track kind) { <option [value]="kind">{{ ui.text(kind === 'dog' ? 'Chó' : 'Mèo') }}</option> }
+                </select>
+              </label>
+              <label class="switch-row"><input type="checkbox" [checked]="pet.visible" (change)="ui.changePet(index, {visible: $any($event.target).checked})"><span>{{ ui.text('Hiện') }}</span></label>
+              <button type="button" class="text-button" (click)="ui.removePet(index)" [attr.aria-label]="ui.text('Xóa thú cưng') + ' ' + (index + 1)">{{ ui.text('Xóa') }}</button>
+            </div>
+          } @empty { <p class="empty-state">{{ ui.text('Chưa có thú cưng.') }}</p> }
+          <div class="segmented">
+            <button type="button" [disabled]="ui.pets().length >= 4" (click)="ui.addPet('dog')">{{ ui.text('Thêm chó') }}</button>
+            <button type="button" [disabled]="ui.pets().length >= 4" (click)="ui.addPet('cat')">{{ ui.text('Thêm mèo') }}</button>
+          </div>
+          <small>{{ ui.text('Thú cưng có thể phản ứng với nhiệt từ 35 °C. Đây là hiệu ứng giao diện.') }}</small>
+        </section>
+        <section class="card account-panel">
+          <div><h2>{{ ui.text('Tài khoản') }}</h2><p>{{ username === 'Người dùng' ? ui.text('Người dùng') : username }} · {{ ui.text(role === 'ADMIN' ? 'Quản trị viên' : 'Người theo dõi') }}</p></div>
+          <button type="button" class="secondary-button" (click)="logout()"><svg aria-hidden="true"><use href="#icon-logout"></use></svg>{{ ui.text('Đăng xuất') }}</button>
+        </section>
+      }
+    }
   </main>
+
+  <nav class="bottom-nav" [attr.aria-label]="ui.text('Điều hướng chính')"><ng-container *ngTemplateOutlet="navItems"></ng-container></nav>
+
+    @if (!compactLayout) { <ng-container *ngTemplateOutlet="toastStack"></ng-container> }
 </div>
+
+<ng-template #toastStack>
+  <div class="toast-stack" [class.in-flow]="compactLayout" aria-live="polite" aria-atomic="false">
+    @for (toast of toasts; track toast.id) {
+      <article class="toast" [ngClass]="severityTone(toast.severity)">
+        <span class="metric-icon"><svg aria-hidden="true"><use [attr.href]="toast.severity === 'CRITICAL' ? '#icon-flame' : '#icon-bell'"></use></svg></span>
+        <div><strong>{{ ui.text(toast.title) }}</strong><p>{{ toastMessage(toast.message) }}</p></div>
+        <button type="button" class="icon-button" (click)="dismissToast(toast.id)" [attr.aria-label]="ui.text('Đóng thông báo')"><svg aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </article>
+    }
+  </div>
+</ng-template>
+
+<ng-template #recentEvents>
+  <div class="recent-events">
+    @for (item of recentActivities; track item.id) {
+      <article class="recent-event" [ngClass]="severityTone(item.severity)">
+        <span class="metric-icon"><svg aria-hidden="true"><use [attr.href]="item.severity === 'CRITICAL' ? '#icon-flame' : '#icon-activity'"></use></svg></span>
+        <div><strong>{{ ui.text(item.title) }}</strong><small>{{ ui.text(severityLabel(item.severity)) }}</small></div>
+        <time>{{ ui.date(item.createdAt) }}</time>
+      </article>
+    } @empty { <p class="empty-state">{{ ui.text('Chưa có hoạt động.') }}</p> }
+  </div>
+</ng-template>

@@ -3,7 +3,10 @@ name: Build backend image
 on:
   workflow_dispatch:
   push:
-    tags: ["v*"]
+    tags:
+      - "v*"
+      # An Tâm 1.1.0 tags the already shipped Web and Android clients.
+      - "!v1.1.0"
 
 permissions:
   contents: read
