@@ -2,10 +2,19 @@ import { afterEach, expect, it, vi } from "vitest";
 import { handleCommandResponse, webhook } from "../src/index";
 import { acceptsSource, decideTelemetry } from "../src/runtime";
 import { fcmPayload, pushContent } from "../src/fcm";
-import { parseTelemetry } from "../src/validation";
+import { parseCommandResponse, parseEvent, parseTelemetry } from "../src/validation";
 import { env, telemetry } from "./fixtures";
 
 afterEach(() => vi.restoreAllMocks());
+
+it("reserves the simulation namespace on every Worker ingress channel", () => {
+  for (const deviceId of ["SIM-example", "sim-example"]) {
+    expect(parseTelemetry({ ...telemetry, deviceId })).toBeNull();
+    expect(parseEvent({ deviceId, eventType: "FIRE_DETECTED", severity: "CRITICAL", state: "FIRE",
+      message: "fixture", uptimeMs: 1000 })).toBeNull();
+    expect(parseCommandResponse({ deviceId, commandId: "a".repeat(32), command: "FAN_ON", status: "APPLIED" })).toBeNull();
+  }
+});
 
 it("F07 accepts firmware CRITICAL and legacy DANGER", () => {
   for (const smokeLevel of ["CRITICAL", "DANGER"]) {

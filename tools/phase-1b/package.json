@@ -1,0 +1,10 @@
+{
+  "name": "an-tam-phase-1b-fixture",
+  "private": true,
+  "dependencies": {
+    "aedes": "0.51.3",
+    "embedded-postgres": "19.0.0-beta.20",
+    "mqtt": "5.18.1",
+    "playwright-core": "1.66.1"
+  }
+}

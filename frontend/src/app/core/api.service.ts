@@ -1,12 +1,14 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
+import type { StagingDevice } from '../pages/dashboard/staging-panel';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private http = inject(HttpClient);
 
-  devices() { return this.http.get<any[]>(`${environment.apiBaseUrl}/devices`); }
+  devices() { return this.http.get<any[]>(`${environment.apiBaseUrl}/devices`, { observe: 'response' }); }
+  stagingDevices() { return this.http.get<StagingDevice[]>(`${environment.apiBaseUrl}/staging/devices`); }
   latest(deviceId: string) { return this.http.get<any>(`${environment.apiBaseUrl}/devices/${deviceId}/latest`); }
   readings(deviceId: string, pageSize = 100, options?: { from: string; to: string; page: number }) {
     const query = new URLSearchParams({ page: String(options?.page ?? 1), pageSize: String(pageSize) });

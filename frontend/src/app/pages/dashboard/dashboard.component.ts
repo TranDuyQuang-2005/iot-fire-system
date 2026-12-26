@@ -14,6 +14,7 @@ import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
 import { RealtimeService } from '../../core/realtime.service';
 import { PushNotificationService } from '../../core/push-notification.service';
+import { StagingDevice, StagingPanel } from './staging-panel';
 
 type Page = 'home' | 'charts' | 'devices' | 'history' | 'notifications' | 'appearance';
 type HistoryRange = 'recent' | '1h' | '24h' | '7d';
@@ -62,7 +63,7 @@ function loadReadNotificationIds(): string[] {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, HouseComponent, SensorChartComponent],
+  imports: [CommonModule, FormsModule, HouseComponent, SensorChartComponent, StagingPanel],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
@@ -122,6 +123,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   devices: any[] = [];
   selectedDevice = 'ESP32_001';
+  stagingDirectory: StagingDevice[] = [];
+  activityDevice = '';
   latest: any = null;
   readings: Reading[] = [];
   overviewReadings: Reading[] = [];
@@ -224,7 +227,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   get controlsDisabled(): boolean {
-    return !this.isOnline || this.commandBusy;
+    return !this.isOnline || this.commandBusy || this.stagingDirectory.find(d => d.code === this.selectedDevice)?.role === 'Viewer';
   }
 
   get userInitial(): string {
@@ -366,7 +369,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       const severityMatches = this.activitySeverity === 'ALL' || item.severity === this.activitySeverity;
       const translations = [this.ui.text(item.title), this.ui.text(item.message), this.ui.text(item.deviceName)].join(' ');
       const searchMatches = !term || translations.toLocaleLowerCase(this.ui.locale()).includes(term) || `${item.title} ${item.message} ${item.deviceName}`.toLocaleLowerCase('vi').includes(term);
-      return typeMatches && severityMatches && searchMatches;
+      return typeMatches && severityMatches && searchMatches && (!this.activityDevice || item.deviceCode === this.activityDevice);
     });
     return items.sort((a, b) => {
       if (this.activitySort === 'OLDEST') return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
@@ -466,8 +469,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
   loadInitial(): void {
     this.loading = true;
     this.api.devices().subscribe({
-      next: devices => {
+      next: response => {
+        const devices = response.body ?? [];
         this.devices = devices;
+        if (response.headers.get('X-AnTam-Staging') === 'tenancy') this.api.stagingDevices().subscribe({
+          next: directory => this.stagingDirectory = directory,
+          error: () => this.stagingDirectory = [],
+        });
         if (devices.length && !devices.some(device => device.deviceCode === this.selectedDevice))
           this.selectedDevice = devices[0].deviceCode;
         if (devices.length) {
@@ -502,6 +510,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.overviewReadings = [];
     this.updateChartEvents();
     this.reloadDevice();
+  }
+
+  selectStagingDevice(code: string): void {
+    if (code === this.selectedDevice || !this.stagingDirectory.some(device => device.code === code)) return;
+    this.selectedDevice = code;
+    this.onDeviceChange();
   }
 
   reloadDevice(): void {
@@ -794,6 +808,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   resetAlarm(): void {
+    if (this.stagingDirectory.length && this.role !== 'ADMIN') return;
     if (!window.confirm(this.ui.text('Bạn đã kiểm tra hiện trường và muốn đặt lại cảnh báo?'))) return;
     const command = 'RESET_ALARM';
     this.beginCommand(command, device => this.api.resetAlarm(device));

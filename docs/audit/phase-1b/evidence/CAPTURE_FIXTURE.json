@@ -1,0 +1,33 @@
+{
+  "scope": "SYNTHETIC_CAPTURE_FIXTURE",
+  "created_utc": "2026-12-26T02:44:17.642489+00:00",
+  "commit": "8767703",
+  "board": "synthetic",
+  "fixture": "synthetic",
+  "toolchain": "fixture",
+  "binary_sha256": "baa11057b46805c34905b769a5712c6bc29639ee573ef17e5840fd7100264464",
+  "test_environment": "offline",
+  "cases": {
+    "HW-02": [
+      {
+        "run": "1",
+        "layer": "LOGIC",
+        "monotonic_us": 1000,
+        "value": "SYNTHETIC_ON"
+      },
+      {
+        "run": "1",
+        "layer": "GPIO",
+        "monotonic_us": 1100,
+        "value": "SYNTHETIC_ON"
+      },
+      {
+        "run": "2",
+        "layer": "LOGIC",
+        "monotonic_us": 1000,
+        "value": "SYNTHETIC_ON"
+      }
+    ]
+  },
+  "observations_sha256": "e3d8a2704f38cc90875a6e92ababcd747b40d680e79b016f446c849f20effbb9"
+}

@@ -1,0 +1,50 @@
+test_id,status,environment,result,evidence
+STAGE-01,NEW_PASS,SIMULATED/LOOPBACK,"PostgreSQL tenant migration apply, rollback and reapply",evidence/E2E.log
+STAGE-02,NEW_PASS,SIMULATED/LOOPBACK,scale 1 iteration 1,evidence/E2E.log
+STAGE-03,NEW_PASS,SIMULATED/LOOPBACK,scale 1 iteration 2,evidence/E2E.log
+STAGE-04,NEW_PASS,SIMULATED/LOOPBACK,scale 5 iteration 1,evidence/E2E.log
+STAGE-05,NEW_PASS,SIMULATED/LOOPBACK,scale 5 iteration 2,evidence/E2E.log
+STAGE-06,NEW_PASS,SIMULATED/LOOPBACK,scale 20 iteration 1,evidence/E2E.log
+STAGE-07,NEW_PASS,SIMULATED/LOOPBACK,scale 20 iteration 2,evidence/E2E.log
+STAGE-08,NEW_PASS,SIMULATED/LOOPBACK,scale 100 iteration 1,evidence/E2E.log
+STAGE-09,NEW_PASS,SIMULATED/LOOPBACK,scale 100 iteration 2,evidence/E2E.log
+STAGE-10,NEW_PASS,SIMULATED/LOOPBACK,"tenant REST, history, owner move audit, Operator/Viewer and RESET role",evidence/E2E.log
+STAGE-11,NEW_PASS,SIMULATED/LOOPBACK,"broker rejects wrong principal, cross-device subscription and unauthorized publisher",evidence/E2E.log
+STAGE-12,NEW_PASS,SIMULATED/LOOPBACK,"command wrong device, successful response, TIMEOUT, late response and stale/offline",evidence/E2E.log
+STAGE-13,NEW_PASS,SIMULATED/LOOPBACK,"broker restart, five reconnects, PostgreSQL/backend restart, watermark and legacy upgrade",evidence/E2E.log
+STAGE-14,NEW_PASS,SIMULATED/LOOPBACK,"Angular live staging portal, selector and SignalR telemetry",evidence/E2E.log
+WEB-01,REGRESSION_PASS,Chromium API fixture,F13 ignores unrelated response and distinguishes APPLIED output,evidence/BROWSER_REGRESSION.log
+WEB-02,REGRESSION_PASS,Chromium API fixture,F13 missing hub reply releases controls with reconciled TIMEOUT,evidence/BROWSER_REGRESSION.log
+WEB-03,REGRESSION_PASS,Chromium API fixture,F05 historical FIRE cannot raise a live banner or toast,evidence/BROWSER_REGRESSION.log
+WEB-04,REGRESSION_PASS,Chromium API fixture,F02/F12 reports cutoff and invalid DHT without inventing output,evidence/BROWSER_REGRESSION.log
+WEB-05,REGRESSION_PASS,Chromium API fixture,F11 RESET sends attestation only after confirmation,evidence/BROWSER_REGRESSION.log
+WEB-06,REGRESSION_PASS,Chromium API fixture,A10 52 C with NORMAL remains NORMAL and never sends a command,evidence/BROWSER_REGRESSION.log
+COMPAT-01,REGRESSION_PASS,"ASP.NET profile hiện hữu, PostgreSQL loopback",I01/F08/F09 live unsampled MANUAL controls precheck; APPLIED does not invent output,evidence/NON_TENANT_REGRESSION.log
+COMPAT-02,REGRESSION_PASS,"ASP.NET profile hiện hữu, PostgreSQL loopback",I02/F02/F08 changed safety state blocks new request and simulated firmware rejects in-flight command,evidence/NON_TENANT_REGRESSION.log
+COMPAT-03,REGRESSION_PASS,"ASP.NET profile hiện hữu, PostgreSQL loopback","I03/F16 duplicate, delayed sequence, retired boot and version downgrade do not replace the new state",evidence/NON_TENANT_REGRESSION.log
+COMPAT-04,REGRESSION_PASS,"ASP.NET profile hiện hữu, PostgreSQL loopback",I04/F13/F16 command status endpoint preserves terminal TIMEOUT against late ACK,evidence/NON_TENANT_REGRESSION.log
+COMPAT-05,REGRESSION_PASS,"ASP.NET profile hiện hữu, PostgreSQL loopback",I05/F12 invalid DHT is null in SignalR and persisted readings,evidence/NON_TENANT_REGRESSION.log
+COMPAT-06,REGRESSION_PASS,"ASP.NET profile hiện hữu, PostgreSQL loopback",I06/F05 replay persisted once per event and alert; confirmed by ACK; event time differs from receive,evidence/NON_TENANT_REGRESSION.log
+COMPAT-07,REGRESSION_PASS,"ASP.NET profile hiện hữu, PostgreSQL loopback",I07/F05 persisted uniqueness survives backend restart and retransmission,evidence/NON_TENANT_REGRESSION.log
+COMPAT-08,REGRESSION_PASS,"ASP.NET profile hiện hữu, PostgreSQL loopback",I08/F02/F05 Worker RPC atomically deduplicates event and alert on test PostgreSQL,evidence/NON_TENANT_REGRESSION.log
+COMPAT-09,REGRESSION_PASS,"ASP.NET profile hiện hữu, PostgreSQL loopback",I11/F11/F16 persistent replay fence; reset requires permitted device and explicit field check; audited reason,evidence/NON_TENANT_REGRESSION.log
+COMPAT-10,REGRESSION_PASS,"ASP.NET profile hiện hữu, PostgreSQL loopback",I13/F16 v3 boot counter and concurrently interleaved devices remain isolated; legacy still accepted separately,evidence/NON_TENANT_REGRESSION.log
+COMPAT-11,REGRESSION_PASS,"ASP.NET profile hiện hữu, PostgreSQL loopback",I14/F11 authenticated non-ADMIN cannot reset a device,evidence/NON_TENANT_REGRESSION.log
+COMPAT-12,REGRESSION_PASS,"ASP.NET profile hiện hữu, PostgreSQL loopback",I12/F11/F16 command actor and verified attestation persisted; watermark remains per device,evidence/NON_TENANT_REGRESSION.log
+COMPAT-13,REGRESSION_PASS,"ASP.NET profile hiện hữu, PostgreSQL loopback",I10/F08/F16 expired source telemetry after backend restart cannot authorize a command,evidence/NON_TENANT_REGRESSION.log
+WORKER-SIM,NEW_PASS,Vitest,20 tests gồm guard SIM; tsc đạt,evidence/WORKER.log
+CAPTURE,NEW_PASS,Script offline,Manifest pass với observation tổng hợp,evidence/CAPTURE_FIXTURE.json
+F02-HOST,INHERITED_PASS,C++ host,Cutoff 30 s và recovery latch,../phase-0c/evidence/FIRMWARE_HOST.log
+F11-HOST,INHERITED_PASS,C++ host,RESET race và môi trường,../phase-0c/evidence/FIRMWARE_HOST.log
+TWIN-HOST,INHERITED_PASS,C++ host,Phase 1A parity adapter,../phase-1a/evidence/TWIN_VERIFY.log
+F05-QUOTA,POLICY_APPROVAL_REQUIRED,Proposal,Retention và quota giữ hiện trạng,F05_OVERFLOW_POLICY_OPTIONS.md
+ANDROID,BLOCKED,Native Android / Firebase staging,Chưa có thiết bị hoặc project được cấp,ANDROID_FCM_ACCEPTANCE_REPORT.md
+SQLSERVER,UNVERIFIED,SQL Server,Chưa có runtime staging được xác minh,DATABASE_MIGRATION_REPORT.md
+PARITY,UNVERIFIED,ESP32,Chưa có trace vật lý tương ứng,DIGITAL_TWIN_PHYSICAL_PARITY_REPORT.md
+WORKER-DUAL,UNVERIFIED,Worker + ASP.NET đồng ingest,Chưa chạy joint ingress,F16_STAGING_REPORT.md
+HW-01,BLOCKED,ESP32 vật lý,Chờ COM và phê duyệt bàn thử,ESP32_ACCEPTANCE_REPORT.md
+HW-02,BLOCKED,ESP32 vật lý,Chờ COM và phê duyệt bàn thử,ESP32_ACCEPTANCE_REPORT.md
+HW-03,BLOCKED,ESP32 vật lý,Chờ COM và phê duyệt bàn thử,ESP32_ACCEPTANCE_REPORT.md
+HW-04,BLOCKED,ESP32 vật lý,Chờ COM và phê duyệt bàn thử,ESP32_ACCEPTANCE_REPORT.md
+HW-05,BLOCKED,ESP32 vật lý,Chờ COM và phê duyệt bàn thử,ESP32_ACCEPTANCE_REPORT.md
+HW-06,BLOCKED,ESP32 vật lý,Chờ COM và phê duyệt bàn thử,ESP32_ACCEPTANCE_REPORT.md

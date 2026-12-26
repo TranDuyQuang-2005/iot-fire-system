@@ -18,6 +18,19 @@ var databaseConnection = builder.Configuration.GetConnectionString("DefaultConne
 if (string.IsNullOrWhiteSpace(databaseConnection))
     throw new InvalidOperationException("ConnectionStrings:DefaultConnection must be configured");
 
+if (builder.Configuration.GetValue<bool>("Staging:Tenancy"))
+{
+    var database = new NpgsqlConnectionStringBuilder(databaseConnection);
+    if (!builder.Environment.IsStaging() || databaseProvider != "Postgres" ||
+        database.Host != "127.0.0.1" || database.Database != "antam_phase_1b" ||
+        builder.Configuration["Mqtt:Host"] != "127.0.0.1" ||
+        builder.Configuration["Firebase:Enabled"] != "false")
+        throw new InvalidOperationException("Tenant prototype requires the isolated Phase 1B staging environment.");
+    builder.Services.AddSingleton<Microsoft.AspNetCore.SignalR.IUserIdProvider, UsernameHubIdentity>();
+}
+builder.Services.AddScoped<StagingTenancy>();
+builder.Services.AddSingleton<DeviceRealtime>();
+
 if (databaseProvider.Equals("Postgres", StringComparison.OrdinalIgnoreCase) ||
     databaseProvider.Equals("PostgreSQL", StringComparison.OrdinalIgnoreCase))
 {
@@ -121,7 +134,7 @@ builder.Services.AddCors(o => o.AddPolicy("frontend", p => p
     .WithOrigins(allowedFrontendOrigins)
     .AllowAnyHeader()
     .AllowAnyMethod()
-    .WithExposedHeaders("X-Total-Count")
+    .WithExposedHeaders("X-Total-Count", "X-AnTam-Staging")
     .AllowCredentials()));
 
 var app = builder.Build();
@@ -129,6 +142,13 @@ var app = builder.Build();
 app.UseSwagger();
 app.UseSwaggerUI();
 app.UseCors("frontend");
+if (builder.Configuration.GetValue<bool>("Staging:Tenancy") &&
+    builder.Configuration["Staging:WebRoot"] is { Length: > 0 } webRoot)
+{
+    var files = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(Path.GetFullPath(webRoot));
+    app.UseStaticFiles(new StaticFileOptions { FileProvider = files });
+    app.MapFallbackToFile("index.html", new StaticFileOptions { FileProvider = files });
+}
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

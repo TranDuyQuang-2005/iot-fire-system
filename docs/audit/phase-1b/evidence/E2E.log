@@ -1,0 +1,14 @@
+PASS PostgreSQL tenant migration apply, rollback and reapply
+PASS scale 1 iteration 1
+PASS scale 1 iteration 2
+PASS scale 5 iteration 1
+PASS scale 5 iteration 2
+PASS scale 20 iteration 1
+PASS scale 20 iteration 2
+PASS scale 100 iteration 1
+PASS scale 100 iteration 2
+PASS tenant REST, history, owner move audit, Operator/Viewer and RESET role
+PASS broker rejects wrong principal, cross-device subscription and unauthorized publisher
+PASS command wrong device, successful response, TIMEOUT, late response and stale/offline
+PASS broker restart, five reconnects, PostgreSQL/backend restart, watermark and legacy upgrade
+PASS Angular live staging portal, selector and SignalR telemetry

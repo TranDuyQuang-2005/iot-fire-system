@@ -4,9 +4,7 @@ using System.Text;
 using System.Text.Json;
 using IotFire.Api.Data;
 using IotFire.Api.DTOs;
-using IotFire.Api.Hubs;
 using IotFire.Api.Models;
-using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using MQTTnet;
 using MQTTnet.Client;
@@ -21,7 +19,7 @@ public interface IIotCommandPublisher
 public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublisher
 {
     private readonly IServiceScopeFactory _scopeFactory;
-    private readonly IHubContext<IotHub> _hub;
+    private readonly DeviceRealtime _realtime;
     private readonly IConfiguration _config;
     private readonly ILogger<MqttBackgroundService> _logger;
     private readonly IPushNotificationService _push;
@@ -50,7 +48,7 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
 
     public MqttBackgroundService(
         IServiceScopeFactory scopeFactory,
-        IHubContext<IotHub> hub,
+        DeviceRealtime realtime,
         IConfiguration config,
         IPushNotificationService push,
         TelemetryPersistenceGate persistenceGate,
@@ -59,7 +57,7 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
         ILogger<MqttBackgroundService> logger)
     {
         _scopeFactory = scopeFactory;
-        _hub = hub;
+        _realtime = realtime;
         _config = config;
         _push = push;
         _persistenceGate = persistenceGate;
@@ -187,6 +185,15 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
                 return;
             }
 
+            if (_config.GetValue<bool>("Staging:Tenancy"))
+            {
+                await using var scope = _scopeFactory.CreateAsyncScope();
+                var tenancy = scope.ServiceProvider.GetRequiredService<StagingTenancy>();
+                if (!topicDeviceCode.StartsWith("SIM-", StringComparison.Ordinal) ||
+                    !await tenancy.AcceptsSimulated(topicDeviceCode)) return;
+            }
+            else if (topicDeviceCode.StartsWith("SIM-", StringComparison.OrdinalIgnoreCase)) return;
+
             if (topic.EndsWith("/telemetry", StringComparison.Ordinal))
                 await HandleTelemetryAsync(topicDeviceCode, payload);
             else if (topic.EndsWith("/event", StringComparison.Ordinal))
@@ -260,7 +267,7 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
         // A non-persisted packet has no database Id; the UI deduplicates it by time/uptime.
         try
         {
-            await _hub.Clients.All.SendAsync("TelemetryUpdated", new
+            await _realtime.SendAsync(dto.DeviceId, "TelemetryUpdated", new
             {
                 id = (long?)null,
                 dto.DeviceId,
@@ -306,7 +313,7 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
             _logger.LogInformation("Device {DeviceCode} is ONLINE", dto.DeviceId);
             try
             {
-                await _hub.Clients.All.SendAsync("DeviceConnectionChanged", new
+                await _realtime.SendAsync(dto.DeviceId, "DeviceConnectionChanged", new
                 {
                     deviceId = dto.DeviceId,
                     status = "ONLINE",
@@ -457,11 +464,11 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
         };
         try
         {
-            await _hub.Clients.All.SendAsync("DeviceStateChanged", realtimeEvent);
-            await _hub.Clients.All.SendAsync("AlertCreated", realtimeEvent);
+            await _realtime.SendAsync(dto.DeviceId, "DeviceStateChanged", realtimeEvent);
+            await _realtime.SendAsync(dto.DeviceId, "AlertCreated", realtimeEvent);
             if (record.Historical) return;
             if (dto.EventType == "FIRE_DETECTED")
-                await _hub.Clients.All.SendAsync("FireDetected", realtimeEvent);
+                await _realtime.SendAsync(dto.DeviceId, "FireDetected", realtimeEvent);
             var pushEventType = dto.EventType switch
             {
                 "SMOKE_WARNING" => "WARNING",
@@ -520,7 +527,7 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
             .ExecuteUpdateAsync(changes => changes.SetProperty(x => x.Status, normalizedStatus)
                 .SetProperty(x => x.Reason, responseReason).SetProperty(x => x.ExecutedAt, now));
         if (updated == 0) return;
-        await _hub.Clients.All.SendAsync("CommandStatusChanged", new
+        await _realtime.SendAsync(dto.DeviceId, "CommandStatusChanged", new
         {
             dto.DeviceId,
             dto.CommandId,
@@ -563,7 +570,7 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
             foreach (var d in devices)
             {
                 _logger.LogWarning("Device {DeviceCode} is OFFLINE; last seen {LastSeen}", d.DeviceCode, d.LastSeen);
-                await _hub.Clients.All.SendAsync("DeviceConnectionChanged", new
+                await _realtime.SendAsync(d.DeviceCode, "DeviceConnectionChanged", new
                 {
                     deviceId = d.DeviceCode,
                     status = "OFFLINE",
@@ -618,7 +625,7 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
                 .ExecuteUpdateAsync(set => set.SetProperty(x => x.Status, "TIMEOUT")
                     .SetProperty(x => x.Reason, reason).SetProperty(x => x.ExecutedAt, now), ct);
             if (changed == 0) continue;
-            await _hub.Clients.All.SendAsync("CommandStatusChanged", new
+            await _realtime.SendAsync(command.Device?.DeviceCode, "CommandStatusChanged", new
             {
                 deviceId = command.Device?.DeviceCode,
                 commandId = command.CommandId,

@@ -6,7 +6,7 @@ const SMOKE_LEVELS = new Set(["NORMAL", "WARNING", "DANGER", "CRITICAL"]);
 const MODES = new Set(["AUTO", "MANUAL"]);
 
 export function validDeviceId(value: unknown): value is string {
-  return typeof value === "string" && DEVICE_ID.test(value);
+  return typeof value === "string" && DEVICE_ID.test(value) && !/^SIM-/i.test(value);
 }
 
 function finiteNumber(value: unknown): value is number {

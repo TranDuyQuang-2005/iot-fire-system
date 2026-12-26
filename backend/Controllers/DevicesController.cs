@@ -16,16 +16,27 @@ public sealed class DevicesController(
     AppDbContext db,
     IIotCommandPublisher publisher,
     DeviceTelemetryState runtime,
+    StagingTenancy tenancy,
     IConfiguration configuration,
     ILogger<DevicesController> logger) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> GetDevices() =>
-        Ok(await db.Devices.OrderBy(x => x.DeviceCode).ToListAsync());
+    public async Task<IActionResult> GetDevices()
+    {
+        var q = db.Devices.AsQueryable();
+        if (tenancy.Enabled)
+        {
+            var allowed = tenancy.Codes(User);
+            q = q.Where(x => allowed.Contains(x.DeviceCode));
+            Response.Headers.Append("X-AnTam-Staging", "tenancy");
+        }
+        return Ok(await q.OrderBy(x => x.DeviceCode).ToListAsync());
+    }
 
     [HttpGet("{deviceCode}")]
     public async Task<IActionResult> GetDevice(string deviceCode)
     {
+        if (!await tenancy.Allows(User, deviceCode)) return NotFound();
         var device = await db.Devices.SingleOrDefaultAsync(x => x.DeviceCode == deviceCode);
         return device is null ? NotFound() : Ok(device);
     }
@@ -33,6 +44,7 @@ public sealed class DevicesController(
     [HttpGet("{deviceCode}/latest")]
     public async Task<IActionResult> GetLatest(string deviceCode)
     {
+        if (!await tenancy.Allows(User, deviceCode)) return NotFound();
         var device = await db.Devices.SingleOrDefaultAsync(x => x.DeviceCode == deviceCode);
         if (device is null) return NotFound();
 
@@ -67,6 +79,7 @@ public sealed class DevicesController(
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 100)
     {
+        if (!await tenancy.Allows(User, deviceCode)) return NotFound();
         page = Math.Max(1, page);
         pageSize = Math.Clamp(pageSize, 1, 500);
         var device = await db.Devices.SingleOrDefaultAsync(x => x.DeviceCode == deviceCode);
@@ -85,7 +98,6 @@ public sealed class DevicesController(
     }
 
     [HttpPost("{deviceCode}/commands")]
-    [Authorize(Roles = "ADMIN")]
     public async Task<IActionResult> SendCommand(string deviceCode, CommandRequest request, CancellationToken ct)
     {
         var allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
@@ -94,7 +106,10 @@ public sealed class DevicesController(
             "SET_AUTO_MODE", "SET_MANUAL_MODE", "RESET_ALARM"
         };
         var commandType = request.Command?.Trim().ToUpperInvariant() ?? string.Empty;
+        if ((!tenancy.Enabled || commandType == "RESET_ALARM") && !User.IsInRole("ADMIN")) return Forbid();
         if (!allowed.Contains(commandType)) return BadRequest(new { message = "Command không hợp lệ" });
+        if (!await tenancy.Allows(User, deviceCode, mutate: true, ct)) return NotFound();
+        if (tenancy.Enabled && !deviceCode.StartsWith("SIM-", StringComparison.Ordinal)) return NotFound();
 
         var device = await db.Devices.SingleOrDefaultAsync(x => x.DeviceCode == deviceCode, ct);
         if (device is null) return NotFound();
@@ -164,9 +179,10 @@ public sealed class DevicesController(
     private int OfflineSeconds => configuration.GetValue("DeviceOfflineSeconds", 10);
 
     [HttpGet("{deviceCode}/commands/{commandId}")]
-    [Authorize(Roles = "ADMIN")]
     public async Task<IActionResult> GetCommand(string deviceCode, string commandId, CancellationToken ct)
     {
+        if (!tenancy.Enabled && !User.IsInRole("ADMIN")) return Forbid();
+        if (!await tenancy.Allows(User, deviceCode, ct: ct)) return NotFound();
         var record = await db.Commands.AsNoTracking().SingleOrDefaultAsync(
             item => item.CommandId == commandId && item.Device!.DeviceCode == deviceCode, ct);
         return record is null ? NotFound() : Ok(new
@@ -176,7 +192,6 @@ public sealed class DevicesController(
     }
 
     [HttpPut("{deviceCode}/mode")]
-    [Authorize(Roles = "ADMIN")]
     public Task<IActionResult> SetMode(string deviceCode, ModeRequest request, CancellationToken ct)
     {
         var command = request.Mode.Equals("AUTO", StringComparison.OrdinalIgnoreCase)

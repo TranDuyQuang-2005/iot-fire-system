@@ -1,4 +1,6 @@
 export const en = {
+  "Mở timeline mô phỏng": "Open simulation timeline",
+  "Tệp mô phỏng không hợp lệ": "Invalid simulation file",
   "Lần đo trước": "Last reading",
   "Mọi thứ bình thường": "Everything looks normal",
   "Không thể bật quạt khi hệ thống đang cảnh báo hoặc xử lý cháy.": "The fan cannot be turned on during a warning or fire response.",

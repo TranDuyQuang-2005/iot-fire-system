@@ -1,0 +1,13 @@
+PASS I01/F08/F09 live unsampled MANUAL controls precheck; APPLIED does not invent output
+PASS I02/F02/F08 changed safety state blocks new request and simulated firmware rejects in-flight command
+PASS I03/F16 duplicate, delayed sequence, retired boot and version downgrade do not replace the new state
+PASS I04/F13/F16 command status endpoint preserves terminal TIMEOUT against late ACK
+PASS I05/F12 invalid DHT is null in SignalR and persisted readings
+PASS I06/F05 replay persisted once per event and alert; confirmed by ACK; event time differs from receive
+PASS I07/F05 persisted uniqueness survives backend restart and retransmission
+PASS I08/F02/F05 Worker RPC atomically deduplicates event and alert on test PostgreSQL
+PASS I11/F11/F16 persistent replay fence; reset requires permitted device and explicit field check; audited reason
+PASS I13/F16 v3 boot counter and concurrently interleaved devices remain isolated; legacy still accepted separately
+PASS I14/F11 authenticated non-ADMIN cannot reset a device
+PASS I12/F11/F16 command actor and verified attestation persisted; watermark remains per device
+PASS I10/F08/F16 expired source telemetry after backend restart cannot authorize a command
