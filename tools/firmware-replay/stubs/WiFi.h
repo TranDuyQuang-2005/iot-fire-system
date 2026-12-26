@@ -1,7 +1,8 @@
 #pragma once
 #include "Arduino.h"
 constexpr int WL_CONNECTED=3, WIFI_STA=1;
-struct Client {};
+namespace fake { inline int mqttAvailableBytes = 0; }
+struct Client { virtual int available() { return fake::mqttAvailableBytes; } };
 struct WiFiClient : Client {};
 struct WiFiStub {
     int status() { return fake::wifi; }

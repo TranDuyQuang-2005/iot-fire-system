@@ -124,6 +124,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
   devices: any[] = [];
   selectedDevice = 'ESP32_001';
   stagingDirectory: StagingDevice[] = [];
+  private stagingClockOffset = 0;
+  get stagingNow(): number { return this.currentTime + this.stagingClockOffset; }
   activityDevice = '';
   latest: any = null;
   readings: Reading[] = [];
@@ -238,7 +240,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const timestamp = Date.parse(this.latest?.receivedAt ?? '');
     const limit = environment.workerRealtimeUrl ? 15_000 : 10_000;
     return this.isOnline && this.transport === 'live' && !this.latestUnavailable &&
-      Number.isFinite(timestamp) && this.currentTime - timestamp < limit;
+      Number.isFinite(timestamp) && this.stagingNow - timestamp < limit;
   }
 
   get visibleState(): string {
@@ -472,10 +474,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
       next: response => {
         const devices = response.body ?? [];
         this.devices = devices;
-        if (response.headers.get('X-AnTam-Staging') === 'tenancy') this.api.stagingDevices().subscribe({
-          next: directory => this.stagingDirectory = directory,
-          error: () => this.stagingDirectory = [],
-        });
+        if (response.headers.get('X-AnTam-Staging') === 'tenancy') {
+          const serverTime = Number(response.headers.get('X-AnTam-Server-Time'));
+          if (Number.isFinite(serverTime) && serverTime > 0) this.stagingClockOffset = serverTime - Date.now();
+          this.api.stagingDevices().subscribe({
+            next: directory => this.stagingDirectory = directory,
+            error: () => this.stagingDirectory = [],
+          });
+        }
         if (devices.length && !devices.some(device => device.deviceCode === this.selectedDevice))
           this.selectedDevice = devices[0].deviceCode;
         if (devices.length) {

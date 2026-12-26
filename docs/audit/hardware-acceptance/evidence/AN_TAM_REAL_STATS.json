@@ -1,0 +1,20 @@
+{
+  "rows": 12,
+  "sources": {
+    "AN_TAM_REAL": 12
+  },
+  "labels": {},
+  "missing": {
+    "timestamp": 12,
+    "incident_id": 12,
+    "boot_id": 12,
+    "sequence": 12
+  },
+  "flags": {
+    "MISSING_TIMESTAMP": 12
+  },
+  "groups": {
+    "uart-ordinary": 12
+  },
+  "output_sha256": "bf57869fffefdc0da0c6af35c9d3f3847459f0a508b854f47da234639a6dffb5"
+}

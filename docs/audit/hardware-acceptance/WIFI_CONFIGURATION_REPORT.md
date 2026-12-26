@@ -1,0 +1,5 @@
+# Wi-Fi riêng ESP32 và MQTT/TLS staging
+
+Laptop và ESP32 tiếp tục dùng hai Wi-Fi riêng. SSID/mật khẩu nhập qua console local có che mật khẩu, lưu password bằng Windows DPAPI. Dùng `secrets.h` theo thiết kế firmware, chỉ dựng header ở staging build riêng rồi dọn. Device ID `ESP32_001` giữ nguyên. MQTT dùng principal vật lý riêng và TLS 8443, kiểm hostname và ISRG CA; phép thử laptop đã xác minh TLS 1.2. Không xác minh Wi-Fi-join chỉ từ kết quả build.
+
+Funnel tạm chỉ trỏ tới broker loopback được cấp quyền. ASP.NET và PostgreSQL bind loopback, Android dùng USB reverse. Broker cấm publish command tới ESP32 thật. Cấu hình cổng 443 trước/sau mở cổng 8443 khớp. Forwarder 8443 đã được gỡ và thử TLS không mở được phiên mới. Cổng 443 vẫn được cấu hình. Tailscale còn mục AllowFunnel cho 8443 nhưng không có listener hay backend tương ứng. AP hiện thấy băng 2,4 GHz và WPA2 Personal. Serial bản đầu ghi WIFI=ONLINE xen kẽ retry và MQTT=OFFLINE. Broker và PostgreSQL đã thấy telemetry thật. Chủ dự án xác nhận mạng hỗ trợ Internet, DNS/NTP và cổng TLS.

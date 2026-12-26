@@ -1,0 +1,43 @@
+test_id,status,environment,result
+USB-ROM,NEW_PASS,ESP32 ROM read-only,"COM7 CP210x, D0WD-V3 4 MB"
+FW-BUILD,NEW_PASS,PlatformIO fixture private,"Pin 6.12.0, build/hash verified"
+FW-BACKUP,NEW_PASS,ESP32,DPAPI full verification
+FW-FLASH,NEW_PASS,ESP32,Flash slot measured
+WD-REPRO,FAIL,First staging app,"IDLE0 watchdog while mqtt-io running, followed by SW_CPU_RESET"
+WD-FIX-FLASH,NEW_PASS,ESP32,Verified watchdog fix app0 write
+WD-FIX-SERIAL,REGRESSION_PASS,ESP32,Bounded observation after fix
+NET-TLS,NEW_PASS,Laptop cross-network staging,TLS 1.2 certificate and hostname validated
+ESP-WIRE,NEW_PASS,REAL_DEVICE,MQTT and DB acceptance
+APK,NEW_PASS,Android build and verified v2 signature,Stage package only
+ADB,NEW_PASS,Android 15,Installed and launched staging beside production
+WV-REST,NEW_PASS,Native Android with SIM source,"Login, staging selection and latest telemetry"
+WV-HUB,NEW_PASS,Native Android with SIM source,Direct staging SignalR telemetry in WebView
+WV-BADGE,NEW_PASS,Native dashboard,Dashboard realtime status after clock alignment
+WV-REAL,NEW_PASS,Native dashboard REAL_DEVICE,ESP32 data presented realtime
+WV-UI,NEW_PASS,Native WebView,"Charts, activity page, three themes, two languages, pets and reduced motion"
+WV-OFFLINE,NEW_PASS,Native WebView,Live indicator clears on staging shutdown
+TWIN-NORMAL,NEW_PASS,ESP32 inputs replayed in host Twin,"Steady state, actuator flags, DHT quality and flame flags"
+F02-HOST,REGRESSION_PASS,Firmware host,Pump fencing and state cases after transport patch
+F11-HOST,REGRESSION_PASS,Firmware host,"Reject unsafe reset, verify fresh sample and prioritize reignition"
+F05,POLICY_APPROVAL_REQUIRED,Firmware storage,Keep existing FIFO pending HW-06
+SB112,NEW_PASS,Public data quality,Five source checksums and 44567 rows
+UART-REAL,NEW_PASS,Authorized REAL_DEVICE UART,30-second capture; 12 rows; no boot/epoch/sequence metadata
+MQTT-REAL,NEW_PASS,Authorized REAL_DEVICE MQTT,"30-second capture, 15 canonical observations"
+H1,NEW_PASS,REAL_DEVICE with SIMULATED load,"MQTT, PostgreSQL and SignalR observations"
+H5,NEW_PASS,REAL_DEVICE with SIMULATED load,"MQTT, PostgreSQL and SignalR observations"
+H20,NEW_PASS,REAL_DEVICE with SIMULATED load,"MQTT, PostgreSQL and SignalR observations"
+H100,NEW_PASS,REAL_DEVICE with SIMULATED load,"MQTT, PostgreSQL and SignalR observations"
+FCM-01,BLOCKED,Android phone,Staging Firebase project is unavailable
+FCM-02,BLOCKED,Android phone,Staging Firebase project is unavailable
+FCM-03,BLOCKED,Android phone,Staging Firebase project is unavailable
+FCM-04,BLOCKED,Android phone,Staging Firebase project is unavailable
+FCM-05,BLOCKED,Android phone,Staging Firebase project is unavailable
+FCM-06,BLOCKED,Android phone,Staging Firebase project is unavailable
+FCM-07,BLOCKED,Android phone,Staging Firebase project is unavailable
+FCM-08,BLOCKED,Android phone,Staging Firebase project is unavailable
+HW-01,UNVERIFIED,ESP32 bench,Physical measurements not recorded
+HW-02,UNVERIFIED,ESP32 bench,Physical measurements not recorded
+HW-03,UNVERIFIED,ESP32 bench,Physical measurements not recorded
+HW-04,UNVERIFIED,ESP32 bench,Physical measurements not recorded
+HW-05,UNVERIFIED,ESP32 bench,Physical measurements not recorded
+HW-06,UNVERIFIED,ESP32 bench,Physical measurements not recorded

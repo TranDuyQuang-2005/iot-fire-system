@@ -23,8 +23,19 @@
 // ============================================================
 DHT dht(DHT_PIN, DHT_TYPE);
 Adafruit_SH1106G display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
-WiFiClient wifiClient;
-WiFiClientSecure secureWifiClient;
+template <typename Transport>
+class CooperativeMqttClient final : public Transport {
+ public:
+  int available() override {
+    const int ready = Transport::available();
+    // PubSubClient polls for CONNACK. A one-tick block also lets IDLE0 run.
+    if (ready <= 0) vTaskDelay(1);
+    return ready;
+  }
+};
+
+CooperativeMqttClient<WiFiClient> wifiClient;
+CooperativeMqttClient<WiFiClientSecure> secureWifiClient;
 Client& mqttNetworkClient = MQTT_USE_TLS
     ? static_cast<Client&>(secureWifiClient)
     : static_cast<Client&>(wifiClient);
@@ -1082,7 +1093,7 @@ void setup() {
     storageTaskReady = xTaskCreatePinnedToCore(storageTask, "durable-io", 6144, nullptr, 1, nullptr, 0) == pdPASS;
   transportReady = commandQueue && responseQueue && telemetryQueue && eventQueue && networkStatusQueue;
   if (transportReady) {
-    transportReady = xTaskCreatePinnedToCore(networkTask, "mqtt-io", 8192, nullptr, 1, nullptr, 0) == pdPASS;
+    transportReady = xTaskCreatePinnedToCore(networkTask, "mqtt-io", 8192, nullptr, tskIDLE_PRIORITY, nullptr, 0) == pdPASS;
   }
   if (!storageTaskReady) Serial.println("[STORAGE] Durable store unavailable");
   if (!transportReady) Serial.println("[MQTT] Transport unavailable; local rules remain active");

@@ -1,0 +1,3 @@
+PASS: 15 telemetry / 30s -> 15 SignalR sends, 3 normal DB inserts
+PASS: FIRE at +7s bypasses the 10s sampling interval
+PASS: state transitions, per-device isolation, and concurrent single-claim gate

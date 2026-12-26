@@ -189,8 +189,7 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
             {
                 await using var scope = _scopeFactory.CreateAsyncScope();
                 var tenancy = scope.ServiceProvider.GetRequiredService<StagingTenancy>();
-                if (!topicDeviceCode.StartsWith("SIM-", StringComparison.Ordinal) ||
-                    !await tenancy.AcceptsSimulated(topicDeviceCode)) return;
+                if (!await tenancy.AcceptsIngress(topicDeviceCode)) return;
             }
             else if (topicDeviceCode.StartsWith("SIM-", StringComparison.OrdinalIgnoreCase)) return;
 
@@ -252,7 +251,10 @@ public sealed class MqttBackgroundService : BackgroundService, IIotCommandPublis
         if (dto.SampledAtUnix is long sampledAt)
         {
             if (sampledAt is < 1700000000 or > 253402300799L) return;
-            if (Math.Abs(new DateTimeOffset(receivedAt).ToUnixTimeSeconds() - sampledAt) >
+            var receiveUnix = new DateTimeOffset(receivedAt).ToUnixTimeSeconds();
+            if (_config.GetValue<bool>("Staging:Tenancy") && topicDeviceCode == _config["Staging:BenchDevice"])
+                receiveUnix += _config.GetValue("Staging:BenchClockOffsetSeconds", 0);
+            if (Math.Abs(receiveUnix - sampledAt) >
                 _config.GetValue("DeviceOfflineSeconds", 10)) return;
         }
         var acceptedAt = await _watermark.AcceptAsync(dto, receivedAt);

@@ -168,6 +168,15 @@ void reignitionCancelsPendingReset() {
 }
 
 int main() {
-    try { outbox(); pumpAndReset(); reignitionCancelsPendingReset(); }
+    try {
+        fake::mqttAvailableBytes=0;
+        const auto initialTicks=fake::delayedTaskTicks;
+        check(secureWifiClient.available()==0 && fake::delayedTaskTicks==initialTicks+1,
+              "MQTT empty TLS poll blocks one scheduler tick");
+        fake::mqttAvailableBytes=2;
+        check(secureWifiClient.available()==2 && fake::delayedTaskTicks==initialTicks+1,
+              "MQTT ready TLS poll preserves readable bytes");
+        outbox(); pumpAndReset(); reignitionCancelsPendingReset();
+    }
     catch(const std::exception& e) { std::cerr << "FAIL " << e.what() << '\n'; return 1; }
 }

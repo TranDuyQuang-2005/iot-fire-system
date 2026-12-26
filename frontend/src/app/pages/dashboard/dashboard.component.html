@@ -114,7 +114,7 @@
     </div>
 
     @if (stagingDirectory.length && page !== 'appearance') {
-      <app-staging-panel [directory]="stagingDirectory" [selected]="selectedDevice" [deviceStatuses]="devices"
+      <app-staging-panel [directory]="stagingDirectory" [selected]="selectedDevice" [deviceStatuses]="devices" [referenceTime]="stagingNow"
         [health]="latest?.outboxHealth" [showTwin]="page === 'devices'" (selection)="selectStagingDevice($event)" />
     }
     @if (page !== 'home' && dangerVisible) { <ng-container *ngTemplateOutlet="banner"></ng-container> }

@@ -1,0 +1,4 @@
+PASS isolated staging API/database/broker ready
+PASS authorized physical MQTT connection
+PASS physical telemetry reached isolated MQTT broker
+Captured 15 authorized AN_TAM_REAL observations

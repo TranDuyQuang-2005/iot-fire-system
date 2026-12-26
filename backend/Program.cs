@@ -134,7 +134,7 @@ builder.Services.AddCors(o => o.AddPolicy("frontend", p => p
     .WithOrigins(allowedFrontendOrigins)
     .AllowAnyHeader()
     .AllowAnyMethod()
-    .WithExposedHeaders("X-Total-Count", "X-AnTam-Staging")
+    .WithExposedHeaders("X-Total-Count", "X-AnTam-Staging", "X-AnTam-Server-Time")
     .AllowCredentials()));
 
 var app = builder.Build();

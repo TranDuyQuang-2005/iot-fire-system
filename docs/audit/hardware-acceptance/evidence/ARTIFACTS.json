@@ -1,0 +1,31 @@
+{
+  "firmware": {
+    "target": "esp32dev",
+    "file": "firmware.bin",
+    "size": 977328,
+    "sha256": "186a7fe672ef4262fda1e9d107f8ef53c90d8c6367f2712ef76240fa2ebe79bd",
+    "private": true,
+    "static_ram_bytes": 52288,
+    "program_bytes": 970753,
+    "toolchain": "PlatformIO 6.2.0 / espressif32 6.12.0"
+  },
+  "watchdog_remediation": {
+    "target": "esp32dev",
+    "file": "firmware.bin",
+    "size": 977840,
+    "sha256": "58bcaeba6c0bba2da16f9216fc785f77679a0b0e1f0ed97082e4ba3948b8baf6",
+    "private": true,
+    "static_ram_bytes": 52288,
+    "program_bytes": 971257,
+    "app0_flash_verified": true
+  },
+  "apk": {
+    "application_id": "com.iotfire.monitoring.staging",
+    "version_name": "1.1.0-stage",
+    "version_code": 3,
+    "size": 6407097,
+    "sha256": "f75e2eac7f6e40826833222996e08d29f9bf1d0f6b35fe62a80dd81cc99eeb2f",
+    "signature": "APK Scheme v2, debug certificate",
+    "certificate_sha256": "d2d3276de6e400e866fb7e2dea308393d6efde627db4c177579bbf007a89ae8a"
+  }
+}

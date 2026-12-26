@@ -1,0 +1,443 @@
+{
+  "source_type": "PUBLIC_REAL",
+  "archive": "https://zenodo.org/records/6616632",
+  "license": "CC BY 4.0",
+  "independent_onset_rows_added": 0,
+  "files": [
+    {
+      "file": "co_sensor.xlsx",
+      "bytes": 283050,
+      "sha256": "57c4caf358510dc56d850935e2a437f6b2ddf068ec8fc5f0e3998a953e0b00f9",
+      "sheets": [
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 2036
+          },
+          "source_dates": {
+            "2022-03-08": 2036
+          },
+          "sensors": {
+            "CO": 2036
+          },
+          "units": {
+            "ppm": 2036
+          }
+        },
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 2470
+          },
+          "source_dates": {
+            "2022-03-09": 2470
+          },
+          "sensors": {
+            "CO": 2470
+          },
+          "units": {
+            "ppm": 2470
+          }
+        },
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 4300
+          },
+          "source_dates": {
+            "2022-03-10": 4300
+          },
+          "sensors": {
+            "CO": 4300
+          },
+          "units": {
+            "ppm": 4300
+          }
+        },
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 85
+          },
+          "source_dates": {
+            "2022-03-11": 85
+          },
+          "sensors": {
+            "CO": 85
+          },
+          "units": {
+            "ppm": 85
+          }
+        }
+      ]
+    },
+    {
+      "file": "smoke_sensor.xlsx",
+      "bytes": 281160,
+      "sha256": "c962f51c62d6030bfee4c767d63737b6351a44f109fa5d04dc2cb0989a09c115",
+      "sheets": [
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 2036
+          },
+          "source_dates": {
+            "2022-03-08": 2036
+          },
+          "sensors": {
+            "Smoke": 2036
+          },
+          "units": {
+            "ppm": 2036
+          }
+        },
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 2522
+          },
+          "source_dates": {
+            "2022-03-09": 2522
+          },
+          "sensors": {
+            "Smoke": 2522
+          },
+          "units": {
+            "ppm": 2522
+          }
+        },
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 4299
+          },
+          "source_dates": {
+            "2022-03-10": 4299
+          },
+          "sensors": {
+            "Smoke": 4299
+          },
+          "units": {
+            "ppm": 4299
+          }
+        },
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 92
+          },
+          "source_dates": {
+            "2022-03-11": 92
+          },
+          "sensors": {
+            "Smoke": 92
+          },
+          "units": {
+            "ppm": 92
+          }
+        }
+      ]
+    },
+    {
+      "file": "flame_sensor.xlsx",
+      "bytes": 302801,
+      "sha256": "baa2ef3eb7abd7a689866232419adeb17e609fe37cdf906d2f114923be48be86",
+      "sheets": [
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 2035
+          },
+          "source_dates": {
+            "2022-03-08": 2035
+          },
+          "sensors": {
+            "Flame_presence": 2035
+          },
+          "units": {
+            "raw values": 2035
+          }
+        },
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 2492
+          },
+          "source_dates": {
+            "2022-03-09": 2492
+          },
+          "sensors": {
+            "Flame_presence": 2492
+          },
+          "units": {
+            "raw values": 2492
+          }
+        },
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 4299
+          },
+          "source_dates": {
+            "2022-03-10": 4299
+          },
+          "sensors": {
+            "Flame_presence": 4299
+          },
+          "units": {
+            "raw values": 4299
+          }
+        },
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 92
+          },
+          "source_dates": {
+            "2022-03-11": 92
+          },
+          "sensors": {
+            "Flame_presence": 92
+          },
+          "units": {
+            "raw values": 92
+          }
+        }
+      ]
+    },
+    {
+      "file": "cng_sensor.xlsx",
+      "bytes": 285740,
+      "sha256": "516eff563d63eca2c79e0916b2c3a65e9bbf24886a7c687f64a976ed81fa89fa",
+      "sheets": [
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 2035
+          },
+          "source_dates": {
+            "2022-03-08": 2035
+          },
+          "sensors": {
+            "CNG": 2035
+          },
+          "units": {
+            "ppm": 2035
+          }
+        },
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 2494
+          },
+          "source_dates": {
+            "2022-03-09": 2494
+          },
+          "sensors": {
+            "CNG": 2494
+          },
+          "units": {
+            "ppm": 2494
+          }
+        },
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 4292
+          },
+          "source_dates": {
+            "2022-03-10": 4292
+          },
+          "sensors": {
+            "CNG": 4292
+          },
+          "units": {
+            "ppm": 4292
+          }
+        },
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 84
+          },
+          "source_dates": {
+            "2022-03-11": 84
+          },
+          "sensors": {
+            "CNG": 84
+          },
+          "units": {
+            "ppm": 84
+          }
+        }
+      ]
+    },
+    {
+      "file": "lpg_sensor.xlsx",
+      "bytes": 283658,
+      "sha256": "5524f8fe03fe52c1e5d83ccb8d6a3b5088fd09ef48a7ff73734052820368fed1",
+      "sheets": [
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 2035
+          },
+          "source_dates": {
+            "2022-03-08": 2035
+          },
+          "sensors": {
+            "LPG": 2035
+          },
+          "units": {
+            "ppm": 2035
+          }
+        },
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 2492
+          },
+          "source_dates": {
+            "2022-03-09": 2492
+          },
+          "sensors": {
+            "LPG": 2492
+          },
+          "units": {
+            "ppm": 2492
+          }
+        },
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 4292
+          },
+          "source_dates": {
+            "2022-03-10": 4292
+          },
+          "sensors": {
+            "LPG": 4292
+          },
+          "units": {
+            "ppm": 4292
+          }
+        },
+        {
+          "header": [
+            "time",
+            "data_type",
+            "unit",
+            "data_value"
+          ],
+          "counts": {
+            "rows": 85
+          },
+          "source_dates": {
+            "2022-03-11": 85
+          },
+          "sensors": {
+            "LPG": 85
+          },
+          "units": {
+            "ppm": 85
+          }
+        }
+      ]
+    }
+  ]
+}

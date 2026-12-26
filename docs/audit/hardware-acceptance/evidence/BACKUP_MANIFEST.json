@@ -1,0 +1,62 @@
+{
+  "chip": "ESP32-D0WD-V3 (revision v3.1)",
+  "port": "COM7",
+  "bytes": 4194304,
+  "secure_boot": 0,
+  "flash_encryption": false,
+  "backup": "DPAPI current Windows user",
+  "plaintext_sha256": "cd6c2581d0dc68ebfb41db1920d09643dfb4608974aff0fea71e8c3f0f34651e",
+  "partitions": [
+    {
+      "name": "nvs",
+      "kind": 1,
+      "subtype": 2,
+      "start": 36864,
+      "size": 20480,
+      "flags": 0
+    },
+    {
+      "name": "otadata",
+      "kind": 1,
+      "subtype": 0,
+      "start": 57344,
+      "size": 8192,
+      "flags": 0,
+      "ota_selector_erased": false
+    },
+    {
+      "name": "app0",
+      "kind": 0,
+      "subtype": 16,
+      "start": 65536,
+      "size": 1310720,
+      "flags": 0,
+      "esp_image": true
+    },
+    {
+      "name": "app1",
+      "kind": 0,
+      "subtype": 17,
+      "start": 1376256,
+      "size": 1310720,
+      "flags": 0,
+      "esp_image": false
+    },
+    {
+      "name": "spiffs",
+      "kind": 1,
+      "subtype": 130,
+      "start": 2686976,
+      "size": 1441792,
+      "flags": 0
+    },
+    {
+      "name": "coredump",
+      "kind": 1,
+      "subtype": 3,
+      "start": 4128768,
+      "size": 65536,
+      "flags": 0
+    }
+  ]
+}

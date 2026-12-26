@@ -4,6 +4,10 @@ def releaseSigningPropertiesPath = System.getenv('IOT_FIRE_SIGNING_PROPERTIES')
 def releaseSigningPropertiesFile = releaseSigningPropertiesPath ? file(releaseSigningPropertiesPath) : null
 def releaseSigningProperties = new Properties()
 def releaseBuildRequested = gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') }
+def hardwareStaging = System.getenv('ANTAM_ANDROID_STAGE') == 'true'
+if (hardwareStaging && releaseBuildRequested) {
+    throw new GradleException('Hardware staging requires a debug build')
+}
 
 if (releaseSigningPropertiesFile?.exists()) {
     releaseSigningPropertiesFile.withInputStream { releaseSigningProperties.load(it) }
@@ -20,6 +24,7 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 3
         versionName "1.1.0"
+        manifestPlaceholders += [allowBenchHttp: 'false']
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -38,6 +43,13 @@ android {
         }
     }
     buildTypes {
+        debug {
+            if (hardwareStaging) {
+                applicationIdSuffix '.staging'
+                versionNameSuffix '-stage'
+                manifestPlaceholders += [allowBenchHttp: 'true']
+            }
+        }
         release {
             signingConfig signingConfigs.release
             minifyEnabled false
@@ -68,7 +80,7 @@ apply from: 'capacitor.build.gradle'
 
 try {
     def servicesJSON = file('google-services.json')
-    if (servicesJSON.text) {
+    if (!hardwareStaging && servicesJSON.exists() && servicesJSON.text) {
         apply plugin: 'com.google.gms.google-services'
     }
 } catch(Exception e) {

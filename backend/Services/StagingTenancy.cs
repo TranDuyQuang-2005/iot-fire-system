@@ -31,9 +31,16 @@ public sealed class StagingTenancy(AppDbContext db, IConfiguration config)
     public Task<bool> Allows(ClaimsPrincipal user, string code, bool mutate = false, CancellationToken ct = default) =>
         Enabled ? Codes(user, mutate).ContainsAsync(code, ct) : Task.FromResult(true);
 
-    public Task<bool> AcceptsSimulated(string code) => db.Database.SqlQuery<int>($"""
-        SELECT 1 AS "Value" FROM antam_stage.device WHERE code={code} AND origin='SIMULATED'
+    public Task<bool> AcceptsIngress(string code)
+    {
+        var source = code.StartsWith("SIM-", StringComparison.Ordinal)
+            ? "SIMULATED"
+            : code == config["Staging:BenchDevice"] ? "REAL_DEVICE" : null;
+        if (source is null) return Task.FromResult(false);
+        return db.Database.SqlQuery<int>($"""
+        SELECT 1 AS "Value" FROM antam_stage.device WHERE code={code} AND origin={source}
         """).AnyAsync();
+    }
 
     public Task<int> Move(ClaimsPrincipal user, string device, string room, CancellationToken ct) =>
         db.Database.ExecuteSqlInterpolatedAsync($"""

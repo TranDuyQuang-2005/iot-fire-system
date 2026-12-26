@@ -28,9 +28,14 @@ public sealed class DevicesController(
         {
             var allowed = tenancy.Codes(User);
             q = q.Where(x => allowed.Contains(x.DeviceCode));
-            Response.Headers.Append("X-AnTam-Staging", "tenancy");
         }
-        return Ok(await q.OrderBy(x => x.DeviceCode).ToListAsync());
+        var devices = await q.OrderBy(x => x.DeviceCode).ToListAsync();
+        if (tenancy.Enabled)
+        {
+            Response.Headers.Append("X-AnTam-Staging", "tenancy");
+            Response.Headers.Append("X-AnTam-Server-Time", DateTimeOffset.UtcNow.ToUnixTimeMilliseconds().ToString());
+        }
+        return Ok(devices);
     }
 
     [HttpGet("{deviceCode}")]

@@ -1,0 +1,9 @@
+PASS isolated staging API/database/broker ready
+PASS authorized physical MQTT connection
+PASS physical telemetry reached isolated MQTT broker
+PASS physical telemetry reached persistent watermark
+PASS hybrid H1 with one physical device and 0 Twin publishers
+PASS hybrid H5 with one physical device and 4 Twin publishers
+PASS hybrid H20 with one physical device and 19 Twin publishers
+PASS hybrid H100 with one physical device and 99 Twin publishers
+PASS all requested hybrid scales recorded

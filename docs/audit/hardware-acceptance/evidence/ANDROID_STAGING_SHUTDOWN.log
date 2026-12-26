@@ -1,0 +1,3 @@
+PASS Capacitor native Android WebView
+PASS watching native device status during staging shutdown
+PASS native dashboard clears live indicator after staging shutdown

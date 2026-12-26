@@ -79,6 +79,7 @@ export class StagingPanel {
   @Input() directory: StagingDevice[] = [];
   @Input() selected = '';
   @Input() showTwin = false;
+  @Input() referenceTime = Date.now();
   @Input() health?: string;
   @Input() deviceStatuses: { deviceCode: string; status: string; lastSeen?: string }[] = [];
   @Output() selection = new EventEmitter<string>();
@@ -95,7 +96,7 @@ export class StagingPanel {
   state(id: string) {
     const item = this.deviceStatuses.find(d => d.deviceCode === id);
     if (!item || item.status !== 'ONLINE') return 'OFFLINE';
-    return Date.now() - Date.parse(item.lastSeen ?? '') <= 10_000 ? 'ONLINE' : 'STALE';
+    return this.referenceTime - Date.parse(item.lastSeen ?? '') <= 10_000 ? 'ONLINE' : 'STALE';
   }
 
   outputLabel(output: object): string {

@@ -1,0 +1,6 @@
+Processing esp32dev (platform: espressif32@6.12.0; board: esp32dev; framework: arduino)
+PLATFORM: Espressif 32 (6.12.0) > Espressif ESP32 Dev Module
+RAM:   [==        ]  16.0% (used 52288 bytes from 327680 bytes)
+Flash: [=======   ]  74.1% (used 971257 bytes from 1310720 bytes)
+========================= [SUCCESS] Took 57.38 seconds =========================
+SHA256    58BCAEBA6C0BBA2DA16F9216FC785F77679A0B0E1F0ED97082E4BA3948B8BAF6

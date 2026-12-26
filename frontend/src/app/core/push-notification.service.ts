@@ -9,6 +9,7 @@ import {
 import { SecureStoragePlugin } from 'capacitor-secure-storage-plugin';
 import { BehaviorSubject, Subject, firstValueFrom } from 'rxjs';
 import { ApiService } from './api.service';
+import { mobilePushEnabled } from '../../environments/mobile-server';
 
 export interface AppPushEvent {
   eventId: string;
@@ -32,7 +33,7 @@ export class PushNotificationService {
   private handles: PluginListenerHandle[] = [];
 
   async initializeAfterLogin(requestPermission: boolean): Promise<void> {
-    if (!Capacitor.isNativePlatform()) return;
+    if (!Capacitor.isNativePlatform() || !mobilePushEnabled) return;
     try {
       await this.ensureListeners();
       await this.createChannels();
@@ -57,7 +58,7 @@ export class PushNotificationService {
   }
 
   async unregister(): Promise<void> {
-    if (!Capacitor.isNativePlatform()) return;
+    if (!Capacitor.isNativePlatform() || !mobilePushEnabled) return;
     const token = this.currentToken || await this.readStoredToken();
     if (token) {
       try { await firstValueFrom(this.api.unregisterPushToken(token)); } catch { /* best effort on logout */ }
