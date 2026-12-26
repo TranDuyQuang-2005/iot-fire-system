@@ -71,15 +71,17 @@ export async function webhook(request: Request, env: Env, type: "telemetry" | "e
       event.historical = true;
     const saved = await persistEvent(env, event);
     try {
-      if (saved.inserted) {
+      // Older released clients display every AlertCreated message as a live toast.
+      // Historical events remain available in history and are still acknowledged.
+      if (saved.inserted && !event.historical) {
         const data = { ...event, eventId: String(saved.id), createdAt: new Date().toISOString(),
           sentAt: event.sentAtUnix === undefined ? null : new Date(event.sentAtUnix * 1000).toISOString(),
           occurredAt: event.occurredAtUnix === undefined ? null : new Date(event.occurredAtUnix * 1000).toISOString() };
         const coordinator = realtimeStub(env, event.deviceId);
         await coordinator.fetch("https://do/event", { method: "POST", body: JSON.stringify({ type: "AlertCreated", data }) });
-        if (!event.historical && event.eventType === "FIRE_DETECTED")
+        if (event.eventType === "FIRE_DETECTED")
           await coordinator.fetch("https://do/event", { method: "POST", body: JSON.stringify({ type: "FireDetected", data }) });
-        if (!event.historical && saved.pushType) await sendPush(env, saved.pushType, String(saved.id));
+        if (saved.pushType) await sendPush(env, saved.pushType, String(saved.id));
       }
     } finally {
       if (event.sourceEventId) await publishMqtt(env, event.deviceId, "event-ack", event.sourceEventId);
@@ -164,6 +166,7 @@ async function sendCommand(request: Request, env: Env, principal: AuthPrincipal,
     throw new HttpError(409, "RESET_VERIFICATION_REQUIRED");
   const state = runtime.latest?.state ?? device.CurrentState;
   const mode = runtime.latest?.mode ?? device.CurrentMode;
+  if (command === "RESET_ALARM" && state !== "POST_FIRE") throw new HttpError(409, "RESET_ONLY_ALLOWED_IN_POST_FIRE");
   if (command === "FAN_ON" && ["WARNING", "HIGH_RISK", "FIRE", "SUPPRESSING", "POST_FIRE"].includes(state)) throw new HttpError(409, "FAN_ON_NOT_ALLOWED_DURING_SAFETY_STATE");
   if (command === "PUMP_OFF" && ["FIRE", "SUPPRESSING"].includes(state)) throw new HttpError(409, "PUMP_OFF_NOT_ALLOWED_DURING_FIRE");
   if (command === "PUMP_ON" && runtime.latest?.pumpLimited) throw new HttpError(409, runtime.latest.pumpLimitReason ?? "PUMP_MAX_RUNTIME");

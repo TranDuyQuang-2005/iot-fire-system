@@ -106,7 +106,7 @@ it("F05 acknowledges an idempotent stored occurrence without re-emitting a live 
     }), config, "event");
     expect(result.ok).toBe(true);
   }
-  expect(realtime).toHaveBeenCalledOnce();
+  expect(realtime).not.toHaveBeenCalled();
   expect(sent).toHaveLength(2);
   expect(sent.every(p => p.topic.endsWith("/event-ack") && !p.retain && p.payload === input.sourceEventId)).toBe(true);
   expect(eventTimes).toHaveLength(2);
