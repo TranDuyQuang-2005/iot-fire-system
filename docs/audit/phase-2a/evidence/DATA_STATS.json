@@ -1,0 +1,160 @@
+{
+  "uci357": {
+    "rows": 20560,
+    "sources": {
+      "PUBLIC_REAL": 20560
+    },
+    "labels": {
+      "SOURCE_OCCUPANCY_CAMERA:1": 4750,
+      "SOURCE_OCCUPANCY_CAMERA:0": 15810
+    },
+    "missing": {
+      "gas_adc": 20560,
+      "flame_raw": 20560,
+      "incident_id": 20560,
+      "boot_id": 20560,
+      "sequence": 20560
+    },
+    "flags": {},
+    "groups": {
+      "datatest": 2665,
+      "datatest2": 9752,
+      "datatraining": 8143
+    },
+    "output_sha256": "4670b3090bd4a515c64e151b2cd672f193adf28f73288feb74ebe59a69509332"
+  },
+  "uci224": {
+    "rows": 13910,
+    "sources": {
+      "PUBLIC_REAL": 13910
+    },
+    "labels": {
+      "SOURCE_GAS_CLASS:1": 2565,
+      "SOURCE_GAS_CLASS:2": 2926,
+      "SOURCE_GAS_CLASS:3": 1641,
+      "SOURCE_GAS_CLASS:4": 1936,
+      "SOURCE_GAS_CLASS:5": 3009,
+      "SOURCE_GAS_CLASS:6": 1833
+    },
+    "missing": {
+      "timestamp": 13910,
+      "temperature": 13910,
+      "humidity": 13910,
+      "gas_adc": 13910,
+      "flame_raw": 13910,
+      "incident_id": 13910,
+      "boot_id": 13910,
+      "sequence": 13910
+    },
+    "flags": {
+      "MISSING_TIMESTAMP": 13910
+    },
+    "groups": {
+      "batch1": 445,
+      "batch10": 3600,
+      "batch2": 1244,
+      "batch3": 1586,
+      "batch4": 161,
+      "batch5": 197,
+      "batch6": 2300,
+      "batch7": 3613,
+      "batch8": 294,
+      "batch9": 470
+    },
+    "output_sha256": "5da304b58d52c648507090407554ef73d2c236f46e6e50d24612af9c25f9818e"
+  },
+  "incident": {
+    "rows": 19,
+    "sources": {
+      "SIMULATED": 19
+    },
+    "labels": {},
+    "missing": {
+      "timestamp": 19,
+      "incident_id": 19,
+      "temperature": 9,
+      "humidity": 9,
+      "gas_adc": 9,
+      "flame_raw": 9,
+      "boot_id": 9,
+      "sequence": 9
+    },
+    "flags": {
+      "DUPLICATE": 8
+    },
+    "groups": {
+      "incident": 19
+    },
+    "output_sha256": "841ca79c89ffacce092cf02e82992604ce317b86ffdeb44516314b3f69bb2fa0"
+  },
+  "risk": {
+    "rows": 10,
+    "sources": {
+      "SIMULATED": 10
+    },
+    "labels": {},
+    "missing": {
+      "timestamp": 10,
+      "incident_id": 10,
+      "temperature": 4,
+      "humidity": 4,
+      "gas_adc": 3,
+      "flame_raw": 3,
+      "boot_id": 3,
+      "sequence": 3
+    },
+    "flags": {
+      "INVALID": 1
+    },
+    "groups": {
+      "risk": 10
+    },
+    "output_sha256": "61c0d15247c0ca5bab7ca0e3750276d3958656d8de91183c9aa602b63908ff93"
+  },
+  "stale": {
+    "rows": 14,
+    "sources": {
+      "SIMULATED": 14
+    },
+    "labels": {},
+    "missing": {
+      "timestamp": 14,
+      "incident_id": 14,
+      "temperature": 7,
+      "humidity": 7,
+      "gas_adc": 5,
+      "flame_raw": 5,
+      "boot_id": 5,
+      "sequence": 5
+    },
+    "flags": {
+      "STALE": 2
+    },
+    "groups": {
+      "stale": 14
+    },
+    "output_sha256": "9aba7111b777a4d1b308714f6dd7bd9e95c6838de060d4228a01992c883497b7"
+  },
+  "phase0b-replay": {
+    "rows": 13,
+    "sources": {
+      "SIMULATED": 13
+    },
+    "labels": {},
+    "missing": {
+      "timestamp": 13,
+      "incident_id": 13,
+      "temperature": 5,
+      "humidity": 5,
+      "gas_adc": 5,
+      "flame_raw": 5,
+      "boot_id": 5,
+      "sequence": 5
+    },
+    "flags": {},
+    "groups": {
+      "phase0b-replay": 13
+    },
+    "output_sha256": "7322f139d7fe20cef09c774bf82b8ef828b1507007b17a34d4f54f23f170d5b6"
+  }
+}
