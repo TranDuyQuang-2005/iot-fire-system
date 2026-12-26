@@ -6,6 +6,7 @@ export const en = {
   "Chỉ có thể bật bơm thủ công khi hệ thống ở trạng thái Bình thường.": "The pump can be turned on manually only in the Normal state.",
   "Không thể tắt còi khi hệ thống đang ở trạng thái nguy hiểm.": "The siren must remain on during a critical state.",
   "Chỉ có thể đặt lại cảnh báo sau sự cố.": "The alarm can be reset only in the post-fire state.",
+  "Bạn đã kiểm tra hiện trường và muốn đặt lại cảnh báo?": "Have you checked conditions on site and do you want to reset the alarm?",
   "Chưa đạt điều kiện an toàn để đặt lại cảnh báo.": "Conditions are not yet safe for an alarm reset.",
   "Thiết bị nhận được lệnh sai định dạng.": "The device received a command in an invalid format.",
   "Thiết bị không hỗ trợ lệnh này.": "The device does not support this command.",
