@@ -90,7 +90,7 @@ def plots(robustness, transport, destination):
     for ax,key in zip(axes,("F1 · tính cả lượt từ chối","Tỷ lệ lượt có tư vấn")):
         ax.set(ylabel=key,ylim=(0,1.08))
         ax.grid(axis="y",alpha=.2)
-    axes[0].legend(ncol=2,frameon=False,loc="lower left")
+    axes[0].legend(ncol=4,frameon=False,loc="upper center")
     axes[-1].set(xticks=axis,xticklabels=("Sạch","Mất chuỗi","Lệch giờ","Lỗi cảm biến","Kết hợp"))
     fig.suptitle("NIST G1–G4 · đánh giá chéo thăm dò ở cửa sổ 120 giây",weight="bold")
     fig.savefig(destination/"hybrid-fault-ablation.png",dpi=165)
@@ -110,7 +110,7 @@ def plots(robustness, transport, destination):
     for ax,y in zip(axes,("Tỷ lệ mất event","Bản trùng / event tạo")):
         ax.set(ylabel=y);ax.grid(axis="y",alpha=.2)
     axes[-1].set(xticks=axis,xticklabels=("Mất MQTT","Mất ACK","DB restart","Đầy hàng đợi"))
-    fig.suptitle("Mô hình vận chuyển cục bộ · không đo dịch vụ production",weight="bold")
+    fig.suptitle("Mô phỏng cô lập về giao nhận và ghi sự kiện",weight="bold")
     fig.savefig(destination/"durability-ablation.png",dpi=165)
     plt.close(fig)
 
