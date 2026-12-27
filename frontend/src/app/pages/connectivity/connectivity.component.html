@@ -4,23 +4,30 @@
   @if (native) {
     <section aria-labelledby="bluetooth">
       <h2 id="bluetooth">{{ t('Bluetooth', 'Bluetooth') }}</h2>
-      @if (!connected) {
-        <p>{{ t('Mở phiên BLE trên ESP32 bằng lệnh USB WIFI BLE. Mã xác thực xuất hiện trên OLED.', 'Open a BLE session on the ESP32 with the USB command WIFI BLE. The OLED shows the setup code.') }}</p>
+      @if (!connected && !setupReady) {
+        <p>{{ t('Quét thiết bị ở gần và yêu cầu mở phiên. Bạn có thể đổi Wi-Fi kể cả khi ESP32 không có Internet.', 'Find the nearby ESP32 and request a setup session. You can change its Wi-Fi even when it has no internet.') }}</p>
         <button type="button" [disabled]="busy" (click)="scanDevices()">{{ t('Quét ESP32 gần đó', 'Scan for nearby ESP32 devices') }}</button>
         @if (devices.length) {
-          <form (ngSubmit)="connect()" autocomplete="off">
+          <form (ngSubmit)="openSetup()" autocomplete="off">
             <label>{{ t('Thiết bị', 'Device') }}
               <select name="device" [(ngModel)]="selected" required>
                 <option value="" disabled>{{ t('Chọn ESP32', 'Choose an ESP32') }}</option>
                 @for (device of devices; track device.id) { <option [value]="device.id">{{ device.name }} · {{ device.id.slice(-5) }}</option> }
               </select>
             </label>
-            <label>{{ t('Mã trên OLED', 'OLED code') }}
-              <input name="proof" type="password" autocomplete="off" [(ngModel)]="proof" maxlength="26" required>
-            </label>
-            <button [disabled]="busy || !selected || !proof">{{ t('Xác thực và kết nối', 'Verify and connect') }}</button>
+            <button [disabled]="busy || !selected">{{ t('Mở phiên đổi Wi-Fi', 'Open Wi-Fi setup') }}</button>
           </form>
         }
+      } @else if (!connected) {
+        <form (ngSubmit)="connect()" autocomplete="off">
+          <label>{{ t('Nhập hai dòng mã trên OLED', 'Enter both lines of the OLED code') }}
+            <input name="proof" type="password" autocomplete="off" [(ngModel)]="proof" maxlength="26" required>
+          </label>
+          <div class="actions">
+            <button [disabled]="busy || !proof">{{ t('Xác thực và kết nối', 'Verify and connect') }}</button>
+            <button type="button" [disabled]="busy" (click)="disconnect(false)">{{ t('Hủy', 'Cancel') }}</button>
+          </div>
+        </form>
       } @else {
         <div class="actions">
           <button type="button" [disabled]="busy" (click)="scanNetworks()">{{ t('Quét Wi-Fi', 'Scan Wi-Fi') }}</button>
@@ -75,10 +82,10 @@
   <section aria-labelledby="softap">
     <h2 id="softap">{{ t('Cài bằng điểm phát SoftAP', 'Set up with SoftAP') }}</h2>
     <ol>
-      <li>{{ t('Mở phiên bằng lệnh USB WIFI AP khi bo đang ở trạng thái an toàn. OLED hiển thị hai mã của phiên.', 'Run WIFI AP over USB while the ESP32 is in a safe state. The OLED displays the two setup codes.') }}</li>
+      <li>{{ t('Cấp điện. Nếu ESP32 không kết nối được mạng đã lưu, chờ mạng thiết lập tự mở và xem hai mã trên OLED.', 'Power on the ESP32. If its saved networks are unavailable, wait for the setup network and the two codes on the OLED.') }}</li>
       <li>{{ t('Kết nối mạng AnTam-ESP32_001-Setup hoặc tên tương ứng với thiết bị bằng mật khẩu SoftAP trên OLED. Nếu điện thoại hỏi, giữ kết nối dù mạng không có Internet.', 'Join AnTam-ESP32_001-Setup or the corresponding device network using the OLED password. If prompted, stay connected without internet.') }}</li>
       <li>{{ t('Mở trang tự hiện hoặc gõ http://192.168.4.1/. Nhập mã xác thực OLED, chọn mạng 2,4 GHz và lưu.', 'Open the captive page or enter http://192.168.4.1/. Enter the OLED verification code, choose a 2.4 GHz network and save.') }}</li>
     </ol>
-    <p>{{ t('Bạn cũng có thể mở WIFI USB để thiết lập cục bộ từ máy tính. Xem tài liệu bàn giao để nhập mật khẩu qua hộp thoại bảo mật.', 'WIFI USB also enables local setup from a computer. Use the secure password prompt described in the release guide.') }}</p>
+    <p>{{ t('Nếu ESP32 đang online, dùng Bluetooth để yêu cầu phiên đổi Wi-Fi. Nếu phiên hết hạn, ESP32 sẽ tiếp tục thử các mạng đã lưu.', 'If the ESP32 is already online, use Bluetooth to request Wi-Fi setup. After timeout, the ESP32 resumes trying saved networks.') }}</p>
   </section>
 </main>

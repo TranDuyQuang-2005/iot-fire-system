@@ -51,6 +51,7 @@ import espressif.Session.SessionData;
 @SuppressLint("MissingPermission") // All platform calls follow the alias check; privilege can still be revoked.
 public final class ConnectivityPlugin extends Plugin {
     private static final UUID SERVICE = UUID.fromString("7811ee00-b439-4c95-901b-d03960998206");
+    private static final UUID OPEN = UUID.fromString("7811ff50-b439-4c95-901b-d03960998206");
     private static final UUID SESSION = UUID.fromString("7811ff51-b439-4c95-901b-d03960998206");
     private static final UUID CONTROL = UUID.fromString("7811ff53-b439-4c95-901b-d03960998206");
     private static final int TIMEOUT_MS = 10000;
@@ -61,6 +62,7 @@ public final class ConnectivityPlugin extends Plugin {
     private PluginCall active;
     private BluetoothGatt gatt;
     private Security1 security;
+    private boolean setupReady;
     private boolean verified;
     private int mtu = 23;
     private BluetoothGattCharacteristic waiting;
@@ -142,21 +144,34 @@ public final class ConnectivityPlugin extends Plugin {
     }
 
     @PluginMethod
-    public void connect(PluginCall call) {
+    public void open(PluginCall call) {
         main.post(() -> {
             if (getPermissionState(permissionAlias()) != PermissionState.GRANTED) { reject(call, "permission"); return; }
             if (gatt != null || active != null || scanCall != null) { reject(call, "busy"); return; }
             ScanResult candidate = candidates.get(call.getString("id", ""));
-            String proof = call.getString("proof", "").replaceAll("\\s+", "");
-            if (candidate == null || !proof.matches("[0-9a-f]{24}")) { reject(call, "invalid"); return; }
-            call.getData().remove("proof");
+            if (candidate == null) { reject(call, "invalid"); return; }
             active = call;
-            security = new Security1(proof);
             try {
                 gatt = candidate.getDevice().connectGatt(getContext(), false, callbacks, BluetoothDevice.TRANSPORT_LE);
                 if (gatt == null) close("connection"); else main.postDelayed(timeout, TIMEOUT_MS);
             } catch (SecurityException e) { close("permission"); }
             catch (IllegalArgumentException | IllegalStateException e) { close("connection"); }
+        });
+    }
+
+    @PluginMethod
+    public void connect(PluginCall call) {
+        main.post(() -> {
+            final String proof = call.getString("proof", "").replaceAll("\\s+", "");
+            call.getData().remove("proof");
+            if (gatt == null || !setupReady || verified) { reject(call, "connection"); return; }
+            if (!proof.matches("[0-9a-f]{24}")) { reject(call, "invalid"); return; }
+            if (active != null) { reject(call, "busy"); return; }
+            security = new Security1(proof);
+            active = call;
+            main.postDelayed(timeout, TIMEOUT_MS);
+            try { authenticate(); }
+            catch (RuntimeException e) { close("proof"); }
         });
     }
 
@@ -225,11 +240,12 @@ public final class ConnectivityPlugin extends Plugin {
                 if (link != gatt) return;
                 BluetoothGattService service = link.getService(SERVICE);
                 if (status != BluetoothGatt.GATT_SUCCESS || service == null ||
-                    service.getCharacteristic(SESSION) == null || service.getCharacteristic(CONTROL) == null) {
+                    service.getCharacteristic(OPEN) == null || service.getCharacteristic(SESSION) == null ||
+                    service.getCharacteristic(CONTROL) == null) {
                     close("connection");
                     return;
                 }
-                try { authenticate(); } catch (RuntimeException e) { close("proof"); }
+                requestWindow(0);
             });
         }
 
@@ -261,6 +277,21 @@ public final class ConnectivityPlugin extends Plugin {
             waitingResponse = null;
             try { response.accept(data); }
             catch (Exception e) { close(verified ? "connection" : "proof"); }
+        });
+    }
+
+    private void requestWindow(int attempt) {
+        if (gatt == null || active == null) return;
+        send(OPEN, new byte[] {1}, reply -> {
+            if (reply.length == 1 && reply[0] == 1) {
+                setupReady = true;
+                resolveActive(new JSObject());
+            } else if (reply.length == 1 && reply[0] == 0 && attempt < 15) {
+                BluetoothGatt link = gatt;
+                main.postDelayed(() -> { if (gatt == link) requestWindow(attempt + 1); }, 250);
+            } else {
+                close("setup_unavailable");
+            }
         });
     }
 
@@ -312,6 +343,7 @@ public final class ConnectivityPlugin extends Plugin {
         gatt = null;
         mtu = 23;
         security = null;
+        setupReady = false;
         verified = false;
         waiting = null;
         waitingResponse = null;

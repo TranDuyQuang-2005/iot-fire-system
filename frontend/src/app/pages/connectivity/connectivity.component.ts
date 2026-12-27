@@ -14,7 +14,8 @@ type Request = { op: Operation; index?: number; ssid?: string; password?: string
 
 const bridge = registerPlugin<{
   scan(): Promise<{ devices: Device[] }>;
-  connect(options: { id: string; proof: string }): Promise<void>;
+  open(options: { id: string }): Promise<void>;
+  connect(options: { proof: string }): Promise<void>;
   request(options: { request: Request }): Promise<object>;
   disconnect(): Promise<void>;
 }>('AnTamConnectivity');
@@ -39,6 +40,7 @@ export class ConnectivityComponent implements OnDestroy {
   password = '';
   keep = true;
   connected = false;
+  setupReady = false;
   busy = false;
   note = '';
   status?: ConnectivityStatus;
@@ -59,7 +61,7 @@ export class ConnectivityComponent implements OnDestroy {
 
   connect() {
     void this.run(async () => {
-      const request = bridge.connect({ id: this.selected, proof: this.proof });
+      const request = bridge.connect({ proof: this.proof });
       this.proof = '';
       await request;
       try {
@@ -69,6 +71,13 @@ export class ConnectivityComponent implements OnDestroy {
         await bridge.disconnect().catch(() => undefined);
         throw error;
       }
+    });
+  }
+
+  openSetup() {
+    void this.run(async () => {
+      await bridge.open({ id: this.selected });
+      this.setupReady = true;
     });
   }
 
@@ -112,6 +121,7 @@ export class ConnectivityComponent implements OnDestroy {
     } catch { /* An expired radio session already stopped accepting updates. */ }
     await bridge.disconnect().catch(() => undefined);
     this.connected = false;
+    this.setupReady = false;
     this.profiles = [];
     this.networks = [];
     this.status = undefined;
@@ -127,7 +137,7 @@ export class ConnectivityComponent implements OnDestroy {
   }
 
   onVisibilityChange() {
-    if (document.hidden && this.connected) void this.disconnect(false);
+    if (document.hidden && (this.connected || this.setupReady)) void this.disconnect(false);
   }
 
   readStatus() { void this.run(() => this.refresh()); }
@@ -169,7 +179,9 @@ export class ConnectivityComponent implements OnDestroy {
     catch (failure) {
       const code = (failure as { code?: string; message?: string })?.code ??
         (failure as { message?: string })?.message ?? 'connection';
-      if (['connection', 'timeout', 'background', 'permission', 'denied', 'proof'].includes(code)) await this.disconnect(false);
+      if (['connection', 'timeout', 'background', 'permission', 'denied', 'proof', 'setup_unavailable'].includes(code)) {
+        await this.disconnect(false);
+      }
       this.note = this.describe(code);
     } finally { this.busy = false; this.password = ''; this.proof = ''; }
   }
@@ -179,6 +191,8 @@ export class ConnectivityComponent implements OnDestroy {
       case 'disabled': return this.t('Hãy bật Bluetooth rồi quét lại.', 'Enable Bluetooth and scan again.');
       case 'permission': return this.t('Hãy cho phép quét thiết bị gần đó trong cài đặt Android.', 'Allow nearby device access in Android settings.');
       case 'unsupported': return this.t('Điện thoại không có BLE. Dùng SoftAP.', 'This device has no BLE. Use SoftAP.');
+      case 'setup_unavailable': return this.t('ESP32 chưa thể mở phiên. Nếu vừa hết hạn, đợi hai phút rồi thử lại.',
+        'The ESP32 cannot open setup now. If a session just expired, wait two minutes and retry.');
       case 'proof':
       case 'denied': return this.t('Xác minh lại đúng thiết bị và mã trên OLED.', 'Verify the device and the code shown on its OLED.');
       case 'failed': return this.t('ESP32 chưa kết nối được. Kiểm tra mạng và mật khẩu.', 'The ESP32 could not connect. Check the network and password.');
