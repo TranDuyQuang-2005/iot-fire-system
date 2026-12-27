@@ -415,7 +415,8 @@ class WifiConnectivity {
       case Op::Scan:
         scanCount_ = 0;
         WiFi.scanDelete();
-        scanActive_ = WiFi.scanNetworks(true, false, false, 90) == WIFI_SCAN_RUNNING;
+        // Arduino ESP32 2.0.17 sets the active minimum to 100 ms.
+        scanActive_ = WiFi.scanNetworks(true, false, false, 120) == WIFI_SCAN_RUNNING;
         phase_ = scanActive_ ? "busy" : "failed";
         break;
       case Op::Connect:
