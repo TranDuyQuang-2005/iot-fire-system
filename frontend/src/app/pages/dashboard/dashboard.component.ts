@@ -7,19 +7,15 @@ import { Appearance } from '../../presentation/appearance';
 import { HouseComponent, SensorView } from '../../presentation/house.component';
 import { SensorChartComponent } from '../../presentation/sensor-chart.component';
 import { chartMetrics, commandReasonLabel, mergeReadings, metrics, Metric, petMood, Reading } from '../../presentation/dashboard-view';
-import { Observable, Subscription, timeout } from 'rxjs';
-import { CommandRequest, CommandResult, PendingCommands } from '../../core/pending-commands';
-import { environment } from '../../../environments/environment';
+import { Subscription } from 'rxjs';
 import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
 import { RealtimeService } from '../../core/realtime.service';
 import { PushNotificationService } from '../../core/push-notification.service';
-import { StagingDevice, StagingPanel } from './staging-panel';
 
 type Page = 'home' | 'charts' | 'devices' | 'history' | 'notifications' | 'appearance';
 type HistoryRange = 'recent' | '1h' | '24h' | '7d';
 const HOUR_MS = 3_600_000;
-const COMMAND_WAIT_MS = 18_000;
 const historyHours = { recent: 0, '1h': 1, '24h': 24, '7d': 168 };
 type ToastMessage = string | { command: string; status: string };
 type ActivityType = 'ALL' | 'ALERT' | 'SYSTEM' | 'CONTROL';
@@ -63,7 +59,7 @@ function loadReadNotificationIds(): string[] {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, HouseComponent, SensorChartComponent, StagingPanel],
+  imports: [CommonModule, FormsModule, HouseComponent, SensorChartComponent],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
@@ -116,17 +112,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
   private readonly toastTimers = new Map<number, ReturnType<typeof setTimeout>>();
   private readonly readNotificationIds = new Set<string>(loadReadNotificationIds());
   private readonly recentEventIds = new Set<string>();
-  private readonly pendingCommands = new PendingCommands();
-  private readonly commandTimers = new Map<CommandRequest, ReturnType<typeof setTimeout>>();
-  private currentTime = Date.now();
-  private freshnessTimer?: ReturnType<typeof setInterval>;
 
   devices: any[] = [];
   selectedDevice = 'ESP32_001';
-  stagingDirectory: StagingDevice[] = [];
-  private stagingClockOffset = 0;
-  get stagingNow(): number { return this.currentTime + this.stagingClockOffset; }
-  activityDevice = '';
   latest: any = null;
   readings: Reading[] = [];
   overviewReadings: Reading[] = [];
@@ -141,7 +129,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   apiError = '';
   realtimeError = '';
   loading = true;
-  get commandBusy(): boolean { return this.pendingCommands.waiting(this.selectedDevice); }
+  commandBusy = false;
   notificationPermissionDenied = false;
   importantNotificationsOnly = false;
   chartMetric: Metric = 'temperature';
@@ -229,7 +217,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   get controlsDisabled(): boolean {
-    return !this.isOnline || this.commandBusy || this.stagingDirectory.find(d => d.code === this.selectedDevice)?.role === 'Viewer';
+    return !this.isOnline || this.commandBusy;
   }
 
   get userInitial(): string {
@@ -237,10 +225,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   get telemetryLive(): boolean {
-    const timestamp = Date.parse(this.latest?.receivedAt ?? '');
-    const limit = environment.workerRealtimeUrl ? 15_000 : 10_000;
-    return this.isOnline && this.transport === 'live' && !this.latestUnavailable &&
-      Number.isFinite(timestamp) && this.stagingNow - timestamp < limit;
+    return this.isOnline && this.transport === 'live' && !!this.latest && !this.latestUnavailable;
   }
 
   get visibleState(): string {
@@ -253,7 +238,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   get hasNewFireEvent(): boolean {
-    if (!this.fireAlert || this.fireAlert.historical) return false;
+    if (!this.fireAlert) return false;
     const eventTime = Date.parse(this.fireAlert.createdAt ?? '');
     const readingTime = Date.parse(this.latest?.receivedAt ?? '');
     return !Number.isFinite(readingTime) || eventTime >= readingTime;
@@ -277,8 +262,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   get temperatureRate(): string {
     const rate = this.latest?.temperatureRate;
-    return this.latest?.dhtOk !== false && (!this.latest?.dhtQuality || this.latest.dhtQuality === 'OK') &&
-      typeof rate === 'number' && Number.isFinite(rate)
+    return this.latest?.dhtOk !== false && typeof rate === 'number' && Number.isFinite(rate)
       ? (rate > 0 ? '+' : '') + this.ui.number(rate) + ' °C/s' : '—';
   }
 
@@ -290,20 +274,15 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const smokeLabel = { NORMAL: 'Bình thường', WARNING: 'Cần chú ý', CRITICAL: 'Nguy hiểm' }[String(data?.smokeLevel)] ?? 'Chưa có dữ liệu';
     const flameLabel = data?.flameConfirmed === true ? 'Có lửa' : data?.flameDetected === true ? 'Nghi ngờ'
       : data?.flameConfirmed === false && data?.flameDetected === false ? 'Không phát hiện' : 'Chưa có dữ liệu';
-    const quality = data?.dhtQuality ?? (data?.dhtOk === false ? 'INVALID' : undefined);
-    const failed = !!quality && quality !== 'OK';
-    const qualityLabel = quality === 'STALE' ? 'Dữ liệu cảm biến đã cũ'
-      : quality === 'INVALID' ? 'Lỗi cảm biến' : 'Chưa có dữ liệu';
-    const dhtDetail = failed ? this.ui.text(qualityLabel) : missing;
-    const temperature = failed ? null : data?.temperature;
-    const humidity = failed ? null : data?.humidity;
+    const temperature = data?.dhtOk === false ? null : data?.temperature;
+    const humidity = data?.dhtOk === false ? null : data?.humidity;
     const format = (value: unknown, unit: string) => Number.isFinite(value) ? this.ui.number(value) + unit : '—';
     return [
       { icon: 'temp', label: 'Nhiệt độ', value: format(temperature, '°C'), tone: 'temperature',
-        detail: stale + (this.temperatureRate === '—' ? dhtDetail : this.temperatureRate) },
+        detail: stale + (this.temperatureRate === '—' ? missing : this.temperatureRate) },
       { icon: 'drop', label: 'Độ ẩm', value: format(humidity, '%'), tone: 'humidity',
         humidityFill: Number.isFinite(humidity) && humidity >= 0 && humidity <= 100 ? humidity : undefined,
-        detail: stale + (Number.isFinite(humidity) ? this.ui.text('Độ ẩm không khí') : dhtDetail) },
+        detail: stale + (Number.isFinite(humidity) ? this.ui.text('Độ ẩm không khí') : missing) },
       { icon: 'smoke', label: 'Khói / khí', value: (smokeLabel === 'Chưa có dữ liệu' ? '' : historical) + this.ui.text(smokeLabel), tone: 'smoke',
         alert: this.telemetryLive && (data?.smokeLevel === 'CRITICAL' || data?.smokeLevel === 'WARNING'),
         detail: stale + (Number.isFinite(data?.smokeRaw) ? this.ui.number(data.smokeRaw) + ' ADC' : missing) },
@@ -313,12 +292,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     ];
   }
 
-  actuatorLabel(value: unknown, equipment?: string): string {
-    if (equipment === 'pumpOn' && this.telemetryLive && value === false && this.latest?.pumpLimited === true)
-      return this.ui.text(this.latest.pumpLimitReason === 'PUMP_REBOOT_HOLD'
-        ? 'Bơm đang khóa sau khi khởi động lại'
-        : this.latest.pumpLimitReason === 'PUMP_STORAGE_UNAVAILABLE'
-          ? 'Bơm đang khóa vì lỗi lưu trữ' : 'Bơm đã đạt giới hạn vận hành');
+  actuatorLabel(value: unknown): string {
     if (typeof value !== 'boolean') return this.ui.text('Chưa xác định');
     const label = this.ui.text(value ? 'Đang bật' : 'Đang tắt');
     return this.telemetryLive ? label : this.ui.text('Lần đo trước') + ' · ' + label;
@@ -371,7 +345,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       const severityMatches = this.activitySeverity === 'ALL' || item.severity === this.activitySeverity;
       const translations = [this.ui.text(item.title), this.ui.text(item.message), this.ui.text(item.deviceName)].join(' ');
       const searchMatches = !term || translations.toLocaleLowerCase(this.ui.locale()).includes(term) || `${item.title} ${item.message} ${item.deviceName}`.toLocaleLowerCase('vi').includes(term);
-      return typeMatches && severityMatches && searchMatches && (!this.activityDevice || item.deviceCode === this.activityDevice);
+      return typeMatches && severityMatches && searchMatches;
     });
     return items.sort((a, b) => {
       if (this.activitySort === 'OLDEST') return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
@@ -393,7 +367,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.freshnessTimer = setInterval(() => this.currentTime = Date.now(), 1000);
     this.ui.useAccount(localStorage.getItem('username'));
     this.page = this.urlPage();
     window.addEventListener('popstate', this.pageFromLocation);
@@ -416,10 +389,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.subs.push(this.realtime.connected$.subscribe(() => {
       this.realtimeError = '';
       if (this.devices.length) this.reloadDevice();
-      if (this.hasConnected) {
-        this.loadActivities();
-        for (const request of this.pendingCommands.active()) this.reconcileCommand(request, false);
-      }
+      if (this.hasConnected) this.loadActivities();
       this.hasConnected = true;
     }));
     this.subs.push(this.realtime.telemetry$.subscribe(reading => {
@@ -444,15 +414,27 @@ export class DashboardComponent implements OnInit, OnDestroy {
       });
     }));
     this.subs.push(this.realtime.fire$.subscribe(event => {
-      if (event.deviceId === this.selectedDevice && !event.historical) this.fireAlert = event;
+      if (event.deviceId === this.selectedDevice) this.fireAlert = event;
     }));
     this.subs.push(this.realtime.alert$.subscribe(event => {
       if (!event.historical) this.receiveNotification(event);
       this.loadActivities();
     }));
     this.subs.push(this.realtime.commandStatus$.subscribe(response => {
-      const result = this.pendingCommands.receive(response);
-      if (result) this.showCommandResult(result);
+      if (response.deviceId && response.deviceId !== this.selectedDevice) return;
+      this.commandBusy = false;
+      this.lastCommand = {
+        command: response.command,
+        status: response.status,
+        reason: response.reason
+      };
+      this.addCommandActivity(response);
+      const succeeded = response.status === 'ACKNOWLEDGED' || response.status === 'APPLIED';
+      this.showToast(
+        succeeded ? 'Đã thực hiện thao tác' : 'Không thể thực hiện thao tác',
+        { command: response.command, status: response.status },
+        succeeded ? 'INFO' : 'WARNING'
+      );
     }));
   }
 
@@ -463,25 +445,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.latestRequest?.unsubscribe();
     this.subs.forEach(subscription => subscription.unsubscribe());
     this.toastTimers.forEach(timer => clearTimeout(timer));
-    this.commandTimers.forEach(timer => clearTimeout(timer));
-    clearInterval(this.freshnessTimer);
     void this.realtime.stop();
   }
 
   loadInitial(): void {
     this.loading = true;
     this.api.devices().subscribe({
-      next: response => {
-        const devices = response.body ?? [];
+      next: devices => {
         this.devices = devices;
-        if (response.headers.get('X-AnTam-Staging') === 'tenancy') {
-          const serverTime = Number(response.headers.get('X-AnTam-Server-Time'));
-          if (Number.isFinite(serverTime) && serverTime > 0) this.stagingClockOffset = serverTime - Date.now();
-          this.api.stagingDevices().subscribe({
-            next: directory => this.stagingDirectory = directory,
-            error: () => this.stagingDirectory = [],
-          });
-        }
         if (devices.length && !devices.some(device => device.deviceCode === this.selectedDevice))
           this.selectedDevice = devices[0].deviceCode;
         if (devices.length) {
@@ -516,12 +487,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.overviewReadings = [];
     this.updateChartEvents();
     this.reloadDevice();
-  }
-
-  selectStagingDevice(code: string): void {
-    if (code === this.selectedDevice || !this.stagingDirectory.some(device => device.code === code)) return;
-    this.selectedDevice = code;
-    this.onDeviceChange();
   }
 
   reloadDevice(): void {
@@ -679,7 +644,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       severity,
       title: this.eventTitle(event.eventType),
       message: this.friendlyMessage(event.message, event.eventType),
-      createdAt: event.occurredAt ?? event.createdAt ?? new Date().toISOString(),
+      createdAt: event.createdAt ?? new Date().toISOString(),
       deviceName: this.friendlyDeviceName(event.device ?? { deviceCode: event.deviceId }),
       deviceCode: event.device?.deviceCode ?? (typeof event.deviceId === 'string' ? event.deviceId : undefined)
     };
@@ -805,98 +770,60 @@ export class DashboardComponent implements OnInit, OnDestroy {
       this.showToast('Không thể thực hiện', buzzerBlockReason, 'WARNING');
       return;
     }
-    this.beginCommand(command, device => this.api.command(device, command));
+    if (!this.beginCommand(command)) return;
+    this.api.command(this.selectedDevice, command).subscribe({
+      next: response => this.lastCommand = { command, status: response.status ?? 'SENT' },
+      error: error => this.finishCommandWithError(command, error)
+    });
   }
 
   setMode(mode: 'AUTO' | 'MANUAL'): void {
     const command = mode === 'AUTO' ? 'SET_AUTO_MODE' : 'SET_MANUAL_MODE';
-    this.beginCommand(command, device => this.api.setMode(device, mode));
+    if (!this.beginCommand(command)) return;
+    this.api.setMode(this.selectedDevice, mode).subscribe({
+      next: response => this.lastCommand = { command, status: response.status ?? 'SENT' },
+      error: error => this.finishCommandWithError(command, error)
+    });
   }
 
   resetAlarm(): void {
-    if (this.stagingDirectory.length && this.role !== 'ADMIN') return;
     if (!window.confirm(this.ui.text('Bạn đã kiểm tra hiện trường và muốn đặt lại cảnh báo?'))) return;
     const command = 'RESET_ALARM';
-    this.beginCommand(command, device => this.api.resetAlarm(device));
+    if (!this.beginCommand(command)) return;
+    this.api.resetAlarm(this.selectedDevice, true).subscribe({
+      next: response => this.lastCommand = { command, status: response.status ?? 'SENT' },
+      error: error => this.finishCommandWithError(command, error)
+    });
   }
 
-  private beginCommand(command: string, submit: (device: string) => Observable<{ commandId?: string; status?: string }>): void {
+  private beginCommand(command: string): boolean {
     if (!this.isOnline) {
       this.lastCommand = { command, status: 'BLOCKED', reason: 'Thiết bị giám sát đang mất kết nối' };
       this.showToast('Không thể điều khiển', 'Thiết bị giám sát đang mất kết nối.', 'WARNING');
-      return;
+      return false;
     }
-    const request = this.pendingCommands.track(this.selectedDevice, command);
-    if (!request) return;
+    this.commandBusy = true;
     this.lastCommand = { command, status: 'SENDING' };
-    this.commandTimers.set(request, setTimeout(() => this.reconcileCommand(request, true), COMMAND_WAIT_MS));
-    this.subs.push(submit(request.deviceId).pipe(timeout(COMMAND_WAIT_MS)).subscribe({
-      next: response => {
-        if (!this.pendingCommands.isCurrent(request)) return;
-        const early = response.commandId ? this.pendingCommands.accept(request, response.commandId) : undefined;
-        if (early) this.showCommandResult(early);
-        else if (this.selectedDevice === request.deviceId)
-          this.lastCommand = { command, status: response.status ?? 'SENT' };
-      },
-      error: error => {
-        if (error?.name === 'TimeoutError') return;
-        if (!this.pendingCommands.forget(request)) return;
-        this.clearCommandTimer(request);
-        if (request.deviceId !== this.selectedDevice) return;
-        const reason = error?.error?.message ?? error?.error?.code ?? 'Không thể gửi yêu cầu điều khiển';
-        this.lastCommand = { command, status: error?.status === 409 ? 'REJECTED' : 'FAILED', reason };
-        this.showToast('Thao tác không thành công', reason, 'WARNING');
-      }
-    }));
+    return true;
   }
 
-  private reconcileCommand(request: CommandRequest, expired: boolean): void {
-    if (!this.pendingCommands.isCurrent(request)) return;
-    const onMissing = () => {
-      if (!expired || !this.pendingCommands.forget(request)) return;
-      this.clearCommandTimer(request);
-      if (this.selectedDevice === request.deviceId)
-        this.lastCommand = { command: request.command, status: 'TIMEOUT', reason: 'Chưa xác định kết quả từ thiết bị' };
+  private finishCommandWithError(command: string, error: any): void {
+    this.commandBusy = false;
+    const reason = error?.error?.message ?? error?.error?.code ?? 'Không thể gửi yêu cầu điều khiển';
+    this.lastCommand = {
+      command,
+      status: error?.status === 409 ? 'REJECTED' : 'FAILED',
+      reason
     };
-    if (!request.commandId) {
-      onMissing();
-      return;
-    }
-    this.subs.push(this.api.commandStatus(request.deviceId, request.commandId).pipe(timeout(1500)).subscribe({
-      next: response => {
-        const result = this.pendingCommands.receive(response);
-        if (result) this.showCommandResult(result);
-        else onMissing();
-      },
-      error: onMissing
-    }));
-  }
-
-  private clearCommandTimer(request: CommandRequest): void {
-    clearTimeout(this.commandTimers.get(request));
-    this.commandTimers.delete(request);
-  }
-
-  private showCommandResult(result: CommandResult): void {
-    for (const request of this.commandTimers.keys()) {
-      if (request.deviceId === result.deviceId && request.commandId === result.commandId) {
-        this.clearCommandTimer(request);
-        break;
-      }
-    }
-    if (result.deviceId !== this.selectedDevice) return;
-    this.lastCommand = result;
-    this.addCommandActivity(result);
-    const success = result.status === 'APPLIED' || result.status === 'ACKNOWLEDGED';
-    this.showToast(this.commandStatusLabel(result.status), result, success ? 'INFO' : 'WARNING');
+    this.showToast('Thao tác không thành công', reason, 'WARNING');
   }
 
   fanOnDisabled(): boolean {
-    return this.controlsDisabled || ['FIRE', 'SUPPRESSING', 'HIGH_RISK', 'WARNING', 'POST_FIRE'].includes(this.currentState);
+    return this.controlsDisabled || ['FIRE', 'SUPPRESSING', 'HIGH_RISK', 'WARNING'].includes(this.currentState);
   }
 
   pumpOnDisabled(): boolean {
-    return this.controlsDisabled || this.currentState !== 'NORMAL' || this.latest?.pumpLimited === true;
+    return this.controlsDisabled || this.currentState !== 'NORMAL';
   }
 
   pumpOffDisabled(): boolean {
@@ -904,7 +831,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   buzzerOnDisabled(): boolean {
-    return this.controlsDisabled || this.currentMode !== 'MANUAL' || this.currentState === 'POST_FIRE';
+    return this.controlsDisabled || this.currentMode !== 'MANUAL';
   }
 
   buzzerOffDisabled(): boolean {
@@ -933,7 +860,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   commandTone(status: string): string {
-    if (status === 'APPLIED' || status === 'ACKNOWLEDGED') return 'command-success';
+    if (status === 'ACKNOWLEDGED' || status === 'APPLIED') return 'command-success';
     if (['REJECTED', 'FAILED', 'TIMEOUT', 'BLOCKED'].includes(status)) return 'command-error';
     return 'command-pending';
   }
@@ -951,7 +878,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   commandStatusLabel(status: string): string {
     const labels: Record<string, string> = {
-      APPLIED: 'Firmware đã áp dụng', ACKNOWLEDGED: 'Thiết bị đã tiếp nhận', REJECTED: 'Bị từ chối', FAILED: 'Không thành công',
+      ACKNOWLEDGED: 'Đã thực hiện', APPLIED: 'Đã thực hiện', REJECTED: 'Bị từ chối', FAILED: 'Không thành công',
       TIMEOUT: 'Quá thời gian', SENT: 'Đã gửi', SENDING: 'Đang gửi', BLOCKED: 'Không được phép'
     };
     return labels[status] ?? status;
@@ -987,7 +914,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       FIRE_DETECTED: 'Phát hiện nguy cơ cháy', HIGH_RISK: 'Nguy cơ cháy tăng cao',
       FIRE_SUPPRESSING: 'Đang kích hoạt xử lý cháy', FIRE_CLEARED: 'Tình trạng cháy đã giảm',
       SMOKE_WARNING: 'Phát hiện khói hoặc khí bất thường', HIGH_TEMPERATURE: 'Nhiệt độ tăng cao',
-      DEVICE_OFFLINE: 'Mất kết nối thiết bị giám sát', PUMP_RUNTIME_LIMIT: 'Bơm đã đạt giới hạn vận hành',
+      DEVICE_OFFLINE: 'Mất kết nối thiết bị giám sát',
       WARNING: 'Có dấu hiệu bất thường', FIRE: 'CẢNH BÁO CHÁY', SUPPRESSING: 'Đang xử lý sự cố',
       POST_FIRE: 'Ngọn lửa đã được dập', DEVICE_ONLINE: 'Đã kết nối lại'
     };
@@ -998,13 +925,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const messages: Record<string, string> = {
       FIRE_DETECTED: 'Hệ thống đã xác nhận dấu hiệu cháy và chuyển sang chế độ an toàn.',
       HIGH_RISK: 'Nhiệt độ và khói đang ở mức nguy hiểm, cần kiểm tra ngay.',
-      FIRE_SUPPRESSING: 'Thiết bị báo trạng thái xử lý sự cố.',
+      FIRE_SUPPRESSING: 'Bơm chữa cháy đang hoạt động, quạt thông gió đã được tắt.',
       FIRE_CLEARED: 'Không còn phát hiện lửa, hệ thống đang chờ kiểm tra và đặt lại.',
       SMOKE_WARNING: 'Mức khói hoặc khí cao hơn bình thường.',
       HIGH_TEMPERATURE: 'Nhiệt độ đã vượt ngưỡng làm mát.',
       DEVICE_OFFLINE: 'Không nhận được dữ liệu mới trong khoảng thời gian cho phép.',
       WARNING: 'Hệ thống phát hiện khói hoặc khí bất thường.',
-      FIRE: 'Hệ thống đã phát hiện cháy.',
+      FIRE: 'Hệ thống đã phát hiện cháy. Bơm chữa cháy đang được kích hoạt.',
       SUPPRESSING: 'Hệ thống đang thực hiện xử lý cháy.',
       POST_FIRE: 'Hệ thống đang chờ kiểm tra và xác nhận an toàn.',
       DEVICE_ONLINE: 'Thiết bị giám sát đã hoạt động trở lại.'

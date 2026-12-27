@@ -9,7 +9,6 @@ import {
 import { SecureStoragePlugin } from 'capacitor-secure-storage-plugin';
 import { BehaviorSubject, Subject, firstValueFrom } from 'rxjs';
 import { ApiService } from './api.service';
-import { mobilePushEnabled } from '../../environments/mobile-server';
 
 export interface AppPushEvent {
   eventId: string;
@@ -33,7 +32,7 @@ export class PushNotificationService {
   private handles: PluginListenerHandle[] = [];
 
   async initializeAfterLogin(requestPermission: boolean): Promise<void> {
-    if (!Capacitor.isNativePlatform() || !mobilePushEnabled) return;
+    if (!Capacitor.isNativePlatform()) return;
     try {
       await this.ensureListeners();
       await this.createChannels();
@@ -58,7 +57,7 @@ export class PushNotificationService {
   }
 
   async unregister(): Promise<void> {
-    if (!Capacitor.isNativePlatform() || !mobilePushEnabled) return;
+    if (!Capacitor.isNativePlatform()) return;
     const token = this.currentToken || await this.readStoredToken();
     if (token) {
       try { await firstValueFrom(this.api.unregisterPushToken(token)); } catch { /* best effort on logout */ }
@@ -136,14 +135,13 @@ export class PushNotificationService {
 
   private defaultSeverity(type: string): string {
     if (['FIRE', 'HIGH_RISK', 'SUPPRESSING'].includes(type)) return 'CRITICAL';
-    if (['WARNING', 'POST_FIRE', 'DEVICE_OFFLINE', 'PUMP_RUNTIME_LIMIT'].includes(type)) return 'WARNING';
+    if (['WARNING', 'POST_FIRE', 'DEVICE_OFFLINE'].includes(type)) return 'WARNING';
     return 'INFO';
   }
 
   private defaultTitle(type: string): string {
     const titles: Record<string, string> = {
       WARNING: '⚠️ Có dấu hiệu bất thường', HIGH_RISK: '⚠️ Nguy cơ cháy cao', FIRE: '🔥 CẢNH BÁO CHÁY',
-      PUMP_RUNTIME_LIMIT: 'Bơm đã đạt giới hạn vận hành',
       SUPPRESSING: '🚨 Đang xử lý sự cố', POST_FIRE: '✅ Ngọn lửa đã được dập',
       DEVICE_OFFLINE: '📡 Mất kết nối', DEVICE_ONLINE: '✅ Đã kết nối lại'
     };

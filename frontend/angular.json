@@ -10,16 +10,6 @@
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:application",
-          "configurations": {
-            "hardwareStaging": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/mobile-server.ts",
-                  "with": "src/environments/mobile-server.hardware-staging.ts"
-                }
-              ]
-            }
-          },
           "options": {
             "outputPath": "dist/iot-fire-ui",
             "index": "src/index.html",

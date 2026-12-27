@@ -48,7 +48,7 @@
     @for (item of equipment; track item.key) {
       <div class="equipment-row" [attr.data-device]="item.icon" [class.running]="telemetryLive && latest?.[item.key] === true">
         <span class="metric-icon"><svg aria-hidden="true"><use [attr.href]="'#icon-' + item.icon"></use></svg></span>
-        <div><strong>{{ ui.text(item.label) }}</strong><small>{{ actuatorLabel(latest?.[item.key], item.key) }}</small></div>
+        <div><strong>{{ ui.text(item.label) }}</strong><small>{{ actuatorLabel(latest?.[item.key]) }}</small></div>
       </div>
     }
   </div>
@@ -113,10 +113,6 @@
       </div>
     </div>
 
-    @if (stagingDirectory.length && page !== 'appearance') {
-      <app-staging-panel [directory]="stagingDirectory" [selected]="selectedDevice" [deviceStatuses]="devices" [referenceTime]="stagingNow"
-        [health]="latest?.outboxHealth" [showTwin]="page === 'devices'" (selection)="selectStagingDevice($event)" />
-    }
     @if (page !== 'home' && dangerVisible) { <ng-container *ngTemplateOutlet="banner"></ng-container> }
     @if (compactLayout && page !== 'home' && toasts.length) { <ng-container *ngTemplateOutlet="toastStack"></ng-container> }
     @if (apiError) { <p class="notice error-notice" role="status">{{ ui.text(apiError) }}</p> }
@@ -227,11 +223,11 @@
         <div class="control-list">
           <div class="control-row"><div class="control-name"><span class="control-icon mode">A</span><div><strong>{{ ui.text('Chế độ vận hành') }}</strong><small>{{ ui.text('Chọn cách hệ thống hoạt động') }}</small></div></div><div class="toggle-group"><button type="button" (click)="setMode('AUTO')" [class.active]="currentMode === 'AUTO'" [disabled]="controlsDisabled">{{ ui.text('Tự động') }}</button><button type="button" (click)="setMode('MANUAL')" [class.active]="currentMode === 'MANUAL'" [disabled]="controlsDisabled">{{ ui.text('Thủ công') }}</button></div></div>
           <div class="control-row"><div class="control-name"><span class="control-icon"><svg><use href="#icon-fan"></use></svg></span><div><strong>{{ ui.text('Quạt thông gió') }}</strong><small>{{ actuatorLabel(latest?.fanOn) }}</small></div></div><div class="toggle-group"><button type="button" (click)="send('FAN_ON')" [class.active]="latest?.fanOn" [disabled]="fanOnDisabled()">{{ ui.text('Bật') }}</button><button type="button" (click)="send('FAN_OFF')" [class.active]="latest && !latest.fanOn" [disabled]="controlsDisabled">{{ ui.text('Tắt') }}</button></div></div>
-          <div class="control-row"><div class="control-name"><span class="control-icon pump"><svg><use href="#icon-pump"></use></svg></span><div><strong>{{ ui.text('Bơm chữa cháy') }}</strong><small>{{ actuatorLabel(latest?.pumpOn, 'pumpOn') }}</small></div></div><div class="toggle-group"><button type="button" (click)="send('PUMP_ON')" [class.active]="latest?.pumpOn" [disabled]="pumpOnDisabled()">{{ ui.text('Bật') }}</button><button type="button" (click)="send('PUMP_OFF')" [class.active]="latest && !latest.pumpOn" [disabled]="pumpOffDisabled()">{{ ui.text('Tắt') }}</button></div></div>
+          <div class="control-row"><div class="control-name"><span class="control-icon pump"><svg><use href="#icon-pump"></use></svg></span><div><strong>{{ ui.text('Bơm chữa cháy') }}</strong><small>{{ actuatorLabel(latest?.pumpOn) }}</small></div></div><div class="toggle-group"><button type="button" (click)="send('PUMP_ON')" [class.active]="latest?.pumpOn" [disabled]="pumpOnDisabled()">{{ ui.text('Bật') }}</button><button type="button" (click)="send('PUMP_OFF')" [class.active]="latest && !latest.pumpOn" [disabled]="pumpOffDisabled()">{{ ui.text('Tắt') }}</button></div></div>
           <div class="control-row"><div class="control-name"><span class="control-icon alarm"><svg><use href="#icon-bell"></use></svg></span><div><strong>{{ ui.text('Còi cảnh báo') }}</strong><small>{{ actuatorLabel(latest?.buzzerOn) }}</small></div></div><div class="toggle-group" [attr.title]="ui.text(buzzerTooltip('BUZZER_OFF') || buzzerTooltip('BUZZER_ON'))"><button type="button" (click)="send('BUZZER_ON')" [class.active]="latest?.buzzerOn" [disabled]="buzzerOnDisabled()">{{ ui.text('Bật') }}</button><button type="button" (click)="send('BUZZER_OFF')" [class.active]="latest && !latest.buzzerOn" [disabled]="buzzerOffDisabled()">{{ ui.text('Tắt') }}</button></div></div>
         </div>
 
-        <button class="reset-button" type="button" (click)="resetAlarm()" [disabled]="controlsDisabled || currentState !== 'POST_FIRE' || (stagingDirectory.length > 0 && role !== 'ADMIN')"><svg><use href="#icon-bell"></use></svg><span><strong>{{ ui.text('Đặt lại cảnh báo') }}</strong><small>{{ ui.text('Chỉ dùng sau khi đã xác nhận hệ thống an toàn') }}</small></span></button>
+        <button class="reset-button" type="button" (click)="resetAlarm()" [disabled]="controlsDisabled || currentState !== 'POST_FIRE'"><svg><use href="#icon-bell"></use></svg><span><strong>{{ ui.text('Đặt lại cảnh báo') }}</strong><small>{{ ui.text('Chỉ dùng sau khi đã xác nhận hệ thống an toàn') }}</small></span></button>
         <div class="command-status" *ngIf="lastCommand as command" [ngClass]="commandTone(command.status)" aria-live="polite"><i></i><div><small>{{ ui.text('Thao tác gần nhất') }}</small><strong>{{ ui.text(commandLabel(command.command)) }} · {{ ui.text(commandStatusLabel(command.status)) }}</strong><p *ngIf="command.reason">{{ commandFeedback(command.reason) }}</p></div></div>
       </article>
       }
@@ -244,12 +240,6 @@
         <button type="button" (click)="setActivityType('CONTROL')" [class.active]="activityType === 'CONTROL'">{{ ui.text('Điều khiển') }}</button>
       </div>
       <div class="activity-tools">
-        @if (stagingDirectory.length > 1) {
-          <select [(ngModel)]="activityDevice" (ngModelChange)="activityFiltersChanged()" [attr.aria-label]="ui.text('Thiết bị')">
-            <option value="">{{ ui.text('Tất cả') }}</option>
-            @for (item of stagingDirectory; track item.code) { <option [value]="item.code">{{ item.code }}</option> }
-          </select>
-        }
         <label class="search-field"><svg><use href="#icon-search"></use></svg><input type="search" [(ngModel)]="activitySearch" (ngModelChange)="activityFiltersChanged()" [attr.placeholder]="ui.text('Tìm nội dung lịch sử')" [attr.aria-label]="ui.text('Tìm kiếm lịch sử')"></label>
         <select [(ngModel)]="activitySeverity" (change)="activityFiltersChanged()" [attr.aria-label]="ui.text('Lọc mức độ')"><option value="ALL">{{ ui.text('Mọi mức độ') }}</option><option value="NORMAL">{{ ui.text('Bình thường') }}</option><option value="INFO">{{ ui.text('Thông báo') }}</option><option value="WARNING">{{ ui.text('Cảnh báo') }}</option><option value="CRITICAL">{{ ui.text('Nguy hiểm') }}</option></select>
         <select [(ngModel)]="activitySort" (change)="activityFiltersChanged()" [attr.aria-label]="ui.text('Sắp xếp')"><option value="NEWEST">{{ ui.text('Mới nhất') }}</option><option value="OLDEST">{{ ui.text('Cũ nhất') }}</option><option value="SEVERITY">{{ ui.text('Mức độ cao trước') }}</option></select>
