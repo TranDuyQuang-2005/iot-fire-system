@@ -1,0 +1,26 @@
+Case,Metric,Value,Unit,Scope
+BLE-DISCOVERY,Discovery observed upper bound,7.700,s,First selected real ESP32 in Android UI
+BLE-GATT,Reopen proof prompt upper bound,3.678,s,Tap to first ADB observation
+BLE-AUTH,Manual authentication duration,,s,User entered OLED code; exact start not captured
+BLE-OFFLINE,Discovery observed upper bound,7.500,s,Android had no default network; GATT did not reach proof prompt
+BLE-INVALID,Rejection observed upper bound,3.266,s,One wrong nonsecret proof; no configuration UI exposed
+BLE-SCAN,Failure observed upper bound,5.750,s,Production firmware
+MULTI-A-B,Successful switch,1/1,attempt,User kept B profile
+MULTI-A-B,First IPv4 observation to first new realtime frame,3.852,s,Local receive clock
+MULTI-A-B,First IPv4 observation to published new broker session observed,4.401,s,Polling upper bound
+MULTI-A-B,Worker telemetry gap,4.995,s,Timestamp on Worker before and after
+MULTI-A-B,Tap to first IP,,s,Tap was performed on phone before automated trigger
+MULTI-B-A,Successful fallback,1/1,attempt,Owner confirmed A most recent
+MULTI-B-A,Hotspot off to new MQTT observation,20.799,s,Local poll
+MULTI-B-A,Hotspot off to first recovered telemetry,21.045,s,Local WebSocket receive
+MULTI-B-A,Worker telemetry gap,24.100,s,Timestamp on Worker before and after
+MULTI-B-A,OFFLINE to ONLINE,9.124,s,WebSocket observer clock
+MULTI-B-A,IP acquisition on A,,s,No observation point on the production AP
+FCM-DIRECT,FCM API acknowledgement,334,ms,HTTP 200 for one exact token; handset delivery not observed
+MQ2,Production historical sample at ADC upper endpoint,360/360,rows,Read-only Supabase sample
+FW-SCAN,Minimum set by pinned Arduino SDK,100,ms,Active dwell per channel
+FW-SCAN,Old active maximum,90,ms,Image running on ESP32
+FW-SCAN,New active maximum,120,ms,Private build; not flashed
+FW-SCAN,Image bytes,1300032,bytes,PlatformIO production build
+FW-SCAN,OTA headroom after sector alignment,8192,bytes,No change to partition layout
+FW-SCAN,Static RAM,64496,bytes,PlatformIO link report
