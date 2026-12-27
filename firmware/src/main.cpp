@@ -17,6 +17,7 @@
 #include "types.h"
 #include "secrets.h"
 #include "mqtt_ca.h"
+#include "wifi_connectivity.h"
 
 // ============================================================
 // HARDWARE OBJECTS
@@ -40,6 +41,7 @@ Client& mqttNetworkClient = MQTT_USE_TLS
     ? static_cast<Client&>(secureWifiClient)
     : static_cast<Client&>(wifiClient);
 PubSubClient mqtt(mqttNetworkClient);
+antam::WifiConnectivity wifiConnectivity;
 
 // ============================================================
 // RUNTIME STATE
@@ -696,15 +698,6 @@ void mqttCallback(char* topic, byte* payload, unsigned int length) {
   xQueueSend(commandQueue, &command, 0);
 }
 
-void connectWiFi() {
-  if (WiFi.status() == WL_CONNECTED) return;
-
-  // Không block chờ Wi-Fi: local safety loop phải tiếp tục chạy khi mất mạng.
-  Serial.println("[WIFI] Start/retry Wi-Fi connection");
-  WiFi.mode(WIFI_STA);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
-}
-
 void connectMqtt() {
   if (WiFi.status() != WL_CONNECTED || mqtt.connected()) return;
 
@@ -982,6 +975,22 @@ void showOLED() {
   display.setTextColor(SH110X_WHITE);
   display.setTextSize(1);
 
+  antam::WifiSetupDisplay setup{};
+  if (wifiConnectivity.display(setup)) {
+    display.setCursor(0, 0);
+    display.println(setup.title);
+    display.println("Ma xac thuc:");
+    display.write(reinterpret_cast<const uint8_t*>(setup.proof), 12);
+    display.println();
+    display.println(setup.proof + 12);
+    if (setup.accessKey[0]) {
+      display.println("Mat khau SoftAP:");
+      display.println(setup.accessKey);
+    }
+    display.display();
+    return;
+  }
+
   display.setCursor(0, 0);
   display.print("STATE:");
   display.println(stateToString(systemState));
@@ -1089,11 +1098,12 @@ void setup() {
   committedAckQueue = xQueueCreate(1, sizeof(EventReceipt));
   storageHealthQueue = xQueueCreate(1, sizeof(StorageHealth));
   pumpFenceQueue = xQueueCreate(1, sizeof(FenceRequest));
+  wifiConnectivity.prepare();
   if (eventQueue && committedEventQueue && committedAckQueue && storageHealthQueue && pumpFenceQueue)
     storageTaskReady = xTaskCreatePinnedToCore(storageTask, "durable-io", 6144, nullptr, 1, nullptr, 0) == pdPASS;
   transportReady = commandQueue && responseQueue && telemetryQueue && eventQueue && networkStatusQueue;
   if (transportReady) {
-    transportReady = xTaskCreatePinnedToCore(networkTask, "mqtt-io", 8192, nullptr, tskIDLE_PRIORITY, nullptr, 0) == pdPASS;
+    transportReady = xTaskCreatePinnedToCore(networkTask, "mqtt-io", 12288, nullptr, tskIDLE_PRIORITY, nullptr, 0) == pdPASS;
   }
   if (!storageTaskReady) Serial.println("[STORAGE] Durable store unavailable");
   if (!transportReady) Serial.println("[MQTT] Transport unavailable; local rules remain active");
@@ -1121,6 +1131,8 @@ void serviceNetwork() {
   static bool first = true;
   static bool previouslyConnected = false;
   const unsigned long now = millis();
+  wifiConnectivity.tick(mqtt.connected());
+  if (!wifiConnectivity.stationReady() && mqtt.connected()) mqttNetworkClient.stop();
   if (previouslyConnected && !mqtt.connected()) {
     ++disconnectGeneration;
     previouslyConnected = false;
@@ -1130,8 +1142,7 @@ void serviceNetwork() {
   if (first || now - lastReconnectAt >= 5000) {
     first = false;
     lastReconnectAt = now;
-    if (WiFi.status() != WL_CONNECTED) connectWiFi();
-    if (!mqtt.connected()) connectMqtt();
+    if (wifiConnectivity.stationReady() && !mqtt.connected()) connectMqtt();
   }
   if (mqtt.connected()) mqtt.loop();
   const bool connected = mqtt.connected();
@@ -1149,6 +1160,7 @@ void serviceNetwork() {
 }
 
 void networkTask(void*) {
+  wifiConnectivity.begin(DEVICE_ID, WIFI_SSID, WIFI_PASSWORD, oledOk);
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
   if (MQTT_USE_TLS && strlen(MQTT_ROOT_CA) > 0) secureWifiClient.setCACert(MQTT_ROOT_CA);
   mqtt.setSocketTimeout(1);
@@ -1223,6 +1235,8 @@ void loop() {
       publishStateTransitionEvent();
     }
   }
+  wifiConnectivity.setPermitted(systemState == SystemState::NORMAL && !sensors.flameDetected &&
+                                !sensors.gasDetected && !actuators.pumpOn && !pumpFenceWanted && !pumpRebootHold);
 
   static unsigned long lastTelemetryAt = 0;
   if (now - lastTelemetryAt >= TELEMETRY_INTERVAL_MS) {
