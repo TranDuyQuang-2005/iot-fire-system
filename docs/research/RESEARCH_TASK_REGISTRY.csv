@@ -1,0 +1,26 @@
+task,phase,status,evidence,scope
+Check seven old handovers,previous,INHERITED,evidence/INHERITED_ARCHIVES.json,ZIP integrity and summary mapping
+Rule V3 and safety invariants,previous,INHERITED,docs/audit/phase-0c/RULE_BASELINE_V3.json,141 rules and 33 transition conditions
+Connectivity and Android acceptance,previous,INHERITED,docs/audit,existing evidence only and user owns new tests
+Physical matching 42 of 42,2C,INHERITED,docs/audit,mostly NORMAL
+Staging outbox ACK RESET and watermark,2D,INHERITED,docs/audit/hardware-acceptance,existing staging
+NIST G5 holdout,2B,INHERITED,HYBRID_AI_REPORT.md,locked for new development
+Public catalog and raw checksums,2B,COMPLETED,DATASET_MANIFEST.json,new candidates and inherited source validation
+Production read-only quality sample,2B,COMPLETED,DATA_QUALITY_REPORT.md,580 historical and 32 realtime
+MQ2 with and without ablation,2B,COMPLETED,DATA_QUALITY_REPORT.md,unlabeled chronology
+Grouped NIST exploration,2B,COMPLETED,MODEL_BENCHMARK.csv,72 G1–G4 trials
+Offline gate reliability ablation,2B,COMPLETED,ABLATION_STUDY.md,matched fault conditions and abstentions
+FR4019 workbook intake,2B,IN_PROGRESS,DATASET_CARD.md,verified schema pilot and independent holdout pending
+EN54 source archive and campaign split,2B,COMPLETED,DATASET_MANIFEST.json,98 checked runs and index sealed without scoring
+Independent onset and fire forecast validation,2B,BLOCKED,EARLY_WARNING_EVALUATION.md,no qualified independent onset set
+Cross-sensor correlation model,2B,TODO,TRAINING_PROTOCOL.md,requires larger varied data
+Twin new boundary scenarios,2C,COMPLETED,TWIN_METRICS.csv,host and adapter only
+Twin remaining guard coverage,2C,TODO,TWIN_COVERAGE_MATRIX.csv,additional scenarios and guard instrumentation
+HW-01–06 and physical fault tests,2C,BLOCKED,TWIN_VALIDATION_REPORT.md,requires accepted hardware protection
+Matched transport fault baselines,2D,COMPLETED,FAULT_TOLERANCE_METRICS.csv,36 isolated configurations
+F05 overflow on hardware,2D,BLOCKED,FAULT_TOLERANCE_REPORT.md,requires physical NVS evidence
+Historical stack pre/post comparison,2D,TODO,RELIABILITY_BASELINE_COMPARISON.csv,component-level comparator delivered
+Combined robustness and advisory trace,3,COMPLETED,INTEGRATED_EXPERIMENT_REPORT.md,offline paired benchmark and Twin demonstration
+Single labeled physical end-to-end pipeline,3,BLOCKED,RESEARCH_LIMITATIONS.md,missing independent labels and hardware conditions
+Advisory dashboard runtime,3,TODO,UNIFIED_RESEARCH_ARCHITECTURE.md,offline plots and view supplied
+Research handover,3,COMPLETED,EXPERIMENT_REPRODUCIBILITY.md,artifact and manifest

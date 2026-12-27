@@ -1,0 +1,224 @@
+{
+  "base_commit": "f8efafbb8de40535f1cfe1555287a7fe445c22ed",
+  "files": [
+    {
+      "dataset_id": "nist_tn1947_room",
+      "filename": "nist-tn1947-room.zip",
+      "source": "https://doi.org/10.18434/T4530X",
+      "kind": "original_zip",
+      "sha256": "a36111dc32fa3915c9ac5274ed9df38e964b65832230086294eb52131142666f",
+      "bytes": 1444346,
+      "use": "G1–G4; no processing G5",
+      "redistributed": false
+    },
+    {
+      "dataset_id": "nist_tn1947_room",
+      "filename": "nist-tn1947-g1-g4-causal-sensor-extract.csv",
+      "source": "https://doi.org/10.18434/T4530X",
+      "kind": "derived_0_120_counter_extract",
+      "sha256": "aca3f634cf7a3211d96f0c23c86362abec9adb572802e73b4c4a8a0c6423cb18",
+      "bytes": 322437,
+      "redistributed": true
+    },
+    {
+      "dataset_id": "uci357",
+      "filename": "uci357.zip",
+      "source": "https://archive.ics.uci.edu/static/public/357/occupancy+detection.zip",
+      "kind": "verified_inherited_zip",
+      "sha256": "4ae3f46aa98eedff564a9f6924d1635173e2fd2c816004342a9be93076d3a81a",
+      "bytes": 335713,
+      "license": "CC-BY-4.0",
+      "doi": "10.24432/C5X01N",
+      "redistributed": false
+    },
+    {
+      "dataset_id": "uci224",
+      "filename": "uci224.zip",
+      "source": "https://archive.ics.uci.edu/static/public/224/gas+sensor+array+drift+dataset.zip",
+      "kind": "verified_inherited_zip",
+      "sha256": "91e8f466f202e7a093d657673ce47311c3e90416f7df3057966058961c351fe4",
+      "bytes": 9989262,
+      "license": "CC-BY-4.0",
+      "doi": "10.24432/C5RP6W",
+      "redistributed": false
+    },
+    {
+      "dataset_id": "sb112",
+      "filename": "co_sensor.xlsx",
+      "source": "https://zenodo.org/records/6616632",
+      "kind": "verified_inherited_workbook",
+      "sha256": "57c4caf358510dc56d850935e2a437f6b2ddf068ec8fc5f0e3998a953e0b00f9",
+      "bytes": 283050,
+      "license": "CC-BY-4.0",
+      "redistributed": false
+    },
+    {
+      "dataset_id": "sb112",
+      "filename": "smoke_sensor.xlsx",
+      "source": "https://zenodo.org/records/6616632",
+      "kind": "verified_inherited_workbook",
+      "sha256": "c962f51c62d6030bfee4c767d63737b6351a44f109fa5d04dc2cb0989a09c115",
+      "bytes": 281160,
+      "license": "CC-BY-4.0",
+      "redistributed": false
+    },
+    {
+      "dataset_id": "sb112",
+      "filename": "flame_sensor.xlsx",
+      "source": "https://zenodo.org/records/6616632",
+      "kind": "verified_inherited_workbook",
+      "sha256": "baa2ef3eb7abd7a689866232419adeb17e609fe37cdf906d2f114923be48be86",
+      "bytes": 302801,
+      "license": "CC-BY-4.0",
+      "redistributed": false
+    },
+    {
+      "dataset_id": "sb112",
+      "filename": "cng_sensor.xlsx",
+      "source": "https://zenodo.org/records/6616632",
+      "kind": "verified_inherited_workbook",
+      "sha256": "516eff563d63eca2c79e0916b2c3a65e9bbf24886a7c687f64a976ed81fa89fa",
+      "bytes": 285740,
+      "license": "CC-BY-4.0",
+      "redistributed": false
+    },
+    {
+      "dataset_id": "sb112",
+      "filename": "lpg_sensor.xlsx",
+      "source": "https://zenodo.org/records/6616632",
+      "kind": "verified_inherited_workbook",
+      "sha256": "5524f8fe03fe52c1e5d83ccb8d6a3b5088fd09ef48a7ff73734052820368fed1",
+      "bytes": 283658,
+      "license": "CC-BY-4.0",
+      "redistributed": false
+    },
+    {
+      "dataset_id": "nist_fr4019_mhn",
+      "filename": "mhn06.xls",
+      "source": "https://www.nist.gov/document/mhn06xls",
+      "kind": "schema_pilot_workbook",
+      "sha256": "487050f91a705df77c998f228dcedaf8d0f3c5bd9409e35c4581d7c3e4f5e0f7",
+      "bytes": 907776,
+      "redistributed": false
+    },
+    {
+      "dataset_id": "nist_fr4019_mhn",
+      "filename": "mhn22.xls",
+      "source": "https://www.nist.gov/document/mhn22xls",
+      "kind": "schema_pilot_workbook",
+      "sha256": "7edd72f0d0e485cb6ab62abdc7a9d98937ce16b77cd81eef13ac3d20ee7275e2",
+      "bytes": 1244160,
+      "redistributed": false
+    },
+    {
+      "dataset_id": "nist_fr4019_mhn",
+      "filename": "mhn40.xls",
+      "source": "https://www.nist.gov/document/mhn40xls",
+      "kind": "schema_pilot_workbook",
+      "sha256": "d7603443f868a65d693f8e6521b681228681c4c94b7c97f73626103b3fe6f59a",
+      "bytes": 1415168,
+      "redistributed": false
+    },
+    {
+      "dataset_id": "nist_fr4019_mhn",
+      "filename": "mhn41.xls",
+      "source": "https://www.nist.gov/document/mhn41xls",
+      "kind": "schema_pilot_workbook",
+      "sha256": "6f37f9f96f344182de49474462a72d8ecc0eea7c9294e2499854205ac584477d",
+      "bytes": 968192,
+      "redistributed": false
+    },
+    {
+      "dataset_id": "zenodo_en54",
+      "filename": "en54-api.zip",
+      "source": "https://doi.org/10.5281/zenodo.5707399",
+      "kind": "verified_original_zip",
+      "sha256": "b13e2accfa2dbe7978ea1ffed402250713de4a1d8844a515915fc095de20d124",
+      "bytes": 13919803,
+      "license": "CC-BY-4.0",
+      "redistributed": false
+    },
+    {
+      "dataset_id": "antam-production-history",
+      "filename": "antam-production-history.ndjson",
+      "source": "pseudonymous local read-only production snapshot",
+      "kind": "AN_TAM_REAL",
+      "sha256": "de7d211b97d5ced78b98e479670a7358a95a7c27894cbd05c3b7bc4183761740",
+      "bytes": 564376,
+      "rows": 580,
+      "local_handover_only": true
+    },
+    {
+      "dataset_id": "antam-production-live",
+      "filename": "antam-production-live.ndjson",
+      "source": "pseudonymous local read-only production snapshot",
+      "kind": "AN_TAM_REAL",
+      "sha256": "95d0d10959616a1498f52d38b61ec1d936a303d4347ff4dc6e6059614aeaa6a2",
+      "bytes": 31439,
+      "rows": 32,
+      "local_handover_only": true
+    },
+    {
+      "dataset_id": "twin_v3",
+      "filename": "flame_over_hot_and_invalid_dht.json",
+      "source": "tools/research/twin_coverage.py",
+      "kind": "SIMULATED",
+      "sha256": "7d6e33d034f40f1f42aef4cec62f2e28d1f1204a96c9bff30d8aaacf094df1df",
+      "bytes": 20050,
+      "redistributed": true
+    },
+    {
+      "dataset_id": "twin_v3",
+      "filename": "hot_and_gas_priority.json",
+      "source": "tools/research/twin_coverage.py",
+      "kind": "SIMULATED",
+      "sha256": "f9255e802f025921e20caea165479b30ae31612f3ffc165c9902e03ba0f4f0d0",
+      "bytes": 19416,
+      "redistributed": true
+    },
+    {
+      "dataset_id": "twin_v3",
+      "filename": "hot_lower_boundary.json",
+      "source": "tools/research/twin_coverage.py",
+      "kind": "SIMULATED",
+      "sha256": "87f11c248889a10be85a9f75cd946dd024a8373e9788418735ffed9c7e2c59df",
+      "bytes": 11607,
+      "redistributed": true
+    },
+    {
+      "dataset_id": "twin_v3",
+      "filename": "reboot_during_network_outage.json",
+      "source": "tools/research/twin_coverage.py",
+      "kind": "SIMULATED",
+      "sha256": "e6af83f873472b3136971ae9c2c1101353ef8e54d8322a960db9c6ae597ab00b",
+      "bytes": 20948,
+      "redistributed": true
+    },
+    {
+      "dataset_id": "twin_v3",
+      "filename": "risk_clear_then_attack_free_replay.json",
+      "source": "tools/research/twin_coverage.py",
+      "kind": "SIMULATED",
+      "sha256": "661ce161d663fd0510a4ad84277d59328d27e4d1361a4072353a6bcb9c3f012d",
+      "bytes": 19253,
+      "redistributed": true
+    },
+    {
+      "dataset_id": "twin_v3",
+      "filename": "warning_then_flame.json",
+      "source": "tools/research/twin_coverage.py",
+      "kind": "SIMULATED",
+      "sha256": "360edc2b9c8777a515f16e2620670eaf23deec48bab717cc3a3c3427fe32930f",
+      "bytes": 18349,
+      "redistributed": true
+    }
+  ],
+  "candidates": [
+    {
+      "dataset_id": "zayed_indoor_lab",
+      "source": "https://zuscholars.zu.ac.ae/datasets/1/",
+      "license": "unverified",
+      "local_status": "metadata only"
+    }
+  ]
+}

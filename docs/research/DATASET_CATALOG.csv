@@ -1,0 +1,12 @@
+dataset_id,source_type,units,group_key,label_basis,status,source
+nist_tn1947_room,PUBLIC_REAL,"temperature C; RH %; CO ppm; CO2 vol %",experiment_group_then_run,independent_test_condition,EXPLORATORY_G1_G4_G5_LOCKED,https://doi.org/10.18434/T4530X
+nist_fr4019_mhn,PUBLIC_REAL,"temperature C; RH %; particulate; CO ppm; per-channel seconds",mhn_workbook_and_site,published_test_condition,SCHEMA_PILOT_ONLY,https://www.nist.gov/el/nist-report-test-fr-4019
+zenodo_en54,PUBLIC_REAL,"MOX responses; CO; CO2; PID; seconds or milliseconds",campaign_and_experiment_run,published_fire_nuisance_condition,98_RUNS_SCHEMA_VERIFIED_CAMPAIGN_SEALED,https://doi.org/10.5281/zenodo.5707399
+zayed_indoor_lab,PUBLIC_REAL,time_series_schema_unverified,experiment_run,reported_fire_runs,CANDIDATE_NO_LICENSE_VERIFIED,https://zuscholars.zu.ac.ae/datasets/1/
+uci357,PUBLIC_REAL,"temperature C; RH %; CO2 ppm; light lx",original_session,occupancy_reference,INHERITED_CONTEXT_ONLY,https://doi.org/10.24432/C5X01N
+uci224,PUBLIC_REAL,"MOS array derived features; concentration ppm",chronological_batch,gas_class_and_concentration,INHERITED_DRIFT_CONTEXT,https://doi.org/10.24432/C5RP6W
+sb112,PUBLIC_REAL,"CO/combustible gas/flame/smoke per source sheet",sensor_and_log_date,no_independent_fire_label,INHERITED_SENSOR_CONTEXT,https://zenodo.org/records/6616632
+antam_history,AN_TAM_REAL,"temperature C; RH %; MQ2 AO counts; flame bool",device_and_contiguous_time,none,READ_ONLY_UNLABELED,local_pseudonymous_snapshot
+antam_realtime,AN_TAM_REAL,"temperature C; RH %; MQ2 AO counts; flame bool",device_and_boot,none,READ_ONLY_UNLABELED,local_pseudonymous_snapshot
+twin_v3,SIMULATED,"temperature C; RH %; virtual ms; output flags",scenario,fixture_and_firmware_output,NEW_VALIDATION,tools/research/twin_coverage.py
+transport,SIMULATED,"virtual ticks; logical events",workload_and_device,fixture_expected_delivery,NEW_VALIDATION,tools/research/faults.py

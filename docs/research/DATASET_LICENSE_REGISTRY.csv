@@ -1,0 +1,12 @@
+dataset_id,terms,verification_source,redistribution_in_handover
+nist_tn1947_room,NIST-use-terms,https://www.nist.gov/open/license,attributed_G1_G4_sensor_extract
+nist_fr4019_mhn,NIST-use-terms,https://www.nist.gov/open/license,metadata_and_checksums
+zenodo_en54,CC-BY-4.0,https://zenodo.org/records/5707399,attributed_campaign_index_and_checksums
+zayed_indoor_lab,unverified,https://zuscholars.zu.ac.ae/datasets/1/,none
+uci357,CC-BY-4.0,https://archive.ics.uci.edu/dataset/357/occupancy+detection,metadata_only
+uci224,CC-BY-4.0,https://archive.ics.uci.edu/dataset/224/gas+sensor+array+drift+dataset,metadata_only
+sb112,CC-BY-4.0,https://zenodo.org/records/6616632,metadata_only
+antam_history,project_data,local_readonly,pseudonymous_local_only
+antam_realtime,project_data,local_readonly,pseudonymous_local_only
+twin_v3,project_generated,tools/research/twin_coverage.py,generated_trace
+transport,project_generated,tools/research/faults.py,summary_metrics

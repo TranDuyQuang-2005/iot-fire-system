@@ -1,0 +1,8 @@
+# Protocol huấn luyện và đánh giá
+
+- Khóa archive TN1947 Room SHA-256 `a36111dc32fa3915c9ac5274ed9df38e964b65832230086294eb52131142666f`. Fold theo group như [kiểm tra rò rỉ](DATA_LEAKAGE_AUDIT.md). Hạn quyết định 30, 60 và 120 giây theo Counter.
+- Mỗi kênh snapshot dùng giá trị cuối và chênh median so với baseline 0–20 giây. Temporal bổ sung mean, standard deviation, slope, khoảng P10–P90 và persistence. Đặc trưng tương quan chéo chưa được benchmark. Với đợt 30 giây, phần baseline chỉ lấy từ dữ liệu đã có ở deadline.
+- Chọn threshold của AI để tối ưu F1 trên group validation, sử dụng cùng threshold khi tiêm lỗi ở held-out fold. Proxy dùng phân vị 95 của nhóm nuisance train; công thức kết hợp và gate giữ cố định. 7 biến thể với cùng seed và cùng run, gồm sạch, burst loss, duplicate, delay/reorder, clock skew, sensor fault và kết hợp.
+- Báo 81 tổ hợp và 5.832 dự báo theo lượt. Hai horizon 30/60 giây chạy trên dữ liệu sạch. Horizon 120 giây có thêm sáu biến thể lỗi. Metric gồm Accuracy, Precision, Recall, F1, min–max F1 theo group, PR-AUC tích phân hình thang, ROC-AUC, confusion counts, FPR/FNR, coverage và Brier cho các AI có xác suất đầu ra. Một lượt có nhãn fire bị từ chối tính FN, một lượt nuisance bị từ chối tính TN theo quy ước không tư vấn. AUC tính trên điểm xếp hạng trước ngưỡng từ chối.
+- CPU Windows host đo process time và wall latency, trace allocation Python cùng kích thước pickle. Profiler chạy từng mẫu có overhead thu thập. Không suy rộng sang MCU.
+- Gói chứa cấu hình, dự báo ngoài fold theo run và mô hình của benchmark. File pickle chỉ tải từ gói đáng tin và xác minh SHA-256 trước khi nạp.

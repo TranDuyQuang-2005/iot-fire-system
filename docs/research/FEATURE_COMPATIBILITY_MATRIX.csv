@@ -1,0 +1,13 @@
+feature,nist_tn1947,nist_fr4019,antam_prod,uci357,uci224,sb112,transfer_policy
+temperature,degC,degC,degC,degC,absent,source_specific,compare units and calibration before transfer
+relative_humidity,percent,percent,percent,percent,absent,source_specific,compare units and calibration before transfer
+co,ppm,ppm,absent,absent,gas array response,ppm,keep independent of MQ2 counts
+co2,vol_pct,not evaluated,absent,ppm,absent,absent,scale conversion valid only for same gas and verified units
+smoke_or_aerosol,source channels,PE and aerosol counters,absent,absent,absent,source_value,keep measurement-specific
+mq2_ao,absent,absent,ADC12 saturated,absent,absent,source_value,no empirical cross-sensor conversion
+mq2_do,absent,absent,missing,absent,absent,source_specific,do not infer from AO
+flame,experiment condition,run condition,bool,absent,absent,stream,declared condition distinct from detector signal
+timestamp,counter_seconds,per-channel relative seconds,source and receive by stream,local timestamp,batch order,source datetime,validate offset and freshness per source
+state_mode_outputs,absent,absent,firmware values,absent,absent,absent,diagnostic only
+boot_sequence,absent,absent,realtime only,absent,absent,absent,ordering only
+independent_fire_label,condition by run,candidate test condition,none,no occupancy fire label,no fire label,unverified,keep separate from rule output

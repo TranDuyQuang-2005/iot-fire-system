@@ -1,0 +1,19 @@
+workload,layer,method,evidence_scope
+control,transport,deterministic reference,simulated
+mqtt_disconnect,transport,upstream unavailable ticks 24–45,simulated
+broker_restart,transport,upstream outage and in-flight clearing,simulated
+backend_restart,backend,processing unavailable and in-flight interruption,simulated
+database_restart,commit,shared upstream outage abstraction,simulated
+duplicate_event,transport,repeated delivery same logical identity,simulated
+lost_ack,ack,drop selected ACKs,simulated
+delayed_ack,ack,delay matched ACKs,simulated
+device_reboot,outbox,reset volatile queues and keep durable queue,simulated
+latency_loss,transport,deterministic delays and attempt drops,simulated
+storage_pressure,outbox,outage with one offer per tick,simulated
+concurrent_20,transport,20 namespaces and same matched clock,simulated
+out_of_order,telemetry,per-device boot and sequence fixture,simulated
+stale_replay,telemetry,older boot after new commit and restart,simulated
+clock_skew,hybrid,26-second source offset on matched test runs,simulated perturbation
+stale_sensor,hybrid,late and missing measurements at deadline,simulated perturbation
+reset_command_consistency,firmware_and_staging,onsite confirmation acceptance report,inherited
+real_gpio_nvs_power,hardware,needs isolated fixture,BLOCKED
