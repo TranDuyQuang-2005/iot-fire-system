@@ -39,7 +39,7 @@ try {
     $secure.MakeReadOnly()
     $credential = New-Object Management.Automation.PSCredential($username, $secure)
     Export-Clixml -InputObject $credential -LiteralPath $pending
-    if (Test-Path -LiteralPath $result) { [IO.File]::Replace($pending, $result, $null) }
+    if (Test-Path -LiteralPath $result) { [IO.File]::Replace($pending, $result, [NullString]::Value) }
     else { [IO.File]::Move($pending, $result) }
 } finally {
     $form.Dispose()
