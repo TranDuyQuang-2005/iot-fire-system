@@ -1,5 +1,7 @@
 # Firmware ESP32
 
-COM7 được hệ điều hành nhận. Checkpoint caa654aa ghi ESP32-D0WD-V3 rev. 3.1, flash 4 MiB, app0 0x10000 kích thước 0x140000 và NVS 0x9000. DPAPI đã đối chiếu trong Production Release Final; ảnh nguyên bản hash cd6c2581d0dc68ebfb41db1920d09643dfb4608974aff0fea71e8c3f0f34651e. Checkpoint cũ firmware watchdog giữ nguyên trên thiết bị.
+BO mục tiêu ESP32-D0WD-V3, 4 MiB, COM7. Đã đối chiếu ảnh DPAPI từ checkpoint và giữ nguyên bảng phân vùng. Build đầy đủ PlatformIO nằm trong app0/app1 1.310.720 byte. Bản Arduino Core 2.0.17 cũng vừa slot khi chọn ESP32 Dev Module, sơ đồ phân vùng mặc định hai OTA slot và NimBLE-Arduino 2.5.2. Thư mục sketch có build_opt.h, đã kiểm build bằng Arduino CLI với cấu hình trong sketch.
 
-Commit firmware e924907 và b757bef. Build fixture dùng MQTT target mqtt.invalid, TLS bật và không có credential. SHA-256 của các binary build được nằm trong manifest. Artifact fixture bàn thử không dùng cho hoạt động production. Chưa có binary production với thông tin MQTT được xác minh. Không erase, rewrite partition hoặc nạp ESP32 trong phiên này.
+Ứng viên PlatformIO dùng MQTT production TLS 8883, 1.293.449 byte program, 64.496 byte RAM tĩnh và image 1.300.032 byte. Image còn 10.688 byte trong một slot. Ứng viên và bản sao flash checkpoint được bảo vệ bằng DPAPI của Windows user hiện tại. Manifest ghi tên và SHA-256 trước/sau bảo vệ. Build trung gian có cấu hình riêng nằm trong vault giới hạn quyền Windows.
+
+Chưa ghi flash, NVS hoặc OTA metadata. Flash sau khi xác minh HW-01–06, layout live, bản sao flash và chuỗi tích hợp tương ứng. Các image fixture trỏ mqtt.invalid chỉ dùng đo tài nguyên.

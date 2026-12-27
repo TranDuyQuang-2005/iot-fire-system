@@ -1,3 +1,5 @@
+> Hồ sơ kế thừa từ checkpoint 599765c. Luồng tự mở phiên, Android 1.3.0 và kết quả mới được ghi trong [báo cáo provisioning](AUTOMATIC_PROVISIONING_REPORT.md) và [ma trận nghiệm thu](WIFI_BLE_ACCEPTANCE_REPORT.md).
+
 # Kiến trúc thiết lập Wi-Fi
 
 - esp32dev bật SoftAP và Multi‑WiFi trên layout hiện hành. esp32dev-ble-bench chỉ dành cho đo thử trên layout dành cho bo cô lập.

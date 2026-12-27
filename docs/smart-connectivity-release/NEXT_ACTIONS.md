@@ -1,5 +1,5 @@
-# Bước kế tiếp
+# Tiếp tục
 
-1. Hoàn thành credential cục bộ và kiểm thử khôi phục database.
-2. Xác minh auth/ACL/ACK EMQX và rollout Worker/Web theo thứ tự dependency.
-3. Chuẩn bị bo và bàn cách ly, đo an toàn, chọn layout và nghiệm thu bằng điện thoại tự cài APK.
+1. Khôi phục xác thực PostgreSQL và hoàn thành backup/restore production trước migration V3.
+2. Xác minh ACK sự kiện thật qua Worker và EMQX, sau đó áp dụng checklist phát hành cho Worker/Web.
+3. Cách ly tải bàn thử và thực hiện HW-01–06, radio và E2E. Nghiệm thu điện thoại bằng APK đã bàn giao.

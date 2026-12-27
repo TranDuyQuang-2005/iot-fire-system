@@ -1,3 +1,5 @@
+> Hồ sơ kế thừa từ checkpoint 599765c. Luồng tự mở phiên, Android 1.3.0 và kết quả mới được ghi trong [báo cáo provisioning](AUTOMATIC_PROVISIONING_REPORT.md) và [ma trận nghiệm thu](WIFI_BLE_ACCEPTANCE_REPORT.md).
+
 # Android BLE và Web
 
 Cài đặt kết nối có thể mở từ màn hình đăng nhập và mục Thiết bị. Trang mới dùng Appearance cho tiếng Việt/Anh và Light/Dark/System. Web cung cấp hướng dẫn SoftAP và USB. Android thêm plugin AnTamConnectivity, quyền Nearby trên API 31+, quyền vị trí giới hạn API 30 trở xuống, lọc service khi scan và hỗ trợ chọn từ nhiều kết quả. Plugin đóng Bluetooth khi app chạy nền hoặc Activity bị hủy.

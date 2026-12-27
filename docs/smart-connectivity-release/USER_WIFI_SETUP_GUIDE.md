@@ -1,24 +1,19 @@
-# Hướng dẫn Wi-Fi An Tâm
+# Dùng Wi-Fi An Tâm không cần nút
 
-Các bước dưới đây dùng sau khi bo được nạp firmware phù hợp và qua nghiệm thu. Bo đang chạy firmware cũ chưa có các lệnh thiết lập này. Cho hotspot hoặc router phát băng 2,4 GHz.
+Các bước áp dụng sau khi ESP32 đã được nạp firmware Smart Connectivity tương thích và qua gate. Bo staging đang kết nối qua COM7 chưa chạy bản này. Chọn mạng 2,4 GHz; với hotspot điện thoại, bật chế độ tương thích 2,4 GHz nếu có.
 
-## SoftAP
+## Khi chưa có Wi-Fi phù hợp
 
-1. Cắm ESP32 vào máy tính bằng USB. Mở Serial Monitor ở 115200 baud với LF hoặc CRLF. Khi bo ở NORMAL và OLED hoạt động, gửi `WIFI AP`.
-2. Trên điện thoại, chọn mạng `AnTam-ESP32_001-Setup`. Nhập mật khẩu SoftAP hiển thị trên OLED. Giữ kết nối nếu điện thoại báo mạng không có Internet.
-3. Mở trang tự hiện hoặc vào `http://192.168.4.1/`. Nhập mã OLED gồm hai dòng nối liền nhau. Chọn quét Wi-Fi, chọn SSID 2,4 GHz hoặc nhập tên thủ công.
-4. Nhập mật khẩu mạng, chọn **Ghi nhớ mạng** nếu muốn tự kết nối lại và nhấn **Lưu và kết nối**. Nếu sai mật khẩu, thử lại trên phiên còn hạn. Nếu chuyển điểm với một SSID đã lưu, ESP32 tự thử kết nối lại. Khi dùng hotspot, bật chế độ tương thích 2,4 GHz nếu có.
-5. Trang cho phép đổi priority và quên từng mạng. Sau khi xác nhận Wi-Fi thành công, thiết bị đóng SoftAP. Kiểm MQTT và dữ liệu mới trên dashboard khi có Internet.
+1. Cấp điện cho ESP32. Bo thử mạng đã lưu, tối đa khoảng một phút với đủ năm hồ sơ.
+2. Khi OLED báo thiết lập, kết nối điện thoại vào `AnTam-ESP32_001-Setup` bằng mật khẩu SoftAP trên OLED. Giữ kết nối nếu điện thoại cảnh báo mạng chưa có Internet.
+3. Mở Captive Portal hoặc gõ `http://192.168.4.1/`. Dùng mã xác thực trên OLED, ghép hai dòng thành một, rồi chọn Wi-Fi và nhập mật khẩu.
+4. Chọn **Ghi nhớ mạng** và **Lưu và kết nối**. Nếu nhập sai, sửa lại trong phiên. Thiết bị tự đóng cửa sổ sau khi thành công. Phiên quá 5 phút sẽ đóng; ESP32 thử mạng lại và áp dụng cooldown 2 phút.
 
-## Bluetooth
+## Đổi Wi-Fi qua BLE, kể cả khi không có Internet
 
-1. Dùng bo bàn thử đã nạp đúng bản BLE và layout được chấp thuận. Gửi `WIFI BLE` qua USB khi bo ở NORMAL.
-2. Trong An Tâm 1.2.0, chọn **Thiết bị → Cài đặt kết nối**, hoặc mở mục đó ở màn hình đăng nhập. Bật Bluetooth và cấp quyền Thiết bị ở gần nếu máy hỏi.
-3. Chọn **Quét ESP32 gần đó**, chọn đúng `AnTam-ESP32_001`, nhập mã OLED và chọn **Xác thực và kết nối**. Quét Wi-Fi, chọn mạng, nhập mật khẩu và lưu.
-4. Nếu Bluetooth gián đoạn hoặc phiên hết hạn, mở lại chế độ cấu hình rồi quét lại. Dùng SoftAP nếu bo đang dùng layout production hiện tại.
+1. Mở **An Tâm → Thiết bị → Cài đặt kết nối**. Có thể vào từ màn hình đăng nhập.
+2. Bật Bluetooth, cấp quyền cần thiết, quét và chọn đúng ESP32. Chọn **Mở phiên đổi Wi-Fi** để OLED hiển thị mã.
+3. Nhập mã OLED, quét hoặc nhập SSID, điền mật khẩu và chọn **Lưu và kết nối**.
+4. Xem xác nhận liên kết Wi-Fi. Kiểm MQTT và realtime riêng khi backend đã sẵn sàng. Khi đang cảnh báo hoặc trong thời gian cooldown, phiên mới có thể bị hoãn.
 
-USB ở hai cách trên là cáp ESP32 với máy tính để kích hoạt một phiên. Android không cần USB hoặc ADB. Chế độ kích hoạt không cần máy tính chưa được phát hành vì chưa xác minh chân nút an toàn.
-
-## USB dự phòng
-
-Chạy `tools/hardware-acceptance/Set-DeviceWifi.ps1 -PortName COM7 -Ssid "TenMang"` từ worktree. Nhập mật khẩu vào prompt ẩn. Dùng `-Temporary` nếu chỉ muốn kết nối phiên hiện tại.
+USB Serial của ESP32 chỉ dùng cho kỹ thuật dự phòng và ghi số liệu. Điện thoại không cần kết nối cáp với máy tính.

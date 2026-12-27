@@ -1,5 +1,5 @@
 # Hồi quy an toàn
 
-So sánh source với caa654aa. Config, ngưỡng, durable store, actuator, state machine và RESET rule không sửa. Thay đổi firmware giới hạn ở kết nối, khung OLED cấu hình, truyền cờ cho phép từ vòng local và dung lượng stack của network task. Arduino và PlatformIO đồng bộ source.
+Các tệp pin map, ngưỡng, types và durable store khớp checkpoint caa654aa. Phiên này không sửa main.cpp của firmware, vòng điều khiển local, logic GPIO, ngưỡng 32/30 °C, cutoff 30 giây, F02, F05, F11 hoặc F16. BLE và SoftAP chỉ thay đổi profile mạng trong task mạng riêng. Firmware dùng cờ quyền do vòng local cập nhật để ngừng provisioning trong trạng thái bất thường.
 
-Kế thừa Rule Baseline V3, state transitions và test evidence theo phiên bản đã pin. Vòng local tiếp tục đọc Flame, DHT, MQ2 và điều khiển actuator độc lập. Các phép đo GPIO/relay, cutoff 30 giây, pump fence qua reboot, jitter, NVS power loss, FCM và watchdog dưới tải vẫn BLOCKED cho nghiệm thu. Không gửi lệnh actuator hoặc cảnh báo thử production.
+Host test kiểm quyền mở phiên, Wi-Fi online, cooldown, timeout, một chủ phiên và ngân sách xác thực. Build không thay thế đo GPIO, relay, NVS khi mất điện, watchdog dưới tải hoặc coexistence. Chưa xác nhận bàn thử đã cách ly tải, nên COM7 chỉ đọc thụ động. HW-01–06 còn mở.

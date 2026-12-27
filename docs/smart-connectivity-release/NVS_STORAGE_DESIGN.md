@@ -1,3 +1,5 @@
+> Hồ sơ kế thừa từ checkpoint 599765c. Luồng tự mở phiên, Android 1.3.0 và kết quả mới được ghi trong [báo cáo provisioning](AUTOMATIC_PROVISIONING_REPORT.md) và [ma trận nghiệm thu](WIFI_BLE_ACCEPTANCE_REPORT.md).
+
 # NVS
 
 Firmware mở namespace antam-net, key profiles version 1. Các profile được kiểm giới hạn, tính hợp lệ và trùng SSID, rồi ghi trọn một blob qua Preferences. Một bản sao RAM nhận thay đổi trước. Chỉ cập nhật cấu hình hoạt động sau khi putBytes trả đúng kích thước. Nếu schema chưa nhận diện hoặc ghi lỗi, đường provisioning từ chối lưu và giữ hồ sơ hiện có.

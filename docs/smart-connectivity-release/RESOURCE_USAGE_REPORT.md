@@ -1,11 +1,11 @@
-# Tài nguyên firmware
+# Tài nguyên
 
-| Toolchain và cấu hình | Program | Flash app | RAM tĩnh | Trạng thái |
-| --- | --- | --- | --- | --- |
-| PlatformIO SoftAP/Multi‑WiFi | 1.027.033 B | 1.310.720 B | 55.096 B | PASS build fixture |
-| PlatformIO BLE trên layout hiện tại | 1.784.869 B | 1.310.720 B | 68.040 B | FAIL khi so với phân vùng hiện tại |
-| PlatformIO BLE bench | 1.784.869 B | 3.145.728 B | 68.040 B | PASS build fixture, giữ ngoài bo hiện tại |
-| Arduino ESP32 Core 3.3.12 SoftAP/Multi‑WiFi | 1.136.234 B | 1.310.720 B | 57.556 B | PASS build fixture |
-| Arduino ESP32 Core 3.3.12 BLE bench | 1.873.322 B | 3.145.728 B | 72.632 B | PASS build fixture, giữ ngoài bo hiện tại |
+| Cấu hình | Program | RAM tĩnh | App slot |
+| --- | ---: | ---: | ---: |
+| PlatformIO đủ SoftAP, Multi-WiFi, NimBLE | 1.290.405 B | 64.496 B | 1.310.720 B |
+| PlatformIO fallback SoftAP/Multi-WiFi | 1.028.569 B | 55.120 B | 1.310.720 B |
+| Arduino Core 3.3.12, phép đo NimBLE chẩn đoán | 1.397.882 B | 67.256 B | 1.310.720 B |
+| Arduino Core 2.0.17, NimBLE 2.5.2 | 1.263.637 B | 64.384 B | 1.310.720 B |
+| PlatformIO cấu hình MQTT production | 1.293.449 B | 64.496 B | 1.310.720 B |
 
-Các số trên không bao gồm heap cấp phát khi BLE và Wi-Fi hoạt động đồng thời. Chưa đo scheduling jitter, heap đáy, stack watermark, latency NVS hoặc áp lực trang NVS trên bo. Ngưỡng Flash ở đây là giới hạn một partition app, không phải tổng chip 4 MiB.
+Xem manifest để biết SHA-256 và chiều dài image, khác với program-size do container flash. Trên firmware mới, lệnh kỹ thuật WIFI STATS báo heap hiện tại, heap đáy, stack watermark của task mạng và trạng thái Wi-Fi/MQTT. Chưa đo các chỉ số động trên bo. Ecosystem PIO pin 6.12.0 và NimBLE 2.5.2.

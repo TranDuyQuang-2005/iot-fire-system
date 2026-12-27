@@ -1,7 +1,5 @@
 # Rollback
 
-Worker 63a19e40-f7c9-4ac5-a77f-7cd418c111f2. Firebase Hosting release 1798226338448000 theo Production Preflight. PostgreSQL cần logical dump, SHA-256 được đối chiếu, restore thử và kiểm schema trước migration. EMQX cần ảnh cấu hình ACL/connector đã lọc bí mật trước thay đổi. Phiên này không đổi các thành phần cloud.
+Giữ Worker 63a19e40-f7c9-4ac5-a77f-7cd418c111f2, Hosting release 1798226338448000 theo checkpoint và backup DPAPI flash 4 MiB. Đã xác minh lại ảnh checkpoint và đọc phân vùng trong bộ nhớ. Chưa thay đổi layout hoặc ghi flash.
 
-ESP32 giữ ảnh DPAPI nguyên bản từ phiên trước và bản watchdog staging dùng đúng layout. Sau khi cách ly tải và xác nhận flash hiện tại, ưu tiên rollback app0 trong cùng layout, bảo toàn NVS/outbox/pump fence. Firmware BLE bench cần layout khác; kế hoạch chuyển phân vùng và diễn tập khôi phục phải được duyệt riêng trước mọi ghi flash.
-
-Android ký cùng lineage. Nếu cần sửa sau khi đã cài, phát hành bản sửa tiến có versionCode cao hơn để giữ dữ liệu ứng dụng.
+Trước migration production, backup và restore đúng dữ liệu thật trong instance cô lập. Khi chuyển Worker, giữ version và bindings cũ để rollback. Muốn hoàn tác bản cập nhật ACL EMQX, xóa duy nhất quyền Subscribe Allow của iot_device cho iot/fire/device/ESP32_001/event-ack, kiểm bốn quyền gốc theo báo cáo và chạy lại SUBACK. Flash ESP32 chỉ khi biết slot khởi động, giữ các offset dữ liệu và có bản lưu ứng dụng hiện hành. Android rollback bằng bản sửa tiến versionCode lớn hơn với cùng cert khi đã cài.
