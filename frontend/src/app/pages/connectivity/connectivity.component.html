@@ -1,0 +1,84 @@
+<main>
+  <a [routerLink]="back">{{ t('Quay lại An Tâm', 'Back to An Tâm') }}</a>
+  <h1>{{ t('Cài đặt kết nối', 'Connection settings') }}</h1>
+  @if (native) {
+    <section aria-labelledby="bluetooth">
+      <h2 id="bluetooth">{{ t('Bluetooth', 'Bluetooth') }}</h2>
+      @if (!connected) {
+        <p>{{ t('Mở phiên BLE trên ESP32 bằng lệnh USB WIFI BLE. Mã xác thực xuất hiện trên OLED.', 'Open a BLE session on the ESP32 with the USB command WIFI BLE. The OLED shows the setup code.') }}</p>
+        <button type="button" [disabled]="busy" (click)="scanDevices()">{{ t('Quét ESP32 gần đó', 'Scan for nearby ESP32 devices') }}</button>
+        @if (devices.length) {
+          <form (ngSubmit)="connect()" autocomplete="off">
+            <label>{{ t('Thiết bị', 'Device') }}
+              <select name="device" [(ngModel)]="selected" required>
+                <option value="" disabled>{{ t('Chọn ESP32', 'Choose an ESP32') }}</option>
+                @for (device of devices; track device.id) { <option [value]="device.id">{{ device.name }} · {{ device.id.slice(-5) }}</option> }
+              </select>
+            </label>
+            <label>{{ t('Mã trên OLED', 'OLED code') }}
+              <input name="proof" type="password" autocomplete="off" [(ngModel)]="proof" maxlength="26" required>
+            </label>
+            <button [disabled]="busy || !selected || !proof">{{ t('Xác thực và kết nối', 'Verify and connect') }}</button>
+          </form>
+        }
+      } @else {
+        <div class="actions">
+          <button type="button" [disabled]="busy" (click)="scanNetworks()">{{ t('Quét Wi-Fi', 'Scan Wi-Fi') }}</button>
+          <button type="button" [disabled]="busy" (click)="readStatus()">{{ t('Làm mới trạng thái', 'Refresh status') }}</button>
+          <button type="button" [disabled]="busy" (click)="disconnect()">{{ t('Kết thúc phiên', 'Close setup') }}</button>
+        </div>
+        <form (ngSubmit)="save()" autocomplete="off">
+          @if (networks.length) {
+            <label>{{ t('Mạng tìm được', 'Nearby networks') }}
+              <select name="network" [ngModel]="ssid" (ngModelChange)="ssid = $event">
+                <option value="">{{ t('Chọn mạng', 'Choose a network') }}</option>
+                @for (network of networks; track network.ssid) { <option [value]="network.ssid">{{ network.ssid }} ({{ network.rssi }} dBm)</option> }
+              </select>
+            </label>
+          }
+          <label>{{ t('Tên mạng (SSID)', 'Network name (SSID)') }}
+            <input name="ssid" [(ngModel)]="ssid" maxlength="32" required>
+          </label>
+          <label>{{ t('Mật khẩu Wi-Fi', 'Wi-Fi password') }}
+            <input name="wifiPassword" [(ngModel)]="password" type="password" maxlength="64" autocomplete="off">
+          </label>
+          <label class="check"><input name="keep" [(ngModel)]="keep" type="checkbox">{{ t('Ghi nhớ mạng', 'Remember this network') }}</label>
+          <button [disabled]="busy || !ssid">{{ t('Lưu và kết nối', 'Save and connect') }}</button>
+        </form>
+        @if (profiles.length) {
+          <h3>{{ t('Mạng đã lưu', 'Saved networks') }}</h3>
+          <ul>
+            @for (profile of profiles; track profile.ssid; let index = $index) {
+              <li>
+                <strong>{{ profile.ssid }}</strong>
+                @if (profile.recent) { <span>{{ t('Gần nhất', 'Most recent') }}</span> }
+                <label>{{ t('Ưu tiên', 'Priority') }}
+                  <select [value]="profile.priority" #choice [disabled]="busy" (change)="changeProfile(index, 'priority', choice.value)">
+                    @for (priority of [0,1,2,3,4,5,6,7,8,9]; track priority) { <option [value]="priority">{{ priority }}</option> }
+                  </select>
+                </label>
+                <button type="button" [disabled]="busy" (click)="changeProfile(index, 'forget')">{{ t('Xóa', 'Forget') }}</button>
+              </li>
+            }
+          </ul>
+        }
+      }
+      @if (status; as current) {
+        <p role="status">
+          {{ current.wifi ? t('Wi-Fi đã kết nối.', 'Wi-Fi connected.') : t('Wi-Fi chưa kết nối.', 'Wi-Fi disconnected.') }}
+          {{ current.mqtt ? t('MQTT online.', 'MQTT online.') : t('MQTT chưa xác nhận online.', 'MQTT online status unconfirmed.') }}
+        </p>
+      }
+      <p class="note" role="status">{{ note }}</p>
+    </section>
+  }
+  <section aria-labelledby="softap">
+    <h2 id="softap">{{ t('Cài bằng điểm phát SoftAP', 'Set up with SoftAP') }}</h2>
+    <ol>
+      <li>{{ t('Mở phiên bằng lệnh USB WIFI AP khi bo đang ở trạng thái an toàn. OLED hiển thị hai mã của phiên.', 'Run WIFI AP over USB while the ESP32 is in a safe state. The OLED displays the two setup codes.') }}</li>
+      <li>{{ t('Kết nối mạng AnTam-ESP32_001-Setup hoặc tên tương ứng với thiết bị bằng mật khẩu SoftAP trên OLED. Nếu điện thoại hỏi, giữ kết nối dù mạng không có Internet.', 'Join AnTam-ESP32_001-Setup or the corresponding device network using the OLED password. If prompted, stay connected without internet.') }}</li>
+      <li>{{ t('Mở trang tự hiện hoặc gõ http://192.168.4.1/. Nhập mã xác thực OLED, chọn mạng 2,4 GHz và lưu.', 'Open the captive page or enter http://192.168.4.1/. Enter the OLED verification code, choose a 2.4 GHz network and save.') }}</li>
+    </ol>
+    <p>{{ t('Bạn cũng có thể mở WIFI USB để thiết lập cục bộ từ máy tính. Xem tài liệu bàn giao để nhập mật khẩu qua hộp thoại bảo mật.', 'WIFI USB also enables local setup from a computer. Use the secure password prompt described in the release guide.') }}</p>
+  </section>
+</main>

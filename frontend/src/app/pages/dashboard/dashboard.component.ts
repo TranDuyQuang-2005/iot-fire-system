@@ -1,7 +1,7 @@
 import { Component, HostListener, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { Capacitor } from '@capacitor/core';
 import { Appearance } from '../../presentation/appearance';
 import { HouseComponent, SensorView } from '../../presentation/house.component';
@@ -59,7 +59,7 @@ function loadReadNotificationIds(): string[] {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, HouseComponent, SensorChartComponent],
+  imports: [CommonModule, FormsModule, HouseComponent, SensorChartComponent, RouterLink],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })

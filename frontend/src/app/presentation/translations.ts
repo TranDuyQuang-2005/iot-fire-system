@@ -1,4 +1,5 @@
 export const en = {
+  'Cài đặt kết nối': 'Connection settings',
   "Lần đo trước": "Last reading",
   "Mọi thứ bình thường": "Everything looks normal",
   "Không thể bật quạt khi hệ thống đang cảnh báo hoặc xử lý cháy.": "The fan cannot be turned on during a warning or fire response.",
