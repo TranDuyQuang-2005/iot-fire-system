@@ -67,6 +67,7 @@ class WifiConnectivity {
     }
     WiFi.persistent(false);
     volatileWifi_ = esp_wifi_set_storage(WIFI_STORAGE_RAM) == ESP_OK;
+    if (volatileWifi_) WiFi.disconnect(false, false);
     storageReady_ = store_.begin("antam-net", false);
     if (storageReady_ && store_.isKey("profiles")) {
       WifiProfiles saved{};
@@ -99,6 +100,11 @@ class WifiConnectivity {
     if (mode_ == Mode::AP && permitted_.load()) {
       dns_.processNextRequest();
       http_.handleClient();
+    }
+    if (!apiLock_) {
+      wifiOnline_ = WiFi.status() == WL_CONNECTED && WiFi.localIP() != IPAddress();
+      serviceStation(now);
+      return;
     }
     Guard guard(apiLock_);
     if (!guard) return;
@@ -387,7 +393,13 @@ class WifiConnectivity {
         if (request.op == Op::Forget) next.remove(request.index);
         else next.entries[request.index].priority = request.profile.priority;
         if (!commit(next)) { phase_ = "storage"; break; }
-        if (request.op == Op::Forget && activeIndex_ == request.index) {
+        if (request.op == Op::Forget && connecting_ && attemptIndex_ < WifiCapacity) {
+          WiFi.disconnect(false, false);
+          wifiOnline_ = false;
+          connecting_ = false;
+          attempt_ = {};
+          nextAttemptAt_ = now;
+        } else if (request.op == Op::Forget && activeIndex_ == request.index) {
           WiFi.disconnect(false, false);
           wifiOnline_ = false;
           activeIndex_ = NoProfile;
@@ -498,13 +510,23 @@ class WifiConnectivity {
       }
     }
     if (wifiOnline_) {
-      if (activeIndex_ < profiles_.count && permitted_.load() && deadlineReached(now, clockStampAt_)) {
+      if (permitted_.load() && deadlineReached(now, clockStampAt_)) {
         const auto stamp = utc();
-        if (profiles_.recent != activeIndex_ || (stamp && profiles_.entries[activeIndex_].lastSuccessUtc == 0)) {
+        if (activeIndex_ < profiles_.count &&
+            (profiles_.recent != activeIndex_ || (stamp && profiles_.entries[activeIndex_].lastSuccessUtc == 0))) {
           auto next = profiles_;
           next.recent = activeIndex_;
           if (stamp) next.entries[activeIndex_].lastSuccessUtc = stamp;
           commit(next);
+        } else if (storageReady_ && !profiles_.count && seed_.ssid[0] && WiFi.SSID() == seed_.ssid) {
+          auto next = profiles_;
+          auto initial = seed_;
+          initial.lastSuccessUtc = stamp;
+          uint8_t index;
+          if (next.put(initial, index)) {
+            next.recent = index;
+            if (commit(next)) { activeIndex_ = index; seed_ = {}; }
+          }
         }
         clockStampAt_ = now + 60000;
       }
