@@ -12,46 +12,31 @@
     "inherited_checkpoint": "599765c740584e8d6592b9d4bf37a3a23dd2d014",
     "firmware_host_tests": "cb655e17d05d270a6c62e4dfdad0ba8557e6758f",
     "credential_tool": "359be8134a2d8c004399e12318ab817f8752f61b",
-    "arduino_ide_profile": "8b9aa30ca40950124c14b06b8c69b68bb468c2d5"
+    "arduino_ide_profile": "8b9aa30ca40950124c14b06b8c69b68bb468c2d5",
+    "acceptance_base": "062b4a87bca5ea1d0fbc99f7689d6edfa44d1a81"
   },
   "production": {
-    "state": "BLOCKED",
-    "mutations_by_tool": [
-      "EMQX username iot_device: add Subscribe Allow for iot/fire/device/ESP32_001/event-ack"
+    "state": "cloud_live_device_acceptance_blocked",
+    "mutations_in_acceptance_session": [],
+    "supabase_production_backup_verified": true,
+    "supabase_isolated_restore_tables": 9,
+    "supabase_migrations": [
+      "20261225193058_PostgresPhase0bReliability",
+      "20261225202506_PostgresDurableReliability"
     ],
-    "worker_active_checkpoint": "63a19e40-f7c9-4ac5-a77f-7cd418c111f2",
-    "hosting_release_checkpoint": "1798226338448000",
-    "supabase_password_rotation_user_confirmed": true,
-    "new_database_credential_received": true,
-    "production_backup_verified": false,
-    "production_migration_applied": [],
+    "worker_live_version": "a0809374-9349-47fc-bb33-a13c537dcbd7",
+    "worker_active_traffic_percent": 100,
+    "worker_deployment": "a251e6ce-5692-403f-939a-d7553eae9d78",
+    "worker_rollback_version": "63a19e40-f7c9-4ac5-a77f-7cd418c111f2",
+    "hosting_live_version": "314f26d5e87299d9",
+    "hosting_live_release": "1798352840987000",
+    "hosting_rollback_version": "1e676ba4e9b99da0",
+    "hosting_rollback_release": "1798226338448000",
     "emqx_deployment": "e1110a86",
     "emqx_api_sessions": 0,
-    "esp32_001_api_http": 404,
-    "postgres_password_authentication": "session_pooler_rejected_local_dpapi_credential",
-    "postgres_direct": "no_ipv6_default_route",
-    "worker_deployed_this_session": false,
-    "hosting_deployed_this_session": false,
-    "db_read_only_catalog": {
-      "phase0b_migration": 0,
-      "durable_migration": 0,
-      "telemetry_watermarks_table": false,
-      "source_event_id_dedup_index": false,
-      "ingest_rpc_count": 0
-    },
-    "emqx_transport": "verified CA and hostname on TLS 8883",
-    "emqx_device_connack": 0,
-    "emqx_suback_after_change": {
-      "ESP32_001/command": 0,
-      "ESP32_001/event-ack": 0,
-      "ESP32_ACL_PROBE/command": 128,
-      "ESP32_ACL_PROBE/event-ack": 128
-    },
-    "emqx_backend_exact_synthetic_ack_topic_http": 202,
-    "emqx_backend_production_ack_e2e": "blocked",
-    "emqx_observation_scope": "inherited_preflight",
-    "worker_active_traffic_percent": 100,
-    "worker_realtime_binding": "REALTIME -> iot-fire-worker_RealtimeCoordinator"
+    "last_real_telemetry_received_at": "2026-12-09T17:11:25.263+00:00",
+    "fresh_real_device_telemetry_verified": false,
+    "real_event_ack_verified": false
   },
   "database_fixture": {
     "postgresql": "17.12",
@@ -67,7 +52,7 @@
     "port": "COM7",
     "flash_layout_changed": false,
     "flashed_this_session": false,
-    "production_binary": null,
+    "production_binary": "dpapi_repository_external",
     "fixtures": [
       {
         "environment": "esp32dev",
@@ -107,15 +92,56 @@
       "static_ram_bytes": 64496,
       "image_sha256": "8cc39923ab630a723a31402c72609608c36f8e79a087e70fce73dd618ffc26d1",
       "protected_file_sha256": "37db6fb5812cf867c8348d70a6b36de1b652f77878f5f06a593c7c746b640d52",
-      "flashed": false
-    }
+      "flashed": false,
+      "image_hash_verified": true,
+      "sector_rounded_write_bytes": 1302528,
+      "bytes_free_after_sector_rounding": 8192
+    },
+    "checkpoint_partitions": [
+      {
+        "Name": "nvs",
+        "Offset": "0x9000",
+        "Bytes": 20480
+      },
+      {
+        "Name": "otadata",
+        "Offset": "0xe000",
+        "Bytes": 8192
+      },
+      {
+        "Name": "app0",
+        "Offset": "0x10000",
+        "Bytes": 1310720
+      },
+      {
+        "Name": "app1",
+        "Offset": "0x150000",
+        "Bytes": 1310720
+      },
+      {
+        "Name": "spiffs",
+        "Offset": "0x290000",
+        "Bytes": 1441792
+      },
+      {
+        "Name": "coredump",
+        "Offset": "0x3f0000",
+        "Bytes": 65536
+      }
+    ],
+    "live_partition_verified_this_session": false,
+    "flash_gate": "blocked_unverified_hardware_output_isolation",
+    "serial_opened_this_session": false,
+    "reset_this_session": false,
+    "nvs_written_this_session": false
   },
   "web": {
     "build_pass": true,
-    "index_sha256": "324c7a84cbe48509dd6f677dc1c0b50b47e2e73335afa8f55b9e55eefec5fdd1",
-    "deployed": false,
+    "index_sha256": "cf8b6223de34942b136261e6e457b3389badb7247a5b9b8ba0b0303cdae7110e",
+    "deployed": true,
     "initial_raw_kb": 764.19,
-    "initial_transfer_estimate_kb": 200.7
+    "initial_transfer_estimate_kb": 200.7,
+    "live_entry_sha256": "11593d6c2513d5b6ad49d35ea2f4c57baac29f187abe3cef87e99fdcf9e58e57"
   },
   "android": {
     "file": "An-Tam-Android-1.3.0-Production-Signed.apk",
@@ -135,11 +161,16 @@
     "rule_config_and_durable_store_diff": "unchanged",
     "ble_real": "not_run",
     "android_real": "not_run",
-    "hardware_safety": "not_run",
-    "production_e2e": "blocked",
-    "telemetry_capture": "inherited",
+    "hardware_safety": "blocked_external_load_driver_and_isolation_unverified",
+    "production_e2e": "blocked_no_fresh_real_device_telemetry",
+    "telemetry_capture": "no_fresh_real_telemetry_observed",
     "automatic_policy_host": "PASS",
     "runtime_coexistence": "blocked",
-    "serial_staging": "passive_only_wifi_and_mqtt_offline_in_sample"
-  }
+    "serial_staging": "passive_only_wifi_and_mqtt_offline_in_sample",
+    "hardware_acceptance_HW_01_to_06": "blocked_not_run",
+    "cloud_authenticated_rest_and_websocket": "pass",
+    "webhook_auth_and_payload_validation": "pass",
+    "serial_this_session": "not_opened_unverified_dtr_rts_reset_path"
+  },
+  "acceptance_observed_utc": "2026-12-27T06:31:52.7884573+00:00"
 }

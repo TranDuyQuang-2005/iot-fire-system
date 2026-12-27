@@ -1,5 +1,7 @@
 # Rollback
 
-Giữ Worker 63a19e40-f7c9-4ac5-a77f-7cd418c111f2, Hosting release 1798226338448000 theo checkpoint và backup DPAPI flash 4 MiB. Đã xác minh lại ảnh checkpoint và đọc phân vùng trong bộ nhớ. Chưa thay đổi layout hoặc ghi flash.
+Worker live `a0809374-9349-47fc-bb33-a13c537dcbd7` và Firebase live `314f26d5e87299d9` đang phục vụ. Mốc rollback Worker là `63a19e40-f7c9-4ac5-a77f-7cd418c111f2`, mốc Hosting là version `1e676ba4e9b99da0`, release `1798226338448000`. Chỉ rollback dịch vụ bị ảnh hưởng sau khi xác định lỗi.
 
-Trước migration production, backup và restore đúng dữ liệu thật trong instance cô lập. Khi chuyển Worker, giữ version và bindings cũ để rollback. Muốn hoàn tác bản cập nhật ACL EMQX, xóa duy nhất quyền Subscribe Allow của iot_device cho iot/fire/device/ESP32_001/event-ack, kiểm bốn quyền gốc theo báo cáo và chạy lại SUBACK. Flash ESP32 chỉ khi biết slot khởi động, giữ các offset dữ liệu và có bản lưu ứng dụng hiện hành. Android rollback bằng bản sửa tiến versionCode lớn hơn với cùng cert khi đã cài.
+Ảnh checkpoint ESP32 4 MiB đã kiểm SHA‑256 trong DPAPI. Khi đủ điều kiện phần cứng, tạo backup mới của chính bo trước khi ghi. Xác minh bảng phân vùng và boot selector live, cùng nội dung app slot sẽ ghi. Nếu boot hoặc đọc lại lỗi, giữ trạng thái bảo trì đã xác minh và phục hồi riêng app slot từ backup mới đã kiểm. Không lấy ảnh cũ ghi toàn chip theo mặc định. Giữ bootloader, bảng partition, NVS, OTA metadata, filesystem và slot còn lại.
+
+Backup Supabase trước hai migration đã khôi phục thử trong instance cô lập. Việc hoàn nguyên database production cần đánh giá dữ liệu sinh sau backup. APK Android dùng cùng chứng thư và versionCode tiến khi cần phát hành bản sửa.
