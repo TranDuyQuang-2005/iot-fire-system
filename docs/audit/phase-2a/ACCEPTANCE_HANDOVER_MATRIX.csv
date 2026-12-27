@@ -1,0 +1,42 @@
+ID,Case,Result,Scope or prerequisite
+SC-01,Khởi động và chọn hồ sơ đã lưu,PARTIAL,Telemetry hiện chạy. Chưa xác định hồ sơ được chọn và thời gian boot.
+SC-02,Bo chưa có hồ sơ,BLOCKED_STAGING,Điều kiện đủ mở phiên đạt host. Cần bo thử sạch.
+SC-03,Mọi hồ sơ thất bại,BLOCKED_STAGING,Chính sách host đạt. Cần mạng thử độc lập.
+SC-04,SoftAP và Captive Portal,BLOCKED_STAGING,Build đạt. Cần bo thử ngoài production.
+SC-05,BLE discovery và mã OLED,PENDING_ANDROID,Đã yêu cầu quét và xác thực tại chỗ theo phiên chỉ đọc hồ sơ.
+SC-06,Không cần nút vật lý,PENDING_ANDROID,Kiểm luồng mở phiên BLE. Đổi mạng thật chờ staging.
+SC-07,Đổi mạng không qua USB Serial,BLOCKED_STAGING,Giữ mạng production. Cần bo và mạng thử.
+SC-08,Đổi mạng khi đang online,BLOCKED_STAGING,Cần hai SSID thử và theo dõi MQTT staging.
+SC-09,BLE khi Android không có Internet,PENDING_ANDROID,Có thể thử local mà vẫn giữ Wi-Fi của bo.
+SC-10,Mật khẩu Wi-Fi sai,BLOCKED_STAGING,Giữ cấu hình cũ đạt host. Ca thật cần mạng thử.
+SC-11,Mạng dự phòng,BLOCKED_STAGING,Chọn hồ sơ ưu tiên đạt host. Cần hai AP thử.
+SC-12,Hotspot Android,BLOCKED_STAGING,Cần hotspot 2.4 GHz riêng và bo thử.
+SC-13,Mất Wi-Fi tạm thời,BLOCKED_STAGING,Cooldown đạt host. Không ngắt AP production.
+SC-14,STA online và MQTT offline,INHERITED_PASS_HOST,Không tự mở setup khi chỉ MQTT lỗi. Ca runtime chưa chủ động tạo.
+SC-15,BLE mất kết nối khi cấu hình,BLOCKED_STAGING,Cần test phiên đang thử Wi-Fi trên bo staging.
+SC-16,Hết hạn và tự đóng phiên,INHERITED_PASS_HOST,Quan sát RF thật hoặc hoàn tất đổi mạng trên staging còn mở.
+SC-17,Yêu cầu sai quyền,INHERITED_PASS_HOST,Ngân sách thử mã và guard được kiểm trong host. GATT thật còn mở.
+SC-18,Replay và nhiều phiên,INHERITED_PASS_HOST,Giới hạn chủ phiên đã kiểm logic. RF còn mở.
+SC-19,Mất nguồn khi lưu,BLOCKED_ISOLATION,Cần bo và bộ tải cách ly. Không reset production.
+SC-20,NVS và tối đa năm hồ sơ,INHERITED_PASS_HOST,Giới hạn và thứ tự hồ sơ đạt host. Chưa lưu năm hồ sơ trên bo production.
+SC-21,MQTT reconnect sau đổi mạng,PARTIAL,Đã quan sát phiên production kết nối lại trước đó. Chưa có thử nghiệm sau đổi SSID.
+SC-22,Không lộ credential,INHERITED_PASS_STATIC,Kiểm tra mã đã có. Chưa ghi trace runtime.
+SC-23,Rule V3 khi provisioning,INHERITED_PASS_HOST,Giữ nguyên source Rule V3. Chưa đo GPIO trong cửa sổ radio.
+SC-24,Watchdog và tài nguyên,PARTIAL,Host pass scheduler. Realtime có cửa sổ ổn định. Chưa đo uptime/watchdog dưới tải BLE.
+SC-25,MQTT và telemetry realtime production,PASS_LIVE,44 frame WebSocket trong 90 giây và 55 bản ghi Supabase ở cửa sổ riêng.
+HW-01,Flame và jitter,BLOCKED_ISOLATION,Cần kích thích mô phỏng an toàn trên bàn thử.
+HW-02,GPIO relay và cutoff bơm,BLOCKED_ISOLATION,Cutoff 30000 ms đạt host. Cần đo GPIO và tiếp điểm dưới tải thử an toàn.
+HW-03,Relay khi reset hoặc mất nguồn,BLOCKED_ISOLATION,Cần xác minh khóa đầu ra và bàn đo đã duyệt.
+HW-04,Mất Wi-Fi và hồi phục,PARTIAL,Production quan sát thụ động. Chưa thử ngắt mạng hoặc đo jitter trên bàn thử.
+HW-05,Mất nguồn và durable ACK,BLOCKED_ISOLATION,Host kiểm reboot và ACK. Chưa đo bo dưới mất nguồn có kiểm soát.
+HW-06,NVS pressure và đuôi phân phối,BLOCKED_ISOLATION,Chưa đo free entries và độ trễ commit/erase vật lý.
+F02,Fence và cutoff 30 giây,PASS_HOST,Host giữ alarm và chống rearm trong cùng incident.
+F05,Outbox và ACK đúng thứ tự,PASS_HOST,ACK sai device và out-of-order bị từ chối. Replay idempotent. Ca bo thật còn mở.
+F05-OVERFLOW,Chính sách tràn journal,BLOCKED_POLICY,Giữ FIFO hiện hành. Cần phép đo HW-06 và quyết định chính sách trước khi đổi.
+F11,RESET xác nhận hiện trường,PASS_HOST,Host từ chối khi flame gas smoke hoặc DHT lỗi/cũ. Không chạy RESET trên production.
+F16,Watermark và freshness,PARTIAL,Đã quan sát V3 trên production và kế thừa staging replay/order. Reboot bo thật có kiểm soát còn mở.
+FCM-01-08,Foreground background và closed,BLOCKED_STAGING,Cần project staging và thiết bị nhận qua APK phù hợp. Không phát sự kiện thử vào production.
+TWIN-NORMAL,So khớp telemetry thật và host,PASS_PAIRED,42/44 cửa sổ ghép được. Không quan sát chuyển trạng thái vật lý.
+TWIN-TIMING,Thời gian chuyển trạng thái vật lý,BLOCKED_ISOLATION,Host kiểm timeline mô phỏng. Chưa có trace GPIO và đồng hồ vật lý.
+HYBRID-1B,Một bo thật với mô phỏng,INHERITED_PASS_STAGING,Giữ bằng chứng H1 H5 H20 H100. Không suy ra physical ACK.
+HYBRID-PASSIVE,Thu thật đồng thời chạy bốn Twin,PASS_ISOLATED,10 frame production thụ động và 24 telemetry mô phỏng trong SQLite. Hai đường lưu riêng.

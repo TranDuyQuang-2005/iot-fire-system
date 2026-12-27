@@ -8,6 +8,7 @@ struct Adafruit_SH1106G {
     void setTextSize(int) {}
     void setCursor(int,int) {}
     void display() { ++fake::oledFrames; }
+    size_t write(const uint8_t*, size_t length) { return length; }
     template<class... T> void print(T...) {}
     template<class... T> void println(T...) {}
 };
