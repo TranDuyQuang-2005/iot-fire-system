@@ -10,17 +10,18 @@
 #include <esp_wifi.h>
 #include <freertos/semphr.h>
 #include <time.h>
+#include "provisioning_policy.h"
 #include "wifi_profiles.h"
 #include "wifi_setup_page.h"
 
 #ifndef ANTAM_BLE_PROVISIONING
-#define ANTAM_BLE_PROVISIONING 0
+#define ANTAM_BLE_PROVISIONING 1
 #endif
 
 #if ANTAM_BLE_PROVISIONING
 #include <protocomm.h>
-#include <protocomm_ble.h>
 #include <protocomm_security1.h>
+#include "provisioning_ble.h"
 #endif
 
 namespace antam {
@@ -97,7 +98,7 @@ class WifiConnectivity {
   void tick(bool mqttConnected) {
     const auto now = millis();
     readSerial();
-    if (mode_ == Mode::AP && permitted_.load()) {
+    if (apOpen_ && permitted_.load()) {
       dns_.processNextRequest();
       http_.handleClient();
     }
@@ -108,20 +109,26 @@ class WifiConnectivity {
     }
     Guard guard(apiLock_);
     if (!guard) return;
+    policy_.tick(now);
     mqttOnline_ = mqttConnected;
     wifiOnline_ = WiFi.status() == WL_CONNECTED && WiFi.localIP() != IPAddress();
     if (mode_ != Mode::None &&
-        (!permitted_.load() || deadlineReached(now, expires_) ||
+        (!policy_.available(now, permitted_.load()) ||
          (closing_ && deadlineReached(now, finishAt_)))) stopSetup();
+#if ANTAM_BLE_PROVISIONING
+    serviceBleDiscovery(now);
+#endif
     if (pending_.op != Op::None) applyPending(now);
     if (scanActive_) finishScan();
     serviceStation(now);
+    if (mode_ == Mode::None && policy_.mayOpenAutomatically(
+          now, permitted_.load(), wifiOnline_, cycleExhausted_)) open(Mode::Automatic, now);
   }
 
   bool stationReady() const { return wifiOnline_ && !testing_; }
 
  private:
-  enum class Mode { None, AP, BLE, Serial };
+  enum class Mode { None, AP, BLE, Serial, Automatic };
   enum class Op { None, Scan, Connect, Priority, Forget, Close };
   struct Request {
     Op op = Op::None;
@@ -132,15 +139,16 @@ class WifiConnectivity {
   struct ScanResult { char ssid[33]; int32_t rssi; bool secured; };
   class Guard {
    public:
-    explicit Guard(SemaphoreHandle_t lock) : lock_(lock && xSemaphoreTake(lock, 0) == pdTRUE ? lock : nullptr) {}
+    explicit Guard(SemaphoreHandle_t lock, TickType_t wait = 0)
+        : lock_(lock && xSemaphoreTake(lock, wait) == pdTRUE ? lock : nullptr) {}
     ~Guard() { if (lock_) xSemaphoreGive(lock_); }
     explicit operator bool() const { return lock_ != nullptr; }
    private:
     SemaphoreHandle_t lock_;
   };
 
-  static constexpr uint32_t SessionMs = 300000;
-  static constexpr uint32_t ConnectMs = 15000;
+  static constexpr uint32_t SavedConnectMs = 11000;
+  static constexpr uint32_t TrialConnectMs = 15000;
   static constexpr uint8_t MaxResults = 12;
   Preferences store_;
   WifiProfiles profiles_{};
@@ -155,6 +163,7 @@ class WifiConnectivity {
   const char* headers_[1] = {"Authorization"};
   WebServer http_{80};
   DNSServer dns_;
+  ProvisioningPolicy policy_;
   Mode mode_ = Mode::None;
   char apName_[33]{};
   char bleName_[30]{};
@@ -174,12 +183,14 @@ class WifiConnectivity {
   bool remember_ = false;
   bool seedTried_ = false;
   bool closing_ = false;
+  bool apOpen_ = false;
+  bool cycleExhausted_ = false;
   uint8_t tried_ = 0;
   uint8_t scanCount_ = 0;
   uint8_t attemptIndex_ = NoProfile;
   uint8_t activeIndex_ = NoProfile;
-  uint32_t expires_ = 0;
   uint32_t finishAt_ = 0;
+  uint32_t setupRetryAt_ = 0;
   uint32_t connectDeadline_ = 0;
   uint32_t startingIpGeneration_ = 0;
   uint32_t nextAttemptAt_ = 0;
@@ -187,13 +198,17 @@ class WifiConnectivity {
   uint32_t clockStampAt_ = 0;
   const char* phase_ = "ready";
 #if ANTAM_BLE_PROVISIONING
+  ProvisioningBle ble_;
+  bool discoveryAttempted_ = false;
+  bool discoveryReady_ = false;
+  uint32_t requestedLink_ = 0;
   protocomm_t* protocol_ = nullptr;
 #if ESP_IDF_VERSION_MAJOR >= 5
   protocomm_security1_params_t security_{};
 #else
   protocomm_security_pop_t security_{};
 #endif
-  uint32_t bleSession_ = UINT32_MAX;
+  uint32_t bleSession_ = 0;
 #endif
 
   static void randomHex(char* output, size_t digits) {
@@ -206,37 +221,49 @@ class WifiConnectivity {
   }
 
   bool open(Mode mode, uint32_t now) {
-    if (!volatileWifi_ || !permitted_.load() || mode_ != Mode::None ||
+    if (!volatileWifi_ || mode_ != Mode::None || !policy_.mayOpen(now, permitted_.load()) ||
+        (setupRetryAt_ && !deadlineReached(now, setupRetryAt_)) ||
         (mode != Mode::Serial && (!hasDisplay_ || !displayQueue_))) return false;
     randomHex(proof_, 24);
-    if (mode == Mode::AP) {
+    if (mode == Mode::AP || mode == Mode::Automatic) {
       randomHex(apKey_, 16);
-      if (!WiFi.softAP(apName_, apKey_, 1, 0, 1)) {
+      apOpen_ = WiFi.softAP(apName_, apKey_, 1, 0, 1);
+      if (apOpen_) {
+        dns_.start(53, "*", WiFi.softAPIP());
+        http_.begin();
+      } else {
         WiFi.softAPdisconnect(true);
-        return false;
       }
-      dns_.start(53, "*", WiFi.softAPIP());
-      http_.begin();
-    } else if (mode == Mode::BLE && !startBle()) return false;
+    }
+    const bool bleOpen = (mode == Mode::BLE || mode == Mode::Automatic) && startBle();
+    if (!apOpen_ && !bleOpen && mode != Mode::Serial) {
+      setupRetryAt_ = now + 10000;
+      memset(proof_, 0, sizeof(proof_));
+      memset(apKey_, 0, sizeof(apKey_));
+      return false;
+    }
     mode_ = mode;
-    expires_ = now + SessionMs;
+    setupRetryAt_ = 0;
+    policy_.opened(now);
     phase_ = "ready";
     WifiSetupDisplay frame{};
     if (mode != Mode::Serial && displayQueue_) {
-      strlcpy(frame.title, mode == Mode::AP ? "An Tam WiFi Setup" : bleName_, sizeof(frame.title));
+      strlcpy(frame.title, apOpen_ ? "An Tam WiFi Setup" : bleName_, sizeof(frame.title));
       strlcpy(frame.proof, proof_, sizeof(frame.proof));
-      if (mode == Mode::AP) strlcpy(frame.accessKey, apKey_, sizeof(frame.accessKey));
+      if (apOpen_) strlcpy(frame.accessKey, apKey_, sizeof(frame.accessKey));
       xQueueOverwrite(displayQueue_, &frame);
     }
     return true;
   }
 
   void stopSetup() {
-    if (mode_ == Mode::AP) {
+    if (apOpen_) {
       http_.stop();
       dns_.stop();
       WiFi.softAPdisconnect(true);
-    } else if (mode_ == Mode::BLE) stopBle();
+      apOpen_ = false;
+    }
+    stopBle();
     if (scanActive_) {
       esp_wifi_scan_stop();
       WiFi.scanDelete();
@@ -245,6 +272,7 @@ class WifiConnectivity {
     if (testing_) abortTest(millis(), "failed");
     pending_ = {};
     mode_ = Mode::None;
+    policy_.closed(millis());
     closing_ = false;
     memset(proof_, 0, sizeof(proof_));
     memset(apKey_, 0, sizeof(apKey_));
@@ -255,7 +283,7 @@ class WifiConnectivity {
   }
 
   bool apPeer() {
-    return mode_ == Mode::AP && WiFi.softAPIP() != IPAddress() &&
+    return apOpen_ && WiFi.softAPIP() != IPAddress() &&
            http_.client().localIP() == WiFi.softAPIP();
   }
 
@@ -271,19 +299,28 @@ class WifiConnectivity {
   void serveApi() {
     http_.sendHeader("Cache-Control", "no-store");
     http_.sendHeader("X-Content-Type-Options", "nosniff");
-    if (!authorizedAP()) { http_.send(403, "application/json", "{\"error\":\"denied\"}"); return; }
     const String body = http_.arg("plain");
     String response;
+    unsigned status = 200;
     {
       Guard guard(apiLock_);
-      response = guard ? accept(Mode::AP, body.c_str(), body.length()) : "{\"error\":\"busy\"}";
+      if (!guard) {
+        response = "{\"error\":\"busy\"}";
+      } else if (!policy_.mayUse(millis(), permitted_.load(), ProvisioningPolicy::Owner::Portal) ||
+                 !authorizedAP()) {
+        if (apPeer() && policy_.mayUse(millis(), permitted_.load(), ProvisioningPolicy::Owner::Portal))
+          policy_.rejectedProof();
+        response = "{\"error\":\"denied\"}";
+        status = 403;
+      } else {
+        response = accept(ProvisioningPolicy::Owner::Portal, body.c_str(), body.length());
+      }
     }
-    http_.send(200, "application/json", response);
+    http_.send(status, "application/json", response);
   }
 
-  String accept(Mode expected, const char* input, size_t size) {
-    if (mode_ != expected || !permitted_.load() || deadlineReached(millis(), expires_))
-      return "{\"error\":\"denied\"}";
+  String accept(ProvisioningPolicy::Owner expected, const char* input, size_t size) {
+    if (!policy_.authorize(millis(), permitted_.load(), expected)) return "{\"error\":\"denied\"}";
     JsonDocument message;
     if (!size || size > 320 || deserializeJson(message, input, size, DeserializationOption::NestingLimit(2)) ||
         !message.is<JsonObject>() || !message["op"].is<const char*>()) return "{\"error\":\"invalid\"}";
@@ -442,7 +479,7 @@ class WifiConnectivity {
     startingIpGeneration_ = ipGeneration_.load();
     WiFi.begin(profile.ssid, profile.password[0] ? profile.password : nullptr);
     connecting_ = true;
-    connectDeadline_ = now + ConnectMs;
+    connectDeadline_ = now + (testing_ ? TrialConnectMs : SavedConnectMs);
   }
 
   void abortTest(uint32_t now, const char* outcome) {
@@ -462,6 +499,7 @@ class WifiConnectivity {
   }
 
   void associated(uint32_t now) {
+    cycleExhausted_ = false;
     connecting_ = false;
     activeIndex_ = attemptIndex_;
     if (testing_) {
@@ -492,6 +530,7 @@ class WifiConnectivity {
     waitMs_ = 5000;
     clockStampAt_ = now + 60000;
     nextAttemptAt_ = now + 2000;
+    if (mode_ == Mode::Automatic && policy_.owner() == ProvisioningPolicy::Owner::None) stopSetup();
   }
 
   void serviceStation(uint32_t now) {
@@ -543,6 +582,7 @@ class WifiConnectivity {
     } else {
       tried_ = 0;
       seedTried_ = false;
+      cycleExhausted_ = true;
       nextAttemptAt_ = now + waitMs_;
       waitMs_ = min(60000UL, 2UL * waitMs_);
     }
@@ -578,8 +618,14 @@ class WifiConnectivity {
     } else if (strcmp(command, "AP") == 0 || strcmp(command, "BLE") == 0 || strcmp(command, "USB") == 0) {
       const Mode mode = strcmp(command, "AP") == 0 ? Mode::AP : strcmp(command, "BLE") == 0 ? Mode::BLE : Mode::Serial;
       Serial.println(open(mode, now) ? "[WIFI_SETUP] opened" : "[WIFI_SETUP] unavailable");
-    } else if (strncmp(command, "JSON ", 5) == 0) {
-      const auto response = accept(Mode::Serial, command + 5, strlen(command + 5));
+    } else if (strcmp(command, "STATS") == 0) {
+      Serial.printf("[WIFI_SETUP] heap_free=%lu heap_min=%lu network_stack_min=%lu wifi=%u mqtt=%u\n",
+                    static_cast<unsigned long>(ESP.getFreeHeap()),
+                    static_cast<unsigned long>(ESP.getMinFreeHeap()),
+                    static_cast<unsigned long>(uxTaskGetStackHighWaterMark(nullptr)),
+                    unsigned(stationReady()), unsigned(mqttOnline_ && stationReady()));
+    } else if (strncmp(command, "JSON ", 5) == 0 && mode_ == Mode::Serial) {
+      const auto response = accept(ProvisioningPolicy::Owner::Serial, command + 5, strlen(command + 5));
       Serial.print("[WIFI_SETUP] ");
       Serial.println(response);
     }
@@ -587,25 +633,12 @@ class WifiConnectivity {
 
   bool startBle() {
 #if ANTAM_BLE_PROVISIONING
+    if (!discoveryReady_) return false;
     protocol_ = protocomm_new();
     if (!protocol_) return false;
-    protocomm_ble_config_t config{};
-    strlcpy(config.device_name, bleName_, sizeof(config.device_name));
-    const uint8_t uuid[16] = {0x06, 0x82, 0x99, 0x60, 0x39, 0xd0, 0x1b, 0x90,
-                              0x95, 0x4c, 0x39, 0xb4, 0x00, 0xee, 0x11, 0x78};
-    memcpy(config.service_uuid, uuid, sizeof(uuid));
-    protocomm_ble_name_uuid_t endpoints[] = {{"prov-session", 0xff51}, {"proto-ver", 0xff52}, {"antam", 0xff53}};
-    config.nu_lookup = endpoints;
-    config.nu_lookup_count = sizeof(endpoints) / sizeof(endpoints[0]);
-    if (protocomm_ble_start(protocol_, &config) != ESP_OK) {
-      protocomm_delete(protocol_);
-      protocol_ = nullptr;
-      return false;
-    }
     security_.data = reinterpret_cast<const uint8_t*>(proof_);
     security_.len = 24;
-    if (protocomm_set_version(protocol_, "proto-ver", "{\"prov\":{\"ver\":\"v1.1\",\"sec_ver\":1,\"cap\":[]}}") == ESP_OK &&
-        protocomm_set_security(protocol_, "prov-session", &protocomm_security1, &security_) == ESP_OK &&
+    if (protocomm_set_security(protocol_, "prov-session", &protocomm_security1, &security_) == ESP_OK &&
         protocomm_add_endpoint(protocol_, "antam", receiveBle, this) == ESP_OK) return true;
     stopBle();
 #endif
@@ -615,23 +648,86 @@ class WifiConnectivity {
   void stopBle() {
 #if ANTAM_BLE_PROVISIONING
     if (!protocol_) return;
-    protocomm_ble_stop(protocol_);
+    if (bleSession_) protocomm_close_session(protocol_, bleSession_);
     protocomm_delete(protocol_);
     protocol_ = nullptr;
-    bleSession_ = UINT32_MAX;
+    bleSession_ = 0;
+    ble_.disconnect();
 #endif
   }
 
 #if ANTAM_BLE_PROVISIONING
+  void serviceBleDiscovery(uint32_t now) {
+    if (!discoveryAttempted_ && hasDisplay_ && displayQueue_ && permitted_.load()) {
+      discoveryAttempted_ = true;
+      discoveryReady_ = ble_.begin(bleName_, dispatchBle, this);
+    }
+    const auto link = ble_.sessionId();
+    if (bleSession_ && bleSession_ != link && protocol_) {
+      if (policy_.owner() == ProvisioningPolicy::Owner::Bluetooth) {
+        stopSetup();
+      } else {
+        protocomm_close_session(protocol_, bleSession_);
+        bleSession_ = 0;
+      }
+    }
+    if (requestedLink_) {
+      const auto request = requestedLink_;
+      requestedLink_ = 0;
+      if (link == request && mode_ == Mode::None) open(Mode::BLE, now);
+    }
+    if (discoveryReady_ && (!protocol_ || policy_.owner() != ProvisioningPolicy::Owner::Bluetooth))
+      ble_.expireIdleConnection(now, protocol_ ? 90000 : 15000);
+  }
+
+  static void dispatchBle(void* context, ProvisioningBle::Endpoint target, uint32_t session,
+                          const uint8_t* input, size_t size, NimBLECharacteristic& item) {
+    auto& self = *static_cast<WifiConnectivity*>(context);
+    Guard guard(self.apiLock_, pdMS_TO_TICKS(25));
+    const auto now = millis();
+    const auto owner = ProvisioningPolicy::Owner::Bluetooth;
+    const bool safe = self.permitted_.load();
+    if (target == ProvisioningBle::Endpoint::Open) {
+      uint8_t result = guard ? 2 : 0;
+      if (guard && session && input && size == 1 && input[0] == 1) {
+        if (self.protocol_ && self.policy_.mayUse(now, safe, owner)) result = 1;
+        else if (self.mode_ == Mode::None && self.policy_.mayOpen(now, safe)) {
+          self.requestedLink_ = session;
+          result = 0;
+        }
+      }
+      item.setValue(&result, 1);
+      return;
+    }
+    const uint8_t empty = 0;
+    // An error cannot leave a previous response readable from this characteristic.
+    item.setValue(&empty, 0);
+    if (!guard || !session || !size || size > 320 || !self.protocol_ ||
+        !self.policy_.mayUse(now, safe, owner)) return;
+    const bool handshake = target == ProvisioningBle::Endpoint::Session;
+    if (handshake) {
+      if (!self.policy_.beginHandshake(now, safe) || (self.bleSession_ && self.bleSession_ != session)) return;
+      if (!self.bleSession_) {
+        if (protocomm_open_session(self.protocol_, session) != ESP_OK) return;
+        self.bleSession_ = session;
+      }
+    } else if (self.bleSession_ != session) return;
+    uint8_t* output = nullptr;
+    ssize_t length = 0;
+    const auto result = protocomm_req_handle(self.protocol_, handshake ? "prov-session" : "antam",
+                                              session, input, size, &output, &length);
+    if (result == ESP_OK && output && length > 0) item.setValue(output, length);
+    else if (handshake) self.policy_.rejectedProof();
+    free(output);
+  }
+
   static esp_err_t receiveBle(uint32_t session, const uint8_t* input, ssize_t size,
                               uint8_t** output, ssize_t* length, void* context) {
     auto& self = *static_cast<WifiConnectivity*>(context);
-    Guard guard(self.apiLock_);
-    if (!guard || size <= 0 || size > 320 || self.mode_ != Mode::BLE || !self.permitted_.load() ||
-        deadlineReached(millis(), self.expires_) ||
-        (self.bleSession_ != UINT32_MAX && self.bleSession_ != session)) return ESP_FAIL;
-    self.bleSession_ = session;
-    const auto response = self.accept(Mode::BLE, reinterpret_cast<const char*>(input), size);
+    // protocomm calls this only on its protected endpoint. The radio dispatcher holds apiLock_.
+    if (size <= 0 || size > 320 || self.bleSession_ != session) return ESP_FAIL;
+    const auto response = self.accept(ProvisioningPolicy::Owner::Bluetooth,
+                                      reinterpret_cast<const char*>(input), size);
     *length = response.length();
     *output = static_cast<uint8_t*>(malloc(*length));
     if (!*output) return ESP_ERR_NO_MEM;
