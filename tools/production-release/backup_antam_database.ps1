@@ -2,7 +2,9 @@ param(
     [string]$Vault = 'E:\iot-fire-secrets\supabase',
     [string]$Toolchain = 'E:\iot-fire-secrets\supabase\pg17-portable\pgsql\bin',
     [string]$RestoreProtectedFile,
-    [string]$ExpectedSha256
+    [string]$ExpectedSha256,
+    [string]$RehearseSqlFile,
+    [switch]$ManagementLogin
 )
 
 $ErrorActionPreference = 'Stop'
@@ -66,7 +68,9 @@ function Invoke-PgTool {
     }
 }
 
+if ($RehearseSqlFile -and !$RestoreProtectedFile) { throw 'REHEARSAL_REQUIRES_ISOLATED_RESTORE' }
 if ($RestoreProtectedFile) {
+    if ($ManagementLogin) { throw 'RESTORE_IS_LOCAL_ONLY' }
     $vaultPath = (Resolve-Path -LiteralPath $Vault).Path
     if ([IO.Path]::GetFileName($RestoreProtectedFile) -ne $RestoreProtectedFile -or
         $RestoreProtectedFile -notmatch '^an-tam-(public|fixture)-[0-9TZ]+\.dump\.dpapi$' -or
@@ -122,7 +126,14 @@ if ($RestoreProtectedFile) {
         $bytes = Invoke-PgTool psql @('-X','-w','-At','-v','ON_ERROR_STOP=1','-c',$read) $local -Stage 'restore catalogue'
         $tables = [int]([Text.Encoding]::UTF8.GetString($bytes).Trim())
         if ($tables -lt 8) { throw 'EXPECTED_RESTORED_TABLES_MISSING' }
+        $rehearsalHash = $null
+        if ($RehearseSqlFile) {
+            $sql = [IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $RehearseSqlFile).Path)
+            $null = Invoke-PgTool psql @('-X','-w','-q','-v','ON_ERROR_STOP=1','-f','-') $local -InputBytes $sql -Stage 'isolated migration rehearsal'
+            $rehearsalHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($sql)).ToLowerInvariant()
+        }
         [pscustomobject]@{Restored=$true;ApplicationTables=$tables;PlainSha256=$ExpectedSha256;
+                          RehearsalSqlSha256=$rehearsalHash;
                           Scope='isolated loopback PostgreSQL, public application schema'} | ConvertTo-Json
     } finally {
         if ($started) {
@@ -139,13 +150,7 @@ if ($RestoreProtectedFile) {
     return
 }
 
-$credentialPath = Join-Path $Vault 'production-postgres.dpapi.xml'
-if (!(Test-Path -LiteralPath $credentialPath -PathType Leaf)) { throw 'LOCAL_CREDENTIAL_PENDING' }
-$credential = Import-Clixml -LiteralPath $credentialPath
-if ($credential.UserName -ne $productionUser) { throw 'LOCAL_CREDENTIAL_WRONG_PROJECT' }
-
 $production = @{
-    PGPASSWORD = $credential.GetNetworkCredential().Password
     PGHOST = $pgEndpoint
     PGPORT = '5432'
     PGUSER = $productionUser
@@ -155,16 +160,68 @@ $production = @{
     PGCONNECT_TIMEOUT = '12'
     PGAPPNAME = 'antam-production-backup'
 }
+$credential = $null
+$role = $null
+$token = $null
+if ($ManagementLogin) {
+    $credentialPath = Join-Path $Vault 'production-management.dpapi.xml'
+    if (!(Test-Path -LiteralPath $credentialPath -PathType Leaf)) { throw 'MANAGEMENT_CREDENTIAL_PENDING' }
+    $credential = Import-Clixml -LiteralPath $credentialPath
+    if ($credential.UserName -ne "supabase-management.$project") { throw 'LOCAL_CREDENTIAL_WRONG_PROJECT' }
+    $token = $credential.GetNetworkCredential().Password
+    if ($token -notmatch '^sbp_[a-zA-Z0-9_-]+$') { throw 'INVALID_MANAGEMENT_CREDENTIAL' }
+    try {
+        $request = @{
+            Uri = "https://api.supabase.com/v1/projects/$project/cli/login-role"
+            Method = 'Post'
+            Headers = @{ Authorization = "Bearer $token" }
+            ContentType = 'application/json'
+            Body = '{"read_only":true}'
+            SkipHttpErrorCheck = $true
+            TimeoutSec = 15
+        }
+        $response = Invoke-WebRequest @request
+        if ($response.StatusCode -ne 201) { throw "MANAGEMENT_LOGIN_HTTP_$($response.StatusCode)" }
+        $role = $response.Content | ConvertFrom-Json
+    } catch {
+        if ($_.Exception.Message -match '^MANAGEMENT_LOGIN_HTTP_\d{3}$') { throw $_.Exception.Message }
+        throw 'MANAGEMENT_LOGIN_CONNECTION_FAILED'
+    } finally {
+        $token = $null
+        $request = $null
+        $response = $null
+    }
+    if ($role.role -notmatch '^cli_login_supabase_read_only_user$' -or !$role.password -or $role.ttl_seconds -le 0) {
+        throw 'UNEXPECTED_MANAGEMENT_LOGIN_ROLE'
+    }
+    $production.PGUSER = "$($role.role).$project"
+    $production.PGPASSWORD = $role.password
+    $role = $null
+} else {
+    $credentialPath = Join-Path $Vault 'production-postgres.dpapi.xml'
+    if (!(Test-Path -LiteralPath $credentialPath -PathType Leaf)) { throw 'LOCAL_CREDENTIAL_PENDING' }
+    $credential = Import-Clixml -LiteralPath $credentialPath
+    if ($credential.UserName -ne $productionUser) { throw 'LOCAL_CREDENTIAL_WRONG_PROJECT' }
+    $production.PGPASSWORD = $credential.GetNetworkCredential().Password
+}
 
 $catalog = @'
 select jsonb_build_object(
   'version', current_setting('server_version'),
   'database', current_database(),
+  'effective_role', current_user,
+  'read_only', current_setting('transaction_read_only') = 'on',
   'baseline', to_regclass('public."SensorReadings"') is not null,
   'history', to_regclass('public."__EFMigrationsHistory"') is not null
 );
 '@
-$checkArgs = @('-X','-w','-At','-v','ON_ERROR_STOP=1','-c',$catalog)
+$checkArgs = @('-X','-w','-q','-At','-v','ON_ERROR_STOP=1')
+$dumpArgs = @('-w','-Fc','--schema=public','--lock-wait-timeout=5000')
+if ($ManagementLogin) {
+    $checkArgs += @('-c','SET ROLE supabase_read_only_user','-c','SET default_transaction_read_only = on')
+    $dumpArgs += '--role=supabase_read_only_user'
+}
+$checkArgs += @('-c',$catalog)
 try {
     try { $catalogBytes = Invoke-PgTool psql $checkArgs $production -Stage 'production identity' }
     catch {
@@ -175,10 +232,14 @@ try {
     $identity = [Text.Encoding]::UTF8.GetString($catalogBytes) | ConvertFrom-Json
     if (!$identity.baseline -or !$identity.history -or $identity.database -ne 'postgres' -or
         $identity.version -notmatch '^17\.') { throw 'PRODUCTION_IDENTITY_NOT_VERIFIED' }
+    if ($ManagementLogin -and ($identity.effective_role -ne 'supabase_read_only_user' -or !$identity.read_only)) {
+        throw 'MANAGEMENT_READ_ONLY_NOT_VERIFIED'
+    }
     'Connected to the expected production schema using TLS verify-full.'
-    $raw = Invoke-PgTool pg_dump @('-w','-Fc','--schema=public','--lock-wait-timeout=5000') $production -Stage 'public schema dump'
+    $raw = Invoke-PgTool pg_dump $dumpArgs $production -Stage 'public schema dump'
 } finally {
     $production.PGPASSWORD = $null
+    if ($null -ne $credential) { $credential.Password.Dispose() }
     $credential = $null
 }
 if ($raw.Length -lt 512 -or [Text.Encoding]::ASCII.GetString($raw,0,5) -ne 'PGDMP') { throw 'INVALID_LOGICAL_BACKUP' }
@@ -200,6 +261,7 @@ try {
         ServerVersion = $identity.version
         Backup = (Split-Path -Leaf $backupPath)
         Scope = 'public schema, definitions, privileges and rows'
+        Authentication = if ($ManagementLogin) { 'Supabase temporary read-only role' } else { 'PostgreSQL session pooler credential' }
         Bytes = $raw.Length
         PlainSha256 = $plainHash.ToLowerInvariant()
         ProtectedSha256 = (Get-FileHash -LiteralPath $backupPath).Hash.ToLowerInvariant()
