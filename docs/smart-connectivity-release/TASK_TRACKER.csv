@@ -1,0 +1,14 @@
+id,scope,status,evidence
+PROD-DB,Supabase backup and migration,BLOCKED,Production report
+PROD-EMQX,Auth ACL and backend ACK,BLOCKED,Read-only EMQX sessions API
+PROD-WORKER,Deploy Worker,BLOCKED,Candidate b8473ef
+PROD-WEB,Deploy Firebase Hosting,BLOCKED,F11 integrated build pending production acceptance
+FW-SOFTAP,SoftAP and Multi-WiFi build,PASS_FIXTURE,PlatformIO default
+FW-BLE,Secure BLE under existing partition,BLOCKED,136.2% of active app size
+PROFILE-HOST,Host profile regression,PASS,MSVC host test
+ANDROID-BUILD,Signed release candidate,PASS,Android acceptance report
+ANDROID-REAL,Manual Android phone verification,OPEN,No USB or ADB
+HW-01-06,Isolated physical validation,OPEN,Safety regression
+FCM-01-08,Firebase staging delivery,OPEN,Android acceptance report
+TWIN-HYBRID,Physical parity and multi-device,OPEN,E2E report
+PHASE-2B,Independently labeled research,OPEN,E2E report

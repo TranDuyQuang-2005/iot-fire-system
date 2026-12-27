@@ -1,0 +1,101 @@
+{
+  "project": "An Tâm IoT Fire System",
+  "report_date_utc": "2026-12-27",
+  "branch": "feature/an-tam-smart-connectivity",
+  "commits": {
+    "production_main": "feb978cb0b311111465c9922b4991c5edb470205",
+    "worker_candidate": "b8473eff1425dbc0e84190d09de04bfafce1909d",
+    "client": "ee9a48aed64e916b3b1e7e349deddb8b275ef34d",
+    "client_license": "231da2793fb1fb457dc61f8d685d0138ad906cf1",
+    "firmware": "b757bef149fafa5df11595f105e1e6aaa0316c9d",
+    "database_tools": "0aaf5873516aac125c2dbdcfd4c9121f539b96b9"
+  },
+  "production": {
+    "state": "BLOCKED",
+    "mutations_by_tool": [],
+    "worker_active_checkpoint": "63a19e40-f7c9-4ac5-a77f-7cd418c111f2",
+    "hosting_release_checkpoint": "1798226338448000",
+    "supabase_password_rotation_user_confirmed": true,
+    "new_database_credential_received": false,
+    "production_backup_verified": false,
+    "production_migration_applied": [],
+    "emqx_deployment": "e1110a86",
+    "emqx_api_sessions": 0,
+    "esp32_001_api_http": 404
+  },
+  "database_fixture": {
+    "postgresql": "17.12",
+    "applied_verified_migration_count": 2,
+    "ingest_rpc_signatures": 2,
+    "watermark_table_verified": true,
+    "logical_restore_pass": true,
+    "synthetic_dump_sha256": "7a718387745789262d728d59d7189a58d74991446167b7b3e87dfbf69123d46f"
+  },
+  "firmware": {
+    "device": "ESP32_001",
+    "port": "COM7",
+    "flash_layout_changed": false,
+    "flashed_this_session": false,
+    "production_binary": null,
+    "fixtures": [
+      {
+        "name": "platformio_softap",
+        "bytes": 1033616,
+        "program_bytes": 1027033,
+        "partition_bytes": 1310720,
+        "static_ram_bytes": 55096,
+        "sha256": "5c6a6bb8515c16129dcfcd877f92fa782c1d43ec3c52a8e580989b1c0546e5d7"
+      },
+      {
+        "name": "platformio_ble_bench",
+        "bytes": 1791440,
+        "program_bytes": 1784869,
+        "partition_bytes": 3145728,
+        "static_ram_bytes": 68040,
+        "sha256": "da04fca9f49c4dfeb8253d7b9d0b80d494ebb70a008bb9fc4fc46dc7c7a13015"
+      },
+      {
+        "name": "arduino_softap",
+        "bytes": 1136384,
+        "program_bytes": 1136234,
+        "partition_bytes": 1310720,
+        "static_ram_bytes": 57556,
+        "sha256": "08ba0604c971ae1ab2355115e3ff0c3963a07d99a1a9bf7fce6f33d1d60d9aa4"
+      },
+      {
+        "name": "arduino_ble_bench",
+        "bytes": 1873472,
+        "program_bytes": 1873322,
+        "partition_bytes": 3145728,
+        "static_ram_bytes": 72632,
+        "sha256": "0f10baa206a36a204ca7cb0bddbf719a222ef71a9f718b72239ccaebbdc60ab4"
+      }
+    ]
+  },
+  "web": {
+    "build_pass": true,
+    "index_sha256": "324c7a84cbe48509dd6f677dc1c0b50b47e2e73335afa8f55b9e55eefec5fdd1",
+    "deployed": false
+  },
+  "android": {
+    "file": "An-Tam-Android-1.2.0-Production-Signed.apk",
+    "package": "com.iotfire.monitoring",
+    "version_name": "1.2.0",
+    "version_code": 5,
+    "certificate_sha256": "0d01df619b74ecaced65f1ac45a5ccba95c971ae9fbce6c152690e82e4b7c646",
+    "sha256": "e0d3da569200795a44340b9312cd51efc7b24ac708b319a0312af40d1e4c4d5e",
+    "bytes": 6008498,
+    "installed_this_session": false,
+    "physical_acceptance": false
+  },
+  "verification": {
+    "wifi_profile_host": "PASS",
+    "source_parity": "PASS",
+    "rule_config_and_durable_store_diff": "unchanged",
+    "ble_real": "not_run",
+    "android_real": "not_run",
+    "hardware_safety": "not_run",
+    "production_e2e": "blocked",
+    "telemetry_capture": "inherited"
+  }
+}

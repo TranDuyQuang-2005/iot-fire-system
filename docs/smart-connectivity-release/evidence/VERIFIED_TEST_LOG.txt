@@ -1,0 +1,10 @@
+PASS MSVC — profile capacity, updates, reordering, failure isolation, validation and millis rollover.
+PASS Git — config.h, types.h and durable_store.h unchanged from caa654aa; firmware and Arduino sources and three new Wi-Fi headers have identical Git blob IDs.
+PASS PostgreSQL 17.12 synthetic baseline migrations — watermark present, two ingest RPC signatures, two EF migration IDs.
+PASS PostgreSQL 17.12 synthetic logical restore — watermark present, two migration IDs; dump SHA-256 7a718387745789262d728d59d7189a58d74991446167b7b3e87dfbf69123d46f.
+PASS EMQX read-only management API — clients HTTP 200 aggregate count 0; ESP32_001 HTTP 404.
+PASS PlatformIO e=esp32dev and esp32dev-ble-bench — exit 0, program and static memory measurements in release manifest.
+PASS Arduino ESP32 3.3.12 default and huge_app fixture with ANTAM_BLE_PROVISIONING=1 — both exit 0.
+PASS Angular and Capacitor sync; :app:packageRelease BUILD SUCCESSFUL.
+PASS apksigner fingerprint and APK package/version; final APK SHA-256 e0d3da569200795a44340b9312cd51efc7b24ac708b319a0312af40d1e4c4d5e.
+OPEN — production database credential DPAPI missing, no production backup/restore, startup authentication, real Wi-Fi/BLE, physical and Android acceptance.
