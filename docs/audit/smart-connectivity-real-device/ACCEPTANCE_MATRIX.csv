@@ -7,7 +7,7 @@ SC-05,BLE discovery và OLED,PASS_REAL,Đúng ESP32_001 và đọc được tr�
 SC-06,Chủ động cấu hình không nút,PASS_REAL,Phiên BLE mở qua Android.
 SC-07,Đổi Wi-Fi không dùng Serial,PASS_REAL,A sang B qua giao diện Android; COM7 không mở.
 SC-08,Đổi Wi-Fi đang online,PASS_REAL,Windows hotspot khớp ESP32; MQTT và realtime trở lại.
-SC-09,BLE khi Android offline,PARTIAL_REAL,Android không có default network vẫn thấy ESP32. Lượt mở GATT offline báo gián đoạn.
+SC-09,BLE khi Android offline,PARTIAL_REAL,Không có default network vẫn discovery và mở GATT tới lời nhắc OLED. Chưa xác minh lượt xác thực hoàn tất trước khi Internet được bật lại.
 SC-10,Mật khẩu Wi-Fi không hợp lệ,BLOCKED,Chưa tạo thêm gián đoạn production để thử mật khẩu sai.
 SC-11,Mạng dự phòng và hồ sơ gốc,PASS_REAL,Tắt B do phiên quản lý; A trở lại và được chủ thiết bị xác nhận.
 SC-12,Hotspot,PARTIAL_REAL,Windows hotspot 2.4 GHz đạt; Android hotspot chưa thử.
@@ -18,16 +18,16 @@ SC-16,Hết hạn và tự đóng,PARTIAL_REAL,Tự rời giao diện phiên sau
 SC-17,Quyền và mã không hợp lệ,PASS_REAL,Đã xác thực mã đúng. Một mã đối chứng online bị từ chối và không mở cấu hình.
 SC-18,Replay và nhiều phiên,BLOCKED,Chưa thử RF có chủ đích; không lặp lại host.
 SC-19,Mất nguồn khi lưu,BLOCKED_ISOLATION,Chưa có bảo vệ tải khi reset đã xác minh.
-SC-20,NVS và năm hồ sơ,PARTIAL_REAL,Đọc thấy ba hồ sơ. Giữ A và B. Chưa ép đủ năm hoặc reboot.
+SC-20,NVS và năm hồ sơ,PARTIAL_REAL,Đọc thấy ba hồ sơ sau khi chủ thiết bị báo nạp. Không đổi A/B. Chưa ép đủ năm hoặc so ảnh NVS.
 SC-21,MQTT reconnect sau đổi Wi-Fi,PASS_REAL,EMQX thấy phiên mới ở B và khi quay lại A.
 SC-22,Bảo mật credential,OBSERVED,Chủ thiết bị nhập cục bộ. Artifact không giữ credential hoặc mã OLED.
 SC-23,Rule khi provisioning,PARTIAL_REAL,Không thấy cờ tải bật trong trace mạng. Không đo GPIO/relay.
 SC-24,Watchdog và độ ổn định,PARTIAL_REAL,Epoch 60 trước/sau khôi phục. Chưa đo watchdog qua Serial.
 SC-25,Realtime production,PASS_REAL,REST/WS và Android/Web đã kiểm trong production.
-BLE-SCAN,ESP32 quét danh sách Wi-Fi,FAIL_REAL_FIX_BUILT,Lỗi lặp trên bo; ứng viên chứa sửa active dwell chưa nạp.
+BLE-SCAN,ESP32 quét danh sách Wi-Fi,FAIL_REAL,0/4 lượt hiện SSID. Source và ELF cục bộ chứa 120 ms. Chưa đối chiếu được image đang chạy.
 FCM-01,Project token và channel,PASS_REAL,Project khớp; đăng ký tương quan khởi chạy đúng máy; quyền và ba channel đã kiểm.
-FCM-02,Foreground delivery,BLOCKED_STAGING,Không gửi thêm test vào production.
-FCM-03,Background delivery,UNVERIFIED,Firebase chấp nhận một lần gửi nhưng chưa quan sát thông báo trên máy.
+FCM-02,Foreground delivery,UNVERIFIED,FCM HTTP 200 trong 377 ms cho đúng máy. Chưa thấy nội dung TEST trên Android.
+FCM-03,Background delivery,UNVERIFIED,FCM HTTP 200 trong 281 ms cho đúng máy. Chưa thấy notification record tương ứng.
 FCM-04,Màn hình khóa và vuốt đóng,BLOCKED_STAGING,Chưa có test staging.
 FCM-05,Force Stop và khôi phục Internet,BLOCKED_STAGING,Force Stop chỉ dùng trước khi tái đăng ký để đối chiếu token.
 FCM-06,Nội dung âm thanh và rung,UNVERIFIED,Không quan sát thông báo TEST trên máy.
@@ -36,3 +36,5 @@ FCM-08,Chống trùng và lọc lịch sử,BLOCKED_STAGING,Không tạo sự ki
 MQ2-AO,Phân tích dữ liệu production,PASS_OBSERVATION,360/360 dòng ở 4095; chưa xác định nguyên nhân điện.
 MQ2-DO,Quan sát GPIO35,BLOCKED_SERIAL,Payload không mang DO; COM7 không mở.
 RECOVERY,Phục hồi mạng và dashboard,PASS_REAL,A gần nhất; giữ B theo chủ thiết bị; hotspot Windows Off và Auto.
+FINAL-FIRMWARE-ID,Đối chiếu binary nạp,UNVERIFIED,Người dùng xác nhận nạp. Không có log verify hoặc phiên bản image từ thiết bị.
+FINAL-FCM-TIMING,Độ trễ giao tới Android,UNVERIFIED,Chưa quan sát được tin thử trên máy. Chỉ có thời gian HTTP API.

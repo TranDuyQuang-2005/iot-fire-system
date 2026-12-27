@@ -1,5 +1,7 @@
 # Các hạng mục còn mở
 
+Cập nhật gần nhất nằm trong [nghiệm thu lại quét Wi‑Fi và FCM](FINAL_FIX_FCM_ACCEPTANCE.md). Đợt mới xác nhận 0/4 lượt scan đạt, GATT offline mở được tới lời nhắc OLED và hai request FCM được chấp nhận nhưng chưa thấy receipt ở điện thoại.
+
 - **Quét Wi‑Fi trên bo.** Bản đang chạy thất bại. Ứng viên sửa đã build và kiểm soát kích thước/hash. Cần xác minh an toàn tải, backup và cập nhật app slot có kiểm soát trước khi kiểm lại quét BLE/SoftAP trên thiết bị.
 - **SoftAP/Captive Portal.** Chưa có cách kiểm soát toàn bộ các AP đã lưu mà giữ chắc khả năng quay về production. Không xóa dữ liệu hoặc tự tắt router ngoài phạm vi.
 - **Hồ sơ và độ bền.** Chưa thử sai mật khẩu Wi‑Fi, mức ưu tiên thủ công, hồ sơ thứ sáu, xóa hồ sơ thử hoặc mất nguồn lúc ghi. Hồ sơ B được giữ đúng yêu cầu sau khi chủ thiết bị xác nhận A.

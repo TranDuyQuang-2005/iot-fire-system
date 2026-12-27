@@ -1,5 +1,7 @@
 # Bàn giao nghiệm thu Smart Connectivity và Android
 
+Kết quả mới nhất sau lần nạp do chủ thiết bị thực hiện nằm ở [nghiệm thu lại quét Wi‑Fi và FCM](FINAL_FIX_FCM_ACCEPTANCE.md). Phần dưới ghi đợt nghiệm thu A → B → A và lần đầu build ứng viên.
+
 ESP32_001 đã chuyển qua hotspot Windows 2,4 GHz, nhận IPv4, mở lại phiên MQTT và gửi telemetry. Sau khi tắt hotspot, ESP32 tự trở lại mạng A, được chủ thiết bị xác nhận trên điện thoại. Hồ sơ B được giữ theo quyết định của chủ thiết bị. Hotspot Windows đã tắt và trả về băng tần Auto.
 
 ADB xác minh đúng ứng dụng Android production 1.3.0 đã ký. Bluetooth discovery, GATT, xác thực mã OLED, từ chối mã sai online, đọc hồ sơ và đổi Wi‑Fi đều có bằng chứng thiết bị thật. Android offline quét thấy ESP32 nhưng lượt mở GATT gián đoạn. Quét mạng Wi‑Fi qua GATT thất bại trên bo hiện tại. Đã sửa active dwell từ 90 lên 120 ms/kênh trong hai bộ source và build ứng viên production từ sửa đổi `0f231a2`.

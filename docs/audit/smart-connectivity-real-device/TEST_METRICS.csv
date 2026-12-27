@@ -24,3 +24,12 @@ FW-SCAN,New active maximum,120,ms,Private build; not flashed
 FW-SCAN,Image bytes,1300032,bytes,PlatformIO production build
 FW-SCAN,OTA headroom after sector alignment,8192,bytes,No change to partition layout
 FW-SCAN,Static RAM,64496,bytes,PlatformIO link report
+FINAL-BLE-ONLINE,First scan report,5.625,s,Failure observed on target
+FINAL-BLE-ONLINE,Repeated scan attempt 1,5.828,s,Failure observed on target
+FINAL-BLE-ONLINE,Repeated scan attempt 2,5.140,s,Failure observed on target
+FINAL-BLE-ONLINE,Repeated scan attempt 3,5.296,s,Failure observed on target
+FINAL-BLE-ONLINE,Visible SSID list,0/4,attempts,Two authenticated BLE sessions
+FINAL-BLE-OFFLINE,Discovery time,7.344,s,No Android default network
+FINAL-BLE-OFFLINE,GATT to proof prompt,4.875,s,No Android default network
+FINAL-FCM-FOREGROUND,API acknowledgement,377,ms,HTTP 200 but no confirmed handset receipt
+FINAL-FCM-BACKGROUND,API acknowledgement,281,ms,HTTP 200 but no confirmed handset receipt
