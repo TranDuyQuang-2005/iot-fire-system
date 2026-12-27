@@ -1,0 +1,3 @@
+PASS artifact, rollback hash and app0 selector preflight
+PASS live partition, boot selector and installed app header match reviewed artifacts
+PASS verified application upload at 0x10000; 977840 bytes; SHA256 58bcaeba6c0bba2da16f9216fc785f77679a0b0e1f0ed97082e4ba3948b8baf6

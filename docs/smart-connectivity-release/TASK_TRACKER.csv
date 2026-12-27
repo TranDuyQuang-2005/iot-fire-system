@@ -1,0 +1,16 @@
+id,scope,status,evidence
+PROD-DB,Backup restore migrate,PASS,Protected dump restored in isolation and both migrations verified
+PROD-EMQX-ACL,Device auth and ACK subscription,PASS,Production TLS CONNECT SUBACK and exact ACL
+PROD-EMQX-E2E,Live device publish webhook and ACK,BLOCKED,Synthetic exact topic API accepted HTTP 202
+PROD-WORKER,Worker deployment,PASS,Version a0809374 live at 100 percent and authenticated REST WebSocket smoke passed
+PROD-WEB,Firebase deployment,PASS,Version 314f26d5e87299d9 live on both domains and asset checks passed
+FW-AUTO,Automatic provisioning policy,PASS_HOST,MSVC tests
+FW-BLE,Fit BLE and SoftAP on stock app slot,PASS_BUILD,PlatformIO and Arduino Core 2.0.17
+FW-PROD-CANDIDATE,Bounded production binary and protected storage,PASS_BUILD,Application image 1300032 bytes
+FW-FLASH,Deploy firmware to ESP32,BLOCKED,Actuator hardware protection during reset and ROM boot not verified
+ANDROID-BUILD,Signed Android 1.3.0,PASS,Version code 6 and production signer
+ANDROID-REAL,Android acceptance,OPEN,No ADB or device operation
+HW-01-06,Hardware acceptance,OPEN,No isolated bench verified
+FCM-01-08,Firebase staging,OPEN,Android checklist
+TWIN-HYBRID,Physical parity and hybrid,OPEN,Host policy checkpoint
+PHASE-2B,Independent ground truth,OPEN,Research checkpoint

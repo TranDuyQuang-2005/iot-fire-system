@@ -1,4 +1,5 @@
 using IotFire.Api.Data;
+using IotFire.Api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -8,7 +9,7 @@ namespace IotFire.Api.Controllers;
 [ApiController]
 [Route("api/alerts")]
 [Authorize]
-public sealed class AlertsController(AppDbContext db) : ControllerBase
+public sealed class AlertsController(AppDbContext db, StagingTenancy tenancy) : ControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> Get(
@@ -23,6 +24,11 @@ public sealed class AlertsController(AppDbContext db) : ControllerBase
         page = Math.Max(1, page);
         pageSize = Math.Clamp(pageSize, 1, 500);
         var q = db.Alerts.Include(x => x.Device).AsQueryable();
+        if (tenancy.Enabled)
+        {
+            var allowed = tenancy.Codes(User);
+            q = q.Where(x => allowed.Contains(x.Device!.DeviceCode));
+        }
         if (!string.IsNullOrWhiteSpace(deviceId)) q = q.Where(x => x.Device!.DeviceCode == deviceId);
         if (!string.IsNullOrWhiteSpace(severity)) q = q.Where(x => x.Severity == severity);
         if (acknowledged.HasValue) q = q.Where(x => x.IsAcknowledged == acknowledged.Value);
@@ -36,7 +42,13 @@ public sealed class AlertsController(AppDbContext db) : ControllerBase
     [HttpPost("{id:long}/acknowledge")]
     public async Task<IActionResult> Acknowledge(long id)
     {
-        var alert = await db.Alerts.FindAsync(id);
+        var q = db.Alerts.AsQueryable();
+        if (tenancy.Enabled)
+        {
+            var allowed = tenancy.Codes(User, mutate: true);
+            q = q.Where(x => allowed.Contains(x.Device!.DeviceCode));
+        }
+        var alert = await q.SingleOrDefaultAsync(x => x.Id == id);
         if (alert is null) return NotFound();
         alert.IsAcknowledged = true;
         alert.AcknowledgedAt = DateTime.UtcNow;

@@ -1,0 +1,35 @@
+PASS F05 atomic record append
+PASS F05 one NVS write per durable append
+PASS F05 failed erase retains ACKed head for retry
+PASS F05 simulated interrupted write does not publish
+PASS F05 reboot before ACK recovers stable ID
+PASS F05 wrong-device ACK rejected
+PASS F05 out-of-order ACK rejected
+PASS F05 duplicate ACK idempotent
+PASS F05 reboot after ACK does not resend
+PASS F05 full queue preserves committed history
+PASS F05 corrupt slot quarantined and later records recover
+MEASURE outbox-record-bytes 128 host-store-bytes 4168
+PASS F02 must persist fence before energizing
+PASS F02 starts after durable fence
+PASS F02 transition to SUPPRESSING preserves runtime origin
+PASS F02 permits 29999 ms offline
+PASS F02 cutoff at 30000 keeps alarm
+PASS F02 duplicate manual request cannot rearm
+PASS F02 reboot preserves protection and unresolved alarm
+PASS F02 suppression on reboot remains pump OFF
+PASS F02 output independent of incident state
+PASS F11 on-site confirmation required
+PASS F11 raw flame blocks reset
+PASS F11 smoke blocks reset
+PASS F11 gas blocks reset
+PASS F11 invalid DHT blocks reset
+PASS F11 stale DHT blocks reset
+PASS F11 expired reset rejected
+PASS F11 accepted only as pending until fresh read
+PASS F11 duplicate pending command is not reapplied
+PASS F11 reset applied after a fresh sample
+PASS F02 new incident can arm after verified recovery
+PASS F11 verified reset awaits a new environment sample
+PASS F11 confirmed reignition cancels pending reset and wins priority
+PASS F11 reignition reports the flame rejection

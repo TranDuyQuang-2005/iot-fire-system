@@ -1,7 +1,7 @@
 import { Component, HostListener, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { Capacitor } from '@capacitor/core';
 import { Appearance } from '../../presentation/appearance';
 import { HouseComponent, SensorView } from '../../presentation/house.component';
@@ -59,7 +59,7 @@ function loadReadNotificationIds(): string[] {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, HouseComponent, SensorChartComponent],
+  imports: [CommonModule, FormsModule, HouseComponent, SensorChartComponent, RouterLink],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
@@ -417,7 +417,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       if (event.deviceId === this.selectedDevice) this.fireAlert = event;
     }));
     this.subs.push(this.realtime.alert$.subscribe(event => {
-      this.receiveNotification(event);
+      if (!event.historical) this.receiveNotification(event);
       this.loadActivities();
     }));
     this.subs.push(this.realtime.commandStatus$.subscribe(response => {
@@ -429,10 +429,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
         reason: response.reason
       };
       this.addCommandActivity(response);
+      const succeeded = response.status === 'ACKNOWLEDGED' || response.status === 'APPLIED';
       this.showToast(
-        response.status === 'ACKNOWLEDGED' ? 'Đã thực hiện thao tác' : 'Không thể thực hiện thao tác',
+        succeeded ? 'Đã thực hiện thao tác' : 'Không thể thực hiện thao tác',
         { command: response.command, status: response.status },
-        response.status === 'ACKNOWLEDGED' ? 'INFO' : 'WARNING'
+        succeeded ? 'INFO' : 'WARNING'
       );
     }));
   }
@@ -675,7 +676,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   private addCommandActivity(response: any): void {
-    const acknowledged = response.status === 'ACKNOWLEDGED';
+    const acknowledged = response.status === 'ACKNOWLEDGED' || response.status === 'APPLIED';
     const item: ActivityItem = {
       id: `command-${response.commandId ?? Date.now()}`,
       category: 'CONTROL',
@@ -786,9 +787,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   resetAlarm(): void {
+    if (!window.confirm(this.ui.text('Bạn đã kiểm tra hiện trường và muốn đặt lại cảnh báo?'))) return;
     const command = 'RESET_ALARM';
     if (!this.beginCommand(command)) return;
-    this.api.resetAlarm(this.selectedDevice).subscribe({
+    this.api.resetAlarm(this.selectedDevice, true).subscribe({
       next: response => this.lastCommand = { command, status: response.status ?? 'SENT' },
       error: error => this.finishCommandWithError(command, error)
     });
@@ -858,7 +860,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   commandTone(status: string): string {
-    if (status === 'ACKNOWLEDGED') return 'command-success';
+    if (status === 'ACKNOWLEDGED' || status === 'APPLIED') return 'command-success';
     if (['REJECTED', 'FAILED', 'TIMEOUT', 'BLOCKED'].includes(status)) return 'command-error';
     return 'command-pending';
   }
@@ -876,7 +878,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   commandStatusLabel(status: string): string {
     const labels: Record<string, string> = {
-      ACKNOWLEDGED: 'Đã thực hiện', REJECTED: 'Bị từ chối', FAILED: 'Không thành công',
+      ACKNOWLEDGED: 'Đã thực hiện', APPLIED: 'Đã thực hiện', REJECTED: 'Bị từ chối', FAILED: 'Không thành công',
       TIMEOUT: 'Quá thời gian', SENT: 'Đã gửi', SENDING: 'Đang gửi', BLOCKED: 'Không được phép'
     };
     return labels[status] ?? status;

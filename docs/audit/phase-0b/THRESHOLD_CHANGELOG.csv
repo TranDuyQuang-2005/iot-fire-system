@@ -1,0 +1,38 @@
+﻿parameter,old,new,unit,category,source
+GAS_ON_THRESHOLD,2000,2000,ADC,KEPT,"firmware/include/config.h:40
+arduino/IotFireSystem_ArduinoIDE/config.h:40"
+GAS_OFF_THRESHOLD,2600,2600,ADC,KEPT,"firmware/include/config.h:41
+arduino/IotFireSystem_ArduinoIDE/config.h:41"
+SMOKE_CRITICAL_THRESHOLD,1300,1300,ADC,KEPT,"firmware/include/config.h:42
+arduino/IotFireSystem_ArduinoIDE/config.h:42"
+TEMP_FAN_ON,40.0,32.0,°C,APPROVED_COOLING,"firmware/include/config.h:44
+arduino/IotFireSystem_ArduinoIDE/config.h:44"
+TEMP_FAN_OFF,37.0,30.0,°C,APPROVED_COOLING,"firmware/include/config.h:45
+arduino/IotFireSystem_ArduinoIDE/config.h:45"
+TEMP_DANGER,50.0,50.0,°C,KEPT,"firmware/include/config.h:46
+arduino/IotFireSystem_ArduinoIDE/config.h:46"
+TEMP_RATE_HIGH,0.35,0.35,°C/s,KEPT,"firmware/include/config.h:47
+arduino/IotFireSystem_ArduinoIDE/config.h:47"
+FLAME_CONFIRM_MS,1000,1000,ms,KEPT,"firmware/include/config.h:49
+arduino/IotFireSystem_ArduinoIDE/config.h:49"
+FLAME_CLEAR_MS,3000,3000,ms,KEPT,"firmware/include/config.h:50
+arduino/IotFireSystem_ArduinoIDE/config.h:50"
+HIGH_RISK_CONFIRM_MS,5000,5000,ms,KEPT,"firmware/include/config.h:51
+arduino/IotFireSystem_ArduinoIDE/config.h:51"
+FIRE_TO_SUPPRESSING_MS,1000,1000,ms,KEPT,"firmware/include/config.h:52
+arduino/IotFireSystem_ArduinoIDE/config.h:52"
+PUMP_MAX_RUNTIME_MS,30000,30000,ms,KEPT,"firmware/include/config.h:53
+arduino/IotFireSystem_ArduinoIDE/config.h:53"
+SENSOR_INTERVAL_MS,2000,2000,ms,KEPT,"firmware/include/config.h:55
+arduino/IotFireSystem_ArduinoIDE/config.h:55"
+TELEMETRY_INTERVAL_MS,2000,2000,ms,KEPT,"firmware/include/config.h:56
+arduino/IotFireSystem_ArduinoIDE/config.h:56"
+LOCAL_TICK_MS,NOT_FOUND,20,ms,F03/F04 scheduler,"firmware/src/main.cpp:99
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:99"
+SENSOR_FRESHNESS_MS,NOT_FOUND,4000,ms,F11/F12 quality,"firmware/src/main.cpp:100
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:100"
+EVENT_RETRY_MS,NOT_FOUND,2000,ms,F05 transport,"firmware/src/main.cpp:101
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:101"
+EVENT_QUEUE_CAPACITY,NOT_FOUND,32,event,F05 resource,"firmware/src/main.cpp:102
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:102"
+COMMAND_WAIT_MS,NOT_FOUND,18000,ms,F13 UI,frontend/src/app/pages/dashboard/dashboard.component.ts:21

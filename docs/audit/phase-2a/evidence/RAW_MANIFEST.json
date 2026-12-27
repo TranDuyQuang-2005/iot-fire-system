@@ -1,0 +1,20 @@
+[
+  {
+    "dataset_id": "uci357",
+    "file": "uci357.zip",
+    "bytes": 335713,
+    "sha256": "4ae3f46aa98eedff564a9f6924d1635173e2fd2c816004342a9be93076d3a81a",
+    "original_url": "https://archive.ics.uci.edu/static/public/357/occupancy+detection.zip",
+    "doi": "10.24432/C5X01N",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "dataset_id": "uci224",
+    "file": "uci224.zip",
+    "bytes": 9989262,
+    "sha256": "91e8f466f202e7a093d657673ce47311c3e90416f7df3057966058961c351fe4",
+    "original_url": "https://archive.ics.uci.edu/static/public/224/gas+sensor+array+drift+dataset.zip",
+    "doi": "10.24432/C5RP6W",
+    "license": "CC-BY-4.0"
+  }
+]

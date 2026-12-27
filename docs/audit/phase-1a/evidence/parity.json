@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "source": "SIMULATED",
+  "ruleSourceSha256": "a6a32099078e96abe900bdb9616d73130639134908948dd121c8dce21af26e02",
+  "deviceId": "SIM-parity",
+  "logicalMs": 6000,
+  "physicalOutputConfirmed": false,
+  "nvsWrites": 1,
+  "eventRetries": 0,
+  "timeline": [
+    {
+      "atMs": 51,
+      "before": "NORMAL",
+      "after": "NORMAL",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 25,
+        "humidity": 50,
+        "adc": 4095,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": null
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 1,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-parity",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 51
+    },
+    {
+      "atMs": 2051,
+      "before": "NORMAL",
+      "after": "NORMAL",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 25,
+        "humidity": 50,
+        "adc": 4095,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 1,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": true,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-parity",
+            "temperature": 25,
+            "humidity": 50,
+            "temperatureRate": 0,
+            "dhtQuality": "OK",
+            "smokeRaw": 4095,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "NORMAL",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": false,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 1,
+            "bootId": "0000000000000001",
+            "bootStartedAtUnix": 1800000000,
+            "sampledAtUnix": 1800000002,
+            "sequence": 1,
+            "uptimeMs": 2051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-parity/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-parity",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 2051
+    },
+    {
+      "atMs": 2361,
+      "before": "NORMAL",
+      "after": "NORMAL",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 25,
+        "humidity": 50,
+        "adc": 4095,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 360,
+        "dhtFresh": true,
+        "rate": 0
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": false,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 1,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": true,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [],
+      "source": "SIMULATED",
+      "deviceId": "SIM-parity",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 2361
+    },
+    {
+      "atMs": 4051,
+      "before": "NORMAL",
+      "after": "NORMAL",
+      "mode": "AUTO",
+      "sensor": {
+        "temperature": 30,
+        "humidity": 50,
+        "adc": 4095,
+        "dhtOk": true,
+        "environmentalSamplingPaused": false,
+        "dhtAgeMs": 50,
+        "dhtFresh": true,
+        "rate": 2.5
+      },
+      "guard": {
+        "gas": false,
+        "smokeCritical": false,
+        "flame": false,
+        "flameConfirmed": false,
+        "risk": false,
+        "canReset": true,
+        "resetPending": false,
+        "recoveredPumpFence": false
+      },
+      "timer": {
+        "stateEnteredAt": 1,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "highRiskStartedAt": 0,
+        "flameClearStartedAt": 1
+      },
+      "output": {
+        "fan": false,
+        "pump": false,
+        "buzzer": false,
+        "red": false,
+        "green": false,
+        "pumpLimited": false
+      },
+      "network": true,
+      "epoch": 1,
+      "frames": [
+        {
+          "channel": "telemetry",
+          "payload": {
+            "deviceId": "SIM-parity",
+            "temperature": 30,
+            "humidity": 50,
+            "temperatureRate": 2.5,
+            "dhtQuality": "OK",
+            "smokeRaw": 4095,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "NORMAL",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": false,
+            "dhtOk": true,
+            "wifiRssi": -45,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "outboxHealth": "OK",
+            "outboxCorrupt": 0,
+            "bootEpoch": 1,
+            "bootId": "0000000000000001",
+            "bootStartedAtUnix": 1800000000,
+            "sampledAtUnix": 1800000004,
+            "sequence": 2,
+            "uptimeMs": 4051,
+            "source": "SIMULATED"
+          },
+          "topic": "sim/device/SIM-parity/telemetry"
+        }
+      ],
+      "source": "SIMULATED",
+      "deviceId": "SIM-parity",
+      "ruleTraceId": null,
+      "ruleId": null,
+      "sourceTimestampMs": 4051
+    }
+  ]
+}

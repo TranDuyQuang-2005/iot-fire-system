@@ -1,0 +1,7 @@
+PASS Capacitor native Android WebView
+PASS staging login and tenant dashboard rendered
+PASS isolated REAL_DEVICE device selected in native dashboard
+PASS Android reads staged REAL_DEVICE telemetry through USB
+PASS WebView-only staging dashboard screenshot
+PASS native WebView receives staging SignalR REAL_DEVICE telemetry through USB reverse
+PASS native dashboard indicates realtime connected

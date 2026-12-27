@@ -1,0 +1,176 @@
+{
+  "project": "An Tâm IoT Fire System",
+  "report_date_utc": "2026-12-27",
+  "branch": "feature/an-tam-smart-connectivity",
+  "commits": {
+    "production_main": "feb978cb0b311111465c9922b4991c5edb470205",
+    "worker_candidate": "b8473eff1425dbc0e84190d09de04bfafce1909d",
+    "client": "408e75967c22095a6155963510e2ba6557b57130",
+    "client_license": "231da2793fb1fb457dc61f8d685d0138ad906cf1",
+    "firmware": "ed5ffe0be24065b723ffd28579979c8d638a7dd7",
+    "database_tools": "676f19e3c1818f5e54cac503c2c77fa1f5d78a98",
+    "inherited_checkpoint": "599765c740584e8d6592b9d4bf37a3a23dd2d014",
+    "firmware_host_tests": "cb655e17d05d270a6c62e4dfdad0ba8557e6758f",
+    "credential_tool": "359be8134a2d8c004399e12318ab817f8752f61b",
+    "arduino_ide_profile": "8b9aa30ca40950124c14b06b8c69b68bb468c2d5",
+    "acceptance_base": "062b4a87bca5ea1d0fbc99f7689d6edfa44d1a81"
+  },
+  "production": {
+    "state": "cloud_live_device_acceptance_blocked",
+    "mutations_in_acceptance_session": [],
+    "supabase_production_backup_verified": true,
+    "supabase_isolated_restore_tables": 9,
+    "supabase_migrations": [
+      "20261225193058_PostgresPhase0bReliability",
+      "20261225202506_PostgresDurableReliability"
+    ],
+    "worker_live_version": "a0809374-9349-47fc-bb33-a13c537dcbd7",
+    "worker_active_traffic_percent": 100,
+    "worker_deployment": "a251e6ce-5692-403f-939a-d7553eae9d78",
+    "worker_rollback_version": "63a19e40-f7c9-4ac5-a77f-7cd418c111f2",
+    "hosting_live_version": "314f26d5e87299d9",
+    "hosting_live_release": "1798352840987000",
+    "hosting_rollback_version": "1e676ba4e9b99da0",
+    "hosting_rollback_release": "1798226338448000",
+    "emqx_deployment": "e1110a86",
+    "emqx_api_sessions": 0,
+    "last_real_telemetry_received_at": "2026-12-09T17:11:25.263+00:00",
+    "fresh_real_device_telemetry_verified": false,
+    "real_event_ack_verified": false
+  },
+  "database_fixture": {
+    "postgresql": "17.12",
+    "applied_verified_migration_count": 2,
+    "ingest_rpc_signatures": 2,
+    "watermark_table_verified": true,
+    "logical_restore_pass": true,
+    "synthetic_dump_sha256": "7a718387745789262d728d59d7189a58d74991446167b7b3e87dfbf69123d46f",
+    "dpapi_logical_restore_tables": 10
+  },
+  "firmware": {
+    "device": "ESP32_001",
+    "port": "COM7",
+    "flash_layout_changed": false,
+    "flashed_this_session": false,
+    "production_binary": "dpapi_repository_external",
+    "fixtures": [
+      {
+        "environment": "esp32dev",
+        "program_bytes": 1290405,
+        "static_ram_bytes": 64496,
+        "bytes": 1296976,
+        "sha256": "a23a34a8c16f6a53c4b06d509c9536f7eadbf19799812bd53f2910d1db5c1e05"
+      },
+      {
+        "environment": "esp32dev-softap",
+        "program_bytes": 1028569,
+        "static_ram_bytes": 55120,
+        "bytes": 1035152,
+        "sha256": "d44d3b3a76c8cffb5b8370404a0503e889cc4121f1da2703670dbcea8dffeaac"
+      }
+    ],
+    "flash_capacity_bytes": 4194304,
+    "partition_source": "verified_checkpoint_flash_backup",
+    "both_application_slots_bytes": 1310720,
+    "backup_plain_sha256": "cd6c2581d0dc68ebfb41db1920d09643dfb4608974aff0fea71e8c3f0f34651e",
+    "arduino_full_3_3_12_diagnostic": {
+      "program_bytes": 1397882,
+      "static_ram_bytes": 67256
+    },
+    "arduino_full_2_0_17": {
+      "result": "pass_fixture_with_sketch_build_options",
+      "board": "esp32:esp32:esp32",
+      "program_bytes": 1263637,
+      "static_ram_bytes": 64384,
+      "image_bytes": 1270208,
+      "image_sha256": "c2de8d869658ecc31937c8684ea8577922e1f0f792556d915ff8f6493b6ff32c"
+    },
+    "production_candidate_dpapi": {
+      "name": "an-tam-esp32-production-ed5ffe0-8cc39923ab63.bin.dpapi",
+      "image_bytes": 1300032,
+      "program_bytes": 1293449,
+      "static_ram_bytes": 64496,
+      "image_sha256": "8cc39923ab630a723a31402c72609608c36f8e79a087e70fce73dd618ffc26d1",
+      "protected_file_sha256": "37db6fb5812cf867c8348d70a6b36de1b652f77878f5f06a593c7c746b640d52",
+      "flashed": false,
+      "image_hash_verified": true,
+      "sector_rounded_write_bytes": 1302528,
+      "bytes_free_after_sector_rounding": 8192
+    },
+    "checkpoint_partitions": [
+      {
+        "Name": "nvs",
+        "Offset": "0x9000",
+        "Bytes": 20480
+      },
+      {
+        "Name": "otadata",
+        "Offset": "0xe000",
+        "Bytes": 8192
+      },
+      {
+        "Name": "app0",
+        "Offset": "0x10000",
+        "Bytes": 1310720
+      },
+      {
+        "Name": "app1",
+        "Offset": "0x150000",
+        "Bytes": 1310720
+      },
+      {
+        "Name": "spiffs",
+        "Offset": "0x290000",
+        "Bytes": 1441792
+      },
+      {
+        "Name": "coredump",
+        "Offset": "0x3f0000",
+        "Bytes": 65536
+      }
+    ],
+    "live_partition_verified_this_session": false,
+    "flash_gate": "blocked_unverified_hardware_output_isolation",
+    "serial_opened_this_session": false,
+    "reset_this_session": false,
+    "nvs_written_this_session": false
+  },
+  "web": {
+    "build_pass": true,
+    "index_sha256": "cf8b6223de34942b136261e6e457b3389badb7247a5b9b8ba0b0303cdae7110e",
+    "deployed": true,
+    "initial_raw_kb": 764.19,
+    "initial_transfer_estimate_kb": 200.7,
+    "live_entry_sha256": "11593d6c2513d5b6ad49d35ea2f4c57baac29f187abe3cef87e99fdcf9e58e57"
+  },
+  "android": {
+    "file": "An-Tam-Android-1.3.0-Production-Signed.apk",
+    "package": "com.iotfire.monitoring",
+    "version_name": "1.3.0",
+    "version_code": 6,
+    "certificate_sha256": "0d01df619b74ecaced65f1ac45a5ccba95c971ae9fbce6c152690e82e4b7c646",
+    "sha256": "407b370e49870b5c9862f18bbfbc3e63dbeaf35fff791dbca1a8fbd72b5c91a9",
+    "bytes": 6008722,
+    "installed_this_session": false,
+    "physical_acceptance": "pending_owner",
+    "adb_or_device_control": false
+  },
+  "verification": {
+    "wifi_profile_host": "PASS",
+    "source_parity": "PASS",
+    "rule_config_and_durable_store_diff": "unchanged",
+    "ble_real": "not_run",
+    "android_real": "not_run",
+    "hardware_safety": "blocked_external_load_driver_and_isolation_unverified",
+    "production_e2e": "blocked_no_fresh_real_device_telemetry",
+    "telemetry_capture": "no_fresh_real_telemetry_observed",
+    "automatic_policy_host": "PASS",
+    "runtime_coexistence": "blocked",
+    "serial_staging": "passive_only_wifi_and_mqtt_offline_in_sample",
+    "hardware_acceptance_HW_01_to_06": "blocked_not_run",
+    "cloud_authenticated_rest_and_websocket": "pass",
+    "webhook_auth_and_payload_validation": "pass",
+    "serial_this_session": "not_opened_unverified_dtr_rts_reset_path"
+  },
+  "acceptance_observed_utc": "2026-12-27T06:31:52.7884573+00:00"
+}

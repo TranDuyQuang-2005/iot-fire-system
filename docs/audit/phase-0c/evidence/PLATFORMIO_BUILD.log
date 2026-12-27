@@ -1,0 +1,8 @@
+Processing esp32dev (platform: espressif32@6.12.0; board: esp32dev; framework: arduino)
+PLATFORM: Espressif 32 (6.12.0) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+- framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b
+- toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+RAM:   [==        ]  16.0% (used 52288 bytes from 327680 bytes)
+Flash: [=======   ]  73.9% (used 968049 bytes from 1310720 bytes)
+========================= [SUCCESS] Took 48.84 seconds =========================

@@ -1,0 +1,4 @@
+PASS firmware/src/main.cpp matches IotFireSystem_ArduinoIDE.ino SHA256 e527374ed79de4d39b0f959a111f5033f2d4886f1217fc08a5e608ed7cf45d64
+PASS firmware/include/config.h matches config.h SHA256 120e3f1ef3722a0ad50b9d5e27acd7aa70681bc811858b624edc4a75c96d0074
+PASS firmware/include/types.h matches types.h SHA256 75be7b5e91a3d03d73859d6df3254eaa2cfafe09febdc2362a2f83a95c7bbbd7
+PASS firmware/include/durable_store.h matches durable_store.h SHA256 df8356f58aad6c22283c7a356568786af1d466a918cb66b2686f5cdc129e542e

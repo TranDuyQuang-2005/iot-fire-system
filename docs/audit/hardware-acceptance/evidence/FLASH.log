@@ -1,0 +1,7 @@
+Upload not verified: FatalError
+PASS artifact, rollback hash and app0 selector preflight
+PASS live partition, boot selector and old app header match backup
+Upload not verified: overlap
+PASS artifact, rollback hash and app0 selector preflight
+PASS live partition, boot selector and old app header match backup
+PASS verified application upload at 0x10000; 977328 bytes; SHA256 186a7fe672ef4262fda1e9d107f8ef53c90d8c6367f2712ef76240fa2ebe79bd

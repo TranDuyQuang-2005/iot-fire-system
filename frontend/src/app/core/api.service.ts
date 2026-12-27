@@ -24,8 +24,8 @@ export class ApiService {
   setMode(deviceId: string, mode: 'AUTO' | 'MANUAL') {
     return this.http.put<any>(`${environment.apiBaseUrl}/devices/${deviceId}/mode`, { mode });
   }
-  resetAlarm(deviceId: string) {
-    return this.http.post<any>(`${environment.apiBaseUrl}/devices/${deviceId}/reset-alarm`, {});
+  resetAlarm(deviceId: string, verifiedOnSite: true) {
+    return this.http.post<any>(`${environment.apiBaseUrl}/devices/${deviceId}/reset-alarm`, { verifiedOnSite });
   }
   registerPushToken(token: string, platform: string, deviceName: string) {
     return this.http.post(`${environment.apiBaseUrl}/push/register`, { token, platform, deviceName });

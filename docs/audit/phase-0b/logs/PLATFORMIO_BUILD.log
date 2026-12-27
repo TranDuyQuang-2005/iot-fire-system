@@ -1,0 +1,5 @@
+Platform Manager: Installing espressif32
+Platform Manager: espressif32@9.0.0 has been installed!
+Tool Manager: Installing platformio/toolchain-riscv32-esp @ 15.2.0+20251204
+Tool Manager: Warning! Package Mirror: [Errno 2] No such file or directory: 'C:\\Users\\Lenovo\\Documents\\Codex\\2026-12-26\\new-chat\\work\\phase-platformio-core\\.cache\\tmp\\pkg-installing-3m9jxyzl\\picolibc\\riscv32-esp-elf\\include\\c++\\15.2.0\\riscv32-esp-elf\\rv32imac_zicsr_zifencei_zaamo_zalrsc_zcb_zcmp_zcmt\\ilp32\\no-rtti\\bits\\error_constants.h'
+Tool Manager: Looking for another mirror...

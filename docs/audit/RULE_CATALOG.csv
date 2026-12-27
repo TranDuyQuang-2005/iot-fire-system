@@ -1,0 +1,703 @@
+﻿id,component,name,behavior,sources,source_excerpts,upgrade_policy,test_status,test_evidence
+R001,Firmware · cảm biến,Khởi tạo,"Boot đặt state NORMAL, previousState NORMAL, mode AUTO; các yêu cầu và latch = false, timer = 0, sensor/actuator có default.","firmware/src/main.cpp:32–59
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:32–59
+firmware/include/types.h:19–38
+arduino/IotFireSystem_ArduinoIDE/types.h:19–38","firmware/src/main.cpp:32 SensorSnapshot sensors;
+firmware/include/types.h:19 struct SensorSnapshot {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R002,Firmware · cảm biến,Mẫu MQ-2 AO,"Lấy trung bình nguyên 10 lần analogRead, delay 5 ms sau từng lần, ADC 12 bit và ADC_11db.","firmware/src/main.cpp:138–145
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:138–145
+firmware/src/main.cpp:761–762
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:761–762","firmware/src/main.cpp:138 int readMQ2Average() {
+firmware/src/main.cpp:761 analogReadResolution(12);",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R003,Firmware · cảm biến,MQ-2 DO,"Đọc digitalRead; xuất Serial, không tham gia tính trạng thái hoặc gói telemetry.","firmware/src/main.cpp:182–191
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:182–191
+firmware/src/main.cpp:650–678
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:650–678
+firmware/src/main.cpp:729–733
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:729–733","firmware/src/main.cpp:182 sensors.mq2Analog = readMQ2Average();
+firmware/src/main.cpp:650 void publishTelemetry() {
+firmware/src/main.cpp:651 if (!mqtt.connected()) return;
+firmware/src/main.cpp:729 Serial.printf(""MQ2_AO=%d MQ2_DO=%d GAS=%s CRITICAL=%s\n"",",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R004,Firmware · cảm biến,Bật phát hiện gas,"Khi gasDetected=false, ADC < 2000 mới bật; ở 2000 giữ false.","firmware/src/main.cpp:185–189
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:185–189
+firmware/include/config.h:40
+arduino/IotFireSystem_ArduinoIDE/config.h:40","firmware/src/main.cpp:186 if (!sensors.gasDetected) {
+firmware/include/config.h:40 constexpr int GAS_ON_THRESHOLD = 2000;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R005,Firmware · cảm biến,Tắt phát hiện gas,"Khi gasDetected=true, ADC > 2600 mới tắt; 2000–2600 inclusive giữ giá trị trước; dưới dải luôn true, trên dải luôn false.","firmware/src/main.cpp:185–190
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:185–190
+firmware/include/config.h:40–41
+arduino/IotFireSystem_ArduinoIDE/config.h:40–41","firmware/src/main.cpp:186 if (!sensors.gasDetected) {
+firmware/include/config.h:40 constexpr int GAS_ON_THRESHOLD = 2000;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R006,Firmware · cảm biến,Khói critical,ADC <= 1300 là smokeCritical theo mỗi mẫu; không có hysteresis riêng. Không đổi chiều so sánh.,"firmware/src/main.cpp:191
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:191
+firmware/include/config.h:42
+arduino/IotFireSystem_ArduinoIDE/config.h:42","firmware/src/main.cpp:191 sensors.smokeCritical = sensors.mq2Analog <= SMOKE_CRITICAL_THRESHOLD;
+firmware/include/config.h:42 constexpr int SMOKE_CRITICAL_THRESHOLD = 1300;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R007,Firmware · cảm biến,Kiểm tra DHT,dhtOk chỉ khi cả nhiệt độ lẫn ẩm không NaN; không kiểm tra khoảng hoặc tín hiệu đứng yên. Ẩm chỉ là điều kiện chất lượng chung và dữ liệu hiển thị.,"firmware/src/main.cpp:193–196
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:193–196
+firmware/src/main.cpp:206–209
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:206–209
+firmware/src/main.cpp:287–295
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:287–295","firmware/src/main.cpp:193 sensors.temperature = dht.readTemperature();
+firmware/src/main.cpp:206 bool isHighRiskCondition() {
+firmware/src/main.cpp:207 return sensors.smokeCritical &&
+firmware/src/main.cpp:287 if (sensors.dhtOk) {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R008,Firmware · cảm biến,Tốc độ thay đổi nhiệt,Δ°C/Δs từ hai giá trị DHT hợp lệ. DHT lỗi đặt rate=0 và không cập nhật mẫu/timestamp trước; mẫu phục hồi có thể bắc qua đoạn lỗi; mẫu hợp lệ đầu và hàm tại wrap không tính đạo hàm mới nếu guard không đạt.,"firmware/src/main.cpp:162–176
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:162–176
+firmware/include/types.h:19–22
+arduino/IotFireSystem_ArduinoIDE/types.h:19–22","firmware/src/main.cpp:162 void updateTemperatureRate(unsigned long now) {
+firmware/src/main.cpp:163 if (!sensors.dhtOk) {
+firmware/include/types.h:19 struct SensorSnapshot {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R009,Firmware · cảm biến,Mức lửa digital,"FLAME_PIN LOW được đọc thành flameDetected, dùng trong xác nhận và giữ FIRE/SUPPRESSING.","firmware/src/main.cpp:198–200
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:198–200
+firmware/src/main.cpp:223–235
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:223–235","firmware/src/main.cpp:198 sensors.flameDigital = digitalRead(FLAME_PIN);
+firmware/src/main.cpp:223 if (systemState == SystemState::SUPPRESSING) {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R010,Firmware · cảm biến,Xác nhận lửa,"Mẫu có lửa đặt flameFirstDetectedAt nếu đang 0, xóa timer clear; tại mẫu có lửa đạt >=1000 ms thì confirmed.","firmware/src/main.cpp:150–154
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:150–154
+firmware/include/config.h:49
+arduino/IotFireSystem_ArduinoIDE/config.h:49","firmware/src/main.cpp:150 void updateFlameConfirmation(unsigned long now) {
+firmware/src/main.cpp:151 if (sensors.flameDetected) {
+firmware/include/config.h:49 constexpr unsigned long FLAME_CONFIRM_MS = 1000;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R011,Firmware · cảm biến,Xóa hoặc xác lập mất lửa,Mẫu hết lửa lập tức xóa timestamp phát hiện và confirmed; nếu timer clear chưa có thì bắt đầu tại mẫu này.,"firmware/src/main.cpp:155–159
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:155–159",firmware/src/main.cpp:155 } else {,BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R012,Firmware · trạng thái,Điều kiện phối hợp HIGH_RISK,smokeCritical && dhtOk && temperatureRate >= 0.35 °C/s. Nhiệt độ tuyệt đối không tham gia.,"firmware/src/main.cpp:206–209
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:206–209
+firmware/include/config.h:42–47
+arduino/IotFireSystem_ArduinoIDE/config.h:42–47","firmware/src/main.cpp:206 bool isHighRiskCondition() {
+firmware/src/main.cpp:207 return sensors.smokeCritical &&
+firmware/include/config.h:42 constexpr int SMOKE_CRITICAL_THRESHOLD = 1300;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R013,Firmware · trạng thái,Điều kiện sau cháy,"Không còn flameDetected, clear timer >0, đã >=3000 ms và không smokeCritical; không đòi gasDetected=false, nhiệt độ, ẩm, dhtOk hoặc rate.","firmware/src/main.cpp:212–216
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:212–216
+firmware/include/config.h:50
+arduino/IotFireSystem_ArduinoIDE/config.h:50","firmware/src/main.cpp:212 bool isEnvironmentSafeAfterFire() {
+firmware/src/main.cpp:213 const bool flameClearedLongEnough = !sensors.flameDetected &&
+firmware/include/config.h:50 constexpr unsigned long FLAME_CLEAR_MS = 3000;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R014,Firmware · trạng thái,Giữ hoặc thoát SUPPRESSING,"Có lửa thô hoặc confirmed thì giữ. Hết lửa và đạt điều kiện sau cháy thì POST_FIRE, trường hợp còn lại giữ.","firmware/src/main.cpp:222–229
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:222–229
+firmware/src/main.cpp:212–216
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:212–216","firmware/src/main.cpp:223 if (systemState == SystemState::SUPPRESSING) {
+firmware/src/main.cpp:212 bool isEnvironmentSafeAfterFire() {
+firmware/src/main.cpp:213 const bool flameClearedLongEnough = !sensors.flameDetected &&",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R015,Firmware · trạng thái,FIRE có lửa,FIRE có lửa thô hoặc confirmed thì giữ đến khi >=1000 ms từ lúc vào FIRE rồi SUPPRESSING. Kiểm tra tại tick sensor.,"firmware/src/main.cpp:231–238
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:231–238
+firmware/include/config.h:52
+arduino/IotFireSystem_ArduinoIDE/config.h:52","firmware/src/main.cpp:232 if (systemState == SystemState::FIRE) {
+firmware/include/config.h:52 constexpr unsigned long FIRE_TO_SUPPRESSING_MS = 1000;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R016,Firmware · trạng thái,FIRE mất lửa,"FIRE không raw/confirmed: POST_FIRE chỉ khi đạt điều kiện sau cháy; nếu chưa an toàn thì giữ FIRE, kể cả FIRE từ HIGH_RISK chưa từng thấy lửa.","firmware/src/main.cpp:232–243
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:232–243
+firmware/src/main.cpp:212–216
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:212–216","firmware/src/main.cpp:232 if (systemState == SystemState::FIRE) {
+firmware/src/main.cpp:212 bool isEnvironmentSafeAfterFire() {
+firmware/src/main.cpp:213 const bool flameClearedLongEnough = !sensors.flameDetected &&",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R017,Firmware · trạng thái,POST_FIRE tái cháy,"Flame confirmed được xét trước reset và đưa về FIRE, xóa resetRequested.","firmware/src/main.cpp:245–251
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:245–251",firmware/src/main.cpp:246 if (systemState == SystemState::POST_FIRE) {,BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R018,Firmware · trạng thái,POST_FIRE xác nhận reset,"Chỉ về NORMAL khi resetRequested && safe; xóa cờ. Các trường hợp khác giữ POST_FIRE, kể cả HIGH_RISK/gas/heat nếu không confirmed.","firmware/src/main.cpp:245–257
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:245–257",firmware/src/main.cpp:246 if (systemState == SystemState::POST_FIRE) {,BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R019,Firmware · trạng thái,FIRE theo lửa,"Từ NORMAL/HOT/WARNING/HIGH_RISK, confirmed thắng các điều kiện khác, xóa highRiskStartedAt, vào FIRE.","firmware/src/main.cpp:259–265
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:259–265",firmware/src/main.cpp:261 if (sensors.flameConfirmed) {,BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R020,Firmware · trạng thái,FIRE theo tổ hợp,"Từ nhóm đánh giá chung nếu tổ hợp đạt và timer còn 0, bắt đầu now. Khi chưa >=5000 ms vào/giữ HIGH_RISK, khi đạt thì FIRE dù không lửa. Mất tổ hợp tại nhánh chung reset timer trước khi xét gas/heat.","firmware/src/main.cpp:267–278
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:267–278
+firmware/include/config.h:51
+arduino/IotFireSystem_ArduinoIDE/config.h:51","firmware/src/main.cpp:268 if (isHighRiskCondition()) {
+firmware/include/config.h:51 constexpr unsigned long HIGH_RISK_CONFIRM_MS = 5000;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R021,Firmware · trạng thái,WARNING theo gas,"Sau khi không có đường lửa confirmed hay HIGH_RISK, gasDetected đưa vào/giữ WARNING kể cả nóng.","firmware/src/main.cpp:259–284
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:259–284",firmware/src/main.cpp:261 if (sensors.flameConfirmed) {,BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R022,Firmware · trạng thái,HOT hysteresis,"Sau nhánh lửa/khói, DHT hợp lệ: đang HOT giữ nếu T>37; ngoài HOT vào khi T>=40. Khi HOT và T<=37 hoặc DHT invalid, fallback NORMAL nếu không có điều kiện ưu tiên hơn.","firmware/src/main.cpp:280–297
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:280–297
+firmware/include/config.h:44–45
+arduino/IotFireSystem_ArduinoIDE/config.h:44–45","firmware/src/main.cpp:281 if (sensors.gasDetected) {
+firmware/include/config.h:44 constexpr float TEMP_FAN_ON = 40.0f;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R023,Firmware · trạng thái,NORMAL mặc định,Fallback sau các nhánh ưu tiên; cảm biến DHT NaN có thể về NORMAL khi gas/lửa không kích hoạt. Không có trạng thái lỗi/offline trong enum.,"firmware/src/main.cpp:259–297
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:259–297
+firmware/include/types.h:4–12
+arduino/IotFireSystem_ArduinoIDE/types.h:4–12","firmware/src/main.cpp:261 if (sensors.flameConfirmed) {
+firmware/include/types.h:4 enum class SystemState {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R024,Firmware · trạng thái,Cập nhật state và timer,"setState no-op nếu cùng state. Nếu khác thì previousState=state cũ, stateEnteredAt=millis. Latch và pumpStartedAt reset khi vào FIRE mới từ ngoài FIRE/SUPPRESSING hoặc đi vào NORMAL/HOT/WARNING/HIGH_RISK. POST_FIRE không reset các biến này.","firmware/src/main.cpp:69–94
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:69–94","firmware/src/main.cpp:69 void setState(SystemState nextState) {
+firmware/src/main.cpp:70 if (nextState == systemState) return;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R025,Firmware · đầu ra,Bước điều khiển đầu tiên,"setup đặt pin input/output như config, ép quạt, bơm, còi và hai LED OFF, khởi động DHT/I2C/OLED, rồi cấu hình MQTT. Sau reboot không đọc mode, latch hoặc state cũ từ lưu trữ.","firmware/src/main.cpp:749–800
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:749–800
+firmware/include/config.h:6–34
+arduino/IotFireSystem_ArduinoIDE/config.h:6–34","firmware/src/main.cpp:749 void setup() {
+firmware/src/main.cpp:750 Serial.begin(115200);
+firmware/include/config.h:6 #define MQ2_AO 34",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R026,Firmware · đầu ra,Polarity,Quạt và bơm HIGH bật/LOW tắt qua helper; buzzer HIGH bật/LOW tắt; hai LED cũng HIGH bật; bo không có feedback lưu lượng hoặc tiếp điểm qua đường điều khiển này.,"firmware/src/main.cpp:97–136
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:97–136
+firmware/include/config.h:18–25
+arduino/IotFireSystem_ArduinoIDE/config.h:18–25","firmware/src/main.cpp:97 void fanOn() {
+firmware/src/main.cpp:98 digitalWrite(QUAT, RELAY_ON);
+firmware/include/config.h:19 #define RELAY_ON HIGH",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R027,Firmware · đầu ra,Bắt đầu runtime bơm,"pumpOn đặt pumpStartedAt=millis chỉ ở cạnh OFF→ON; pumpOff cập nhật GPIO và flag, không xóa timestamp.","firmware/src/main.cpp:107–116
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:107–116","firmware/src/main.cpp:107 void pumpOn() {
+firmware/src/main.cpp:108 if (!actuators.pumpOn) pumpStartedAt = millis();",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R028,Firmware · đầu ra,Giới hạn bơm,"Nếu pumpOn && timestamp >0 và elapsed >=30 s tại applyActuators, latch OFF và tắt bơm trước switch. Latch chi phối NORMAL MANUAL, FIRE và SUPPRESSING.","firmware/src/main.cpp:303–322
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:303–322
+firmware/src/main.cpp:361–367
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:361–367
+firmware/include/config.h:53
+arduino/IotFireSystem_ArduinoIDE/config.h:53","firmware/src/main.cpp:303 void applyActuators() {
+firmware/src/main.cpp:304 const unsigned long now = millis();
+firmware/src/main.cpp:361 case SystemState::FIRE:
+firmware/src/main.cpp:362 case SystemState::SUPPRESSING:
+firmware/include/config.h:53 constexpr unsigned long PUMP_MAX_RUNTIME_MS = 30000;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R029,Firmware · đầu ra,NORMAL trong AUTO/MANUAL,"AUTO quạt, bơm, còi, đỏ OFF. MANUAL theo fan request, pump request + latch, còi chỉ khi override và request; LED đỏ OFF.","firmware/src/main.cpp:315–327
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:315–327",firmware/src/main.cpp:315 switch (systemState) {,BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R030,Firmware · đầu ra,HOT trong AUTO/MANUAL,AUTO quạt ON; MANUAL theo fan request. Bơm và đỏ OFF; còi chỉ khi MANUAL override ON.,"firmware/src/main.cpp:329–337
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:329–337","firmware/src/main.cpp:329 case SystemState::HOT:
+firmware/src/main.cpp:331 if (systemMode == SystemMode::AUTO || manualFanRequest) fanOn();",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R031,Firmware · đầu ra,WARNING và còi override,"Quạt, bơm OFF. Còi dùng pha cảnh báo 600 ms hoặc yêu cầu MANUAL override. Đỏ theo cùng biến pha; nhánh override bỏ cập nhật pha nên đỏ có thể đứng ON/OFF.","firmware/src/main.cpp:339–352
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:339–352
+firmware/include/config.h:60
+arduino/IotFireSystem_ArduinoIDE/config.h:60","firmware/src/main.cpp:339 case SystemState::WARNING:
+firmware/src/main.cpp:340 fanOff();
+firmware/include/config.h:60 constexpr unsigned long WARNING_BLINK_INTERVAL_MS = 600;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R032,Firmware · đầu ra,HIGH_RISK,"Luôn quạt/bơm OFF, còi/đỏ ON bất kể mode.","firmware/src/main.cpp:354–359
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:354–359","firmware/src/main.cpp:354 case SystemState::HIGH_RISK:
+firmware/src/main.cpp:355 fanOff();",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R033,Firmware · đầu ra,FIRE và SUPPRESSING,"Luôn quạt OFF, bơm ON nếu chưa latch, còi/đỏ ON bất kể mode.","firmware/src/main.cpp:361–368
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:361–368","firmware/src/main.cpp:361 case SystemState::FIRE:
+firmware/src/main.cpp:362 case SystemState::SUPPRESSING:",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R034,Firmware · đầu ra,POST_FIRE,"Quạt/bơm OFF, đỏ ON, còi định kỳ đổi pha 600 ms bất kể mode. Pha warning có thể giữ giá trị trước do dùng chung biến.","firmware/src/main.cpp:370–379
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:370–379
+firmware/src/main.cpp:55–59
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:55–59","firmware/src/main.cpp:370 case SystemState::POST_FIRE:
+firmware/src/main.cpp:371 fanOff();
+firmware/src/main.cpp:55 unsigned long previousGreenBlinkAt = 0;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R035,Firmware · đầu ra,LED xanh,"Đổi pha >=2000 ms khi NORMAL/HOT, OFF ở trạng thái khác. Pha/timestamp không reset khi state đổi.","firmware/src/main.cpp:382–391
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–391
+firmware/include/config.h:59
+arduino/IotFireSystem_ArduinoIDE/config.h:59","firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {
+firmware/include/config.h:59 constexpr unsigned long GREEN_BLINK_INTERVAL_MS = 2000;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R036,Firmware · đầu ra,OLED và serial,"OLED chỉ khi init thành công, hiển thị state, DHT hoặc ERROR, AO và gas flag, lửa raw, quạt/bơm và mode. Serial định kỳ thêm DO, critical, confirmed, rate, buzzer và kết nối.","firmware/src/main.cpp:684–743
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–743
+firmware/src/main.cpp:770–785
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:770–785
+firmware/src/main.cpp:827–835
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:827–835","firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;
+firmware/src/main.cpp:770 dht.begin();
+firmware/src/main.cpp:827 if (now - previousOledAt >= OLED_INTERVAL_MS) {",TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,NOT_FOUND,
+R037,Firmware · lệnh,Nhận lệnh,"Chỉ topic command đúng; parse JSON lỗi trả REJECTED INVALID_JSON; commandId/command thiếu rơi về chuỗi rỗng, strcmp phân biệt hoa thường; command lạ trả UNKNOWN_COMMAND. Không lọc ID đã xử lý hay TTL trong handler.","firmware/src/main.cpp:423–433
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:423–433
+firmware/src/main.cpp:543–554
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:543–554","firmware/src/main.cpp:423 void handleCommand(const String& body) {
+firmware/src/main.cpp:424 StaticJsonDocument<512> doc;
+firmware/src/main.cpp:543 publishCommandResponse(commandId, command, ""REJECTED"", ""UNKNOWN_COMMAND"");","RÀ SOÁT — giữ baseline, thay đổi chỉ sau duyệt",NOT_FOUND,
+R038,Firmware · lệnh,SET_AUTO_MODE,"ACK; mode=AUTO, xóa fan/pump/buzzer requests và buzzer override. Latch/reset/state giữ nguyên.","firmware/src/main.cpp:434–442
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:434–442","firmware/src/main.cpp:434 if (strcmp(command, ""SET_AUTO_MODE"") == 0) {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R039,Firmware · lệnh,SET_MANUAL_MODE,"ACK; mode=MANUAL, xóa override còi, giữ các request (kể cả request cũ).","firmware/src/main.cpp:444–449
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:444–449","firmware/src/main.cpp:444 if (strcmp(command, ""SET_MANUAL_MODE"") == 0) {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R040,Firmware · lệnh,FAN_ON,"Từ chối WARNING/HIGH_RISK/FIRE/SUPPRESSING. Các state còn lại ACK, mode=MANUAL, request ON; POST_FIRE vẫn ép quạt OFF.","firmware/src/main.cpp:416–421
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:416–421
+firmware/src/main.cpp:451–459
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:451–459
+firmware/src/main.cpp:370–372
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:370–372","firmware/src/main.cpp:416 bool unsafeFanOnState() {
+firmware/src/main.cpp:417 return systemState == SystemState::FIRE ||
+firmware/src/main.cpp:451 if (strcmp(command, ""FAN_ON"") == 0) {
+firmware/src/main.cpp:370 case SystemState::POST_FIRE:
+firmware/src/main.cpp:371 fanOff();",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R041,Firmware · lệnh,FAN_OFF,"Mọi state ACK, đặt MANUAL và fan request OFF. Hành vi output theo vòng cảm biến.","firmware/src/main.cpp:462–467
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:462–467
+firmware/src/main.cpp:814–819
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:814–819","firmware/src/main.cpp:462 if (strcmp(command, ""FAN_OFF"") == 0) {
+firmware/src/main.cpp:814 if (now - previousSensorAt >= SENSOR_INTERVAL_MS) {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R042,Firmware · lệnh,PUMP_ON,"Chỉ NORMAL; ACK và đặt MANUAL/request ON, không kiểm latch tại handler. Bơm có thể tiếp tục OFF do latch.","firmware/src/main.cpp:469–479
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:469–479
+firmware/src/main.cpp:315–319
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:315–319","firmware/src/main.cpp:469 if (strcmp(command, ""PUMP_ON"") == 0) {
+firmware/src/main.cpp:315 switch (systemState) {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R043,Firmware · lệnh,PUMP_OFF,"Từ chối FIRE/SUPPRESSING, còn lại ACK và đặt MANUAL/request OFF.","firmware/src/main.cpp:481–491
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:481–491","firmware/src/main.cpp:481 if (strcmp(command, ""PUMP_OFF"") == 0) {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R044,Firmware · lệnh,BUZZER_ON,"Chỉ MANUAL; ghi request=true/override=true, digitalWrite ngay rồi ACK; vòng sau áp quy tắc trạng thái.","firmware/src/main.cpp:493–503
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:493–503
+firmware/src/main.cpp:303–379
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:303–379","firmware/src/main.cpp:493 if (strcmp(command, ""BUZZER_ON"") == 0) {
+firmware/src/main.cpp:303 void applyActuators() {
+firmware/src/main.cpp:304 const unsigned long now = millis();",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R045,Firmware · lệnh,BUZZER_OFF,"Chỉ MANUAL. HIGH_RISK/FIRE/SUPPRESSING ép còi ON rồi reject; POST_FIRE reject riêng. NORMAL/HOT/WARNING tắt ngay, đặt request=false và override=true.","firmware/src/main.cpp:505–527
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:505–527","firmware/src/main.cpp:505 if (strcmp(command, ""BUZZER_OFF"") == 0) {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R046,Firmware · lệnh,RESET_ALARM,"Chỉ POST_FIRE và safe tại snapshot đang có; ACK khi đặt cờ, không đổi state tại handler. Tick kế tiếp có thể giữ hoặc ưu tiên tái cháy.","firmware/src/main.cpp:529–541
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:529–541
+firmware/src/main.cpp:245–257
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:245–257","firmware/src/main.cpp:529 if (strcmp(command, ""RESET_ALARM"") == 0) {
+firmware/src/main.cpp:246 if (systemState == SystemState::POST_FIRE) {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R047,Firmware · lệnh,Xuất phản hồi command,"Khi MQTT connected, gửi ID, command, deviceId, status, reason/message nếu có. ACK là handler nhận yêu cầu, không có phản hồi vật lý. Không queue khi disconnected.","firmware/src/main.cpp:397–414
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:397–414
+firmware/src/main.cpp:451–490
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:451–490","firmware/src/main.cpp:397 void publishCommandResponse(const char* commandId,
+firmware/src/main.cpp:398 const char* command,
+firmware/src/main.cpp:451 if (strcmp(command, ""FAN_ON"") == 0) {","RÀ SOÁT — giữ baseline, thay đổi chỉ sau duyệt",NOT_FOUND,
+R048,Firmware · MQTT,Wi-Fi reconnect,"WiFi STA và begin khi chưa connected, không vòng chờ tại helper; loop thử mỗi 5000 ms trước khi xử lý sensor, không xóa manual request/latch/ALARMs khi mất mạng.","firmware/src/main.cpp:557–564
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:557–564
+firmware/src/main.cpp:802–819
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:802–819
+firmware/src/main.cpp:32–59
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:32–59","firmware/src/main.cpp:557 void connectWiFi() {
+firmware/src/main.cpp:558 if (WiFi.status() == WL_CONNECTED) return;
+firmware/src/main.cpp:802 void loop() {
+firmware/src/main.cpp:803 const unsigned long now = millis();
+firmware/src/main.cpp:32 SensorSnapshot sensors;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R049,Firmware · MQTT,MQTT reconnect và TLS,"Chỉ thử khi Wi-Fi connected và MQTT rớt; CA rỗng thì dừng, chờ clock >=1700000000, yêu cầu NTP một lần. Client ID ghép ID và efuse. Connect thành công thì subscribe command. Socket=1 s, buffer=1024, không task riêng.","firmware/src/main.cpp:566–597
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:566–597
+firmware/src/main.cpp:787–812
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:787–812","firmware/src/main.cpp:566 void connectMqtt() {
+firmware/src/main.cpp:567 if (WiFi.status() != WL_CONNECTED || mqtt.connected()) return;
+firmware/src/main.cpp:787 mqtt.setServer(MQTT_HOST, MQTT_PORT);",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R050,Firmware · MQTT,Thứ tự tick,"Sau reconnect và mqtt.loop, scheduler chạy read→evaluate→actuators→event, rồi telemetry, OLED, serial nếu đến kỳ. Thời gian vòng kiểm tra không phải hard deadline.","firmware/src/main.cpp:802–835
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:802–835
+firmware/include/config.h:55–60
+arduino/IotFireSystem_ArduinoIDE/config.h:55–60","firmware/src/main.cpp:802 void loop() {
+firmware/src/main.cpp:803 const unsigned long now = millis();
+firmware/include/config.h:55 constexpr unsigned long SENSOR_INTERVAL_MS = 2000; // DHT22 nên đọc khoảng >= 2 giây/lần",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R051,Firmware · MQTT,Phát event theo state,Tick đầu đặt baseline state rồi return; state không đổi thì không phát; cập nhật lastPublished sau xử lý dù publish không thành công hoặc offline. NORMAL không phát event.,"firmware/src/main.cpp:599–625
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:599–625
+firmware/src/main.cpp:641–648
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:641–648","firmware/src/main.cpp:599 void publishEvent(const char* eventType, const char* severity, const char* message) {
+firmware/src/main.cpp:600 if (!mqtt.connected()) return;
+firmware/src/main.cpp:641 case SystemState::HOT:
+firmware/src/main.cpp:642 publishEvent(""HIGH_TEMPERATURE"", ""WARNING"", ""Temperature above cooling threshold"");",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R052,Firmware · MQTT,Ánh xạ event,"HOT→HIGH_TEMPERATURE/WARNING, WARNING→SMOKE_WARNING/WARNING, HIGH_RISK→HIGH_RISK/HIGH, FIRE→FIRE_DETECTED/CRITICAL, SUPPRESSING→FIRE_SUPPRESSING/CRITICAL, POST_FIRE→FIRE_CLEARED/INFO.","firmware/src/main.cpp:625–645
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:625–645",firmware/src/main.cpp:625 switch (systemState) {,"RÀ SOÁT — giữ baseline, thay đổi chỉ sau duyệt",NOT_FOUND,
+R053,Firmware · MQTT,Payload telemetry,"Gửi state, mode, DHT temperatures/humidity hoặc null, rate, AO và smokeLevel CRITICAL/WARNING/NORMAL, raw/confirmed flame, 3 trạng thái thiết bị, dhtOk/RSSI/uptime. DO và LED, latch, request, reset, timestamp threshold không có trong payload.","firmware/src/main.cpp:650–678
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:650–678","firmware/src/main.cpp:650 void publishTelemetry() {
+firmware/src/main.cpp:651 if (!mqtt.connected()) return;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R054,Firmware · MQTT,Kết nối và hàng đợi,"Chỉ publish khi connected, không replay; telemetry tiếp tục theo lịch khi reconnect; event không retain và publish/subscribe QoS mặc định 0 theo PubSubClient local. Không LWT ứng dụng.","firmware/src/main.cpp:397–414
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:397–414
+firmware/src/main.cpp:590–612
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:590–612
+firmware/src/main.cpp:650–678
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:650–678
+firmware/.pio/libdeps/esp32dev/PubSubClient/src/PubSubClient.cpp:169–175
+firmware/.pio/libdeps/esp32dev/PubSubClient/src/PubSubClient.cpp:436–470
+firmware/.pio/libdeps/esp32dev/PubSubClient/src/PubSubClient.cpp:605–609","firmware/src/main.cpp:397 void publishCommandResponse(const char* commandId,
+firmware/src/main.cpp:398 const char* command,
+firmware/src/main.cpp:590 String clientId = String(DEVICE_ID) + ""-"" + String((uint32_t)ESP.getEfuseMac(), HEX);
+firmware/src/main.cpp:650 void publishTelemetry() {
+firmware/src/main.cpp:651 if (!mqtt.connected()) return;
+firmware/.pio/libdeps/esp32dev/PubSubClient/src/PubSubClient.cpp:169 boolean PubSubClient::connect(const char *id, const char *user, const char *pass) {
+firmware/.pio/libdeps/esp32dev/PubSubClient/src/PubSubClient.cpp:436 boolean PubSubClient::publish(const char* topic, const char* payload) {
+firmware/.pio/libdeps/esp32dev/PubSubClient/src/PubSubClient.cpp:605 boolean PubSubClient::subscribe(const char* topic) {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R055,ASP.NET · auth,Đăng nhập,"Lookup username, verify ASP.NET Identity, fail→401, success cấp JWT có role và username. API body giới hạn username/password theo DTO.","backend/Controllers/AuthController.cs:14–26
+backend/DTOs/Contracts.cs:6–14
+backend/Services/JwtTokenService.cs:10–29","backend/Controllers/AuthController.cs:14 [HttpPost(""login"")]
+backend/Controllers/AuthController.cs:15 public async Task<ActionResult<LoginResponse>> Login(LoginRequest request)
+backend/DTOs/Contracts.cs:6 public sealed class LoginRequest
+backend/DTOs/Contracts.cs:8 [Required, StringLength(100)]
+backend/Services/JwtTokenService.cs:10 public (string Token, int ExpiresIn) Create(string username, string role)
+backend/Services/JwtTokenService.cs:13 var issuer = config[""Jwt:Issuer""] ?? ""IotFire"";",TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,CÓ,"HIST_AUTH (log lịch sử, local) AUDIT_GCP_REALTIME_2026-12-09.md:91-96,138-147"
+R056,ASP.NET · auth,"Bearer, SignalR và CORS","Xác thực issuer/audience/lifetime/chữ ký. Hub /iotHub authorize; nhận access_token query cho Hub. CORS origin whitelist, có credentials. Controller điều khiển role ADMIN, GET/ack yêu cầu đăng nhập.","backend/Program.cs:82–123
+backend/Program.cs:130–133
+backend/Hubs/IotHub.cs:6–8
+backend/Controllers/DevicesController.cs:12–23
+backend/Controllers/DevicesController.cs:71–79
+backend/Controllers/AlertsController.cs:8–10","backend/Program.cs:82 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+backend/Program.cs:130 app.UseAuthentication();
+backend/Hubs/IotHub.cs:6 [Authorize]
+backend/Hubs/IotHub.cs:7 public sealed class IotHub : Hub
+backend/Controllers/DevicesController.cs:12 [ApiController]
+backend/Controllers/DevicesController.cs:13 [Route(""api/devices"")]
+backend/Controllers/DevicesController.cs:71 [HttpPost(""{deviceCode}/commands"")]
+backend/Controllers/DevicesController.cs:72 [Authorize(Roles = ""ADMIN"")]",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,"HIST_AUTH (log lịch sử, local) AUDIT_GCP_REALTIME_2026-12-09.md:91-96,138-147"
+R057,ASP.NET · auth,Seed admin/migration,"Migration chạy ở startup trước app.Run; với SQL Server có baseline legacy; tạo admin nếu thiếu. Tối đa 10 lần thử, delay 3 giây giữa các lỗi, lần cuối lỗi được propagate.","backend/Program.cs:154–189
+backend/Program.cs:191–226","backend/Program.cs:154 const int databaseAttempts = 10;
+backend/Program.cs:191 static async Task PrepareLegacySqlServerDatabaseForMigrationsAsync(AppDbContext db)",TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,CÓ,"HIST_AUTH (log lịch sử, local) AUDIT_GCP_REALTIME_2026-12-09.md:91-96,138-147"
+R058,ASP.NET · MQTT,Kết nối broker,"MQTT cloud yêu cầu TLS, kiểm chứng thư/hostname, clean session, xác thực khi username có giá trị; subscribe ba topic wildcard.",backend/Services/MqttBackgroundService.cs:104–140,"backend/Services/MqttBackgroundService.cs:104 private async Task ConnectAsync(CancellationToken ct)
+backend/Services/MqttBackgroundService.cs:106 var mode = _config[""Mqtt:Mode""] ?? ""local"";",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,"HIST_FAULT (log lịch sử, fault injection local) AUDIT_GCP_REALTIME_2026-12-09.md:149-164"
+R059,ASP.NET · MQTT,Vòng background,"Kết nối trước offline/timeout sweeps; vòng bình thường delay 3 s, lỗi backoff min(60,2^min(attempt,6)) s, reset attempt sau connect; broker không kết nối được có thể trì hoãn cả hai sweep.",backend/Services/MqttBackgroundService.cs:76–102,backend/Services/MqttBackgroundService.cs:76 protected override async Task ExecuteAsync(CancellationToken stoppingToken),BẢO TOÀN — cần kiểm soát khi nâng cấp,MỘT_PHẦN,"HIST_FAULT (log lịch sử, fault injection local) AUDIT_GCP_REALTIME_2026-12-09.md:149-164"
+R060,ASP.NET · MQTT,Filtre đầu vào transient,"Bỏ retained, topic phải phân tách thành 5 đoạn đúng prefix; dispatch theo suffix. Lỗi deserialize/handler được log; không backfill.",backend/Services/MqttBackgroundService.cs:143–185,"backend/Services/MqttBackgroundService.cs:143 private async Task HandleMessageAsync(MqttApplicationMessageReceivedEventArgs args)
+backend/Services/MqttBackgroundService.cs:145 try",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R061,ASP.NET · dữ liệu,Validate telemetry,"JsonRequired cho toàn bộ field kể cả temp/hum được phép null. DeviceId không trống, <=100 và khớp topic chính xác; state/mode/smokeLevel trong danh sách. Không so ADC/rate/uptime với state hoặc loại trùng/lệch thứ tự.","backend/DTOs/Contracts.cs:16–50
+backend/Services/MqttBackgroundService.cs:40–47
+backend/Services/MqttBackgroundService.cs:199–221","backend/DTOs/Contracts.cs:16 public sealed class TelemetryDto
+backend/DTOs/Contracts.cs:18 [JsonRequired]
+backend/Services/MqttBackgroundService.cs:40 private static readonly HashSet<string> ValidStates = new(StringComparer.Ordinal)
+backend/Services/MqttBackgroundService.cs:42 ""NORMAL"", ""HOT"", ""WARNING"", ""HIGH_RISK"", ""FIRE"", ""SUPPRESSING"", ""POST_FIRE""
+backend/Services/MqttBackgroundService.cs:199 private async Task HandleTelemetryAsync(string topicDeviceCode, string payload)
+backend/Services/MqttBackgroundService.cs:201 var dto = JsonSerializer.Deserialize<TelemetryDto>(payload, JsonOptions);",BẢO TOÀN — cần kiểm soát khi nâng cấp,MỘT_PHẦN,"HIST_TELEM (log lịch sử, local) AUDIT_GCP_REALTIME_2026-12-09.md:91-136"
+R062,ASP.NET · dữ liệu,Telemetry làm nguồn trạng thái,"Mỗi packet hợp lệ đóng dấu receivedAt=UTC server, cập nhật runtime LastSeen và online. SignalR TelemetryUpdated toàn Hub gửi mọi packet trước DB gate; lỗi Hub có thể vẫn lưu, lỗi persist không thu hồi broadcast.","backend/Services/MqttBackgroundService.cs:219–255
+backend/Services/MqttBackgroundService.cs:278–322","backend/Services/MqttBackgroundService.cs:219 var receivedAt = DateTime.UtcNow;
+backend/Services/MqttBackgroundService.cs:278 if (!_persistenceGate.TryBeginPersistence(dto.DeviceId, dto.State, monotonicTimestamp, out var lease))",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,"HIST_TELEM (log lịch sử, local) AUDIT_GCP_REALTIME_2026-12-09.md:91-136
+HIST_FAULT (log lịch sử, fault injection local) AUDIT_GCP_REALTIME_2026-12-09.md:149-164"
+R063,ASP.NET · dữ liệu,Online lần đầu/reconnect,"Runtime TryAdd thành công gửi DeviceConnectionChanged ONLINE và FCM DEVICE_ONLINE, gồm cả lần đầu sau backend restart; không insert event ONLINE tại nhánh này. Tách riêng lỗi SignalR.","backend/Services/MqttBackgroundService.cs:219–225
+backend/Services/MqttBackgroundService.cs:258–277","backend/Services/MqttBackgroundService.cs:219 var receivedAt = DateTime.UtcNow;
+backend/Services/MqttBackgroundService.cs:258 if (becameOnline)",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R064,ASP.NET · dữ liệu,Gate cấu hình,"Cần TelemetryPersistence:IntervalSeconds 1–3600 s, default file 10. So thời gian monotonic với max(last persisted,last attempted), theo từng device; lần đầu baseline 0 được lưu.","backend/Services/TelemetryPersistenceGate.cs:12–24
+backend/Services/TelemetryPersistenceGate.cs:28–54
+backend/appsettings.json:37–39","backend/Services/TelemetryPersistenceGate.cs:12 private readonly ConcurrentDictionary<string, DeviceGate> _devices = new(StringComparer.Ordinal);
+backend/Services/TelemetryPersistenceGate.cs:13 private readonly TimeSpan _interval;
+backend/Services/TelemetryPersistenceGate.cs:28 public bool TryBeginPersistence(string deviceId, string state, long monotonicTimestamp,
+backend/Services/TelemetryPersistenceGate.cs:29 out TelemetryPersistenceLease lease)
+backend/appsettings.json:37 ""TelemetryPersistence"": {",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,GATE (mã verifier in-process) tools/IotFire.TelemetrySamplingVerifier/Program.cs:6-52
+R065,ASP.NET · dữ liệu,Bypass lấy mẫu,"Mọi thay đổi state và mọi mẫu WARNING/HIGH_RISK/FIRE/SUPPRESSING/POST_FIRE xin lưu ngay, kể cả lặp. InFlight chỉ một lease theo device, force khi bận đặt PendingImmediate cho packet sau.","backend/Services/TelemetryPersistenceGate.cs:8–11
+backend/Services/TelemetryPersistenceGate.cs:28–59","backend/Services/TelemetryPersistenceGate.cs:8 private static readonly HashSet<string> CriticalStates = new(StringComparer.Ordinal)
+backend/Services/TelemetryPersistenceGate.cs:10 ""WARNING"", ""HIGH_RISK"", ""FIRE"", ""SUPPRESSING"", ""POST_FIRE""
+backend/Services/TelemetryPersistenceGate.cs:28 public bool TryBeginPersistence(string deviceId, string state, long monotonicTimestamp,
+backend/Services/TelemetryPersistenceGate.cs:29 out TelemetryPersistenceLease lease)",BẢO TOÀN — cần kiểm soát khi nâng cấp,MỘT_PHẦN,"GATE (mã verifier in-process) tools/IotFire.TelemetrySamplingVerifier/Program.cs:6-52
+HIST_TELEM (log lịch sử, local) AUDIT_GCP_REALTIME_2026-12-09.md:91-136"
+R066,ASP.NET · dữ liệu,Persist device và reading,"Nếu gate cho phép, upsert device mặc định OFFLINE khi mới, gán status ONLINE/LastSeen/state/mode từ packet, thêm reading đầy đủ; flush. Hoàn tất lease khi lỗi/thành công, log mức error bị giới hạn mỗi phút/device; không queue packet bị mất.","backend/Services/MqttBackgroundService.cs:187–196
+backend/Services/MqttBackgroundService.cs:278–322
+backend/Services/MqttBackgroundService.cs:494–514
+backend/Services/TelemetryPersistenceGate.cs:55–70","backend/Services/MqttBackgroundService.cs:187 private async Task<Device> UpsertDeviceAsync(AppDbContext db, string deviceCode)
+backend/Services/MqttBackgroundService.cs:189 var device = await db.Devices.SingleOrDefaultAsync(x => x.DeviceCode == deviceCode);
+backend/Services/MqttBackgroundService.cs:278 if (!_persistenceGate.TryBeginPersistence(dto.DeviceId, dto.State, monotonicTimestamp, out var lease))
+backend/Services/MqttBackgroundService.cs:494 private void LogPersistenceFailure(string deviceId, Exception exception)
+backend/Services/MqttBackgroundService.cs:496 var now = DateTime.UtcNow;
+backend/Services/TelemetryPersistenceGate.cs:55 gate.InFlight = true;",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,"HIST_TELEM (log lịch sử, local) AUDIT_GCP_REALTIME_2026-12-09.md:91-136
+HIST_FAULT (log lịch sử, fault injection local) AUDIT_GCP_REALTIME_2026-12-09.md:149-164"
+R067,ASP.NET · dữ liệu,Retain raw,"Chỉ khi bật; RawDays mặc định 30, >=1. Lần đầu sau 2 phút, chu kỳ một ngày, xóa SensorReadings có ReceivedAt < cutoff; không xóa event/alert/command tại worker này.","backend/Services/TelemetryRetentionService.cs:11–48
+backend/appsettings.json:33–36
+docker-compose.gcp.yml:27–29","backend/Services/TelemetryRetentionService.cs:11 protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+backend/appsettings.json:33 ""TelemetryRetention"": {
+docker-compose.gcp.yml:27 TelemetryRetention__Enabled: ""${TelemetryRetention__Enabled:-true}""","RÀ SOÁT — giữ baseline, thay đổi chỉ sau duyệt",NOT_FOUND,
+R068,ASP.NET · dữ liệu,Đọc devices/latest/readings,"JWT; device lookup, 404 nếu thiếu, latest từ bản lưu có ReceivedAt mới nhất. Khoảng from/to inclusive, newest first, page min 1, size clamp 1..500 mặc định 100.",backend/Controllers/DevicesController.cs:12–68,"backend/Controllers/DevicesController.cs:12 [ApiController]
+backend/Controllers/DevicesController.cs:13 [Route(""api/devices"")]",BẢO TOÀN — cần kiểm soát khi nâng cấp,MỘT_PHẦN,"HIST_TELEM (log lịch sử, local) AUDIT_GCP_REALTIME_2026-12-09.md:91-136"
+R069,ASP.NET · dữ liệu,Đọc event lịch sử,"JWT; lọc deviceId/eventType/severity/date, page+size, sort CreatedAt giảm, X-Total-Count; đọc ID không có→404.",backend/Controllers/EventsController.cs:8–41,"backend/Controllers/EventsController.cs:8 [ApiController]
+backend/Controllers/EventsController.cs:9 [Route(""api/events"")]",TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,NOT_FOUND,
+R070,ASP.NET · dữ liệu,Đọc cảnh báo lịch sử,"JWT; lọc deviceId/severity/ack/date, page+size, sort CreatedAt giảm, X-Total-Count.",backend/Controllers/AlertsController.cs:8–34,"backend/Controllers/AlertsController.cs:8 [ApiController]
+backend/Controllers/AlertsController.cs:9 [Route(""api/alerts"")]",TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,NOT_FOUND,
+R071,ASP.NET · sự kiện,Nhận và lưu event,"Yêu cầu field JSON, deviceId khớp topic; upsert device và ghi mỗi event nhận được. Không dùng event đổi CurrentState/Mode, không dedupe event SQL, không enum validate state/severity/eventType như telemetry.","backend/DTOs/Contracts.cs:52–66
+backend/Services/MqttBackgroundService.cs:326–353","backend/DTOs/Contracts.cs:52 public sealed class EventDto
+backend/DTOs/Contracts.cs:54 [JsonRequired]
+backend/Services/MqttBackgroundService.cs:326 private async Task HandleEventAsync(string topicDeviceCode, string payload)
+backend/Services/MqttBackgroundService.cs:328 var dto = JsonSerializer.Deserialize<EventDto>(payload, JsonOptions);",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R072,ASP.NET · sự kiện,Tạo alert và realtime,Persist alert khi severity CRITICAL/HIGH/WARNING; mọi event đã lưu vẫn phát DeviceStateChanged và AlertCreated; FIRE_DETECTED phát thêm FireDetected. Normal hóa dữ liệu phía frontend độc lập.,backend/Services/MqttBackgroundService.cs:345–381,backend/Services/MqttBackgroundService.cs:345 var eventRecord = new EventRecord,BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R073,ASP.NET · sự kiện,Xác nhận alert,"POST/legacy PUT theo numeric id, 404 nếu không có. Bất kỳ user đã xác thực đặt IsAcknowledged=true, time UTC và tên, lặp ghi lại. Không giao tiếp firmware.","backend/Controllers/AlertsController.cs:8–10
+backend/Controllers/AlertsController.cs:36–50","backend/Controllers/AlertsController.cs:8 [ApiController]
+backend/Controllers/AlertsController.cs:9 [Route(""api/alerts"")]
+backend/Controllers/AlertsController.cs:36 [HttpPost(""{id:long}/acknowledge"")]
+backend/Controllers/AlertsController.cs:37 public async Task<IActionResult> Acknowledge(long id)",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R074,ASP.NET · sự kiện,Event nào tạo FCM,"SMOKE_WARNING/HIGH_RISK/FIRE_DETECTED/FIRE_SUPPRESSING/FIRE_CLEARED map sang loại tương ứng; HIGH_TEMPERATURE không map. So eventType với event cuối cùng của cùng thiết bị, suppress nếu liền kề cùng loại. Online/offline từ nhánh riêng.","backend/Services/MqttBackgroundService.cs:336–343
+backend/Services/MqttBackgroundService.cs:383–395
+backend/Services/MqttBackgroundService.cs:275
+backend/Services/MqttBackgroundService.cs:489","backend/Services/MqttBackgroundService.cs:336 await using var scope = _scopeFactory.CreateAsyncScope();
+backend/Services/MqttBackgroundService.cs:383 var pushEventType = dto.EventType switch
+backend/Services/MqttBackgroundService.cs:275 await _push.SendEventAsync(""DEVICE_ONLINE"", $""online-{dto.DeviceId}-{receivedAt.Ticks}"");
+backend/Services/MqttBackgroundService.cs:489 await _push.SendEventAsync(""DEVICE_OFFLINE"", offlineEvents[d.Id].Id.ToString(), ct);",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R075,ASP.NET · FCM,Push khả dụng,"Có file credential, cấu hình enable hoặc fallback có path; file thiếu/lỗi init thì service giám sát còn hoạt động; push chỉ khi có map content.",backend/Services/PushNotificationService.cs:46–88,backend/Services/PushNotificationService.cs:46 try,TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,NOT_FOUND,
+R076,ASP.NET · FCM,Khử trùng push,"Key eventType:eventId, skip <1 phút, loại entry >1 giờ, trong memory. Lưu lần thử trước send; broadcast toàn bộ token đang active. Unregistered/InvalidArgument deactivate.",backend/Services/PushNotificationService.cs:86–135,"backend/Services/PushNotificationService.cs:86 public async Task SendEventAsync(string eventType, string eventId, CancellationToken ct = default)
+backend/Services/PushNotificationService.cs:88 if (_messaging is null || !Content.TryGetValue(eventType, out var content)) return;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R077,ASP.NET · FCM,Payload FCM,"Notification title/body, data eventId/type/route, Android high, sound default, channel theo event, tag theo eventId.","backend/Services/PushNotificationService.cs:25–35
+backend/Services/PushNotificationService.cs:138–165","backend/Services/PushNotificationService.cs:25 private static readonly IReadOnlyDictionary<string, PushContent> Content =
+backend/Services/PushNotificationService.cs:26 new Dictionary<string, PushContent>(StringComparer.Ordinal)
+backend/Services/PushNotificationService.cs:138 private static Message BuildMessage(string token, string eventType, string eventId, PushContent content)
+backend/Services/PushNotificationService.cs:140 #pragma warning disable CS0618 // Capacitor currently supplies an FCM registration token.",TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,NOT_FOUND,
+R078,ASP.NET · FCM,Đăng ký và hủy token,"JWT và user tồn tại cho register; theo token global tạo hoặc gán lại user, chuẩn hóa platform, active=true/timestamps. Unregister chỉ token thuộc username, idempotent khi không tồn tại; ràng buộc DTO.","backend/Controllers/PushController.cs:10–57
+backend/Controllers/PushController.cs:60–75
+backend/DTOs/Contracts.cs:94–109","backend/Controllers/PushController.cs:10 [ApiController]
+backend/Controllers/PushController.cs:11 [Route(""api/push"")]
+backend/Controllers/PushController.cs:60 [HttpPost(""unregister"")]
+backend/Controllers/PushController.cs:61 public async Task<IActionResult> Unregister(PushTokenUnregisterRequest request, CancellationToken ct)
+backend/DTOs/Contracts.cs:94 public sealed class PushTokenRegisterRequest
+backend/DTOs/Contracts.cs:96 [Required, StringLength(450, MinimumLength = 20)]","RÀ SOÁT — giữ baseline, thay đổi chỉ sau duyệt",NOT_FOUND,
+R079,ASP.NET · lệnh,Authorize và allowlist,"ADMIN, trim/upper, 9 lệnh, sai→400; thiết bị thiếu→404; mode route map AUTO/MANUAL; endpoint reset gửi RESET_ALARM.","backend/Controllers/DevicesController.cs:71–84
+backend/Controllers/DevicesController.cs:142–159
+backend/DTOs/Contracts.cs:68–78","backend/Controllers/DevicesController.cs:71 [HttpPost(""{deviceCode}/commands"")]
+backend/Controllers/DevicesController.cs:72 [Authorize(Roles = ""ADMIN"")]
+backend/Controllers/DevicesController.cs:142 [HttpPut(""{deviceCode}/mode"")]
+backend/Controllers/DevicesController.cs:143 [Authorize(Roles = ""ADMIN"")]
+backend/DTOs/Contracts.cs:68 public sealed class CommandRequest
+backend/DTOs/Contracts.cs:70 [Required, StringLength(50)]",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R080,ASP.NET · lệnh,Offline gate,"Dựa trên status và LastSeen đã persist, nếu !=ONLINE, null hoặc < UTC-now-10s (mặc định) trả 409. Không dùng map runtime mới nhất ở controller.","backend/Controllers/DevicesController.cs:83–89
+backend/Services/MqttBackgroundService.cs:219–222
+backend/Services/MqttBackgroundService.cs:278–292","backend/Controllers/DevicesController.cs:83 var device = await db.Devices.SingleOrDefaultAsync(x => x.DeviceCode == deviceCode, ct);
+backend/Services/MqttBackgroundService.cs:219 var receivedAt = DateTime.UtcNow;
+backend/Services/MqttBackgroundService.cs:278 if (!_persistenceGate.TryBeginPersistence(dto.DeviceId, dto.State, monotonicTimestamp, out var lease))",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R081,ASP.NET · lệnh,Khóa state/mode,FAN_ON chặn WARNING/HIGH_RISK/FIRE/SUPPRESSING; PUMP_OFF chặn FIRE/SUPPRESSING; PUMP_ON chỉ NORMAL; hai lệnh còi MANUAL; còi OFF chặn HIGH_RISK/FIRE/SUPPRESSING/POST_FIRE. Dựa state/mode DB. Reset state/safe do firmware quyết định.,"backend/Controllers/DevicesController.cs:91–115
+backend/Controllers/DevicesController.cs:156–159
+firmware/src/main.cpp:529–541
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:529–541","backend/Controllers/DevicesController.cs:91 if (commandType == ""FAN_ON"" &&
+backend/Controllers/DevicesController.cs:156 [HttpPost(""{deviceCode}/reset-alarm"")]
+backend/Controllers/DevicesController.cs:157 [Authorize(Roles = ""ADMIN"")]
+firmware/src/main.cpp:529 if (strcmp(command, ""RESET_ALARM"") == 0) {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R082,ASP.NET · lệnh,Record và publish,"Ghi SENT trước publish, user RequestedBy, MQTT topic thiết bị payload commandId+command, QoS1, HTTP202. Lỗi MQTT đánh FAILED, lý do cố định, HTTP503. Không tự động retry command.","backend/Controllers/DevicesController.cs:117–139
+backend/Services/MqttBackgroundService.cs:551–563
+backend/Data/AppDbContext.cs:56–62
+backend/Models/Entities.cs:89–101","backend/Controllers/DevicesController.cs:117 var record = new CommandRecord
+backend/Services/MqttBackgroundService.cs:551 public async Task PublishCommandAsync(string deviceCode, string commandId, string command, CancellationToken ct = default)
+backend/Services/MqttBackgroundService.cs:553 if (!_client.IsConnected) throw new InvalidOperationException(""MQTT broker is offline"");
+backend/Data/AppDbContext.cs:56 modelBuilder.Entity<Alert>().HasIndex(x => new { x.DeviceId, x.CreatedAt });
+backend/Models/Entities.cs:89 public sealed class CommandRecord
+backend/Models/Entities.cs:91 public long Id { get; set; }",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R083,ASP.NET · lệnh,Command response,"ID cần có, topic/payload và device record khớp; EXECUTED→ACKNOWLEDGED, chấp nhận ACKNOWLEDGED/REJECTED/FAILED, reason ưu tiên reason hơn message, cập nhật trạng thái/kết quả/UTC và SignalR. Không guard state terminal, command type và trật tự.",backend/Services/MqttBackgroundService.cs:398–446,"backend/Services/MqttBackgroundService.cs:398 private async Task HandleCommandResponseAsync(string topicDeviceCode, string payload)
+backend/Services/MqttBackgroundService.cs:400 var dto = JsonSerializer.Deserialize<CommandResponseDto>(payload, JsonOptions);",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R084,ASP.NET · lệnh,Timeout command,"PENDING/SENT có RequestedAt < UTC-now-15s mặc định → TIMEOUT, lý do và ExecutedAt, SignalR. Cùng vòng quét sau MQTT connect, phản hồi sau timeout vẫn ghi đè.","backend/Services/MqttBackgroundService.cs:76–99
+backend/Services/MqttBackgroundService.cs:516–547
+backend/Services/MqttBackgroundService.cs:420–430
+backend/appsettings.json:27","backend/Services/MqttBackgroundService.cs:76 protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+backend/Services/MqttBackgroundService.cs:516 private async Task MarkTimedOutCommandsAsync(CancellationToken ct)
+backend/Services/MqttBackgroundService.cs:518 var timeoutSeconds = int.TryParse(_config[""CommandTimeoutSeconds""], out var s) ? s : 15;
+backend/Services/MqttBackgroundService.cs:420 if (command is not null)
+backend/appsettings.json:27 ""CommandTimeoutSeconds"": 15,",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R085,ASP.NET · kết nối,Offline detection,"Chỉ row DB ONLINE và persisted LastSeen < cutoff; runtime fresh loại candidate. Bỏ online marker, ghi OFFLINE và event WARNING (không thêm alert tại nhánh), sau save phát SignalR + FCM. Không đổi CurrentState.",backend/Services/MqttBackgroundService.cs:449–490,"backend/Services/MqttBackgroundService.cs:449 private async Task MarkOfflineDevicesAsync(CancellationToken ct)
+backend/Services/MqttBackgroundService.cs:451 var timeoutSeconds = int.TryParse(_config[""DeviceOfflineSeconds""], out var s) ? s : 10;",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R086,ASP.NET · schema,Toàn vẹn và phạm vi DB,"Unique user/device/token/commandId; reading index device+received, event/alert index device+created nhưng không unique event occurrence. Postgres migration bật RLS các bảng được liệt kê.","backend/Data/AppDbContext.cs:21–62
+backend/Data/PostgresMigrations/20261118090000_EnableSupabaseRls.cs:11–22","backend/Data/AppDbContext.cs:21 protected override void OnModelCreating(ModelBuilder modelBuilder)
+backend/Data/PostgresMigrations/20261118090000_EnableSupabaseRls.cs:12 private static readonly string[] Tables =
+backend/Data/PostgresMigrations/20261118090000_EnableSupabaseRls.cs:13 [","RÀ SOÁT — giữ baseline, thay đổi chỉ sau duyệt",NOT_FOUND,
+R087,ASP.NET · health,Health probe,"Kiểm tra DB CanConnect và MQTT IsConnected; trả 503 nếu không đạt. Firebase riêng trong payload, không quyết định health chính.",backend/Program.cs:134–151,"backend/Program.cs:134 app.MapGet(""/health"", async (AppDbContext db, MqttBackgroundService mqtt, IPushNotificationService push, CancellationToken ct) =>",TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,CÓ,"HIST_FAULT (log lịch sử, fault injection local) AUDIT_GCP_REALTIME_2026-12-09.md:149-164"
+R088,Cloudflare legacy · auth,JWT và phạm vi quyền,"Các API trừ login yêu cầu principal; /realtime yêu cầu principal và deviceId hợp lệ. Bearer hoặc WebSocket subprotocol. Lệnh chỉ ADMIN, acknowledge cho principal đã đăng nhập.","cloudflare/worker/src/index.ts:47–51
+cloudflare/worker/src/index.ts:127–132
+cloudflare/worker/src/index.ts:160–170
+cloudflare/worker/src/index.ts:231–237
+cloudflare/worker/src/index.ts:267–275
+cloudflare/worker/src/auth.ts:19–64","cloudflare/worker/src/index.ts:47 async function requireAuth(request: Request, env: Env): Promise<AuthPrincipal> {
+cloudflare/worker/src/index.ts:127 async function sendCommand(request: Request, env: Env, principal: AuthPrincipal, deviceId: string, forcedCommand?: string): Promise<Response> {
+cloudflare/worker/src/index.ts:160 async function api(request: Request, env: Env, url: URL): Promise<Response> {
+cloudflare/worker/src/index.ts:231 const acknowledge = url.pathname.match(/^\/api\/alerts\/(\d+)\/acknowledge$/);
+cloudflare/worker/src/index.ts:267 async fetch(request, env): Promise<Response> {
+cloudflare/worker/src/auth.ts:19 export async function createJwt(env: Env, principal: AuthPrincipal): Promise<{ token: string; expiresIn: number }> {
+cloudflare/worker/src/auth.ts:20 const expiresIn = Number(env.JWT_EXPIRES_SECONDS || ""3600"");",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,WAUTH (unit test Worker) cloudflare/worker/test/auth.test.ts:21-36
+R089,Cloudflare legacy · auth,Login và hạn chế tần suất,"Username 1–100 theo regex, password 1–200; per IP+username lower case, 5 lần/60 s; xác minh người dùng rồi cấp JWT. 429 với Retry-After 60.","cloudflare/worker/src/index.ts:97–113
+cloudflare/worker/src/realtime.ts:88–94
+cloudflare/worker/src/index.ts:285–288
+cloudflare/worker/src/auth.ts:19–34","cloudflare/worker/src/index.ts:97 async function login(request: Request, env: Env): Promise<Response> {
+cloudflare/worker/src/realtime.ts:88 private async rateLimit(input: { now: number }): Promise<Response> {
+cloudflare/worker/src/realtime.ts:90 const current = await this.state.storage.get<{ start: number; count: number }>(key);
+cloudflare/worker/src/index.ts:285 } catch (error) {
+cloudflare/worker/src/auth.ts:19 export async function createJwt(env: Env, principal: AuthPrincipal): Promise<{ token: string; expiresIn: number }> {
+cloudflare/worker/src/auth.ts:20 const expiresIn = Number(env.JWT_EXPIRES_SECONDS || ""3600"");",BẢO TOÀN — cần kiểm soát khi nâng cấp,MỘT_PHẦN,WAUTH (unit test Worker) cloudflare/worker/test/auth.test.ts:21-36
+R090,Cloudflare legacy · webhook,Webhook và kích thước,"Yêu cầu secret header đã cấu hình; body khai báo hoặc byte thực >65536→413, JSON lỗi→400. Dispatch telemetry/event/command-response theo endpoint riêng.","cloudflare/worker/src/index.ts:11
+cloudflare/worker/src/index.ts:31–36
+cloudflare/worker/src/index.ts:53–76
+cloudflare/worker/src/index.ts:277–279","cloudflare/worker/src/index.ts:11 const MAX_BODY_BYTES = 64 * 1024;
+cloudflare/worker/src/index.ts:31 async function readJson(request: Request): Promise<unknown> {
+cloudflare/worker/src/index.ts:53 export async function webhook(request: Request, env: Env, type: ""telemetry"" | ""event"" | ""command-response""): Promise<Response> {
+cloudflare/worker/src/index.ts:54 const supplied = request.headers.get(""X-EMQX-Webhook-Secret"") ?? """";
+cloudflare/worker/src/index.ts:277 if (url.pathname === ""/webhooks/emqx/telemetry"" && request.method === ""POST"") return await webhook(request, env, ""telemetry"");",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,WINT (integration mock Worker) cloudflare/worker/test/integration.test.ts:12-96
+R091,Cloudflare legacy · webhook,Telemetry validation,"ID regex [A-Za-z0-9_-]{1,100}, enum 7 state, 2 mode, smoke NORMAL/WARNING/DANGER; temp/hum finite hoặc null, số hữu hạn, ADC 0..100000, uptime >=0, bool strict. Firmware CRITICAL bị reject.","cloudflare/worker/src/validation.ts:3–24
+firmware/src/main.cpp:664
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:664
+cloudflare/worker/src/index.ts:57–61","cloudflare/worker/src/validation.ts:3 const DEVICE_ID = /^[A-Za-z0-9_-]{1,100}$/;
+firmware/src/main.cpp:664 doc[""smokeLevel""] = sensors.smokeCritical ? ""CRITICAL"" : (sensors.gasDetected ? ""WARNING"" : ""NORMAL"");
+cloudflare/worker/src/index.ts:57 if (type === ""telemetry"") {",BẢO TOÀN — cần kiểm soát khi nâng cấp,MỘT_PHẦN,WVAL (unit test Worker) cloudflare/worker/test/validation.test.ts:6-19
+R092,Cloudflare legacy · webhook,Event và response validation,"Event yêu cầu ID hợp lệ, chuỗi nonempty có giới hạn, uptime finite. Response cần ID thiết bị đúng regex, commandId hex32, command/status string, reason/message nếu có phải string.",cloudflare/worker/src/validation.ts:27–48,"cloudflare/worker/src/validation.ts:27 export function parseEvent(value: unknown): DeviceEvent | null {
+cloudflare/worker/src/validation.ts:28 if (!value || typeof value !== ""object"") return null;","RÀ SOÁT — giữ baseline, thay đổi chỉ sau duyệt",CÓ,WVAL (unit test Worker) cloudflare/worker/test/validation.test.ts:6-19
+R093,Cloudflare legacy · dữ liệu,Đồng hồ runtime,"DO theo thiết bị, cập nhật online/telemetry time/state/latest theo thứ tự đến; không dedupe/sequence. Snapshot wall clock làm mốc cho persistence và alarm.","cloudflare/worker/src/realtime.ts:63–78
+cloudflare/worker/src/runtime.ts:12–33","cloudflare/worker/src/realtime.ts:63 private async telemetry(payload: Telemetry): Promise<Response> {
+cloudflare/worker/src/realtime.ts:64 const now = Date.now();
+cloudflare/worker/src/runtime.ts:12 export function decideTelemetry(
+cloudflare/worker/src/runtime.ts:13 previous: RuntimeState | null,",BẢO TOÀN — cần kiểm soát khi nâng cấp,MỘT_PHẦN,WRUN (unit test Worker) cloudflare/worker/test/runtime.test.ts:9-19
+R094,Cloudflare legacy · dữ liệu,Quyết định lưu,"Lần đầu hoặc khoảng >=10 s mặc định, mọi state change và mọi mẫu critical list → persist. LastPersistedAt tiến trước khi DB hoàn tất. SQL cập nhật device rồi insert reading qua hai request.","cloudflare/worker/src/realtime.ts:63–70
+cloudflare/worker/src/runtime.ts:17–31
+cloudflare/worker/src/data.ts:33–57
+cloudflare/worker/wrangler.jsonc:14","cloudflare/worker/src/realtime.ts:63 private async telemetry(payload: Telemetry): Promise<Response> {
+cloudflare/worker/src/realtime.ts:64 const now = Date.now();
+cloudflare/worker/src/runtime.ts:17 ): TelemetryDecision {
+cloudflare/worker/src/data.ts:33 export async function persistTelemetry(env: Env, telemetry: Telemetry, receivedAt: string): Promise<void> {
+cloudflare/worker/src/data.ts:34 const db = new SupabaseRest(env);
+cloudflare/worker/wrangler.jsonc:14 ""TELEMETRY_PERSIST_SECONDS"": ""10"",",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,"WRUN (unit test Worker) cloudflare/worker/test/runtime.test.ts:9-19
+WINT (integration mock Worker) cloudflare/worker/test/integration.test.ts:12-96"
+R095,Cloudflare legacy · dữ liệu,Realtime payload,"Broadcast raw WebSocket với type/data, systemState=payload.state. DO chờ persist khi cần trước broadcast; subscribe theo device, ping→pong; lỗi send đóng socket.","cloudflare/worker/src/realtime.ts:46–85
+cloudflare/worker/src/index.ts:272–275","cloudflare/worker/src/realtime.ts:46 webSocketMessage(socket: WebSocket, message: string | ArrayBuffer): void {
+cloudflare/worker/src/index.ts:272 if (url.pathname === ""/realtime"" && request.method === ""GET"") {",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,WINT (integration mock Worker) cloudflare/worker/test/integration.test.ts:12-96
+R096,Cloudflare legacy · dữ liệu,Device lookup/upsert,"Supabase query deviceCode; nếu thiếu tạo OFFLINE/NORMAL/AUTO/LastSeen null, xử lý cuộc đua bằng re-read. API latest lấy DB row thay vì runtime; readings/event/alert/command list có lọc/paging.","cloudflare/worker/src/data.ts:14–30
+cloudflare/worker/src/index.ts:160–229","cloudflare/worker/src/data.ts:14 export async function ensureDevice(env: Env, deviceCode: string): Promise<DeviceRow> {
+cloudflare/worker/src/data.ts:15 const db = new SupabaseRest(env);
+cloudflare/worker/src/index.ts:160 async function api(request: Request, env: Env, url: URL): Promise<Response> {","RÀ SOÁT — giữ baseline, thay đổi chỉ sau duyệt",NOT_FOUND,
+R097,Cloudflare legacy · kết nối,Online event,"Runtime chuyển offline→online hoặc lần đầu; persist event DEVICE_ONLINE INFO, báo realtime ONLINE, gửi FCM.","cloudflare/worker/src/realtime.ts:63–78
+cloudflare/worker/src/runtime.ts:17–20","cloudflare/worker/src/realtime.ts:63 private async telemetry(payload: Telemetry): Promise<Response> {
+cloudflare/worker/src/realtime.ts:64 const now = Date.now();
+cloudflare/worker/src/runtime.ts:17 ): TelemetryDecision {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R098,Cloudflare legacy · kết nối,Offline alarm,"Tại now−lastTelemetry >=15 s mặc định với runtime online, cập nhật runtime false, sau đó DB OFFLINE, event WARNING (alert qua persistEvent), broadcast và FCM. Nhánh !isOffline gọi setAlarm với lastTelemetry+timeout.","cloudflare/worker/src/realtime.ts:28–44
+cloudflare/worker/src/runtime.ts:36–37
+cloudflare/worker/src/data.ts:84–93","cloudflare/worker/src/realtime.ts:28 async alarm(): Promise<void> {
+cloudflare/worker/src/runtime.ts:36 export function isOffline(state: RuntimeState, nowMs: number, timeoutMs: number): boolean {
+cloudflare/worker/src/runtime.ts:37 return state.online && nowMs - state.lastTelemetryAt >= timeoutMs;
+cloudflare/worker/src/data.ts:84 export async function markDeviceOffline(env: Env, deviceCode: string, state: string): Promise<number> {
+cloudflare/worker/src/data.ts:85 const db = new SupabaseRest(env);",BẢO TOÀN — cần kiểm soát khi nâng cấp,MỘT_PHẦN,WRUN (unit test Worker) cloudflare/worker/test/runtime.test.ts:9-19
+R099,Cloudflare legacy · dữ liệu,Retention,"Cron 03:17 UTC hàng ngày; raw days mặc định 30, clamp tối thiểu 1, xóa SensorReadings có ReceivedAt < cutoff.","cloudflare/worker/wrangler.jsonc:14–16
+cloudflare/worker/wrangler.jsonc:39
+cloudflare/worker/src/index.ts:292–296","cloudflare/worker/wrangler.jsonc:14 ""TELEMETRY_PERSIST_SECONDS"": ""10"",
+cloudflare/worker/wrangler.jsonc:39 ""crons"": [""17 3 * * *""]
+cloudflare/worker/src/index.ts:292 async scheduled(_controller, env): Promise<void> {","RÀ SOÁT — giữ baseline, thay đổi chỉ sau duyệt",NOT_FOUND,
+R100,Cloudflare legacy · sự kiện,Event routing và push,"Persist mỗi event, alert cho CRITICAL/HIGH/WARNING. FIRE_DETECTED chỉ FireDetected, các loại khác AlertCreated. Push theo event map, gồm online/offline và không có dedupe loại liền kề như ASP.NET.","cloudflare/worker/src/data.ts:60–81
+cloudflare/worker/src/index.ts:64–71","cloudflare/worker/src/data.ts:60 export async function persistEvent(env: Env, event: DeviceEvent): Promise<{ id: number; pushType: string | null }> {
+cloudflare/worker/src/data.ts:61 const db = new SupabaseRest(env);
+cloudflare/worker/src/index.ts:64 if (type === ""event"") {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R101,Cloudflare legacy · sự kiện,Acknowledge alert,"POST/PUT numeric id, principal đăng nhập, ghi acknowledge/time/user, 404 nếu thiếu, không gửi firmware.","cloudflare/worker/src/index.ts:160–163
+cloudflare/worker/src/index.ts:231–235","cloudflare/worker/src/index.ts:160 async function api(request: Request, env: Env, url: URL): Promise<Response> {
+cloudflare/worker/src/index.ts:231 const acknowledge = url.pathname.match(/^\/api\/alerts\/(\d+)\/acknowledge$/);",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R102,Cloudflare legacy · FCM,Gửi FCM và dọn token,"Loại có content, chọn tối đa 25 token active theo Id tăng, gửi từng token data/title/channel; deactivate khi 404/UNREGISTERED/INVALID_ARGUMENT. Đăng ký theo user và token, hủy theo owner.","cloudflare/worker/src/fcm.ts:6–14
+cloudflare/worker/src/fcm.ts:54–82
+cloudflare/worker/src/index.ts:241–257","cloudflare/worker/src/fcm.ts:6 const CONTENT: Record<string, PushContent> = {
+cloudflare/worker/src/fcm.ts:54 export function fcmPayload(token: string, eventType: string, eventId: string, content: PushContent): unknown {
+cloudflare/worker/src/fcm.ts:55 return {
+cloudflare/worker/src/index.ts:241 async function registerPush(request: Request, env: Env, principal: AuthPrincipal): Promise<Response> {","RÀ SOÁT — giữ baseline, thay đổi chỉ sau duyệt",MỘT_PHẦN,WINT (integration mock Worker) cloudflare/worker/test/integration.test.ts:12-96
+R103,Cloudflare legacy · lệnh,Điều kiện nhận command,"ADMIN, 9 lệnh, normalize, online và fresh từ DO; state/mode từ latest runtime hoặc DB fallback. Guard fan/pump/buzzer bằng state như code, reset do firmware. BUZZER_OFF POST_FIRE dùng mã chung.","cloudflare/worker/src/index.ts:127–145
+cloudflare/worker/src/index.ts:170–178","cloudflare/worker/src/index.ts:127 async function sendCommand(request: Request, env: Env, principal: AuthPrincipal, deviceId: string, forcedCommand?: string): Promise<Response> {
+cloudflare/worker/src/index.ts:170 if (!validDeviceId(deviceId)) throw new HttpError(400, ""Invalid deviceId"");",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R104,Cloudflare legacy · lệnh,Xuất command,"Lưu SENT và ID dạng UUID bỏ gạch, EMQX HTTP publish QoS1 retain=false; thành công 202, lỗi cập nhật FAILED trả 503.","cloudflare/worker/src/index.ts:115–125
+cloudflare/worker/src/index.ts:145–157","cloudflare/worker/src/index.ts:115 export async function publishCommand(env: Env, deviceId: string, commandId: string, command: string): Promise<void> {
+cloudflare/worker/src/index.ts:116 const response = await fetch(`${env.EMQX_API_URL.replace(/\/$/, """")}/publish`, {
+cloudflare/worker/src/index.ts:145 const db = new SupabaseRest(env);",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,WINT (integration mock Worker) cloudflare/worker/test/integration.test.ts:12-96
+R105,Cloudflare legacy · lệnh,Nhận command-response,"Validate/normalize trạng thái, query CommandId và device khớp, ghi kết quả rồi broadcast. Không kiểm commandType và trạng thái terminal; không có sweep TIMEOUT trong scheduled handler.","cloudflare/worker/src/index.ts:79–95
+cloudflare/worker/src/index.ts:292–299","cloudflare/worker/src/index.ts:79 export async function handleCommandResponse(env: Env, response: CommandResponse): Promise<void> {
+cloudflare/worker/src/index.ts:80 const db = new SupabaseRest(env);
+cloudflare/worker/src/index.ts:292 async scheduled(_controller, env): Promise<void> {",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,WINT (integration mock Worker) cloudflare/worker/test/integration.test.ts:12-96
+R106,Web/Android · auth,Guard và phiên,"Route guard dựa local JWT exp, interceptor thêm Bearer. Login lưu phiên ở localStorage, native đồng thời Secure Storage. Server thực thi quyền cuối.","frontend/src/app/core/auth.service.ts:19–64
+frontend/src/app/core/auth.guard.ts:5–9
+frontend/src/app/core/auth.interceptor.ts:3–7","frontend/src/app/core/auth.service.ts:19 login(username: string, password: string) {
+frontend/src/app/core/auth.guard.ts:5 export const authGuard: CanActivateFn = () => {
+frontend/src/app/core/auth.guard.ts:6 const auth = inject(AuthService);
+frontend/src/app/core/auth.interceptor.ts:3 export const authInterceptor: HttpInterceptorFn = (req, next) => {
+frontend/src/app/core/auth.interceptor.ts:4 const token = localStorage.getItem('accessToken');",BẢO TOÀN — cần kiểm soát khi nâng cấp,MỘT_PHẦN,UI_AUTH (smoke mock UI chưa theo dõi trong Git) frontend/scripts/antam-ui-smoke.cjs:270-289
+R107,Web/Android · kết nối,Chọn endpoint,"Native dùng mobile origin, web local dùng URL tương đối, web khác dùng web origin. Angular proxy/nginx chuyển /api và /iotHub. Dùng SignalR, không có client /realtime của Worker.","frontend/src/environments/environment.ts:1–14
+frontend/proxy.conf.json:1–13
+frontend/nginx.conf:12–41
+frontend/src/app/core/realtime.service.ts:41–53","frontend/src/environments/environment.ts:1 import { Capacitor } from '@capacitor/core';
+frontend/proxy.conf.json:2 ""/api"": {
+frontend/nginx.conf:12 location /api/ {
+frontend/src/app/core/realtime.service.ts:41 private createConnection(): signalR.HubConnection {
+frontend/src/app/core/realtime.service.ts:42 const connection = new signalR.HubConnectionBuilder()",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,"HIST_WEB (log lịch sử, Angular local) AUDIT_GCP_REALTIME_2026-12-09.md:138-147"
+R108,Web/Android · kết nối,Theo dõi transport,"SignalR automatic reconnect [0,2000,5000,10000] ms, retry bổ sung sau 5000 ms khi start fail/onclose. Transport connecting/live/interrupted; khi connected reload latest/history nếu có devices; từ lần nối tiếp còn reload activity.","frontend/src/app/core/realtime.service.ts:14–78
+frontend/src/app/pages/dashboard/dashboard.component.ts:384–393
+frontend/src/app/pages/dashboard/dashboard.component.ts:486–510","frontend/src/app/core/realtime.service.ts:14 private readonly presentationConnection = new BehaviorSubject<'connecting' | 'live' | 'interrupted'>('connecting');
+frontend/src/app/core/realtime.service.ts:15 readonly presentationConnection$ = this.presentationConnection.asObservable();
+frontend/src/app/pages/dashboard/dashboard.component.ts:384 private bindRealtime(): void {
+frontend/src/app/pages/dashboard/dashboard.component.ts:385 this.subs.push(this.realtime.presentationConnection$.subscribe(status => this.transport = status));
+frontend/src/app/pages/dashboard/dashboard.component.ts:486 reloadDevice(): void {",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,UI_HISTORY (smoke mock UI chưa theo dõi trong Git) frontend/scripts/antam-ui-smoke.cjs:292-339
+R109,Web/Android · kết nối,Resume/mạng Android,"Chỉ native, khi app active hoặc network connected và còn login thì gọi start; đăng ký push khi đã đăng nhập. Mất app/network không gửi lệnh tới firmware.",frontend/src/app/core/mobile-lifecycle.service.ts:17–29,frontend/src/app/core/mobile-lifecycle.service.ts:17 async initialize(): Promise<void> {,BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R110,Web/Android · trạng thái,Nguồn currentState/mode,"Ưu tiên latest.systemState hoặc state, rồi device.currentState, fallback UNKNOWN. Mode tương tự. State/lock không suy từ ADC/T/ẩm; latest realtime chỉ thiết bị được chọn.","frontend/src/app/pages/dashboard/dashboard.component.ts:149–167
+frontend/src/app/pages/dashboard/dashboard.component.ts:394–403","frontend/src/app/pages/dashboard/dashboard.component.ts:149 get isOnline(): boolean {
+frontend/src/app/pages/dashboard/dashboard.component.ts:394 this.subs.push(this.realtime.telemetry$.subscribe(reading => {",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,"UI_STATE (smoke mock UI chưa theo dõi trong Git) frontend/scripts/antam-ui-smoke.cjs:232-268,458-468"
+R111,Web/Android · trạng thái,Trình bày stale và event,"telemetryLive = device ONLINE && transport live && latest && !latestUnavailable. visibleState dùng UNKNOWN/OFFLINE khi thiếu; banner giữ WARNING/critical khi stale, và FireDetected mới có thể hiện FIRE nếu currentState chưa critical.","frontend/src/app/pages/dashboard/dashboard.component.ts:182–184
+frontend/src/app/pages/dashboard/dashboard.component.ts:227–256
+frontend/src/app/pages/dashboard/dashboard.component.ts:415–417
+frontend/src/app/pages/dashboard/dashboard.component.html:58–67","frontend/src/app/pages/dashboard/dashboard.component.ts:182 get isCriticalState(): boolean {
+frontend/src/app/pages/dashboard/dashboard.component.ts:227 get telemetryLive(): boolean {
+frontend/src/app/pages/dashboard/dashboard.component.ts:415 this.subs.push(this.realtime.fire$.subscribe(event => {
+frontend/src/app/pages/dashboard/dashboard.component.html:58 <section class=""system-banner"" [ngClass]=""bannerTone"" [attr.role]=""dangerVisible ? 'alert' : 'status'"">",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,"UI_STATE (smoke mock UI chưa theo dõi trong Git) frontend/scripts/antam-ui-smoke.cjs:232-268,458-468"
+R112,Web/Android · trạng thái,Cảm biến và avatar hiển thị,"Smoke label firmware, flame confirmed/raw, DHT lỗi và giá trị trống có placeholder. Avatar warm ở NORMAL T>=35 chỉ ảnh hưởng hình. Hoạt ảnh bơm/khói/lửa cần telemetryLive, lửa dùng confirmed hoặc banner FIRE. Trạng thái cũ hiển thị thời điểm nhận hoặc nhãn lần đo trước, actuator không có boolean hiện chưa xác định.","frontend/src/app/pages/dashboard/dashboard.component.ts:259–292
+frontend/src/app/pages/dashboard/dashboard.component.ts:295–299
+frontend/src/app/presentation/dashboard-view.ts:6–14
+frontend/src/app/presentation/appearance.ts:13
+frontend/src/app/pages/dashboard/dashboard.component.html:144–146","frontend/src/app/pages/dashboard/dashboard.component.ts:259 get visualMood() {
+frontend/src/app/pages/dashboard/dashboard.component.ts:295 actuatorLabel(value: unknown): string {
+frontend/src/app/presentation/dashboard-view.ts:6 export function petMood(state: string, live: boolean, temperature: unknown): PetMood {
+frontend/src/app/presentation/dashboard-view.ts:7 if (!live) return 'off';
+frontend/src/app/presentation/appearance.ts:13 export const PET_WARMTH_C = 35;
+frontend/src/app/pages/dashboard/dashboard.component.html:144 <antam-house [compact]=""compactLayout"" [hazard]=""bannerTone === 'state-danger'"" [sensors]=""sensors"" [mood]=""visualMood"" [pumping]=""telemetryLive && latest?.pumpOn === true""",TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,CÓ,"UI_STATE (smoke mock UI chưa theo dõi trong Git) frontend/scripts/antam-ui-smoke.cjs:232-268,458-468"
+R113,Web/Android · trạng thái,Sắp xếp telemetry,"Append vào chart trước lọc current. Không dùng latest nếu receivedAt cũ hơn hoặc vô hiệu so với latest hợp lệ; bằng nhau được ghi đè. API latest áp cùng guard; chấp nhận ID hiện tại, ngắt request khi đổi device.","frontend/src/app/pages/dashboard/dashboard.component.ts:394–403
+frontend/src/app/pages/dashboard/dashboard.component.ts:471–514
+frontend/src/app/presentation/dashboard-view.ts:30–37","frontend/src/app/pages/dashboard/dashboard.component.ts:394 this.subs.push(this.realtime.telemetry$.subscribe(reading => {
+frontend/src/app/pages/dashboard/dashboard.component.ts:471 onDeviceChange(): void {
+frontend/src/app/presentation/dashboard-view.ts:30 export function mergeReadings(stored: Reading[], recent: Reading[]): Reading[] {
+frontend/src/app/presentation/dashboard-view.ts:31 const unique = new Map<string, Reading>();",BẢO TOÀN — cần kiểm soát khi nâng cấp,MỘT_PHẦN,UI_HISTORY (smoke mock UI chưa theo dõi trong Git) frontend/scripts/antam-ui-smoke.cjs:292-339
+R114,Web/Android · trạng thái,Kết nối thiết bị,DeviceConnectionChanged cập nhật device status rồi OFFLINE tạo thông báo cục bộ. Không kiểm timestamp của connection event. ONLINE được đặt bởi telemetry; UI không có timer đo tuổi latest riêng.,"frontend/src/app/pages/dashboard/dashboard.component.ts:394–414
+frontend/src/app/pages/dashboard/dashboard.component.ts:621–627
+frontend/src/app/pages/dashboard/dashboard.component.ts:227–228","frontend/src/app/pages/dashboard/dashboard.component.ts:394 this.subs.push(this.realtime.telemetry$.subscribe(reading => {
+frontend/src/app/pages/dashboard/dashboard.component.ts:621 private updateDeviceInList(deviceId: string, status: string, lastSeen?: string): void {
+frontend/src/app/pages/dashboard/dashboard.component.ts:622 const index = this.devices.findIndex(device => device.deviceCode === deviceId);
+frontend/src/app/pages/dashboard/dashboard.component.ts:227 get telemetryLive(): boolean {",BẢO TOÀN — cần kiểm soát khi nâng cấp,MỘT_PHẦN,"UI_STATE (smoke mock UI chưa theo dõi trong Git) frontend/scripts/antam-ui-smoke.cjs:232-268,458-468"
+R115,Web/Android · lịch sử,Mẫu biểu đồ và dữ liệu thiếu,"Hợp nhất theo receivedAt+uptime, sắp tăng, tối đa 500; overview 100. Chart DHT lỗi→null, raw-only flame=1 và confirmed=true=2, ngắt đoạn khi >25s. Recent/1h/24h/7d; page range tối đa 500 theo API.","frontend/src/app/presentation/dashboard-view.ts:30–37
+frontend/src/app/presentation/dashboard-view.ts:50–57
+frontend/src/app/presentation/sensor-chart.component.ts:9
+frontend/src/app/presentation/sensor-chart.component.ts:75–83
+frontend/src/app/pages/dashboard/dashboard.component.ts:517–573","frontend/src/app/presentation/dashboard-view.ts:30 export function mergeReadings(stored: Reading[], recent: Reading[]): Reading[] {
+frontend/src/app/presentation/dashboard-view.ts:31 const unique = new Map<string, Reading>();
+frontend/src/app/presentation/dashboard-view.ts:50 export function metricValue(reading: Reading | null | undefined, metric: Metric): number | null {
+frontend/src/app/presentation/dashboard-view.ts:51 if (reading?.dhtOk === false && (metric === 'temperature' || metric === 'humidity' || metric === 'temperatureRate'))
+frontend/src/app/presentation/sensor-chart.component.ts:9 const DISPLAY_GAP_MS = 25_000;
+frontend/src/app/presentation/sensor-chart.component.ts:75 const data: Point[] = [];
+frontend/src/app/pages/dashboard/dashboard.component.ts:517 selectRange(range: HistoryRange): void {",TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,CÓ,UI_HISTORY (smoke mock UI chưa theo dõi trong Git) frontend/scripts/antam-ui-smoke.cjs:292-339
+R116,Web/Android · cảnh báo,Thông báo từ Hub và FCM,AlertCreated→notify+reload activity; FireDetected chỉ cờ banner theo device. Android foreground nhận FCM vào cùng receiveNotification. Dedupe bằng recent eventId tối đa 100; không eventId thì không khóa bằng set.,"frontend/src/app/pages/dashboard/dashboard.component.ts:384–420
+frontend/src/app/pages/dashboard/dashboard.component.ts:656–670
+frontend/src/app/core/push-notification.service.ts:71–85","frontend/src/app/pages/dashboard/dashboard.component.ts:384 private bindRealtime(): void {
+frontend/src/app/pages/dashboard/dashboard.component.ts:385 this.subs.push(this.realtime.presentationConnection$.subscribe(status => this.transport = status));
+frontend/src/app/pages/dashboard/dashboard.component.ts:656 private receiveNotification(event: any): void {
+frontend/src/app/pages/dashboard/dashboard.component.ts:657 const eventId = String(event.eventId ?? event.id ?? '');
+frontend/src/app/core/push-notification.service.ts:71 private async ensureListeners(): Promise<void> {
+frontend/src/app/core/push-notification.service.ts:72 if (this.initialized) return;","RÀ SOÁT — giữ baseline, thay đổi chỉ sau duyệt",CÓ,"UI_STATE (smoke mock UI chưa theo dõi trong Git) frontend/scripts/antam-ui-smoke.cjs:232-268,458-468"
+R117,Web/Android · cảnh báo,Đã đọc và acknowledge,"API alert đã ack tính đã đọc; local read đóng dấu ID trên thiết bị/browser (tối đa 500 lưu), không gọi endpoint acknowledge. Toast tối đa 3 đang hiển thị, 9000 ms CRITICAL hoặc 5500 ms khác.","frontend/src/app/pages/dashboard/dashboard.component.ts:575–582
+frontend/src/app/pages/dashboard/dashboard.component.ts:692–721
+frontend/src/app/core/api.service.ts:9–35","frontend/src/app/pages/dashboard/dashboard.component.ts:575 loadAlerts(): void {
+frontend/src/app/pages/dashboard/dashboard.component.ts:692 markNotificationRead(item: NotificationItem): void {
+frontend/src/app/core/api.service.ts:9 devices() { return this.http.get<any[]>(`${environment.apiBaseUrl}/devices`); }","RÀ SOÁT — giữ baseline, thay đổi chỉ sau duyệt",MỘT_PHẦN,"UI_STATE (smoke mock UI chưa theo dõi trong Git) frontend/scripts/antam-ui-smoke.cjs:232-268,458-468"
+R118,Web/Android · điều khiển,UI guard,"Panel ADMIN; disable nếu offline/busy; fan/pump guard theo currentState, buzz cần MANUAL, OFF chặn 4 safety states, RESET button chỉ POST_FIRE; FAN_OFF/mode guard chung. Transport flag không dùng làm guard control.","frontend/src/app/pages/dashboard/dashboard.component.html:218–230
+frontend/src/app/pages/dashboard/dashboard.component.ts:219–221
+frontend/src/app/pages/dashboard/dashboard.component.ts:814–853","frontend/src/app/pages/dashboard/dashboard.component.html:218 <article class=""control-panel card"" *ngIf=""role === 'ADMIN'"">
+frontend/src/app/pages/dashboard/dashboard.component.ts:219 get controlsDisabled(): boolean {
+frontend/src/app/pages/dashboard/dashboard.component.ts:814 fanOnDisabled(): boolean {",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,"UI_CONTROL (smoke mock UI chưa theo dõi trong Git) frontend/scripts/antam-ui-smoke.cjs:184-228,400-410"
+R119,Web/Android · điều khiển,Gửi REST,"beginCommand chặn offline; đánh busy/SENDING. Khi API thành công cập nhật SENT/status, khi HTTP lỗi bỏ busy, 409→REJECTED, còn lại FAILED. Không có timer UI.","frontend/src/app/pages/dashboard/dashboard.component.ts:760–811
+frontend/src/app/core/api.service.ts:21–29","frontend/src/app/pages/dashboard/dashboard.component.ts:760 send(command: string): void {
+frontend/src/app/core/api.service.ts:21 command(deviceId: string, command: string) {",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,"UI_CONTROL (smoke mock UI chưa theo dõi trong Git) frontend/scripts/antam-ui-smoke.cjs:184-228,400-410"
+R120,Web/Android · điều khiển,Nhận response,"Lọc deviceId nếu có, không đối chiếu commandId với pending, bất kỳ response được nhận sẽ bỏ busy/ghi kết quả. Toast, activity key theo commandId, ACK được gắn nhãn đã thực hiện.","frontend/src/app/pages/dashboard/dashboard.component.ts:422–436
+frontend/src/app/pages/dashboard/dashboard.component.ts:672–683
+frontend/src/app/pages/dashboard/dashboard.component.ts:872–877","frontend/src/app/pages/dashboard/dashboard.component.ts:422 this.subs.push(this.realtime.commandStatus$.subscribe(response => {
+frontend/src/app/pages/dashboard/dashboard.component.ts:672 private addCommandActivity(response: any): void {
+frontend/src/app/pages/dashboard/dashboard.component.ts:673 const acknowledged = response.status === 'ACKNOWLEDGED';
+frontend/src/app/pages/dashboard/dashboard.component.ts:872 commandStatusLabel(status: string): string {",BẢO TOÀN — cần kiểm soát khi nâng cấp,MỘT_PHẦN,"UI_CONTROL (smoke mock UI chưa theo dõi trong Git) frontend/scripts/antam-ui-smoke.cjs:184-228,400-410"
+R121,Android · push,Quyền và đăng ký,"Native only, hỏi quyền khi prompt và caller cho phép; granted mới đăng ký. Logout unregister backend best effort rồi plugin/secure storage. Token gửi platform android và tên model, giữ secure storage.","frontend/src/app/core/push-notification.service.ts:34–69
+frontend/src/app/core/push-notification.service.ts:90–101
+frontend/src/app/pages/login/login.component.ts:27–43","frontend/src/app/core/push-notification.service.ts:34 async initializeAfterLogin(requestPermission: boolean): Promise<void> {
+frontend/src/app/core/push-notification.service.ts:90 private async registerToken(token: string): Promise<void> {
+frontend/src/app/core/push-notification.service.ts:91 if (!token) return;
+frontend/src/app/pages/login/login.component.ts:27 login() {",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R122,Android · push,Kênh và nhấn thông báo,"3 kênh fire_critical/warning/system importance 5/4/3, rung và âm default. Foreground normalize event; mở thông báo điều hướng '/' query event/eventId; fallback severity phân theo event type.",frontend/src/app/core/push-notification.service.ts:103–148,"frontend/src/app/core/push-notification.service.ts:103 private async createChannels(): Promise<void> {
+frontend/src/app/core/push-notification.service.ts:104 const channels = [",TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,NOT_FOUND,
+R123,Hạ tầng · local,Mosquitto mặc định local,"Compose chạy SQL Server 2022 và broker Mosquitto 2 cho fallback; conf persistence true, listener 1883, allow_anonymous false, dùng password file, không khai báo ACL file trong conf này. Smoke broker riêng allow_anonymous true, không persistence.","docker-compose.yml:1–45
+mosquitto/config/mosquitto.conf:1–6
+tools/mosquitto-smoke.conf:1–4","docker-compose.yml:1 services:
+mosquitto/config/mosquitto.conf:1 persistence true
+tools/mosquitto-smoke.conf:1 # Local integration-test broker. The Docker port must be bound to 127.0.0.1.",BẢO TOÀN — cần kiểm soát khi nâng cấp,CÓ,"HIST_FAULT (log lịch sử, fault injection local) AUDIT_GCP_REALTIME_2026-12-09.md:149-164"
+R124,Hạ tầng · GCP,Môi trường cấu hình,"Compose GCP đặt Postgres, MQTT cloud/TLS, FCM và retention mặc định bật; ASP.NET target SignalR được Angular/Android sử dụng. Runtime production không suy ra từ compose.","docker-compose.gcp.yml:1–33
+backend/Program.cs:15–41
+frontend/src/environments/environment.ts:6–13","docker-compose.gcp.yml:1 name: iot-fire-gcp
+backend/Program.cs:15 var databaseProvider = builder.Configuration[""Database:Provider""] ?? ""SqlServer"";
+frontend/src/environments/environment.ts:6 const isLocalWeb = !Capacitor.isNativePlatform() && localWebHosts.has(window.location.hostname);",TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,NOT_FOUND,
+R125,Công cụ · kiểm thử,Verifier lấy mẫu,"Công cụ gọi TelemetryPersistenceGate in-process; mô phỏng 15 packet/30s, 3 insert NORMAL, FIRE bypass, HOT transition, per-device và concurrent. Không kết nối DB/broker tại verifier.",tools/IotFire.TelemetrySamplingVerifier/Program.cs:1–65,tools/IotFire.TelemetrySamplingVerifier/Program.cs:1 using System.Diagnostics;,TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,CÓ,GATE (mã verifier in-process) tools/IotFire.TelemetrySamplingVerifier/Program.cs:6-52
+R126,Công cụ · dữ liệu,Migration và bảo toàn bản ghi,"Tool di trú SQL Server→Postgres có chế độ kiểm tra, kiểm grant riêng, chuyển Device state/mode, reading/event/alert/command giữ mapping. Tool không tham gia vòng điều khiển runtime.","tools/IotFire.DataMigration/Program.cs:70
+tools/IotFire.DataMigration/Program.cs:97
+tools/IotFire.DataMigration/Program.cs:196
+tools/IotFire.DataMigration/Program.cs:205
+tools/IotFire.DataMigration/Program.cs:212
+tools/IotFire.DataMigration/Program.cs:226","tools/IotFire.DataMigration/Program.cs:70 if (verifyOnly)
+tools/IotFire.DataMigration/Program.cs:97 if (grantServiceRole)
+tools/IotFire.DataMigration/Program.cs:196 CurrentState = x.CurrentState, CurrentMode = x.CurrentMode, LastSeen = UtcNullable(x.LastSeen),
+tools/IotFire.DataMigration/Program.cs:205 FlameDetected = x.FlameDetected, FlameConfirmed = x.FlameConfirmed, SystemState = x.SystemState,
+tools/IotFire.DataMigration/Program.cs:212 State = x.State, Message = x.Message, CreatedAt = Utc(x.CreatedAt)
+tools/IotFire.DataMigration/Program.cs:226 await destination.SaveChangesAsync();",TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,NOT_FOUND,
+R127,ASP.NET · cấu hình,Kiểm tra provider và TLS DB,Mặc định SqlServer. Postgres/PostgreSQL dùng Npgsql; ở Production yêu cầu SslMode VerifyFull và root certificate file tồn tại. Thiếu connection/provider không hỗ trợ làm startup lỗi.,backend/Program.cs:15–41,"backend/Program.cs:15 var databaseProvider = builder.Configuration[""Database:Provider""] ?? ""SqlServer"";",BẢO TOÀN — cần kiểm soát khi nâng cấp,NOT_FOUND,
+R128,ASP.NET · auth,Thiết lập khóa và claim JWT,"Startup yêu cầu signing key cấu hình tối thiểu 32 ký tự. JwtTokenService đặt issuer/audience, username/name, role và expiry mặc định 60 phút cho phiên.","backend/Program.cs:76–109
+backend/Services/JwtTokenService.cs:10–29
+backend/appsettings.json:8–13","backend/Program.cs:76 var jwtKey = builder.Configuration[""Jwt:Key""];
+backend/Services/JwtTokenService.cs:10 public (string Token, int ExpiresIn) Create(string username, string role)
+backend/Services/JwtTokenService.cs:13 var issuer = config[""Jwt:Issuer""] ?? ""IotFire"";
+backend/appsettings.json:8 ""Jwt"": {",BẢO TOÀN — cần kiểm soát khi nâng cấp,MỘT_PHẦN,"HIST_AUTH (log lịch sử, local) AUDIT_GCP_REALTIME_2026-12-09.md:91-96,138-147"
+R129,Cloudflare legacy · auth,CORS theo origin,"OPTIONS trả 204 và allowlist origin chính xác, expose X-Total-Count; API đính kèm header CORS khi origin được phép.","cloudflare/worker/src/index.ts:14–29
+cloudflare/worker/src/index.ts:267–288","cloudflare/worker/src/index.ts:14 function corsHeaders(request: Request, env: Env): HeadersInit {
+cloudflare/worker/src/index.ts:15 const origin = request.headers.get(""Origin"");
+cloudflare/worker/src/index.ts:267 async fetch(request, env): Promise<Response> {",TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,CÓ,WINT (integration mock Worker) cloudflare/worker/test/integration.test.ts:12-96
+R130,Công cụ · dữ liệu,Kiểm trước khi di trú,"Chế độ verify, grant và report có đường riêng. Di trú yêu cầu đích không có row sau migration, thực hiện trong transaction và so đếm. Không gọi từ vòng runtime.","tools/IotFire.DataMigration/Program.cs:70
+tools/IotFire.DataMigration/Program.cs:97
+tools/IotFire.DataMigration/Program.cs:160
+tools/IotFire.DataMigration/Program.cs:175–184
+tools/IotFire.DataMigration/Program.cs:231–268","tools/IotFire.DataMigration/Program.cs:70 if (verifyOnly)
+tools/IotFire.DataMigration/Program.cs:97 if (grantServiceRole)
+tools/IotFire.DataMigration/Program.cs:160 if (reportOnly)
+tools/IotFire.DataMigration/Program.cs:175 await destination.Database.MigrateAsync();
+tools/IotFire.DataMigration/Program.cs:231 IsActive = x.IsActive, CreatedAt = Utc(x.CreatedAt), UpdatedAt = Utc(x.UpdatedAt), LastSeenAt = Utc(x.LastSeenAt)","RÀ SOÁT — giữ baseline, thay đổi chỉ sau duyệt",NOT_FOUND,
+R131,Web/Android · lịch sử,Hoạt động gần đây và mã hóa severity,"Reload event qua API sau alert hoặc reconnect sau lần đầu; hủy request cũ, giữ activity command local và chọn ba mục mới nhất. HIGH/CRITICAL map CRITICAL, WARNING giữ, NORMAL/LOW map NORMAL, còn lại INFO.","frontend/src/app/pages/dashboard/dashboard.component.ts:384–393
+frontend/src/app/pages/dashboard/dashboard.component.ts:418–421
+frontend/src/app/pages/dashboard/dashboard.component.ts:588–608
+frontend/src/app/pages/dashboard/dashboard.component.ts:672–685
+frontend/src/app/pages/dashboard/dashboard.component.ts:897–902
+frontend/src/app/pages/dashboard/dashboard.component.html:334–340","frontend/src/app/pages/dashboard/dashboard.component.ts:384 private bindRealtime(): void {
+frontend/src/app/pages/dashboard/dashboard.component.ts:385 this.subs.push(this.realtime.presentationConnection$.subscribe(status => this.transport = status));
+frontend/src/app/pages/dashboard/dashboard.component.ts:418 this.subs.push(this.realtime.alert$.subscribe(event => {
+frontend/src/app/pages/dashboard/dashboard.component.ts:588 loadActivities(): void {
+frontend/src/app/pages/dashboard/dashboard.component.ts:672 private addCommandActivity(response: any): void {
+frontend/src/app/pages/dashboard/dashboard.component.ts:673 const acknowledged = response.status === 'ACKNOWLEDGED';
+frontend/src/app/pages/dashboard/dashboard.component.ts:897 private normalizeSeverity(severity: string): ActivityItem['severity'] {
+frontend/src/app/pages/dashboard/dashboard.component.ts:898 const value = (severity || 'INFO').toUpperCase();",TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,MỘT_PHẦN,UI_HISTORY (smoke mock UI chưa theo dõi trong Git) frontend/scripts/antam-ui-smoke.cjs:292-339
+R132,Web/Android · trạng thái,Hiệu ứng nguy cơ và nhãn lần đo,"Nhà hiển thị hazard từ bannerTone nguy hiểm; chỉ các pin có báo động mới mang cờ alert khi telemetry live. Cờ cháy/khói/bơm theo dữ liệu live; khi thiếu/stale nhãn output và sensor báo lần đo trước hoặc chưa xác định. CSS tạo hiệu ứng hiển thị, không mở thêm control.","frontend/src/app/pages/dashboard/dashboard.component.html:46–53
+frontend/src/app/pages/dashboard/dashboard.component.html:144–146
+frontend/src/app/pages/dashboard/dashboard.component.ts:269–299
+frontend/src/app/presentation/house.component.html:1
+frontend/src/app/presentation/house.component.html:9–15","frontend/src/app/pages/dashboard/dashboard.component.html:46 <ng-template #equipmentList>
+frontend/src/app/pages/dashboard/dashboard.component.html:144 <antam-house [compact]=""compactLayout"" [hazard]=""bannerTone === 'state-danger'"" [sensors]=""sensors"" [mood]=""visualMood"" [pumping]=""telemetryLive && latest?.pumpOn === true""
+frontend/src/app/pages/dashboard/dashboard.component.ts:269 get sensors(): SensorView[] {
+frontend/src/app/presentation/house.component.html:1 <section class=""house-visual"" [attr.data-mood]=""mood()"" [attr.data-pumping]=""pumping()"" [attr.data-hazard]=""hazard()"" [attr.data-smoke]=""smoky()"" [attr.data-burning]=""burning()"" [class.page-hidden]=""hidden() || !inView()"" [class.compact-house]=""compact()"">
+frontend/src/app/presentation/house.component.html:9 @for (sensor of sensors(); track sensor.icon; let index = $index) {",TƯƠNG THÍCH — hành vi hỗ trợ có thể đánh giá riêng,MỘT_PHẦN,"UI_STATE (smoke mock UI chưa theo dõi trong Git) frontend/scripts/antam-ui-smoke.cjs:232-268,458-468"

@@ -1,0 +1,5 @@
+PLATFORM: Espressif 32 (6.12.0) > Espressif ESP32 Dev Module
+PACKAGES:
+RAM:   [=         ]  14.5% (used 47652 bytes from 327680 bytes)
+Flash: [=======   ]  72.0% (used 943629 bytes from 1310720 bytes)
+========================= [SUCCESS] Took 44.91 seconds =========================

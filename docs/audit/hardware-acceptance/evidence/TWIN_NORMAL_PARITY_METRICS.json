@@ -1,0 +1,155 @@
+{
+  "scope": "ORDINARY_NORMAL_TELEMETRY_ONLY",
+  "ruleVersion": "V3",
+  "traceFirmware": [
+    "sha256:58bcaeba6c0bba2da16f9216fc785f77679a0b0e1f0ed97082e4ba3948b8baf6"
+  ],
+  "twinFirmwareSourceSha256": "efb67cfe8766debc397d2c74bdd1a3b69f5bc27508ccc0122970a1da7dca07bb",
+  "realObservedTransitions": 0,
+  "pairedSamples": 15,
+  "matched": {
+    "stateMatches": 15,
+    "modeMatches": 15,
+    "outputFlagsMatch": 15,
+    "dhtQualityMatches": 15,
+    "flameMatches": 15
+  },
+  "physicalTimingDeviationMs": null,
+  "pairs": [
+    {
+      "sample": 1,
+      "relativeTwinMs": 50,
+      "stateMatches": true,
+      "modeMatches": true,
+      "outputFlagsMatch": true,
+      "dhtQualityMatches": true,
+      "flameMatches": true
+    },
+    {
+      "sample": 2,
+      "relativeTwinMs": 2050,
+      "stateMatches": true,
+      "modeMatches": true,
+      "outputFlagsMatch": true,
+      "dhtQualityMatches": true,
+      "flameMatches": true
+    },
+    {
+      "sample": 3,
+      "relativeTwinMs": 4050,
+      "stateMatches": true,
+      "modeMatches": true,
+      "outputFlagsMatch": true,
+      "dhtQualityMatches": true,
+      "flameMatches": true
+    },
+    {
+      "sample": 4,
+      "relativeTwinMs": 6050,
+      "stateMatches": true,
+      "modeMatches": true,
+      "outputFlagsMatch": true,
+      "dhtQualityMatches": true,
+      "flameMatches": true
+    },
+    {
+      "sample": 5,
+      "relativeTwinMs": 8050,
+      "stateMatches": true,
+      "modeMatches": true,
+      "outputFlagsMatch": true,
+      "dhtQualityMatches": true,
+      "flameMatches": true
+    },
+    {
+      "sample": 6,
+      "relativeTwinMs": 10050,
+      "stateMatches": true,
+      "modeMatches": true,
+      "outputFlagsMatch": true,
+      "dhtQualityMatches": true,
+      "flameMatches": true
+    },
+    {
+      "sample": 7,
+      "relativeTwinMs": 12050,
+      "stateMatches": true,
+      "modeMatches": true,
+      "outputFlagsMatch": true,
+      "dhtQualityMatches": true,
+      "flameMatches": true
+    },
+    {
+      "sample": 8,
+      "relativeTwinMs": 14050,
+      "stateMatches": true,
+      "modeMatches": true,
+      "outputFlagsMatch": true,
+      "dhtQualityMatches": true,
+      "flameMatches": true
+    },
+    {
+      "sample": 9,
+      "relativeTwinMs": 16050,
+      "stateMatches": true,
+      "modeMatches": true,
+      "outputFlagsMatch": true,
+      "dhtQualityMatches": true,
+      "flameMatches": true
+    },
+    {
+      "sample": 10,
+      "relativeTwinMs": 18050,
+      "stateMatches": true,
+      "modeMatches": true,
+      "outputFlagsMatch": true,
+      "dhtQualityMatches": true,
+      "flameMatches": true
+    },
+    {
+      "sample": 11,
+      "relativeTwinMs": 20050,
+      "stateMatches": true,
+      "modeMatches": true,
+      "outputFlagsMatch": true,
+      "dhtQualityMatches": true,
+      "flameMatches": true
+    },
+    {
+      "sample": 12,
+      "relativeTwinMs": 22050,
+      "stateMatches": true,
+      "modeMatches": true,
+      "outputFlagsMatch": true,
+      "dhtQualityMatches": true,
+      "flameMatches": true
+    },
+    {
+      "sample": 13,
+      "relativeTwinMs": 24050,
+      "stateMatches": true,
+      "modeMatches": true,
+      "outputFlagsMatch": true,
+      "dhtQualityMatches": true,
+      "flameMatches": true
+    },
+    {
+      "sample": 14,
+      "relativeTwinMs": 26050,
+      "stateMatches": true,
+      "modeMatches": true,
+      "outputFlagsMatch": true,
+      "dhtQualityMatches": true,
+      "flameMatches": true
+    },
+    {
+      "sample": 15,
+      "relativeTwinMs": 30050,
+      "stateMatches": true,
+      "modeMatches": true,
+      "outputFlagsMatch": true,
+      "dhtQualityMatches": true,
+      "flameMatches": true
+    }
+  ]
+}

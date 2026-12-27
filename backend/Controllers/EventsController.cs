@@ -1,4 +1,5 @@
 using IotFire.Api.Data;
+using IotFire.Api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -8,7 +9,7 @@ namespace IotFire.Api.Controllers;
 [ApiController]
 [Route("api/events")]
 [Authorize]
-public sealed class EventsController(AppDbContext db) : ControllerBase
+public sealed class EventsController(AppDbContext db, StagingTenancy tenancy) : ControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> Get(
@@ -23,6 +24,11 @@ public sealed class EventsController(AppDbContext db) : ControllerBase
         page = Math.Max(1, page);
         pageSize = Math.Clamp(pageSize, 1, 500);
         var q = db.Events.Include(x => x.Device).AsQueryable();
+        if (tenancy.Enabled)
+        {
+            var allowed = tenancy.Codes(User);
+            q = q.Where(x => allowed.Contains(x.Device!.DeviceCode));
+        }
         if (!string.IsNullOrWhiteSpace(deviceId)) q = q.Where(x => x.Device!.DeviceCode == deviceId);
         if (!string.IsNullOrWhiteSpace(eventType)) q = q.Where(x => x.EventType == eventType);
         if (!string.IsNullOrWhiteSpace(severity)) q = q.Where(x => x.Severity == severity);
@@ -36,7 +42,13 @@ public sealed class EventsController(AppDbContext db) : ControllerBase
     [HttpGet("{id:long}")]
     public async Task<IActionResult> GetById(long id)
     {
-        var item = await db.Events.Include(x => x.Device).SingleOrDefaultAsync(x => x.Id == id);
+        var q = db.Events.Include(x => x.Device).AsQueryable();
+        if (tenancy.Enabled)
+        {
+            var allowed = tenancy.Codes(User);
+            q = q.Where(x => allowed.Contains(x.Device!.DeviceCode));
+        }
+        var item = await q.SingleOrDefaultAsync(x => x.Id == id);
         return item is null ? NotFound() : Ok(item);
     }
 }

@@ -1,0 +1,89 @@
+{
+  "firmware_and_rollback": {
+    "ImageBytes": 1300032,
+    "ImageSha": "8cc39923ab630a723a31402c72609608c36f8e79a087e70fce73dd618ffc26d1",
+    "SlotBytes": 1310720,
+    "BytesFree": 10688,
+    "RoundedWriteBytes": 1302528,
+    "BytesFreeAfterSectorRounding": 8192,
+    "RollbackBytes": 4194304,
+    "RollbackSha": "cd6c2581d0dc68ebfb41db1920d09643dfb4608974aff0fea71e8c3f0f34651e",
+    "CheckpointPartitions": [
+      {
+        "Name": "nvs",
+        "Offset": "0x9000",
+        "Bytes": 20480
+      },
+      {
+        "Name": "otadata",
+        "Offset": "0xe000",
+        "Bytes": 8192
+      },
+      {
+        "Name": "app0",
+        "Offset": "0x10000",
+        "Bytes": 1310720
+      },
+      {
+        "Name": "app1",
+        "Offset": "0x150000",
+        "Bytes": 1310720
+      },
+      {
+        "Name": "spiffs",
+        "Offset": "0x290000",
+        "Bytes": 1441792
+      },
+      {
+        "Name": "coredump",
+        "Offset": "0x3f0000",
+        "Bytes": 65536
+      }
+    ]
+  },
+  "firmware_mqtt_configuration": {
+    "ProductionBrokerInImage": true,
+    "FixtureBrokerPresent": false,
+    "CertificateMarkerPresent": true,
+    "LocalProductionConfigPort": 8883,
+    "ImageMagic": "e9"
+  },
+  "worker_smoke": {
+    "utc": "2026-12-27T06:31:50.824Z",
+    "versionOverride": null,
+    "health": 200,
+    "hostingCors": true,
+    "unauthenticatedRest": 401,
+    "unauthenticatedRealtime": 401,
+    "authenticatedDevices": 200,
+    "authenticatedLatest": 200,
+    "latestReadingUtc": "2026-12-09T17:11:25.263+00:00",
+    "authenticatedWebSocket": 101,
+    "webSocketProtocol": "iot-fire",
+    "webSocketPong": true,
+    "unauthenticated_telemetry": 401,
+    "authenticatedInvalid_telemetry": 400,
+    "unauthenticated_event": 401,
+    "authenticatedInvalid_event": 400,
+    "unauthenticated_command-response": 401,
+    "authenticatedInvalid_command-response": 400,
+    "pass": true
+  },
+  "emqx_and_hosting": {
+    "Broker": "e1110a86",
+    "ManagementHttp": 200,
+    "Sessions": 0,
+    "HostingLogin": 200,
+    "HostingEntry": 200,
+    "HostingEntrySha": "11593d6c2513d5b6ad49d35ea2f4c57baac29f187abe3cef87e99fdcf9e58e57",
+    "HostingMatchesRelease": true,
+    "Utc": "2026-12-27T06:31:52.7884573+00:00"
+  },
+  "serial": {
+    "fresh_capture": false,
+    "inherited_scope": "staging firmware, passive sample",
+    "inherited_duration_seconds": 14,
+    "inherited_filtered_lines": 17,
+    "inherited_normal_auto_statuses": 7
+  }
+}

@@ -23,9 +23,9 @@ export interface Telemetry {
   deviceId: string;
   temperature: number | null;
   humidity: number | null;
-  temperatureRate: number;
+  temperatureRate: number | null;
   smokeRaw: number;
-  smokeLevel: "NORMAL" | "WARNING" | "DANGER";
+  smokeLevel: "NORMAL" | "WARNING" | "DANGER" | "CRITICAL";
   flameDetected: boolean;
   flameConfirmed: boolean;
   state: "NORMAL" | "HOT" | "WARNING" | "HIGH_RISK" | "FIRE" | "SUPPRESSING" | "POST_FIRE";
@@ -34,6 +34,16 @@ export interface Telemetry {
   pumpOn: boolean;
   buzzerOn: boolean;
   dhtOk: boolean;
+  dhtQuality?: "OK" | "MISSING" | "STALE" | "INVALID";
+  pumpLimited?: boolean;
+  pumpLimitReason?: string;
+  droppedEvents?: number;
+  bootId?: string;
+  bootEpoch?: number;
+  outboxHealth?: string;
+  sequence?: number;
+  bootStartedAtUnix?: number;
+  sampledAtUnix?: number;
   wifiRssi: number;
   uptimeMs: number;
 }
@@ -45,6 +55,12 @@ export interface DeviceEvent {
   state: string;
   message: string;
   uptimeMs: number;
+  sourceEventId?: string;
+  occurredAtUnix?: number;
+  sentAtUnix?: number;
+  historical?: boolean;
+  pumpOn?: boolean;
+  pumpLimited?: boolean;
 }
 
 export interface CommandResponse {
@@ -67,4 +83,5 @@ export interface RuntimeState {
   lastPersistedAt: number;
   lastState: string | null;
   latest: Telemetry | null;
+  retiredBoots?: string[];
 }

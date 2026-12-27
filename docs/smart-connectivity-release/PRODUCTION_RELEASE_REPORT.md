@@ -1,0 +1,12 @@
+# Production rollout
+
+| Thành phần | Đã làm | Release gate |
+| --- | --- | --- |
+| Supabase | Chủ dự án đã đổi mật khẩu. Đã mở hộp thoại Windows An Tam để nhận mật khẩu mới bằng DPAPI. PostgreSQL 17.12 đã khôi phục được bản sao bảo vệ của fixture vào một instance loopback cô lập, xác minh 10 bảng ứng dụng. Credential đã lưu và đã thay thế an toàn trong DPAPI; Session pooler trả lỗi xác thực khi kiểm TLS verify-full. Đã đối chiếu host và username từ Connect. Máy hiện không có route IPv6 mặc định để kiểm đầu nối trực tiếp. Worker dùng Supabase Data API qua khóa server-side riêng. Cấu hình ASP.NET có hỗ trợ kết nối trực tiếp; chưa xác minh instance ASP.NET nào đang dùng mật khẩu cũ. | BLOCKED, chưa có bản sao production đã khôi phục thử. Hai migration vẫn chưa áp dụng. |
+| EMQX | Tài khoản thiết bị CONNECT qua TLS 8883. Dashboard xác minh ba quyền publish đúng topic và quyền subscribe command. Đã thêm một quyền Subscribe Allow đúng topic event-ack cho ESP32_001. Retest nhận SUBACK 0 cho command và event-ack; hai topic đối chứng trả 128. API publish dùng credential backend cho topic ACK đối chứng trả HTTP 202, QoS 1 và không retain. | Chưa kiểm publish telemetry/event/command-response bằng bo, webhook E2E hoặc ACK của sự kiện thật. |
+| Cloudflare | Version active 63a19e40 ở 100% traffic, workers.dev active. Dashboard xác nhận binding Durable Object REALTIME tới RealtimeCoordinator. Health 200; thiết bị/realtime trả 401 khi không có phiên. Candidate b8473ef giữ nguyên. | Chưa có E2E có xác thực, schema V3 live và ACK sự kiện thật. |
+| Firebase Hosting | Trang live login trả 200. Web mới build thành công. Checkpoint trước 1798226338448000. | Chưa deploy vì Worker/schema và thiết bị chưa tích hợp. |
+| ESP32 | COM7 đọc Serial thụ động. Bo staging báo NORMAL/AUTO, Wi-Fi và MQTT offline trong 14 giây. Bản PIO cấu hình MQTT production vừa slot, lưu ứng viên DPAPI và đối chiếu SHA-256 sau giải mã. | Chưa nạp. Cần xác nhận layout live và HW-01–06 trên bàn thử cách ly. |
+| Android | 1.3.0 (6), APK ký release, package chính thức và cert khớp. | Chưa nghiệm thu điện thoại thật, người dùng tự cài. |
+
+SQL Editor production xác nhận cả hai migration vắng mặt, chưa có index dedup, bảng TelemetryWatermarks và RPC ingest V3. Hai migration cần áp sau khi backup và restore thật đạt là 20261225193058_PostgresPhase0bReliability và 20261225202506_PostgresDurableReliability. Đã kế thừa fixture PostgreSQL 17.12 và test Worker còn phù hợp. Thay đổi production đã thực hiện là quyền nhận ACK giới hạn trên EMQX.

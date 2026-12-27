@@ -1,0 +1,7 @@
+PASS Capacitor native Android WebView
+PASS staging login and tenant dashboard rendered
+PASS isolated SIM device selected in native dashboard
+PASS Android reads staged SIM telemetry through USB
+PASS WebView-only staging dashboard screenshot
+PASS native WebView receives staging SignalR SIM telemetry through USB reverse
+PASS native dashboard indicates realtime connected

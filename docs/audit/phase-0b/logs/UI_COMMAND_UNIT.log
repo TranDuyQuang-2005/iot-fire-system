@@ -1,0 +1,6 @@
+ok 1 - F13 multiple devices, response out of order, wrong ID, duplicate
+ok 2 - F13 correlates SignalR reply arriving before HTTP 202
+ok 3 - F13 missing response expires without approving output or corrupting a new request
+# tests 3
+# pass 3
+# fail 0

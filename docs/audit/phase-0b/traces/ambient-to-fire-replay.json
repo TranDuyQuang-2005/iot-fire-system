@@ -1,0 +1,1066 @@
+{
+  "commit": "f8b2e05cd838023571e3a330ac94cad01d14cf5c",
+  "input": [
+    {
+      "atMs": 2000,
+      "temperature": 31.9,
+      "humidity": 48,
+      "adc": 2800,
+      "flame": false,
+      "mqtt": true
+    },
+    {
+      "atMs": 4000,
+      "temperature": 32
+    },
+    {
+      "atMs": 6000,
+      "temperature": 31
+    },
+    {
+      "atMs": 8000,
+      "temperature": 30
+    },
+    {
+      "atMs": 10000,
+      "temperature": 27,
+      "command": "PUMP_ON",
+      "commandId": "trace-manual-1"
+    },
+    {
+      "atMs": 10400,
+      "flame": true
+    },
+    {
+      "atMs": 10940,
+      "flame": true
+    },
+    {
+      "atMs": 11400,
+      "flame": true
+    },
+    {
+      "atMs": 12400,
+      "adc": 2800,
+      "mqtt": false
+    },
+    {
+      "atMs": 36000,
+      "mqtt": false
+    },
+    {
+      "atMs": 40020,
+      "mqtt": false
+    },
+    {
+      "atMs": 42000,
+      "flame": false,
+      "mqtt": false
+    },
+    {
+      "atMs": 45020,
+      "flame": false,
+      "mqtt": false
+    },
+    {
+      "atMs": 46000,
+      "mqtt": true
+    },
+    {
+      "atMs": 48000,
+      "command": "RESET_ALARM",
+      "commandId": "trace-reset-1"
+    },
+    {
+      "atMs": 50000,
+      "temperature": null
+    }
+  ],
+  "trace": [
+    {
+      "atMs": 2000,
+      "processedAtMs": 2050,
+      "before": "NORMAL",
+      "after": "NORMAL",
+      "mode": "AUTO",
+      "sensors": {
+        "adc": 2800,
+        "temperature": 31.9,
+        "humidity": 48,
+        "dhtOk": true
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": false,
+        "flameConfirmed": false,
+        "highRisk": false,
+        "canReset": false
+      },
+      "timers": {
+        "stateEnteredAt": 1,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "flameClearStartedAt": 2000,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": false,
+        "pump": false,
+        "pumpLimited": false,
+        "buzzer": false,
+        "red": false,
+        "green": true
+      },
+      "eventQueueSize": 0,
+      "mqtt": [
+        {
+          "topic": "iot/fire/device/ESP32_001/telemetry",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "temperature": 31.9,
+            "humidity": 48,
+            "temperatureRate": null,
+            "dhtQuality": "OK",
+            "smokeRaw": 2800,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "NORMAL",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": false,
+            "dhtOk": true,
+            "wifiRssi": 0,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "bootId": "0000000200000001",
+            "bootStartedAtUnix": 1798229031,
+            "sampledAtUnix": 1798229033,
+            "sequence": 1,
+            "uptimeMs": 2050
+          }
+        }
+      ]
+    },
+    {
+      "atMs": 4000,
+      "processedAtMs": 4050,
+      "before": "NORMAL",
+      "after": "HOT",
+      "mode": "AUTO",
+      "sensors": {
+        "adc": 2800,
+        "temperature": 32,
+        "humidity": 48,
+        "dhtOk": true,
+        "temperatureRate": 0.05
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": false,
+        "flameConfirmed": false,
+        "highRisk": false,
+        "canReset": false
+      },
+      "timers": {
+        "stateEnteredAt": 4050,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "flameClearStartedAt": 2000,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": true,
+        "pump": false,
+        "pumpLimited": false,
+        "buzzer": false,
+        "red": false,
+        "green": false
+      },
+      "eventQueueSize": 1,
+      "mqtt": [
+        {
+          "topic": "iot/fire/device/ESP32_001/event",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "sourceEventId": "ESP32_001:0000000200000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "Temperature above cooling threshold",
+            "uptimeMs": 4050,
+            "occurredAtUnix": 1798229033,
+            "historical": false,
+            "pumpOn": false,
+            "pumpLimited": false
+          }
+        },
+        {
+          "topic": "iot/fire/device/ESP32_001/telemetry",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "temperature": 32,
+            "humidity": 48,
+            "temperatureRate": 0.05,
+            "dhtQuality": "OK",
+            "smokeRaw": 2800,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "HOT",
+            "mode": "AUTO",
+            "fanOn": true,
+            "pumpOn": false,
+            "buzzerOn": false,
+            "dhtOk": true,
+            "wifiRssi": 0,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "bootId": "0000000200000001",
+            "bootStartedAtUnix": 1798229031,
+            "sampledAtUnix": 1798229033,
+            "sequence": 2,
+            "uptimeMs": 4050
+          }
+        }
+      ]
+    },
+    {
+      "atMs": 6000,
+      "processedAtMs": 6050,
+      "before": "HOT",
+      "after": "HOT",
+      "mode": "AUTO",
+      "sensors": {
+        "adc": 2800,
+        "temperature": 31,
+        "humidity": 48,
+        "dhtOk": true,
+        "temperatureRate": -0.5
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": false,
+        "flameConfirmed": false,
+        "highRisk": false,
+        "canReset": true
+      },
+      "timers": {
+        "stateEnteredAt": 4050,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "flameClearStartedAt": 2000,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": true,
+        "pump": false,
+        "pumpLimited": false,
+        "buzzer": false,
+        "red": false,
+        "green": true
+      },
+      "eventQueueSize": 1,
+      "mqtt": [
+        {
+          "topic": "iot/fire/device/ESP32_001/event",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "sourceEventId": "ESP32_001:0000000200000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "Temperature above cooling threshold",
+            "uptimeMs": 4050,
+            "occurredAtUnix": 1798229033,
+            "historical": true,
+            "pumpOn": false,
+            "pumpLimited": false
+          }
+        },
+        {
+          "topic": "iot/fire/device/ESP32_001/telemetry",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "temperature": 31,
+            "humidity": 48,
+            "temperatureRate": -0.5,
+            "dhtQuality": "OK",
+            "smokeRaw": 2800,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "HOT",
+            "mode": "AUTO",
+            "fanOn": true,
+            "pumpOn": false,
+            "buzzerOn": false,
+            "dhtOk": true,
+            "wifiRssi": 0,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "bootId": "0000000200000001",
+            "bootStartedAtUnix": 1798229031,
+            "sampledAtUnix": 1798229033,
+            "sequence": 3,
+            "uptimeMs": 6050
+          }
+        }
+      ]
+    },
+    {
+      "atMs": 8000,
+      "processedAtMs": 8050,
+      "before": "HOT",
+      "after": "NORMAL",
+      "mode": "AUTO",
+      "sensors": {
+        "adc": 2800,
+        "temperature": 30,
+        "humidity": 48,
+        "dhtOk": true,
+        "temperatureRate": -0.5
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": false,
+        "flameConfirmed": false,
+        "highRisk": false,
+        "canReset": true
+      },
+      "timers": {
+        "stateEnteredAt": 8050,
+        "pumpStartedAt": 0,
+        "flameFirstDetectedAt": 0,
+        "flameClearStartedAt": 2000,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": false,
+        "pump": false,
+        "pumpLimited": false,
+        "buzzer": false,
+        "red": false,
+        "green": false
+      },
+      "eventQueueSize": 1,
+      "mqtt": [
+        {
+          "topic": "iot/fire/device/ESP32_001/event",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "sourceEventId": "ESP32_001:0000000200000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "Temperature above cooling threshold",
+            "uptimeMs": 4050,
+            "occurredAtUnix": 1798229033,
+            "historical": true,
+            "pumpOn": false,
+            "pumpLimited": false
+          }
+        },
+        {
+          "topic": "iot/fire/device/ESP32_001/telemetry",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "temperature": 30,
+            "humidity": 48,
+            "temperatureRate": -0.5,
+            "dhtQuality": "OK",
+            "smokeRaw": 2800,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "NORMAL",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": false,
+            "dhtOk": true,
+            "wifiRssi": 0,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "bootId": "0000000200000001",
+            "bootStartedAtUnix": 1798229031,
+            "sampledAtUnix": 1798229033,
+            "sequence": 4,
+            "uptimeMs": 8050
+          }
+        }
+      ]
+    },
+    {
+      "atMs": 10000,
+      "processedAtMs": 10050,
+      "before": "NORMAL",
+      "after": "NORMAL",
+      "mode": "MANUAL",
+      "sensors": {
+        "adc": 2800,
+        "temperature": 27,
+        "humidity": 48,
+        "dhtOk": true,
+        "temperatureRate": -1.5
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": false,
+        "flameConfirmed": false,
+        "highRisk": false,
+        "canReset": true
+      },
+      "timers": {
+        "stateEnteredAt": 8050,
+        "pumpStartedAt": 10050,
+        "flameFirstDetectedAt": 0,
+        "flameClearStartedAt": 2000,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": false,
+        "pump": true,
+        "pumpLimited": false,
+        "buzzer": false,
+        "red": false,
+        "green": true
+      },
+      "commandResponse": {
+        "deviceId": "ESP32_001",
+        "commandId": "trace-manual-1",
+        "command": "PUMP_ON",
+        "status": "APPLIED"
+      },
+      "eventQueueSize": 1,
+      "mqtt": [
+        {
+          "topic": "iot/fire/device/ESP32_001/event",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "sourceEventId": "ESP32_001:0000000200000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "Temperature above cooling threshold",
+            "uptimeMs": 4050,
+            "occurredAtUnix": 1798229033,
+            "historical": true,
+            "pumpOn": false,
+            "pumpLimited": false
+          }
+        },
+        {
+          "topic": "iot/fire/device/ESP32_001/telemetry",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "temperature": 27,
+            "humidity": 48,
+            "temperatureRate": -1.5,
+            "dhtQuality": "OK",
+            "smokeRaw": 2800,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "NORMAL",
+            "mode": "AUTO",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": false,
+            "dhtOk": true,
+            "wifiRssi": 0,
+            "pumpLimited": false,
+            "droppedEvents": 0,
+            "bootId": "0000000200000001",
+            "bootStartedAtUnix": 1798229031,
+            "sampledAtUnix": 1798229033,
+            "sequence": 5,
+            "uptimeMs": 10050
+          }
+        }
+      ]
+    },
+    {
+      "atMs": 10400,
+      "processedAtMs": 10400,
+      "before": "NORMAL",
+      "after": "NORMAL",
+      "mode": "MANUAL",
+      "sensors": {
+        "adc": 2800,
+        "temperature": 27,
+        "humidity": 48,
+        "dhtOk": true,
+        "temperatureRate": -1.5
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": true,
+        "flameConfirmed": false,
+        "highRisk": false,
+        "canReset": false
+      },
+      "timers": {
+        "stateEnteredAt": 8050,
+        "pumpStartedAt": 10050,
+        "flameFirstDetectedAt": 10400,
+        "flameClearStartedAt": 0,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": false,
+        "pump": true,
+        "pumpLimited": false,
+        "buzzer": false,
+        "red": false,
+        "green": true
+      },
+      "eventQueueSize": 1,
+      "mqtt": []
+    },
+    {
+      "atMs": 10940,
+      "processedAtMs": 10940,
+      "before": "NORMAL",
+      "after": "NORMAL",
+      "mode": "MANUAL",
+      "sensors": {
+        "adc": 2800,
+        "temperature": 27,
+        "humidity": 48,
+        "dhtOk": true,
+        "temperatureRate": -1.5
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": true,
+        "flameConfirmed": false,
+        "highRisk": false,
+        "canReset": false
+      },
+      "timers": {
+        "stateEnteredAt": 8050,
+        "pumpStartedAt": 10050,
+        "flameFirstDetectedAt": 10400,
+        "flameClearStartedAt": 0,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": false,
+        "pump": true,
+        "pumpLimited": false,
+        "buzzer": false,
+        "red": false,
+        "green": true
+      },
+      "eventQueueSize": 1,
+      "mqtt": []
+    },
+    {
+      "atMs": 11400,
+      "processedAtMs": 11400,
+      "before": "NORMAL",
+      "after": "FIRE",
+      "mode": "MANUAL",
+      "sensors": {
+        "adc": 2800,
+        "temperature": 27,
+        "humidity": 48,
+        "dhtOk": true,
+        "temperatureRate": -1.5
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": true,
+        "flameConfirmed": true,
+        "highRisk": false,
+        "canReset": false
+      },
+      "timers": {
+        "stateEnteredAt": 11400,
+        "pumpStartedAt": 10050,
+        "flameFirstDetectedAt": 10400,
+        "flameClearStartedAt": 0,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": false,
+        "pump": true,
+        "pumpLimited": false,
+        "buzzer": true,
+        "red": true,
+        "green": false
+      },
+      "eventQueueSize": 2,
+      "mqtt": []
+    },
+    {
+      "atMs": 12400,
+      "processedAtMs": 12450,
+      "before": "FIRE",
+      "after": "SUPPRESSING",
+      "mode": "MANUAL",
+      "sensors": {
+        "adc": 2800,
+        "temperature": 27,
+        "humidity": 48,
+        "dhtOk": true,
+        "temperatureRate": 0
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": true,
+        "flameConfirmed": true,
+        "highRisk": false,
+        "canReset": false
+      },
+      "timers": {
+        "stateEnteredAt": 12450,
+        "pumpStartedAt": 10050,
+        "flameFirstDetectedAt": 10400,
+        "flameClearStartedAt": 0,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": false,
+        "pump": true,
+        "pumpLimited": false,
+        "buzzer": true,
+        "red": true,
+        "green": false
+      },
+      "eventQueueSize": 3,
+      "mqtt": []
+    },
+    {
+      "atMs": 36000,
+      "processedAtMs": 36050,
+      "before": "SUPPRESSING",
+      "after": "SUPPRESSING",
+      "mode": "MANUAL",
+      "sensors": {
+        "adc": 2800,
+        "temperature": 27,
+        "humidity": 48,
+        "dhtOk": true,
+        "temperatureRate": 0
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": true,
+        "flameConfirmed": true,
+        "highRisk": false,
+        "canReset": false
+      },
+      "timers": {
+        "stateEnteredAt": 12450,
+        "pumpStartedAt": 10050,
+        "flameFirstDetectedAt": 10400,
+        "flameClearStartedAt": 0,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": false,
+        "pump": true,
+        "pumpLimited": false,
+        "buzzer": true,
+        "red": true,
+        "green": false
+      },
+      "eventQueueSize": 3,
+      "mqtt": []
+    },
+    {
+      "atMs": 40020,
+      "processedAtMs": 40070,
+      "before": "SUPPRESSING",
+      "after": "SUPPRESSING",
+      "mode": "MANUAL",
+      "sensors": {
+        "adc": 2800,
+        "temperature": 27,
+        "humidity": 48,
+        "dhtOk": true,
+        "temperatureRate": 0
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": true,
+        "flameConfirmed": true,
+        "highRisk": false,
+        "canReset": false
+      },
+      "timers": {
+        "stateEnteredAt": 12450,
+        "pumpStartedAt": 10050,
+        "flameFirstDetectedAt": 10400,
+        "flameClearStartedAt": 0,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": false,
+        "pump": false,
+        "pumpLimited": true,
+        "buzzer": true,
+        "red": true,
+        "green": false
+      },
+      "eventQueueSize": 4,
+      "mqtt": []
+    },
+    {
+      "atMs": 42000,
+      "processedAtMs": 42000,
+      "before": "SUPPRESSING",
+      "after": "SUPPRESSING",
+      "mode": "MANUAL",
+      "sensors": {
+        "adc": 2800,
+        "temperature": 27,
+        "humidity": 48,
+        "dhtOk": true,
+        "temperatureRate": 0
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": false,
+        "flameConfirmed": false,
+        "highRisk": false,
+        "canReset": false
+      },
+      "timers": {
+        "stateEnteredAt": 12450,
+        "pumpStartedAt": 10050,
+        "flameFirstDetectedAt": 0,
+        "flameClearStartedAt": 42000,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": false,
+        "pump": false,
+        "pumpLimited": true,
+        "buzzer": true,
+        "red": true,
+        "green": false
+      },
+      "eventQueueSize": 4,
+      "mqtt": []
+    },
+    {
+      "atMs": 45020,
+      "processedAtMs": 45070,
+      "before": "SUPPRESSING",
+      "after": "POST_FIRE",
+      "mode": "MANUAL",
+      "sensors": {
+        "adc": 2800,
+        "temperature": 27,
+        "humidity": 48,
+        "dhtOk": true,
+        "temperatureRate": 0
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": false,
+        "flameConfirmed": false,
+        "highRisk": false,
+        "canReset": true
+      },
+      "timers": {
+        "stateEnteredAt": 45070,
+        "pumpStartedAt": 10050,
+        "flameFirstDetectedAt": 0,
+        "flameClearStartedAt": 42000,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": false,
+        "pump": false,
+        "pumpLimited": true,
+        "buzzer": true,
+        "red": true,
+        "green": false
+      },
+      "eventQueueSize": 5,
+      "mqtt": []
+    },
+    {
+      "atMs": 46000,
+      "processedAtMs": 46000,
+      "before": "POST_FIRE",
+      "after": "POST_FIRE",
+      "mode": "MANUAL",
+      "sensors": {
+        "adc": 2800,
+        "temperature": 27,
+        "humidity": 48,
+        "dhtOk": true,
+        "temperatureRate": 0
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": false,
+        "flameConfirmed": false,
+        "highRisk": false,
+        "canReset": true
+      },
+      "timers": {
+        "stateEnteredAt": 45070,
+        "pumpStartedAt": 10050,
+        "flameFirstDetectedAt": 0,
+        "flameClearStartedAt": 42000,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": false,
+        "pump": false,
+        "pumpLimited": true,
+        "buzzer": true,
+        "red": true,
+        "green": false
+      },
+      "eventQueueSize": 5,
+      "mqtt": [
+        {
+          "topic": "iot/fire/device/ESP32_001/event",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "sourceEventId": "ESP32_001:0000000200000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "Temperature above cooling threshold",
+            "uptimeMs": 4050,
+            "occurredAtUnix": 1798229033,
+            "historical": true,
+            "pumpOn": false,
+            "pumpLimited": false
+          }
+        },
+        {
+          "topic": "iot/fire/device/ESP32_001/telemetry",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "temperature": 27,
+            "humidity": 48,
+            "temperatureRate": 0,
+            "dhtQuality": "OK",
+            "smokeRaw": 2800,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "POST_FIRE",
+            "mode": "MANUAL",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": true,
+            "dhtOk": true,
+            "wifiRssi": 0,
+            "pumpLimited": true,
+            "pumpLimitReason": "PUMP_MAX_RUNTIME",
+            "droppedEvents": 0,
+            "bootId": "0000000200000001",
+            "bootStartedAtUnix": 1798229031,
+            "sampledAtUnix": 1798229033,
+            "sequence": 9,
+            "uptimeMs": 45070
+          }
+        }
+      ]
+    },
+    {
+      "atMs": 48000,
+      "processedAtMs": 48050,
+      "before": "POST_FIRE",
+      "after": "POST_FIRE",
+      "mode": "MANUAL",
+      "sensors": {
+        "adc": 2800,
+        "temperature": 27,
+        "humidity": 48,
+        "dhtOk": true,
+        "temperatureRate": 0
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": false,
+        "flameConfirmed": false,
+        "highRisk": false,
+        "canReset": true
+      },
+      "timers": {
+        "stateEnteredAt": 45070,
+        "pumpStartedAt": 10050,
+        "flameFirstDetectedAt": 0,
+        "flameClearStartedAt": 42000,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": false,
+        "pump": false,
+        "pumpLimited": true,
+        "buzzer": false,
+        "red": true,
+        "green": false
+      },
+      "commandPending": true,
+      "eventQueueSize": 5,
+      "mqtt": [
+        {
+          "topic": "iot/fire/device/ESP32_001/event",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "sourceEventId": "ESP32_001:0000000200000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "Temperature above cooling threshold",
+            "uptimeMs": 4050,
+            "occurredAtUnix": 1798229033,
+            "historical": true,
+            "pumpOn": false,
+            "pumpLimited": false
+          }
+        },
+        {
+          "topic": "iot/fire/device/ESP32_001/telemetry",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "temperature": 27,
+            "humidity": 48,
+            "temperatureRate": 0,
+            "dhtQuality": "OK",
+            "smokeRaw": 2800,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "POST_FIRE",
+            "mode": "MANUAL",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": false,
+            "dhtOk": true,
+            "wifiRssi": 0,
+            "pumpLimited": true,
+            "pumpLimitReason": "PUMP_MAX_RUNTIME",
+            "droppedEvents": 0,
+            "bootId": "0000000200000001",
+            "bootStartedAtUnix": 1798229031,
+            "sampledAtUnix": 1798229033,
+            "sequence": 10,
+            "uptimeMs": 48050
+          }
+        }
+      ]
+    },
+    {
+      "atMs": 50000,
+      "processedAtMs": 50050,
+      "before": "POST_FIRE",
+      "after": "POST_FIRE",
+      "mode": "MANUAL",
+      "sensors": {
+        "adc": 2800,
+        "dhtOk": false
+      },
+      "guards": {
+        "gas": false,
+        "criticalSmoke": false,
+        "flameRaw": false,
+        "flameConfirmed": false,
+        "highRisk": false,
+        "canReset": false
+      },
+      "timers": {
+        "stateEnteredAt": 45070,
+        "pumpStartedAt": 10050,
+        "flameFirstDetectedAt": 0,
+        "flameClearStartedAt": 42000,
+        "highRiskStartedAt": 0
+      },
+      "outputs": {
+        "fan": false,
+        "pump": false,
+        "pumpLimited": true,
+        "buzzer": true,
+        "red": true,
+        "green": false
+      },
+      "eventQueueSize": 5,
+      "mqtt": [
+        {
+          "topic": "iot/fire/device/ESP32_001/event",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "sourceEventId": "ESP32_001:0000000200000001:1",
+            "eventType": "HIGH_TEMPERATURE",
+            "severity": "WARNING",
+            "state": "HOT",
+            "message": "Temperature above cooling threshold",
+            "uptimeMs": 4050,
+            "occurredAtUnix": 1798229033,
+            "historical": true,
+            "pumpOn": false,
+            "pumpLimited": false
+          }
+        },
+        {
+          "topic": "iot/fire/device/ESP32_001/command-response",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "commandId": "trace-reset-1",
+            "command": "RESET_ALARM",
+            "status": "REJECTED",
+            "reason": "ENVIRONMENT_NOT_SAFE"
+          }
+        },
+        {
+          "topic": "iot/fire/device/ESP32_001/telemetry",
+          "payload": {
+            "deviceId": "ESP32_001",
+            "temperature": null,
+            "humidity": null,
+            "temperatureRate": null,
+            "dhtQuality": "INVALID",
+            "smokeRaw": 2800,
+            "smokeLevel": "NORMAL",
+            "flameDetected": false,
+            "flameConfirmed": false,
+            "state": "POST_FIRE",
+            "mode": "MANUAL",
+            "fanOn": false,
+            "pumpOn": false,
+            "buzzerOn": true,
+            "dhtOk": false,
+            "wifiRssi": 0,
+            "pumpLimited": true,
+            "pumpLimitReason": "PUMP_MAX_RUNTIME",
+            "droppedEvents": 0,
+            "bootId": "0000000200000001",
+            "bootStartedAtUnix": 1798229031,
+            "sampledAtUnix": 1798229033,
+            "sequence": 11,
+            "uptimeMs": 50050
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Sparse host replay. Dense phase timing in actual C++ harness."
+}

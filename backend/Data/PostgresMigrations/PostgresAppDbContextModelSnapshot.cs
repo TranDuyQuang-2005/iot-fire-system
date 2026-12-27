@@ -136,6 +136,9 @@ namespace IotFire.Api.Data.PostgresMigrations
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
 
+                    b.Property<bool>("VerifiedOnSite")
+                        .HasColumnType("boolean");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CommandId")
@@ -215,15 +218,37 @@ namespace IotFire.Api.Data.PostgresMigrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<bool>("Historical")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Message")
                         .IsRequired()
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
 
+                    b.Property<DateTime?>("OccurredAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool?>("PumpLimited")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool?>("PumpOn")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("SentAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("Severity")
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
+
+                    b.Property<string>("SourceEventId")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<long?>("SourceUptimeMs")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("State")
                         .IsRequired()
@@ -231,6 +256,9 @@ namespace IotFire.Api.Data.PostgresMigrations
                         .HasColumnType("character varying(30)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SourceEventId")
+                        .IsUnique();
 
                     b.HasIndex("DeviceId", "CreatedAt");
 
@@ -254,6 +282,10 @@ namespace IotFire.Api.Data.PostgresMigrations
                     b.Property<bool>("DhtOk")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("DhtQuality")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
                     b.Property<bool>("FanOn")
                         .HasColumnType("boolean");
 
@@ -270,6 +302,13 @@ namespace IotFire.Api.Data.PostgresMigrations
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
+
+                    b.Property<string>("PumpLimitReason")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.Property<bool?>("PumpLimited")
+                        .HasColumnType("boolean");
 
                     b.Property<bool>("PumpOn")
                         .HasColumnType("boolean");
@@ -293,7 +332,7 @@ namespace IotFire.Api.Data.PostgresMigrations
                     b.Property<double?>("Temperature")
                         .HasColumnType("double precision");
 
-                    b.Property<double>("TemperatureRate")
+                    b.Property<double?>("TemperatureRate")
                         .HasColumnType("double precision");
 
                     b.Property<long>("UptimeMs")
@@ -307,6 +346,36 @@ namespace IotFire.Api.Data.PostgresMigrations
                     b.HasIndex("DeviceId", "ReceivedAt");
 
                     b.ToTable("SensorReadings");
+                });
+
+            modelBuilder.Entity("IotFire.Api.Models.TelemetryWatermark", b =>
+                {
+                    b.Property<string>("DeviceCode")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("AcceptedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long?>("BootEpoch")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("BootId")
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<long?>("BootStartedAtUnix")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("Revision")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("Sequence")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("DeviceCode");
+
+                    b.ToTable("TelemetryWatermarks");
                 });
 
             modelBuilder.Entity("IotFire.Api.Models.User", b =>

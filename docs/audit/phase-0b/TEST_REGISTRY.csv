@@ -1,0 +1,163 @@
+﻿test_id,group,environment,status,result,evidence
+FW-A01,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,31.9 remains NORMAL,logs/FIRMWARE_AFTER.log
+FW-A02,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,32 enters HOT in AUTO,logs/FIRMWARE_AFTER.log
+FW-A03,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,31 holds HOT,logs/FIRMWARE_AFTER.log
+FW-A04,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,30.01 holds HOT,logs/FIRMWARE_AFTER.log
+FW-A05,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,30 exits HOT,logs/FIRMWARE_AFTER.log
+FW-A06,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,29.99 stays NORMAL,logs/FIRMWARE_AFTER.log
+FW-A07,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,rising below 32 does not chatter,logs/FIRMWARE_AFTER.log
+FW-A08,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,MANUAL HOT respects fan request,logs/FIRMWARE_AFTER.log
+FW-A09,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,WARNING overrides cooling,logs/FIRMWARE_AFTER.log
+FW-B01,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,ADC 2000 does not switch gas on,logs/FIRMWARE_AFTER.log
+FW-B02,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,ADC 1999 switches gas on,logs/FIRMWARE_AFTER.log
+FW-B03,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,ADC 2600 retains gas flag,logs/FIRMWARE_AFTER.log
+FW-B04,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,ADC 2601 switches gas off,logs/FIRMWARE_AFTER.log
+FW-B05,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,ADC 1301 is warning,logs/FIRMWARE_AFTER.log
+FW-B06,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,ADC 1300 is critical,logs/FIRMWARE_AFTER.log
+FW-B07,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,ADC 1299 is critical,logs/FIRMWARE_AFTER.log
+FW-B08,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,just below rate threshold,logs/FIRMWARE_AFTER.log
+FW-B09,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,rate at threshold,logs/FIRMWARE_AFTER.log
+FW-B10,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,risk holds at 4999 ms,logs/FIRMWARE_AFTER.log
+FW-B11,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,risk confirms at 5000 ms,logs/FIRMWARE_AFTER.log
+FW-B12,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,flame confirmation excludes 999 ms,logs/FIRMWARE_AFTER.log
+FW-B13,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,flame confirmation includes 1000 ms,logs/FIRMWARE_AFTER.log
+FW-B14,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,clear excludes 2999 ms,logs/FIRMWARE_AFTER.log
+FW-B15,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,clear includes 3000 ms,logs/FIRMWARE_AFTER.log
+FW-B16,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",NEW_PASS,continuous runtime 29999 ms is permitted,logs/FIRMWARE_AFTER.log
+FW-F02,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,cutoff at 30000 retains FIRE and emits a reason,logs/FIRMWARE_AFTER.log
+FW-F02-event,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,cutoff observation reflects output,logs/FIRMWARE_AFTER.log
+FW-C-BOOT,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,boot default,logs/FIRMWARE_AFTER.log
+FW-C-NORMAL-FIRE,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-NORMAL-HIGH_RISK,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-NORMAL-WARNING,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-NORMAL-HOT,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-NORMAL-NORMAL,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-HOT-FIRE,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-HOT-HIGH_RISK,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-HOT-WARNING,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-HOT-HOT,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-HOT-NORMAL,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-WARNING-FIRE,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-WARNING-HIGH_RISK,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-WARNING-WARNING,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-WARNING-HOT,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-WARNING-NORMAL,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-HIGH_RISK-FIRE,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-HIGH_RISK-HIGH_RISK,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-HIGH_RISK-WARNING,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-HIGH_RISK-HOT,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-HIGH_RISK-NORMAL,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,ordered branch with simultaneous candidate inputs,logs/FIRMWARE_AFTER.log
+FW-C-INCIDENT-1,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,"incident hold, clear, reset or re-entry",logs/FIRMWARE_AFTER.log
+FW-C-INCIDENT-2,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,"incident hold, clear, reset or re-entry",logs/FIRMWARE_AFTER.log
+FW-C-INCIDENT-3,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,"incident hold, clear, reset or re-entry",logs/FIRMWARE_AFTER.log
+FW-C-INCIDENT-4,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,"incident hold, clear, reset or re-entry",logs/FIRMWARE_AFTER.log
+FW-C-INCIDENT-5,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,"incident hold, clear, reset or re-entry",logs/FIRMWARE_AFTER.log
+FW-C-INCIDENT-6,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,"incident hold, clear, reset or re-entry",logs/FIRMWARE_AFTER.log
+FW-C-INCIDENT-7,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,"incident hold, clear, reset or re-entry",logs/FIRMWARE_AFTER.log
+FW-C-INCIDENT-8,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,"incident hold, clear, reset or re-entry",logs/FIRMWARE_AFTER.log
+FW-C-INCIDENT-9,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,"incident hold, clear, reset or re-entry",logs/FIRMWARE_AFTER.log
+FW-C-INCIDENT-10,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,"incident hold, clear, reset or re-entry",logs/FIRMWARE_AFTER.log
+FW-F01,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,continuous timestamp crosses FIRE and SUPPRESSING,logs/FIRMWARE_AFTER.log
+FW-F01-cutoff,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,continuous manual-to-fire runtime still capped,logs/FIRMWARE_AFTER.log
+FW-F10-suppressing,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,manual requests invalidated at incident,logs/FIRMWARE_AFTER.log
+FW-F09-fire,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,command lock at actual incident state,logs/FIRMWARE_AFTER.log
+FW-F14-lock,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,buzzer cannot be turned off in suppression,logs/FIRMWARE_AFTER.log
+FW-F01-cycle,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,restart after a real OFF records a new timestamp,logs/FIRMWARE_AFTER.log
+FW-F14,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,warning LED phase advances with buzzer overridden,logs/FIRMWARE_AFTER.log
+FW-F11-gas,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,active gas blocks reset,logs/FIRMWARE_AFTER.log
+FW-F11-invalid,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,invalid DHT blocks reset,logs/FIRMWARE_AFTER.log
+FW-F11-stale,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,stale DHT blocks reset,logs/FIRMWARE_AFTER.log
+FW-F09-post-fire,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,POST_FIRE rejects a non-effective fan request,logs/FIRMWARE_AFTER.log
+FW-F11-pending,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,reset remains pending until new environmental sample,logs/FIRMWARE_AFTER.log
+FW-F11-safe,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,fresh valid quiet sensors allow firmware reset,logs/FIRMWARE_AFTER.log
+FW-F06,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,new incident starts its own timer after reset,logs/FIRMWARE_AFTER.log
+FW-R003,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,MQ2 digital is observable without driving state,logs/FIRMWARE_AFTER.log
+FW-R026-off,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,GPIO OFF uses active-high polarity,logs/FIRMWARE_AFTER.log
+FW-R026-on,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,fan and green GPIO follow HOT AUTO,logs/FIRMWARE_AFTER.log
+FW-R032,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,HIGH_RISK output matrix,logs/FIRMWARE_AFTER.log
+FW-R033,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,FIRE bơm HIGH with latch open,logs/FIRMWARE_AFTER.log
+FW-R034,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,POST_FIRE output matrix,logs/FIRMWARE_AFTER.log
+FW-R036,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,OLED and Serial run with fake peripheral,logs/FIRMWARE_AFTER.log
+FW-R036-missing,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,OLED init guard suppresses writes,logs/FIRMWARE_AFTER.log
+FW-R037-topic,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,wrong topic does not enqueue,logs/FIRMWARE_AFTER.log
+FW-R037-json,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,malformed JSON rejects,logs/FIRMWARE_AFTER.log
+FW-R038,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,AUTO revokes active manual requests,logs/FIRMWARE_AFTER.log
+FW-R037-retry,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,duplicate ID replays result without applying request again,logs/FIRMWARE_AFTER.log
+FW-F16-boot,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,command for an old boot is rejected,logs/FIRMWARE_AFTER.log
+FW-F11-race,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,gas on next sample cancels pending reset,logs/FIRMWARE_AFTER.log
+FW-F03-short,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,short signal stays below confirmation,logs/FIRMWARE_AFTER.log
+FW-F03-gap,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,a sampled break restarts confirmation,logs/FIRMWARE_AFTER.log
+FW-F03-phase,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,stable phase reaches firmware confirmation,logs/FIRMWARE_AFTER.log
+FW-F03-phase-2,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,stable phase reaches firmware confirmation,logs/FIRMWARE_AFTER.log
+FW-F03-phase-3,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,stable phase reaches firmware confirmation,logs/FIRMWARE_AFTER.log
+FW-F03-phase-4,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,stable phase reaches firmware confirmation,logs/FIRMWARE_AFTER.log
+FW-F03-phase-5,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,stable phase reaches firmware confirmation,logs/FIRMWARE_AFTER.log
+FW-F04-local,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,local loop has no Wi-Fi/TLS/MQTT connect dependency,logs/FIRMWARE_AFTER.log
+FW-F04-network,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,same connection fault confined to network service,logs/FIRMWARE_AFTER.log
+FW-F04-recovery,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,local scheduler executes after fault,logs/FIRMWARE_AFTER.log
+FW-F04-DNS,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,flame and environmental ticks progress while simulated I/O waits 8000 ms,logs/FIRMWARE_AFTER.log
+FW-F04-TCP,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,flame and environmental ticks progress while simulated I/O waits 8000 ms,logs/FIRMWARE_AFTER.log
+FW-F04-TLS,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,flame and environmental ticks progress while simulated I/O waits 8000 ms,logs/FIRMWARE_AFTER.log
+FW-F04-MQTT,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,flame and environmental ticks progress while simulated I/O waits 8000 ms,logs/FIRMWARE_AFTER.log
+FW-F05-offline,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,queues incident and recovery while disconnected,logs/FIRMWARE_AFTER.log
+FW-F05-send-fail,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,publish failure keeps both events,logs/FIRMWARE_AFTER.log
+FW-F05-replay,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,event replays as non-retained historical,logs/FIRMWARE_AFTER.log
+FW-F05-retry,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,same event ID survives retry,logs/FIRMWARE_AFTER.log
+FW-F05-ack,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,matching ACK releases exactly one entry,logs/FIRMWARE_AFTER.log
+FW-F05-capacity,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,queue limit preserves existing entries and counts rejected enqueue,logs/FIRMWARE_AFTER.log
+FW-F12,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,invalid DHT is explicit and not zero-filled,logs/FIRMWARE_AFTER.log
+FW-F12-recovery,Firmware,"C++ host, fake GPIO/ADC/DHT/MQTT",REGRESSION_PASS,first recovered sample does not span the bad interval,logs/FIRMWARE_AFTER.log
+I01/F08/F09,Integration,PostgreSQL/Aedes/ASP.NET/SignalR loopback,REGRESSION_PASS,live unsampled MANUAL controls precheck; APPLIED does not invent output,logs/INTEGRATION_AFTER.log
+I02/F02/F08,Integration,PostgreSQL/Aedes/ASP.NET/SignalR loopback,REGRESSION_PASS,changed safety state blocks new request and simulated firmware rejects in-flight command,logs/INTEGRATION_AFTER.log
+I03/F16,Integration,PostgreSQL/Aedes/ASP.NET/SignalR loopback,REGRESSION_PASS,"duplicate, delayed sequence, retired boot and version downgrade do not replace the new state",logs/INTEGRATION_AFTER.log
+I04/F13/F16,Integration,PostgreSQL/Aedes/ASP.NET/SignalR loopback,REGRESSION_PASS,command status endpoint preserves terminal TIMEOUT against late ACK,logs/INTEGRATION_AFTER.log
+I05/F12,Integration,PostgreSQL/Aedes/ASP.NET/SignalR loopback,REGRESSION_PASS,invalid DHT is null in SignalR and persisted readings,logs/INTEGRATION_AFTER.log
+I06/F05,Integration,PostgreSQL/Aedes/ASP.NET/SignalR loopback,REGRESSION_PASS,replay persisted once per event and alert; confirmed by ACK; event time differs from receive,logs/INTEGRATION_AFTER.log
+I07/F05,Integration,PostgreSQL/Aedes/ASP.NET/SignalR loopback,REGRESSION_PASS,persisted uniqueness survives backend restart and retransmission,logs/INTEGRATION_AFTER.log
+I08/F02/F05,Integration,PostgreSQL/Aedes/ASP.NET/SignalR loopback,REGRESSION_PASS,Worker RPC atomically deduplicates event and alert on test PostgreSQL,logs/INTEGRATION_AFTER.log
+I10/F08/F16,Integration,PostgreSQL/Aedes/ASP.NET/SignalR loopback,REGRESSION_PASS,expired source telemetry after backend restart cannot authorize a command,logs/INTEGRATION_AFTER.log
+I09,Integration,PostgreSQL/Aedes/ASP.NET/SignalR loopback,REGRESSION_PASS,C++ firmware replay JSON reaches backend and SignalR through dedicated broker,logs/INTEGRATION_AFTER.log
+UI-01,Angular,"Chromium desktop và viewport App, mock",REGRESSION_PASS,F13 ignores unrelated response and distinguishes APPLIED output,logs/UI_AFTER.log
+UI-02,Angular,"Chromium desktop và viewport App, mock",REGRESSION_PASS,F13 missing hub reply releases controls with reconciled TIMEOUT,logs/UI_AFTER.log
+UI-03,Angular,"Chromium desktop và viewport App, mock",REGRESSION_PASS,F05 historical FIRE cannot raise a live banner or toast,logs/UI_AFTER.log
+UI-04,Angular,"Chromium desktop và viewport App, mock",REGRESSION_PASS,F02/F12 reports cutoff and invalid DHT without inventing output,logs/UI_AFTER.log
+UI-05,Angular,"Chromium desktop và viewport App, mock",REGRESSION_PASS,A10 52 C with NORMAL remains NORMAL and never sends a command,logs/UI_AFTER.log
+CMD-01,Angular,Node tracker,NEW_PASS,"F13 multiple devices, response out of order, wrong ID, duplicate",logs/UI_COMMAND_UNIT.log
+CMD-02,Angular,Node tracker,NEW_PASS,F13 correlates SignalR reply arriving before HTTP 202,logs/UI_COMMAND_UNIT.log
+CMD-03,Angular,Node tracker,NEW_PASS,F13 missing response expires without approving output or corrupting a new request,logs/UI_COMMAND_UNIT.log
+W-N-01,Worker,Vitest DO/HTTP mock,NEW_PASS,F07 CRITICAL + DANGER,logs/WORKER_AFTER.log
+W-N-02,Worker,Vitest DO/HTTP mock,NEW_PASS,F12 null rate,logs/WORKER_AFTER.log
+W-N-03,Worker,Vitest DO/HTTP mock,NEW_PASS,F16 terminal TIMEOUT,logs/WORKER_AFTER.log
+W-N-04,Worker,Vitest DO/HTTP mock,NEW_PASS,F12 thiếu DHT,logs/WORKER_AFTER.log
+W-N-05,Worker,Vitest DO/HTTP mock,NEW_PASS,F16 ordering/reboot,logs/WORKER_AFTER.log
+W-N-06,Worker,Vitest DO/HTTP mock,NEW_PASS,F05 ACK ứng dụng sau lưu,logs/WORKER_AFTER.log
+W-N-07,Worker,Vitest DO/HTTP mock,NEW_PASS,F15 payload Firebase trung lập,logs/WORKER_AFTER.log
+W-R-01,Worker,Vitest DO/HTTP mock,REGRESSION_PASS,Capacitor CORS,logs/WORKER_AFTER.log
+W-R-02,Worker,Vitest DO/HTTP mock,REGRESSION_PASS,Supabase headers,logs/WORKER_AFTER.log
+W-R-03,Worker,Vitest DO/HTTP mock,REGRESSION_PASS,Webhook auth/malformed,logs/WORKER_AFTER.log
+W-R-04,Worker,Vitest DO/HTTP mock,REGRESSION_PASS,Publish command có ID và deadline,logs/WORKER_AFTER.log
+W-R-05,Worker,Vitest DO/HTTP mock,REGRESSION_PASS,Ghép command-response,logs/WORKER_AFTER.log
+W-R-06,Worker,Vitest DO/HTTP mock,REGRESSION_PASS,Broadcast và sampling,logs/WORKER_AFTER.log
+W-R-07,Worker,Vitest DO/HTTP mock,REGRESSION_PASS,FCM timestamp,logs/WORKER_AFTER.log
+W-R-08,Worker,Vitest DO/HTTP mock,REGRESSION_PASS,Normal cadence,logs/WORKER_AFTER.log
+W-R-09,Worker,Vitest DO/HTTP mock,REGRESSION_PASS,Critical bypass,logs/WORKER_AFTER.log
+W-R-10,Worker,Vitest DO/HTTP mock,REGRESSION_PASS,Transition bypass,logs/WORKER_AFTER.log
+W-R-11,Worker,Vitest DO/HTTP mock,REGRESSION_PASS,Offline cutoff,logs/WORKER_AFTER.log
+W-R-12,Worker,Vitest DO/HTTP mock,REGRESSION_PASS,Legacy telemetry,logs/WORKER_AFTER.log
+W-R-13,Worker,Vitest DO/HTTP mock,REGRESSION_PASS,Invalid telemetry,logs/WORKER_AFTER.log
+W-R-14,Worker,Vitest DO/HTTP mock,REGRESSION_PASS,Event/response validation,logs/WORKER_AFTER.log
+W-R-15,Worker,Vitest DO/HTTP mock,REGRESSION_PASS,Webhook header match,logs/WORKER_AFTER.log
+QA102-INH-04,Kế thừa,Chromium desktop và viewport App,INHERITED_PASS,Theo kết quả gốc,QA 1.0.2 / so-lieu-nghiem-thu-an-tam.json
+QA102-INH-05,Kế thừa,Chromium,INHERITED_PASS,Theo kết quả gốc,QA 1.0.2 / bao-cao-nghiem-thu-an-tam.md
+QA102-INH-08,Kế thừa,Chromium desktop và viewport App,INHERITED_PASS,Theo kết quả gốc,QA 1.0.2 / so-lieu-nghiem-thu-an-tam.json
+QA102-UI-05,Kế thừa,Chromium với fixture SignalR,INHERITED_PASS,"Sprite phản ứng theo trạng thái, không phát lệnh",QA 1.0.2 / bang-chung-thiet-bi-an-tam.txt
+QA102-UI-06,Kế thừa,Chromium Web/viewport App,INHERITED_PASS,Không có khung pet vượt làn hoặc giao cắt,QA 1.0.2 / bang-chung-thiet-bi-an-tam.txt
+QA102-PERF-01,Kế thừa,Chromium/CDP trên Windows,INHERITED_PASS,"So sánh CPU, RAM, frame, long task và layout",QA 1.0.2 / hieu-nang-web-thiet-bi-an-tam.json
+NATIVE-01,Android,Ngoài phạm vi thử thật,BLOCKED,WebView native/lifecycle và API thật,REMAINING_ISSUES.md
+FCM-01,Android,Ngoài phạm vi thử thật,BLOCKED,FCM foreground/background giao đến hệ điều hành,REMAINING_ISSUES.md
+BENCH-01,ESP32,Ngoài phạm vi thử thật,UNVERIFIED,"GPIO, task RTOS, DHT/ADC và pha flame thật",REMAINING_ISSUES.md
+BENCH-02,ESP32,Ngoài phạm vi thử thật,UNVERIFIED,"Mất nguồn, broker ACL và hàng đợi thật",REMAINING_ISSUES.md
+SQL-01,DB,Ngoài phạm vi thử thật,UNVERIFIED,"Migration runtime SQL Server, PostgreSQL đã thử riêng",REMAINING_ISSUES.md
+F16-STORE,Backend,Ngoài phạm vi thử thật,UNVERIFIED,Gói còn mới ngay sau ASP.NET restart hoặc legacy không có metadata,REMAINING_ISSUES.md
+F02-POLICY,Bơm,Ngoài phạm vi thử thật,POLICY_APPROVAL_REQUIRED,Chính sách bơm ngoài mô hình,REMAINING_ISSUES.md
+F11-POLICY,Reset,Ngoài phạm vi thử thật,POLICY_APPROVAL_REQUIRED,Tiêu chí nhiệt sau cháy,REMAINING_ISSUES.md

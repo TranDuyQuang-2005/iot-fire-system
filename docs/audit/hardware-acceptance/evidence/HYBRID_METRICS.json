@@ -1,0 +1,154 @@
+[
+  {
+    "group": "H1",
+    "physical": 1,
+    "simulated": 0,
+    "actualTelemetry": 2,
+    "simulatedTelemetry": 0,
+    "simulatedEvents": 0,
+    "injectedEventDuplicate": 0,
+    "eventLoss": 0,
+    "eventDuplicatesStored": 0,
+    "tenantRealtimeLeaks": 0,
+    "simulatedTelemetryPerSecond": 0,
+    "simulatedEventsPerSecond": 0,
+    "mqttPublishMs": {
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "signalREndToEndMs": {
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "eventAcknowledgementMs": {
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "postgresWatermarkReadMs": {
+      "p50": 0.88,
+      "p95": 1.82,
+      "p99": 1.82
+    },
+    "driverCpuMs": 15,
+    "driverRssBytes": 82292736,
+    "observationMs": 3530.96,
+    "physicalCommandAckMs": null
+  },
+  {
+    "group": "H5",
+    "physical": 1,
+    "simulated": 4,
+    "actualTelemetry": 2,
+    "simulatedTelemetry": 12,
+    "simulatedEvents": 4,
+    "injectedEventDuplicate": 1,
+    "eventLoss": 0,
+    "eventDuplicatesStored": 0,
+    "tenantRealtimeLeaks": 0,
+    "simulatedTelemetryPerSecond": 66.75,
+    "simulatedEventsPerSecond": 16.32,
+    "mqttPublishMs": {
+      "p50": 2.79,
+      "p95": 3.56,
+      "p99": 3.56
+    },
+    "signalREndToEndMs": {
+      "p50": 20.59,
+      "p95": 63.12,
+      "p99": 63.12
+    },
+    "eventAcknowledgementMs": {
+      "p50": 158.24,
+      "p95": 201.57,
+      "p99": 201.57
+    },
+    "postgresWatermarkReadMs": {
+      "p50": 0.49,
+      "p95": 1.11,
+      "p99": 1.11
+    },
+    "driverCpuMs": 93,
+    "driverRssBytes": 82153472,
+    "observationMs": 4011.19,
+    "physicalCommandAckMs": null
+  },
+  {
+    "group": "H20",
+    "physical": 1,
+    "simulated": 19,
+    "actualTelemetry": 2,
+    "simulatedTelemetry": 57,
+    "simulatedEvents": 19,
+    "injectedEventDuplicate": 1,
+    "eventLoss": 0,
+    "eventDuplicatesStored": 0,
+    "tenantRealtimeLeaks": 0,
+    "simulatedTelemetryPerSecond": 115.9,
+    "simulatedEventsPerSecond": 85.59,
+    "mqttPublishMs": {
+      "p50": 7.89,
+      "p95": 9.96,
+      "p99": 10.11
+    },
+    "signalREndToEndMs": {
+      "p50": 62.94,
+      "p95": 175.24,
+      "p99": 196.97
+    },
+    "eventAcknowledgementMs": {
+      "p50": 105.39,
+      "p95": 180.91,
+      "p99": 180.91
+    },
+    "postgresWatermarkReadMs": {
+      "p50": 0.58,
+      "p95": 2.12,
+      "p99": 2.12
+    },
+    "driverCpuMs": 298,
+    "driverRssBytes": 71897088,
+    "observationMs": 3946.97,
+    "physicalCommandAckMs": null
+  },
+  {
+    "group": "H100",
+    "physical": 1,
+    "simulated": 99,
+    "actualTelemetry": 2,
+    "simulatedTelemetry": 297,
+    "simulatedEvents": 99,
+    "injectedEventDuplicate": 1,
+    "eventLoss": 0,
+    "eventDuplicatesStored": 0,
+    "tenantRealtimeLeaks": 0,
+    "simulatedTelemetryPerSecond": 145.32,
+    "simulatedEventsPerSecond": 115.75,
+    "mqttPublishMs": {
+      "p50": 31.11,
+      "p95": 37.46,
+      "p99": 37.79
+    },
+    "signalREndToEndMs": {
+      "p50": 298.4,
+      "p95": 920.65,
+      "p99": 1047.73
+    },
+    "eventAcknowledgementMs": {
+      "p50": 441.68,
+      "p95": 800.72,
+      "p99": 831.11
+    },
+    "postgresWatermarkReadMs": {
+      "p50": 0.51,
+      "p95": 0.93,
+      "p99": 0.93
+    },
+    "driverCpuMs": 515,
+    "driverRssBytes": 89272320,
+    "observationMs": 3790.76,
+    "physicalCommandAckMs": null
+  }
+]

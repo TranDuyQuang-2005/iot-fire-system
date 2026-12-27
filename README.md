@@ -1,12 +1,23 @@
-# An Tâm · IoT Fire System
+# IOT FIRE SYSTEM – ESP32 + MQTT + ASP.NET Core + SQL Server + Angular
 
-Bộ mã nguồn cho hệ thống giám sát và cảnh báo cháy. ESP32 xử lý an toàn cục bộ và dùng MQTT để truyền dữ liệu cảm biến, sự kiện và lệnh. Angular cung cấp giao diện Web và Android qua Capacitor.
+Bộ source này bám theo đề cương của nhóm: thiết bị biên ESP32 xử lý an toàn cục bộ, MQTT truyền Telemetry/Event/Command, ASP.NET Core + SQL Server xử lý/lưu trữ, SignalR phát realtime và Angular làm Dashboard.
 
-## An Tâm 1.1.0
+## Current GCP/realtime status
 
-Web production chạy trên Firebase Hosting. Web và Android gọi REST `/api` của Cloudflare Worker và nhận dữ liệu trực tiếp qua WebSocket `/realtime` theo thiết bị. Worker tích hợp EMQX Serverless, Supabase PostgreSQL và Firebase Cloud Messaging. [Mở An Tâm](https://iot-fire-monitoring-85448.web.app/login) · [Changelog 1.1.0](CHANGELOG.md)
+- Both firmware variants publish telemetry every 2 seconds.
+- ASP.NET Core exposes authenticated SignalR at `/iotHub`; Angular and
+  Capacitor no longer use the legacy Cloudflare Worker `/realtime` protocol.
+- Normal raw telemetry persistence is gated per device at 10 seconds. Critical
+  states and state transitions persist immediately; GCP raw retention is 30
+  days.
+- Local Angular development continues to use relative `/api` and `/iotHub`
+  through `frontend/proxy.conf.json`.
+- Full source, build, local integration and fault-injection evidence is in
+  [`AUDIT_GCP_REALTIME_2026-12-09.md`](AUDIT_GCP_REALTIME_2026-12-09.md).
 
-Khi chạy Angular local, `frontend/proxy.conf.json` chuyển tiếp `/api` và SignalR `/iotHub` đến ASP.NET Core. Kế hoạch triển khai ASP.NET Core trên GCP và bằng chứng kiểm thử riêng nằm trong [hướng dẫn GCP](GOOGLE_CLOUD_DEPLOYMENT.md) và [báo cáo realtime](AUDIT_GCP_REALTIME_2026-12-09.md).
+This audit is not a GCP deployment acceptance. The committed web/mobile cloud
+origin is deliberately `.invalid` until a real GCP Funnel URL passes the cloud,
+physical-device and laptop-powered-off checks.
 
 ## 1. PIN MAP ĐÃ KHÓA THEO CODE BẠN ĐÃ TEST
 
@@ -50,21 +61,21 @@ Vì vậy source **không tự bịa chân mới**. WARNING hiện dùng LED đ�
 
 ### Chuẩn bị
 
-1. Cài VS Code + PlatformIO.
-2. Copy:
+Chạy từ thư mục gốc với PowerShell 7 và Git. Lệnh chuẩn bị tạo các header cục bộ cho cả PlatformIO và Arduino. Header đã tồn tại được giữ nguyên.
 
-```text
-firmware/include/secrets.example.h
+```powershell
+pwsh -File tools/firmware/Prepare-LocalConfig.ps1 -Profile Development
+pio run -d firmware -e esp32dev
 ```
 
-thành:
+Development mặc định dùng header mẫu để compile cục bộ. Với staging hoặc production, dùng thư mục riêng có hai file `secrets.h` và `mqtt_ca.h` đã được cấp cấu hình, theo các file `*.example.h`. Ví dụ chạy lệnh sau với đường dẫn kho cấu hình production của bạn.
 
-```text
-firmware/include/secrets.h
+```powershell
+pwsh -File tools/firmware/Prepare-LocalConfig.ps1 -Profile Production -ConfigDirectory 'E:/private/antam-production'
+pio run -d firmware -e esp32dev
 ```
 
-3. Điền Wi-Fi và MQTT Broker IP.
-4. Build/upload môi trường `esp32dev`.
+Chọn `-Profile Staging` cho broker staging. Production yêu cầu EMQX production qua TLS 8883, thông tin xác thực MQTT và CA của broker. Wi-Fi có thể để trống để cấu hình sau qua provisioning. Các header thật thuộc danh sách Git ignore. Kiểm tra điều kiện an toàn của bộ tải trước khi mở Serial, reset hoặc nạp ESP32.
 
 ### State Machine
 
@@ -113,7 +124,7 @@ Project đã kèm sketch sẵn tại:
 arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino
 ```
 
-Chỉ cần sửa `secrets.h` nếu Wi-Fi/IP laptop thay đổi. Mapping đã chốt: `BOM=21`, `QUAT=25`.
+Dùng ESP32 Arduino core 2.0.17 với các thư viện theo `firmware/platformio.ini`. Bước chuẩn bị header ở trên cũng áp dụng cho thư mục sketch này. Mapping đã chốt: `BOM=21`, `QUAT=25`.
 
 ## 5. MQTT / Mosquitto
 
@@ -143,7 +154,7 @@ docker run --rm -it -v "$(pwd)/mosquitto/config:/mosquitto/config" eclipse-mosqu
 
 Đặt password trùng với `firmware/include/secrets.h` và `docker-compose.yml`.
 
-## 6. Backend ASP.NET Core cho môi trường local
+## 6. Backend
 
 Công nghệ:
 - ASP.NET Core Web API
@@ -206,12 +217,12 @@ Migration hiện có: `InitialCreate` và `AddUserPushTokens`.
 
 Chức năng hiện có:
 - Login JWT
-- Dashboard theo thiết bị, hiển thị tên thân thiện
-- Telemetry qua WebSocket trên production và SignalR khi chạy local
+- Giao diện một thiết bị, không hiển thị mã kỹ thuật trên Dashboard
+- Realtime telemetry qua SignalR
 - FIRE ALERT
 - Cards Temperature/Humidity/MQ2/Flame/State/Fan/Pump
-- Biểu đồ cảm biến và lịch sử phân trang theo khoảng thời gian
-- Lịch sử cảnh báo và hoạt động
+- Chart nhiệt độ và MQ-2
+- Alert history
 - AUTO/MANUAL
 - Fan/Pump commands
 - Reset Alarm
@@ -294,7 +305,8 @@ Hiện giữ dữ liệu bạn đã test:
 ```text
 GAS_ON_THRESHOLD  = 2000
 GAS_OFF_THRESHOLD = 2600
-TEMP_FAN_ON        = 40°C
+TEMP_FAN_ON        = 32°C
+TEMP_FAN_OFF       = 30°C
 TEMP_DANGER        = 50°C
 FLAME_CONFIRM_MS   = 1000ms
 ```

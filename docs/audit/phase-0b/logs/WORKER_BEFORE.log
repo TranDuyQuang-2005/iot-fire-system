@@ -1,0 +1,7 @@
+❯ test/phase-0b.test.ts (3 tests | 3 failed) 57ms
+× F07 accepts firmware CRITICAL and legacy DANGER 6ms
+× F12 carries unavailable DHT rate as null 3ms
+× F16 rejects a late reply without replacing TIMEOUT 46ms
+FAIL  test/phase-0b.test.ts > F07 accepts firmware CRITICAL and legacy DANGER
+FAIL  test/phase-0b.test.ts > F12 carries unavailable DHT rate as null
+FAIL  test/phase-0b.test.ts > F16 rejects a late reply without replacing TIMEOUT

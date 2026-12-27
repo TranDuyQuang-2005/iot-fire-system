@@ -37,6 +37,17 @@ public sealed class Device
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 }
 
+public sealed class TelemetryWatermark
+{
+    public string DeviceCode { get; set; } = string.Empty;
+    public long Revision { get; set; }
+    public string? BootId { get; set; }
+    public long? BootEpoch { get; set; }
+    public long? Sequence { get; set; }
+    public long? BootStartedAtUnix { get; set; }
+    public DateTime AcceptedAt { get; set; }
+}
+
 public sealed class SensorReading
 {
     public long Id { get; set; }
@@ -44,7 +55,7 @@ public sealed class SensorReading
     public Device? Device { get; set; }
     public double? Temperature { get; set; }
     public double? Humidity { get; set; }
-    public double TemperatureRate { get; set; }
+    public double? TemperatureRate { get; set; }
     public int SmokeRaw { get; set; }
     public string SmokeLevel { get; set; } = "NORMAL";
     public bool FlameDetected { get; set; }
@@ -57,6 +68,9 @@ public sealed class SensorReading
     public bool DhtOk { get; set; }
     public int WifiRssi { get; set; }
     public long UptimeMs { get; set; }
+    public string? DhtQuality { get; set; }
+    public bool? PumpLimited { get; set; }
+    public string? PumpLimitReason { get; set; }
     public DateTime ReceivedAt { get; set; } = DateTime.UtcNow;
 }
 
@@ -69,6 +83,13 @@ public sealed class EventRecord
     public string Severity { get; set; } = string.Empty;
     public string State { get; set; } = string.Empty;
     public string Message { get; set; } = string.Empty;
+    public string? SourceEventId { get; set; }
+    public DateTime? OccurredAt { get; set; }
+    public long? SourceUptimeMs { get; set; }
+    public DateTime? SentAt { get; set; }
+    public bool Historical { get; set; }
+    public bool? PumpOn { get; set; }
+    public bool? PumpLimited { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
 
@@ -96,6 +117,7 @@ public sealed class CommandRecord
     public string Status { get; set; } = "PENDING";
     public string? Reason { get; set; }
     public string RequestedBy { get; set; } = string.Empty;
+    public bool VerifiedOnSite { get; set; }
     public DateTime RequestedAt { get; set; } = DateTime.UtcNow;
     public DateTime? ExecutedAt { get; set; }
 }

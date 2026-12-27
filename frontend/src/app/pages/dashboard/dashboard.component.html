@@ -100,6 +100,9 @@
         @if (page === 'home') { <p>{{ ui.text('Giám sát an toàn cháy') }}</p> }
       </div>
       <div class="heading-actions">
+        @if (page === 'devices') {
+          <a class="secondary-button" routerLink="/device-connectivity">{{ ui.text('Cài đặt kết nối') }}</a>
+        }
         <span class="connection-pill" [class.online]="telemetryLive">
           <i></i>{{ ui.text(telemetryLive ? 'Đã kết nối' : loading || transport === 'connecting' ? 'Đang kết nối' : isOnline ? 'Chưa có dữ liệu mới' : 'Mất kết nối') }}
         </span>

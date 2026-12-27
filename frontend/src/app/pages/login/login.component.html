@@ -16,5 +16,6 @@
     </div>
     <button type="submit" [disabled]="loading">{{ ui.text(loading ? 'Đang đăng nhập...' : 'Đăng nhập') }}</button>
     <div class="error" role="alert" *ngIf="error">{{ ui.text(error) }}</div>
+    <a routerLink="/device-connectivity">{{ ui.text('Cài đặt kết nối') }}</a>
   </form>
 </div>

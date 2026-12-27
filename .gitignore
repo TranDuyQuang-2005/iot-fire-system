@@ -22,6 +22,8 @@ frontend/android/app/*.keystore
 **/release-signing.properties
 **/*release*.jks
 **/*release*.keystore
+*.dpapi
+*.dpapi.xml
 frontend/android/.gradle/
 frontend/android/local.properties
 frontend/android/app/build/
@@ -42,6 +44,8 @@ mosquitto/config/password_file
 .env.production
 .env.cloud
 .env.gcp
+.env.local
+.env.staging
 deploy/gcp/*.env
 deploy/gcp/*.log
 deploy/cloud/*.env
@@ -51,3 +55,7 @@ deploy/cloud/*.log
 
 # Generated release binaries (publish as GitHub Release assets, not Git blobs)
 release/*.apk
+/outputs/
+/.firebase/
+/docs/audit/hardware-acceptance/evidence/ANDROID_*.png
+/docs/audit/hardware-acceptance/evidence/AN_TAM_REAL_*.ndjson

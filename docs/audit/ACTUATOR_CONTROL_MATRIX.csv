@@ -1,0 +1,163 @@
+﻿state,mode,fan,pump,buzzer,red_led,green_led,oled,condition,sources,source_excerpts
+NORMAL,AUTO,OFF,OFF,OFF,OFF,Đổi pha xanh,"Nếu oledOk, hiện NORMAL/AUTO, T/H hoặc ERROR, MQ2/gas, flame raw, quạt/bơm, kỳ 500 ms.",Bơm chịu giới hạn runtime; FAN/PUMP request áp tại tick.,"firmware/src/main.cpp:303–327
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:303–327
+firmware/src/main.cpp:382–391
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–391
+firmware/src/main.cpp:684–716
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–716","firmware/src/main.cpp:303 void applyActuators() {
+firmware/src/main.cpp:304 const unsigned long now = millis();
+firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {
+firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;"
+NORMAL,MANUAL,manualFanRequest,manualPumpRequest && !pumpSafetyLatchedOff,manualBuzzerOverride && manualBuzzerRequest,OFF,Đổi pha xanh,"Nếu oledOk, hiện NORMAL/MANUAL, T/H hoặc ERROR, MQ2/gas, flame raw, quạt/bơm, kỳ 500 ms.",Bơm chịu giới hạn runtime; FAN/PUMP request áp tại tick.,"firmware/src/main.cpp:303–327
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:303–327
+firmware/src/main.cpp:382–391
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–391
+firmware/src/main.cpp:684–716
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–716","firmware/src/main.cpp:303 void applyActuators() {
+firmware/src/main.cpp:304 const unsigned long now = millis();
+firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {
+firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;"
+HOT,AUTO,ON,OFF,OFF,OFF,Đổi pha xanh,"Nếu oledOk, hiện HOT/AUTO, T/H hoặc ERROR, MQ2/gas, flame raw, quạt/bơm, kỳ 500 ms.",Quạt AUTO làm mát; MANUAL dùng request.,"firmware/src/main.cpp:329–337
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:329–337
+firmware/src/main.cpp:382–391
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–391
+firmware/src/main.cpp:684–716
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–716","firmware/src/main.cpp:329 case SystemState::HOT:
+firmware/src/main.cpp:331 if (systemMode == SystemMode::AUTO || manualFanRequest) fanOn();
+firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {
+firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;"
+HOT,MANUAL,manualFanRequest,OFF,manualBuzzerOverride && manualBuzzerRequest,OFF,Đổi pha xanh,"Nếu oledOk, hiện HOT/MANUAL, T/H hoặc ERROR, MQ2/gas, flame raw, quạt/bơm, kỳ 500 ms.",Quạt AUTO làm mát; MANUAL dùng request.,"firmware/src/main.cpp:329–337
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:329–337
+firmware/src/main.cpp:382–391
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–391
+firmware/src/main.cpp:684–716
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–716","firmware/src/main.cpp:329 case SystemState::HOT:
+firmware/src/main.cpp:331 if (systemMode == SystemMode::AUTO || manualFanRequest) fanOn();
+firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {
+firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;"
+WARNING,AUTO,OFF,OFF,Theo pha cảnh báo,Theo pha cảnh báo,OFF,"Nếu oledOk, hiện WARNING/AUTO, T/H hoặc ERROR, MQ2/gas, flame raw, quạt/bơm, kỳ 500 ms.",Còi và đỏ cùng pha; ngưỡng 600 ms xét tại tick.,"firmware/src/main.cpp:339–352
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:339–352
+firmware/src/main.cpp:382–391
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–391
+firmware/src/main.cpp:684–716
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–716","firmware/src/main.cpp:339 case SystemState::WARNING:
+firmware/src/main.cpp:340 fanOff();
+firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {
+firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;"
+WARNING,MANUAL,OFF,OFF,"Theo override nếu có, nếu không theo pha",Theo pha cảnh báo,OFF,"Nếu oledOk, hiện WARNING/MANUAL, T/H hoặc ERROR, MQ2/gas, flame raw, quạt/bơm, kỳ 500 ms.",MANUAL override làm pha đỏ đứng.,"firmware/src/main.cpp:339–352
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:339–352
+firmware/src/main.cpp:382–391
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–391
+firmware/src/main.cpp:684–716
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–716","firmware/src/main.cpp:339 case SystemState::WARNING:
+firmware/src/main.cpp:340 fanOff();
+firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {
+firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;"
+HIGH_RISK,AUTO,OFF,OFF,ON,ON,OFF,"Nếu oledOk, hiện HIGH_RISK/AUTO, T/H hoặc ERROR, MQ2/gas, flame raw, quạt/bơm, kỳ 500 ms.",Khóa output an toàn bất kể mode.,"firmware/src/main.cpp:354–359
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:354–359
+firmware/src/main.cpp:382–391
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–391
+firmware/src/main.cpp:684–716
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–716","firmware/src/main.cpp:354 case SystemState::HIGH_RISK:
+firmware/src/main.cpp:355 fanOff();
+firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {
+firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;"
+HIGH_RISK,MANUAL,OFF,OFF,ON,ON,OFF,"Nếu oledOk, hiện HIGH_RISK/MANUAL, T/H hoặc ERROR, MQ2/gas, flame raw, quạt/bơm, kỳ 500 ms.",Khóa output an toàn bất kể mode.,"firmware/src/main.cpp:354–359
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:354–359
+firmware/src/main.cpp:382–391
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–391
+firmware/src/main.cpp:684–716
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–716","firmware/src/main.cpp:354 case SystemState::HIGH_RISK:
+firmware/src/main.cpp:355 fanOff();
+firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {
+firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;"
+FIRE,AUTO,OFF,ON nếu !pumpSafetyLatchedOff,ON,ON,OFF,"Nếu oledOk, hiện FIRE/AUTO, T/H hoặc ERROR, MQ2/gas, flame raw, quạt/bơm, kỳ 500 ms.",Runtime >=30 s với timestamp hợp lệ có thể latch OFF.,"firmware/src/main.cpp:303–312
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:303–312
+firmware/src/main.cpp:361–368
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:361–368
+firmware/src/main.cpp:382–391
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–391
+firmware/src/main.cpp:684–716
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–716","firmware/src/main.cpp:303 void applyActuators() {
+firmware/src/main.cpp:304 const unsigned long now = millis();
+firmware/src/main.cpp:361 case SystemState::FIRE:
+firmware/src/main.cpp:362 case SystemState::SUPPRESSING:
+firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {
+firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;"
+FIRE,MANUAL,OFF,ON nếu !pumpSafetyLatchedOff,ON,ON,OFF,"Nếu oledOk, hiện FIRE/MANUAL, T/H hoặc ERROR, MQ2/gas, flame raw, quạt/bơm, kỳ 500 ms.",Runtime >=30 s với timestamp hợp lệ có thể latch OFF.,"firmware/src/main.cpp:303–312
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:303–312
+firmware/src/main.cpp:361–368
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:361–368
+firmware/src/main.cpp:382–391
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–391
+firmware/src/main.cpp:684–716
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–716","firmware/src/main.cpp:303 void applyActuators() {
+firmware/src/main.cpp:304 const unsigned long now = millis();
+firmware/src/main.cpp:361 case SystemState::FIRE:
+firmware/src/main.cpp:362 case SystemState::SUPPRESSING:
+firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {
+firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;"
+SUPPRESSING,AUTO,OFF,ON nếu !pumpSafetyLatchedOff,ON,ON,OFF,"Nếu oledOk, hiện SUPPRESSING/AUTO, T/H hoặc ERROR, MQ2/gas, flame raw, quạt/bơm, kỳ 500 ms.",Runtime >=30 s với timestamp hợp lệ có thể latch OFF.,"firmware/src/main.cpp:303–312
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:303–312
+firmware/src/main.cpp:361–368
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:361–368
+firmware/src/main.cpp:382–391
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–391
+firmware/src/main.cpp:684–716
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–716","firmware/src/main.cpp:303 void applyActuators() {
+firmware/src/main.cpp:304 const unsigned long now = millis();
+firmware/src/main.cpp:361 case SystemState::FIRE:
+firmware/src/main.cpp:362 case SystemState::SUPPRESSING:
+firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {
+firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;"
+SUPPRESSING,MANUAL,OFF,ON nếu !pumpSafetyLatchedOff,ON,ON,OFF,"Nếu oledOk, hiện SUPPRESSING/MANUAL, T/H hoặc ERROR, MQ2/gas, flame raw, quạt/bơm, kỳ 500 ms.",Runtime >=30 s với timestamp hợp lệ có thể latch OFF.,"firmware/src/main.cpp:303–312
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:303–312
+firmware/src/main.cpp:361–368
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:361–368
+firmware/src/main.cpp:382–391
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–391
+firmware/src/main.cpp:684–716
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–716","firmware/src/main.cpp:303 void applyActuators() {
+firmware/src/main.cpp:304 const unsigned long now = millis();
+firmware/src/main.cpp:361 case SystemState::FIRE:
+firmware/src/main.cpp:362 case SystemState::SUPPRESSING:
+firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {
+firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;"
+POST_FIRE,AUTO,OFF,OFF,Theo pha cảnh báo,ON,OFF,"Nếu oledOk, hiện POST_FIRE/AUTO, T/H hoặc ERROR, MQ2/gas, flame raw, quạt/bơm, kỳ 500 ms.",Pha chung WARNING; BUZZER_ON MANUAL có thể bật tức thời trước tick.,"firmware/src/main.cpp:370–379
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:370–379
+firmware/src/main.cpp:493–503
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:493–503
+firmware/src/main.cpp:382–391
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–391
+firmware/src/main.cpp:684–716
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–716","firmware/src/main.cpp:370 case SystemState::POST_FIRE:
+firmware/src/main.cpp:371 fanOff();
+firmware/src/main.cpp:493 if (strcmp(command, ""BUZZER_ON"") == 0) {
+firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {
+firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;"
+POST_FIRE,MANUAL,OFF,OFF,Theo pha cảnh báo,ON,OFF,"Nếu oledOk, hiện POST_FIRE/MANUAL, T/H hoặc ERROR, MQ2/gas, flame raw, quạt/bơm, kỳ 500 ms.",Pha chung WARNING; BUZZER_ON MANUAL có thể bật tức thời trước tick.,"firmware/src/main.cpp:370–379
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:370–379
+firmware/src/main.cpp:493–503
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:493–503
+firmware/src/main.cpp:382–391
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:382–391
+firmware/src/main.cpp:684–716
+arduino/IotFireSystem_ArduinoIDE/IotFireSystem_ArduinoIDE.ino:684–716","firmware/src/main.cpp:370 case SystemState::POST_FIRE:
+firmware/src/main.cpp:371 fanOff();
+firmware/src/main.cpp:493 if (strcmp(command, ""BUZZER_ON"") == 0) {
+firmware/src/main.cpp:383 if (systemState == SystemState::NORMAL || systemState == SystemState::HOT) {
+firmware/src/main.cpp:684 void showOLED() {
+firmware/src/main.cpp:685 if (!oledOk) return;"

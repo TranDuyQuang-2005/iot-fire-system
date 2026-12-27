@@ -1,0 +1,31 @@
+esp32dev-ble-bench.map smart-pio-baseline-maps
+  BLE/transport candidate archives
+    libbt.a                              579,556
+    libbtdm_app.a                         93,967
+    libprotobuf-c.a                        8,437
+    libprotocomm.a                        16,293
+  largest contributors
+    libbt.a                              579,556
+    libnet80211.a                        128,578
+    liblwip.a                            106,625
+    libmbedcrypto.a                      104,732
+    libbtdm_app.a                         93,967
+    libc.a                                91,973
+    libpp.a                               55,796
+    libwpa_supplicant.a                   45,781
+firmware.map esp32dev
+  BLE/transport candidate archives
+    libNimBLE-Arduino.a                   85,452
+    libbt.a                                3,790
+    libbtdm_app.a                         93,958
+    libprotobuf-c.a                        8,421
+    libprotocomm.a                        10,039
+  largest contributors
+    libnet80211.a                        128,590
+    liblwip.a                            106,569
+    libmbedcrypto.a                      104,571
+    libbtdm_app.a                         93,958
+    libc.a                                91,849
+    libNimBLE-Arduino.a                   85,452
+    libpp.a                               55,860
+    libwpa_supplicant.a                   45,240

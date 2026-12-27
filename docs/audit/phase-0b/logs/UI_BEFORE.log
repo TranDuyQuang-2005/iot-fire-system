@@ -1,0 +1,3 @@
+REPRODUCED F13 ignores unrelated response and distinguishes APPLIED output Expected values to be strictly equal:
+REPRODUCED F05 historical FIRE cannot raise a live banner or toast Expected values to be strictly equal:
+REPRODUCED F02/F12 reports cutoff and invalid DHT without inventing output locator.waitFor: Timeout 6000ms exceeded.
