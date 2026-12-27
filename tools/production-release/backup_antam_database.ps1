@@ -1,16 +1,14 @@
 param(
     [string]$Vault = 'E:\iot-fire-secrets\supabase',
-    [string]$Toolchain = 'E:\iot-fire-secrets\supabase\pg17-portable\pgsql\bin'
+    [string]$Toolchain = 'E:\iot-fire-secrets\supabase\pg17-portable\pgsql\bin',
+    [string]$RestoreProtectedFile,
+    [string]$ExpectedSha256
 )
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-$credentialPath = Join-Path $Vault 'production-postgres.dpapi.xml'
-if (!(Test-Path -LiteralPath $credentialPath -PathType Leaf)) { throw 'LOCAL_CREDENTIAL_PENDING' }
-$credential = Import-Clixml -LiteralPath $credentialPath
 $project = 'lmmqianbtgivdobqouwr'
 $productionUser = "postgres.$project"
-if ($credential.UserName -ne $productionUser) { throw 'LOCAL_CREDENTIAL_WRONG_PROJECT' }
 $rootCert = Join-Path $Vault 'prod-ca.crt'
 $backupId = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ')
 $backupPath = Join-Path $Vault "an-tam-public-$backupId.dump.dpapi"
@@ -49,7 +47,7 @@ function Invoke-PgTool {
             $process.Kill($true)
             throw "PostgreSQL step timed out: $Stage"
         }
-        $stdout.GetAwaiter().GetResult()
+        $null = $stdout.GetAwaiter().GetResult()
         $diagnostic = $stderr.GetAwaiter().GetResult()
         if ($process.ExitCode -ne 0) {
             $category = switch -Regex ($diagnostic) {
@@ -67,6 +65,84 @@ function Invoke-PgTool {
         $buffer.Dispose()
     }
 }
+
+if ($RestoreProtectedFile) {
+    $vaultPath = (Resolve-Path -LiteralPath $Vault).Path
+    if ([IO.Path]::GetFileName($RestoreProtectedFile) -ne $RestoreProtectedFile -or
+        $RestoreProtectedFile -notmatch '^an-tam-(public|fixture)-[0-9TZ]+\.dump\.dpapi$' -or
+        $ExpectedSha256 -notmatch '^[a-f0-9]{64}$') { throw 'INVALID_RESTORE_INPUT' }
+    $protectedPath = (Resolve-Path -LiteralPath (Join-Path $vaultPath $RestoreProtectedFile)).Path
+    if ([IO.Path]::GetDirectoryName($protectedPath) -ne $vaultPath) { throw 'INVALID_RESTORE_PATH' }
+    $raw = [Security.Cryptography.ProtectedData]::Unprotect(
+        [IO.File]::ReadAllBytes($protectedPath), $null, [Security.Cryptography.DataProtectionScope]::CurrentUser)
+    $root = Join-Path $vaultPath ('restore-test-' + [guid]::NewGuid().ToString('N'))
+    $data = Join-Path $root 'cluster'
+    $keyFile = Join-Path $root 'init-password'
+    $started = $false
+    try {
+        if (([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($raw))) -ne $ExpectedSha256) {
+            throw 'RESTORE_SHA256_MISMATCH'
+        }
+        New-Item -ItemType Directory -Path $root | Out-Null
+        $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+        $permission = '*' + $sid + ':(OI)(CI)F'
+        & icacls.exe $root /inheritance:r /grant:r $permission *> $null
+        if ($LASTEXITCODE -ne 0) { throw 'CANNOT_RESTRICT_RESTORE_DIRECTORY' }
+        $localPassword = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(24))
+        try {
+            [IO.File]::WriteAllText($keyFile, $localPassword, [Text.Encoding]::ASCII)
+            $null = Invoke-PgTool initdb @('-D',$data,'-U','restore_owner','--encoding=UTF8','--locale=C',
+                '--auth-host=scram-sha-256','--auth-local=scram-sha-256',"--pwfile=$keyFile") -Stage 'local restore cluster'
+        } finally {
+            if (Test-Path -LiteralPath $keyFile -PathType Leaf) { Remove-Item -LiteralPath $keyFile -Force }
+        }
+        $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
+        $listener.Start()
+        try { $port = $listener.LocalEndpoint.Port } finally { $listener.Stop() }
+        $options = "-h 127.0.0.1 -p $port -c log_min_error_statement=panic -c log_statement=none"
+        $startup = '-D "' + $data + '" -o "' + $options + '" -l "' + (Join-Path $root 'pg.log') + '" -w start'
+        $launcher = @{
+            FilePath = (Join-Path $Toolchain 'pg_ctl.exe')
+            ArgumentList = $startup
+            WindowStyle = 'Hidden'
+            PassThru = $true
+            RedirectStandardOutput = (Join-Path $root 'start.out')
+            RedirectStandardError = (Join-Path $root 'start.err')
+        }
+        $starter = Start-Process @launcher
+        if (!$starter.WaitForExit(20000) -or $starter.ExitCode -ne 0) { throw 'ISOLATED_POSTGRES_START_FAILED' }
+        $started = $true
+        $local = @{ PGPASSWORD=$localPassword; PGHOST='127.0.0.1'; PGPORT="$port"; PGUSER='restore_owner';
+                    PGDATABASE='postgres'; PGSSLMODE='disable'; PGCONNECT_TIMEOUT='5' }
+        $null = Invoke-PgTool createdb @('-w','antam_restore_check') $local -Stage 'isolated restore database'
+        $null = Invoke-PgTool pg_restore @('-w','--clean','--if-exists','--single-transaction','--no-owner',
+            '--no-privileges','-d','antam_restore_check') $local -InputBytes $raw -Stage 'isolated logical restore'
+        $local.PGDATABASE = 'antam_restore_check'
+        $read = "select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE'"
+        $bytes = Invoke-PgTool psql @('-X','-w','-At','-v','ON_ERROR_STOP=1','-c',$read) $local -Stage 'restore catalogue'
+        $tables = [int]([Text.Encoding]::UTF8.GetString($bytes).Trim())
+        if ($tables -lt 8) { throw 'EXPECTED_RESTORED_TABLES_MISSING' }
+        [pscustomobject]@{Restored=$true;ApplicationTables=$tables;PlainSha256=$ExpectedSha256;
+                          Scope='isolated loopback PostgreSQL, public application schema'} | ConvertTo-Json
+    } finally {
+        if ($started) {
+            $local.PGDATABASE = 'postgres'
+            try { $null = Invoke-PgTool dropdb @('-w','--if-exists','antam_restore_check') $local -Stage 'remove isolated test data' }
+            catch { 'Isolated database cleanup needs review.' }
+            finally {
+                $local.PGPASSWORD = $null
+                $null = Invoke-PgTool pg_ctl @('-D',$data,'-m','fast','-w','stop') -Stage 'stop isolated cluster'
+            }
+        }
+        [Array]::Clear($raw, 0, $raw.Length)
+    }
+    return
+}
+
+$credentialPath = Join-Path $Vault 'production-postgres.dpapi.xml'
+if (!(Test-Path -LiteralPath $credentialPath -PathType Leaf)) { throw 'LOCAL_CREDENTIAL_PENDING' }
+$credential = Import-Clixml -LiteralPath $credentialPath
+if ($credential.UserName -ne $productionUser) { throw 'LOCAL_CREDENTIAL_WRONG_PROJECT' }
 
 $production = @{
     PGPASSWORD = $credential.GetNetworkCredential().Password
