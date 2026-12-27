@@ -4,7 +4,8 @@ param(
     [string]$RestoreProtectedFile,
     [string]$ExpectedSha256,
     [string]$RehearseSqlFile,
-    [switch]$ManagementLogin
+    [switch]$ManagementLogin,
+    [switch]$BackupReader
 )
 
 $ErrorActionPreference = 'Stop'
@@ -69,8 +70,9 @@ function Invoke-PgTool {
 }
 
 if ($RehearseSqlFile -and !$RestoreProtectedFile) { throw 'REHEARSAL_REQUIRES_ISOLATED_RESTORE' }
+if ($ManagementLogin -and $BackupReader) { throw 'SELECT_ONE_PRODUCTION_CREDENTIAL' }
 if ($RestoreProtectedFile) {
-    if ($ManagementLogin) { throw 'RESTORE_IS_LOCAL_ONLY' }
+    if ($ManagementLogin -or $BackupReader) { throw 'RESTORE_IS_LOCAL_ONLY' }
     $vaultPath = (Resolve-Path -LiteralPath $Vault).Path
     if ([IO.Path]::GetFileName($RestoreProtectedFile) -ne $RestoreProtectedFile -or
         $RestoreProtectedFile -notmatch '^an-tam-(public|fixture)-[0-9TZ]+\.dump\.dpapi$' -or
@@ -198,10 +200,15 @@ if ($ManagementLogin) {
     $production.PGPASSWORD = $role.password
     $role = $null
 } else {
-    $credentialPath = Join-Path $Vault 'production-postgres.dpapi.xml'
+    if ($BackupReader) {
+        $credentialPath = Join-Path $Vault 'production-backup-reader.dpapi.xml'
+        $production.PGUSER = "antam_rollout_backup.$project"
+    } else {
+        $credentialPath = Join-Path $Vault 'production-postgres.dpapi.xml'
+    }
     if (!(Test-Path -LiteralPath $credentialPath -PathType Leaf)) { throw 'LOCAL_CREDENTIAL_PENDING' }
     $credential = Import-Clixml -LiteralPath $credentialPath
-    if ($credential.UserName -ne $productionUser) { throw 'LOCAL_CREDENTIAL_WRONG_PROJECT' }
+    if ($credential.UserName -ne $production.PGUSER) { throw 'LOCAL_CREDENTIAL_WRONG_PROJECT' }
     $production.PGPASSWORD = $credential.GetNetworkCredential().Password
 }
 
@@ -235,6 +242,9 @@ try {
     if ($ManagementLogin -and ($identity.effective_role -ne 'supabase_read_only_user' -or !$identity.read_only)) {
         throw 'MANAGEMENT_READ_ONLY_NOT_VERIFIED'
     }
+    if ($BackupReader -and ($identity.effective_role -ne 'antam_rollout_backup' -or !$identity.read_only)) {
+        throw 'BACKUP_READER_NOT_VERIFIED'
+    }
     'Connected to the expected production schema using TLS verify-full.'
     $raw = Invoke-PgTool pg_dump $dumpArgs $production -Stage 'public schema dump'
 } finally {
@@ -261,7 +271,7 @@ try {
         ServerVersion = $identity.version
         Backup = (Split-Path -Leaf $backupPath)
         Scope = 'public schema, definitions, privileges and rows'
-        Authentication = if ($ManagementLogin) { 'Supabase temporary read-only role' } else { 'PostgreSQL session pooler credential' }
+        Authentication = if ($ManagementLogin -or $BackupReader) { 'Supabase temporary read-only role' } else { 'PostgreSQL session pooler credential' }
         Bytes = $raw.Length
         PlainSha256 = $plainHash.ToLowerInvariant()
         ProtectedSha256 = (Get-FileHash -LiteralPath $backupPath).Hash.ToLowerInvariant()
