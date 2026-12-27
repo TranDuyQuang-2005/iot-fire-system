@@ -3,6 +3,8 @@ param(
     [Parameter(Mandatory)]
     [ValidateSet('Development', 'Staging', 'Production')]
     [string]$Profile,
+    [ValidateSet('All', 'PlatformIO', 'Arduino')]
+    [string]$Target = 'All',
     [string]$ConfigDirectory
 )
 
@@ -59,8 +61,13 @@ if ($Profile -eq 'Production') {
 }
 
 $headers = [ordered]@{ 'secrets.h' = $secret; 'mqtt_ca.h' = $ca }
+$targetPaths = @{
+    PlatformIO = 'firmware/include'
+    Arduino = 'arduino/IotFireSystem_ArduinoIDE'
+}
+$locations = if ($Target -eq 'All') { $targetPaths.Values } else { $targetPaths[$Target] }
 $pending = @()
-foreach ($relativePath in @('firmware/include', 'arduino/IotFireSystem_ArduinoIDE')) {
+foreach ($relativePath in $locations) {
     foreach ($name in $headers.Keys) {
         $relativeFile = "$relativePath/$name"
         git -C $root check-ignore -q -- $relativeFile
@@ -85,4 +92,4 @@ foreach ($header in $pending) {
         $stream.Dispose()
     }
 }
-Write-Output "Local firmware configuration ready for $Profile."
+Write-Output "Local firmware configuration ready for $Profile ($Target)."

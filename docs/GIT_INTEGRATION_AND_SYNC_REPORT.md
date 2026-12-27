@@ -8,7 +8,7 @@
 | Nguồn Smart Connectivity | `1ce786d11992eaaa0dbd8f0b6d473e1e9030691f` |
 | Commit mã nguồn sau hợp nhất trên `main` | `545f5a0a30994fc8b5017d445ceb6e31c3ac7318` |
 
-Báo cáo là commit kế tiếp của commit mã nguồn. Đối chiếu HEAD local với HEAD GitHub bằng `git rev-parse main` và `git ls-remote origin refs/heads/main`. [Nhánh main trên GitHub](https://github.com/TranDuyQuang-2005/iot-fire-system/tree/main) · [Commit tích hợp](https://github.com/TranDuyQuang-2005/iot-fire-system/commit/545f5a0a30994fc8b5017d445ceb6e31c3ac7318)
+Báo cáo và điều chỉnh công cụ cấu hình theo từng đích build được ghi sau commit mã nguồn. Đối chiếu HEAD local với HEAD GitHub bằng `git rev-parse main` và `git ls-remote origin refs/heads/main`. [Nhánh main trên GitHub](https://github.com/TranDuyQuang-2005/iot-fire-system/tree/main) · [Commit tích hợp](https://github.com/TranDuyQuang-2005/iot-fire-system/commit/545f5a0a30994fc8b5017d445ceb6e31c3ac7318)
 
 ## Các nhánh và chồng lấn
 
@@ -29,7 +29,7 @@ Giữ toàn bộ nhánh và worktree cũ. Các worktree Phase 0B, 0C và product
 
 | Hạng mục | Kết quả |
 | --- | --- |
-| Header firmware local | Cấu hình Development tạo đủ header trên checkout sạch. Chạy lại giữ nguyên nội dung. Cả hai thư mục header đã được Git ignore. Production kiểm tra đúng EMQX, TLS 8883, thông tin MQTT và CA. |
+| Header firmware local | Cấu hình Development tạo đủ header trên checkout sạch. Chạy lại giữ nguyên nội dung. Cả hai thư mục header đã được Git ignore. Production kiểm tra đúng EMQX, TLS 8883, thông tin MQTT và CA. Tham số `-Target` cho phép giữ các bộ cấu hình production đang dùng riêng ở PlatformIO và Arduino. |
 | Arduino CLI | Build Development đạt với Arduino core 2.0.17 và các thư viện cùng phiên bản với PlatformIO. Flash chương trình dùng 1.265.821 / 1.310.720 byte. RAM tĩnh dùng 64.384 / 327.680 byte. |
 | PlatformIO `esp32dev` | Build Development đạt. Flash chương trình dùng 1.291.373 / 1.310.720 byte. RAM tĩnh dùng 64.496 / 327.680 byte. Image kiểm thử 1.297.952 byte. Candidate production đã xác minh từ checkpoint cũ là 1.300.032 byte. |
 | Rule Baseline V3 | File V3 và toàn bộ cây firmware/Arduino trùng `1ce786d`. Đối chiếu đủ 141 rule và 33 chuyển trạng thái. Kế thừa ngưỡng HOT 32/30 °C, các ngưỡng phát hiện cháy và cutoff 30 giây từ source đã kiểm. |
@@ -47,4 +47,4 @@ Phiên này chỉ tích hợp source và build kiểm tra cục bộ. Production
 
 ## Rollback
 
-Dùng `backup/an-tam-main-feb978c` để đối chiếu source trước hợp nhất. Nếu cần hoàn tác trên GitHub, tạo commit revert `545f5a0` và push thường. Dùng kho tệp cục bộ đã lưu để khôi phục từng bản nháp theo checksum khi cần. Bản rollback Git nằm ngoài quy trình rollback firmware và cloud production.
+Dùng `backup/an-tam-main-feb978c` để đối chiếu source trước hợp nhất. Nếu cần hoàn tác trên GitHub, revert các commit của đợt này từ mới đến cũ rồi push thường. Dùng kho tệp cục bộ đã lưu để khôi phục từng bản nháp theo checksum khi cần. Bản rollback Git nằm ngoài quy trình rollback firmware và cloud production.

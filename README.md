@@ -77,6 +77,8 @@ pio run -d firmware -e esp32dev
 
 Chọn `-Profile Staging` cho broker staging. Production yêu cầu EMQX production qua TLS 8883, thông tin xác thực MQTT và CA của broker. Wi-Fi có thể để trống để cấu hình sau qua provisioning. Các header thật thuộc danh sách Git ignore. Kiểm tra điều kiện an toàn của bộ tải trước khi mở Serial, reset hoặc nạp ESP32.
 
+Dùng `-Target PlatformIO` hoặc `-Target Arduino` nếu mỗi công cụ có bộ header riêng. Có thể trỏ `-ConfigDirectory` vào thư mục header đang dùng của công cụ đó để kiểm tra profile hiện tại.
+
 ### State Machine
 
 ```text
