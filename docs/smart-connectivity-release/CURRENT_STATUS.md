@@ -1,5 +1,5 @@
 # Checkpoint mới
 
-Backup và restore thử dữ liệu Supabase production đã đạt. Hai migration V3 đã áp và xác minh catalog. Firebase Hosting và Worker chờ telemetry mới, webhook V3 và ACK sự kiện thật. Web đã build riêng với asset có hash.
+Cloudflare Worker V3 và Firebase Hosting đã deploy production và qua smoke trên URL live. Backup, restore thử và hai migration Supabase V3 được kế thừa. Telemetry mới, realtime có bản tin thật và ACK sự kiện từ thiết bị vẫn chờ nghiệm thu.
 
-ESP32 chưa xác nhận cách ly tải, ứng viên production và ảnh rollback vẫn lưu bằng DPAPI. APK Android 1.3.0 đã ký tiếp tục dùng để tự cài. Xem [hồ sơ áp dụng V3](PRODUCTION_V3_APPLIED.md) và [các hạng mục còn mở](REMAINING_TASKS.md).
+ESP32 chưa xác minh được bảo vệ đầu ra suốt reset, ứng viên production và ảnh rollback vẫn lưu bằng DPAPI. APK Android 1.3.0 đã ký tiếp tục dùng để tự cài. Xem [hồ sơ deploy cloud](PRODUCTION_CLOUD_DEPLOYED.md) và [các hạng mục còn mở](REMAINING_TASKS.md).
