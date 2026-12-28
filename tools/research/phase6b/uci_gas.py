@@ -105,11 +105,11 @@ def features(raw,start,end):
 
 def one_run(archive,member):
     content=archive.read(member["path"])
-    raw=np.loadtxt(io.BytesIO(content),ndmin=2)
+    raw=np.loadtxt(io.BytesIO(content),delimiter=",",ndmin=2)
     if raw.shape[1]!=11:
         raise ValueError(f"Unexpected columns: {member['path']}")
     t=raw[:,0]
-    if (np.diff(t)<0).any() or t.min()>.15 or t.max()<240:
+    if (np.diff(t)<0).any() or t.min()>5 or t.max()<240:
         raise ValueError(f"Unexpected timebase: {member['path']}")
     # Retain the last source sample at or before each integral second.
     targets=np.arange(0.,116.)
