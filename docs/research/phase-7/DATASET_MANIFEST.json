@@ -1,0 +1,57 @@
+{
+  "phase": "7",
+  "base_git": "7f9245c820ac408bc8ae1df0582f1c6d9e3166fd",
+  "lock_git": "2938588",
+  "dataset_release": "https://doi.org/10.17632/npk2zcm85h.2",
+  "article": {
+    "doi": "https://doi.org/10.3390/fire6080323",
+    "used_pdf_sha256": "f0808b52d6727897af9b16b4a15002d91daa5328e9a0efaf13c8f693806ae5a9"
+  },
+  "source_license": "CC BY 4.0",
+  "authors": [
+    "Pascal Vorwerk",
+    "Jörg Kelleter",
+    "Steffen Müller",
+    "Ulrich Krause"
+  ],
+  "sources": {
+    "source": {
+      "file": "Indoor Fire Dataset with Distributed Multi-Sensor Nodes.csv",
+      "bytes": 44149547,
+      "sha256": "65a568cf84bf17c0e7d25fe89f3547c93a097a18c65b9f357eab3c7104c97c1a"
+    },
+    "curated": {
+      "file": "indoor_fire_detection_multisensornodes_dataset.csv",
+      "bytes": 52891092,
+      "sha256": "091db2c5754f432ce71bdaecb95aa4f55ab805085b5c2b73083a112320614e06"
+    }
+  },
+  "raw_files_in_archive": false,
+  "dataset_locations": {
+    "user_originals": "Windows Downloads",
+    "verified_copies": "E:/iot-fire-system/outputs/an-tam-phase-7-private/dataset"
+  },
+  "audited_rows": {
+    "source": 305304,
+    "curated": 304920
+  },
+  "sites": 1,
+  "nodes": 9,
+  "curated_trials": 19,
+  "curated_fire": 12,
+  "curated_nuisance": 7,
+  "raw_only_candidate_count": 1,
+  "split_size": {
+    "train": 8,
+    "validation": 4,
+    "test": 7
+  },
+  "frozen_protocol": {
+    "name": "PHASE7_PROTOCOL_LOCK.json",
+    "bytes": 4170,
+    "sha256": "27314f23722915a35c588dc5ed0e3f4c4ffc6758e3ab4f48f1709114b0e2c366"
+  },
+  "research_model_sha256": "e443a2dec05df77c8da3ac9d8fe35b5963ba31d13369aeb58530809845ecd567",
+  "firmware_projection_scope": "shared T/RH only",
+  "archive_entry_integrity": "MANIFEST.sha256"
+}

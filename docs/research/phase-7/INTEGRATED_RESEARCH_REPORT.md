@@ -1,0 +1,7 @@
+# Tích hợp ba hướng nghiên cứu
+
+**Hybrid Rule-based + AI.** Dùng một nhiệm vụ native fire/nuisance với split theo lượt. Logistic, Random Forest và Hybrid cùng đạt F1 1,000 ở endpoint sạch. Bỏ PM giảm recall Hybrid từ 4/4 xuống 2/4. Bỏ kênh và thay đổi vị trí là các phép thử tác động lên thông tin đầu vào. Mô hình là advisory offline, không có adapter điều khiển. [Đánh giá Hybrid](HYBRID_AI_EVALUATION.md)
+
+**Digital Twin.** Tái dùng C++ host đã xác minh checksum của Phase 6C. Replay hai lượt thuộc nhóm Wood và Hairspray, mỗi lượt ở hai vị trí node 0009/0012. Mỗi fixture có 25 mẫu nhiệt/ẩm, 121 frame host, hai lần chạy cho trace giống nhau. Cả bốn trace ở NORMAL, nhiệt độ 24,8–26,1 °C. Chiếu thermo/RH dùng đơn vị chung. ADC và Flame được giữ ở trạng thái mô phỏng trung tính, không chuyển đổi CO, PM hoặc UV sang đầu vào ESP32. Điều này chỉ cho thấy hạn chế của đường quan sát nhiệt trên hai ví dụ và khả năng tái lập, không đánh giá đầy đủ phản ứng V3 với cháy. [Ma trận tương thích](CROSS_DOMAIN_VALIDATION.md)
+
+**Fault-tolerant Architecture.** Causal adapter giữ lần đến đầu cho mỗi khóa node–tick, dùng gói đến trước deadline và kiểm tra độ cũ. Stress mới chứng minh dedup giữ nguyên quyết định khi có 441 bản sao. Burst loss/trễ làm model không có đủ dữ liệu ở +120 giây, dù có thể hồi phục và phát sau đó. Lỗi phối hợp tạo một nuisance ALERT trong trace. Các kết quả Phase 0–6C về queue, cutoff, watchdog, RESET và F05 là benchmark lịch sử theo phạm vi khác. [Kết quả fault](ABLATION_STUDY.md)
