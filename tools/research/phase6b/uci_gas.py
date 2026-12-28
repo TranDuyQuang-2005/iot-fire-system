@@ -76,6 +76,7 @@ def freeze(path,out):
               "scope":"same-site experiment, hold out mixture configurations, original raw files only",
               "labels":"negative window 35-55 s before release; positive window 95-115 s during scheduled 60-240 s release",
               "feature_protocol":"baseline 0-20 s; each raw run reduced to 1 sample per completed second; relative response by channel; slope and dispersion; no experiment timestamps, IDs, mixtures or setpoints as predictor",
+              "missing_windows":"at least 15 samples in baseline and each scoring window without imputation; unavailable training or validation pairs excluded; held-out unavailable pairs retained with UNKNOWN",
               "variants":MISSING,"methods":METHODS,
               "optimization":"validation only, equal costs FN and FP; choose larger threshold at ties; initial hybrid threshold 0.5 is a candidate; no target optimization",
               "confidence":"a minimum of four available MOX channels for hybrid or proxy; RF needs all eight; missing returns UNKNOWN",
@@ -94,7 +95,7 @@ def features(raw,start,end):
     baseline=raw[((second>=0)&(second<=20)&defined),3:11]
     active=raw[((second>=start)&(second<=end)&defined),3:11]
     if len(baseline)<15 or len(active)<15:
-        raise ValueError("Insufficient samples for a registered window")
+        return None
     base=np.median(baseline,axis=0)
     change=(active-base)/np.maximum(np.abs(base),1.)
     t=second[(second>=start)&(second<=end)&defined]
@@ -109,7 +110,7 @@ def one_run(archive,member):
     if raw.shape[1]!=11:
         raise ValueError(f"Unexpected columns: {member['path']}")
     t=raw[:,0]
-    if (np.diff(t)<0).any() or t.min()>5 or t.max()<240:
+    if (np.diff(t)<0).any() or t.min()<0 or t.max()<240:
         raise ValueError(f"Unexpected timebase: {member['path']}")
     # Retain the last source sample at or before each integral second.
     targets=np.arange(0.,116.)
@@ -120,6 +121,8 @@ def one_run(archive,member):
 
 
 def score_methods(model,x,case):
+    if x is None:
+        return dict.fromkeys(METHODS)
     active=np.ones(8,dtype=bool)
     if case=="three_mox_missing":
         active[[0,3,6]]=False
@@ -217,8 +220,11 @@ def run(source,out):
                                "thresholds":thresholds},f)
             for row in (r for r in manifest["members"] if r["role"]==role):
                 windows,n,cadence=one_run(z,row)
-                partitions[role].extend({**row,"label":label,"feature":feature} for label,feature in windows)
-                profiles.append({**row,"raw_rows":n,"median_dt_s":cadence})
+                complete=all(feature is not None for _,feature in windows)
+                if complete or role=="test":
+                    partitions[role].extend({**row,"label":label,"feature":feature if complete else None}
+                                            for label,feature in windows)
+                profiles.append({**row,"raw_rows":n,"median_dt_s":cadence,"complete_window_pair":complete})
             if role=="train":
                 model=fit(partitions[role])
             if role=="validation":
