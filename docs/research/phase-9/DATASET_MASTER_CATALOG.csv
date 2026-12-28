@@ -1,0 +1,13 @@
+dataset,source,units_or_modality,independent_group,known_label_limits,current_scope,reference
+TN1947 Room,public,T RH CO CO2,experimental group then run,source condition not onset,INHERITED_LOCKED,https://doi.org/10.18434/T4530X
+FR4019 public,public,T RH aerosol CO,workbook and study site,engineering action clocks and only selected flaming landmark,PHASE5_EXTERNAL_8_RUNS,https://www.nist.gov/el/nist-report-test-fr-4019
+EN54 gas array,public,MOX CO CO2 PID,campaign/run,Small Scale mSeconds unresolved,INHERITED_98_AUDITED,https://doi.org/10.5281/zenodo.5707399
+UCI309,public,TGS array T RH,mixture configuration and run,controlled gas release phase only,INHERITED_36_HOLDOUT_RUNS,https://doi.org/10.24432/C5JS5P
+UCI270,public,16 native MOX derived features,temporal batch,gas identity and no fire category,INHERITED_4364_HOLDOUT_MEASUREMENTS,https://doi.org/10.24432/C5MK6M
+Mendeley Indoor Multi-node,public,T RH CO CO2 H2 particle counts UV VOC,19 reconciled trials in one site,one raw-only Cable excluded and no independent physical onset,PHASE7_HOLDOUT_PHASE8_REUSE,https://doi.org/10.17632/npk2zcm85h.2
+AN_TAM_REAL_V4,restricted,T RH MQ2 raw ADC Flame flag,trial or overlapping session groups,one owner gas confirmation and no independent fire negatives,NATIVE_DIAGNOSTIC_ONLY,docs/research/phase-6c/AN_TAM_REAL_V4_DATASET_CARD.md
+Nazir Indoor Lab,public,T RH MQ139 TVOC eCO2,eight candidate runs,positive-only metadata; CSV access blocked in 6C,SCREENED,https://doi.org/10.17632/f3mjnbm9b3.1
+UCI361,public,eight MOX channels on five units,experiment by unit,incomplete cached archive and no fire labels,SCREENED,https://doi.org/10.24432/C5MW3K
+SB112,public,source sensor-dependent,worksheet and time block,no independent fire labels,INHERITED_CONTEXT,https://zenodo.org/records/6616632
+Digital Twin traces,simulated,fixture inputs and virtual outputs,fixture,logic output only,INHERITED_OFFLINE_HOST,tools/digital-twin/twin.py
+Transport workloads,simulated,logical ID and virtual clocks,scenario and device,policy-specific simulation,INHERITED_OFFLINE,tools/research/phase5/queue_phase5.py

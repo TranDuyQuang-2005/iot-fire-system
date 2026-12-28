@@ -1,0 +1,223 @@
+phase,scope,policy,condition,offered,capacity,committed,by_deadline,ack,overflow_or_total_loss,fresh_frames,f1,coverage,method,source_row
+3,component simulation,send_once,mqtt_disconnect,33,,27,,0.8181818181818182,0,,,,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:2
+3,component simulation,retry_without_dedupe,mqtt_disconnect,33,,33,,1.0,0,,,,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:3
+3,component simulation,durable_idempotent,mqtt_disconnect,33,,33,,1.0,0,,,,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:4
+3,component simulation,send_once,backend_restart,33,,29,,0.8787878787878788,0,,,,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:5
+3,component simulation,retry_without_dedupe,backend_restart,33,,33,,1.0,0,,,,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:6
+3,component simulation,durable_idempotent,backend_restart,33,,33,,1.0,0,,,,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:7
+3,component simulation,send_once,lost_ack,33,,33,,0.6363636363636364,0,,,,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:8
+3,component simulation,retry_without_dedupe,lost_ack,33,,33,,1.0,0,,,,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:9
+3,component simulation,durable_idempotent,lost_ack,33,,33,,1.0,0,,,,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:10
+3,component simulation,send_once,storage_pressure,95,,28,,0.29473684210526313,0,,,,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:11
+3,component simulation,retry_without_dedupe,storage_pressure,95,,40,,0.42105263157894735,55,,,,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:12
+3,component simulation,durable_idempotent,storage_pressure,95,,40,,0.42105263157894735,55,,,,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:13
+3,component simulation,send_once,concurrent_20,660,,660,,1.0,0,,,,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:14
+3,component simulation,retry_without_dedupe,concurrent_20,660,,660,,1.0,0,,,,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:15
+3,component simulation,durable_idempotent,concurrent_20,660,,660,,1.0,0,,,,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:16
+4,finite queue stress,send_once,pressure_sensitivity,95,,76,,0.7263157894736842,19,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:2
+4,finite queue stress,durable_fifo,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:3
+4,finite queue stress,priority_fair,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:4
+4,finite queue stress,reserved,pressure_sensitivity,95,,94,,0.9894736842105263,1,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:5
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,95,,94,,0.9894736842105263,1,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:6
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,95,,92,,0.968421052631579,3,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:7
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,95,,91,,0.9578947368421052,4,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:8
+4,finite queue stress,send_once,pressure_sensitivity,95,,54,,0.5263157894736842,41,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:9
+4,finite queue stress,durable_fifo,pressure_sensitivity,95,,74,,0.7789473684210526,21,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:10
+4,finite queue stress,priority_fair,pressure_sensitivity,95,,74,,0.7789473684210526,21,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:11
+4,finite queue stress,reserved,pressure_sensitivity,95,,74,,0.7789473684210526,21,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:12
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,95,,74,,0.7789473684210526,21,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:13
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,95,,73,,0.7684210526315789,22,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:14
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,95,,73,,0.7684210526315789,22,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:15
+4,finite queue stress,send_once,pressure_sensitivity,95,,26,,0.25263157894736843,69,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:16
+4,finite queue stress,durable_fifo,pressure_sensitivity,95,,44,,0.4631578947368421,51,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:17
+4,finite queue stress,priority_fair,pressure_sensitivity,95,,44,,0.4631578947368421,51,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:18
+4,finite queue stress,reserved,pressure_sensitivity,95,,42,,0.4421052631578947,53,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:19
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,95,,42,,0.4421052631578947,53,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:20
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,95,,40,,0.42105263157894735,55,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:21
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,95,,40,,0.42105263157894735,55,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:22
+4,finite queue stress,send_once,pressure_sensitivity,95,,76,,0.7263157894736842,19,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:23
+4,finite queue stress,durable_fifo,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:24
+4,finite queue stress,priority_fair,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:25
+4,finite queue stress,reserved,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:26
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:27
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:28
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:29
+4,finite queue stress,send_once,pressure_sensitivity,95,,54,,0.5263157894736842,41,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:30
+4,finite queue stress,durable_fifo,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:31
+4,finite queue stress,priority_fair,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:32
+4,finite queue stress,reserved,pressure_sensitivity,95,,91,,0.9578947368421052,4,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:33
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,95,,89,,0.9368421052631579,6,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:34
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,95,,87,,0.9157894736842105,8,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:35
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,95,,85,,0.8947368421052632,10,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:36
+4,finite queue stress,send_once,pressure_sensitivity,95,,26,,0.25263157894736843,69,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:37
+4,finite queue stress,durable_fifo,pressure_sensitivity,95,,68,,0.7157894736842105,27,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:38
+4,finite queue stress,priority_fair,pressure_sensitivity,95,,68,,0.7157894736842105,27,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:39
+4,finite queue stress,reserved,pressure_sensitivity,95,,62,,0.6526315789473685,33,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:40
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,95,,62,,0.6526315789473685,33,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:41
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,95,,59,,0.6210526315789474,36,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:42
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,95,,60,,0.631578947368421,35,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:43
+4,finite queue stress,send_once,pressure_sensitivity,95,,76,,0.7263157894736842,19,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:44
+4,finite queue stress,durable_fifo,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:45
+4,finite queue stress,priority_fair,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:46
+4,finite queue stress,reserved,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:47
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:48
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:49
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:50
+4,finite queue stress,send_once,pressure_sensitivity,95,,54,,0.5263157894736842,41,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:51
+4,finite queue stress,durable_fifo,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:52
+4,finite queue stress,priority_fair,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:53
+4,finite queue stress,reserved,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:54
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,95,,95,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:55
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,95,,94,,0.9894736842105263,1,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:56
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,95,,94,,0.9894736842105263,1,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:57
+4,finite queue stress,send_once,pressure_sensitivity,95,,26,,0.25263157894736843,69,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:58
+4,finite queue stress,durable_fifo,pressure_sensitivity,95,,92,,0.968421052631579,3,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:59
+4,finite queue stress,priority_fair,pressure_sensitivity,95,,92,,0.968421052631579,3,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:60
+4,finite queue stress,reserved,pressure_sensitivity,95,,78,,0.8210526315789474,17,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:61
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,95,,75,,0.7894736842105263,20,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:62
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,95,,71,,0.7473684210526316,24,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:63
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,95,,73,,0.7684210526315789,22,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:64
+4,finite queue stress,send_once,pressure_sensitivity,760,,608,,0.7263157894736842,152,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:65
+4,finite queue stress,durable_fifo,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:66
+4,finite queue stress,priority_fair,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:67
+4,finite queue stress,reserved,pressure_sensitivity,760,,752,,0.9894736842105263,8,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:68
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,760,,752,,0.9894736842105263,8,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:69
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,760,,736,,0.968421052631579,24,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:70
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,760,,728,,0.9578947368421052,32,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:71
+4,finite queue stress,send_once,pressure_sensitivity,760,,432,,0.5263157894736842,328,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:72
+4,finite queue stress,durable_fifo,pressure_sensitivity,760,,592,,0.7789473684210526,168,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:73
+4,finite queue stress,priority_fair,pressure_sensitivity,760,,592,,0.7789473684210526,168,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:74
+4,finite queue stress,reserved,pressure_sensitivity,760,,592,,0.7789473684210526,168,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:75
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,760,,592,,0.7789473684210526,168,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:76
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,760,,584,,0.7684210526315789,176,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:77
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,760,,584,,0.7684210526315789,176,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:78
+4,finite queue stress,send_once,pressure_sensitivity,760,,208,,0.25263157894736843,552,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:79
+4,finite queue stress,durable_fifo,pressure_sensitivity,760,,352,,0.4631578947368421,408,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:80
+4,finite queue stress,priority_fair,pressure_sensitivity,760,,352,,0.4631578947368421,408,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:81
+4,finite queue stress,reserved,pressure_sensitivity,760,,336,,0.4421052631578947,424,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:82
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,760,,336,,0.4421052631578947,424,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:83
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,760,,320,,0.42105263157894735,440,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:84
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,760,,320,,0.42105263157894735,440,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:85
+4,finite queue stress,send_once,pressure_sensitivity,760,,608,,0.7263157894736842,152,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:86
+4,finite queue stress,durable_fifo,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:87
+4,finite queue stress,priority_fair,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:88
+4,finite queue stress,reserved,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:89
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:90
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:91
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:92
+4,finite queue stress,send_once,pressure_sensitivity,760,,432,,0.5263157894736842,328,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:93
+4,finite queue stress,durable_fifo,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:94
+4,finite queue stress,priority_fair,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:95
+4,finite queue stress,reserved,pressure_sensitivity,760,,728,,0.9578947368421052,32,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:96
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,760,,712,,0.9368421052631579,48,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:97
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,760,,696,,0.9157894736842105,64,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:98
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,760,,680,,0.8947368421052632,80,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:99
+4,finite queue stress,send_once,pressure_sensitivity,760,,208,,0.25263157894736843,552,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:100
+4,finite queue stress,durable_fifo,pressure_sensitivity,760,,544,,0.7157894736842105,216,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:101
+4,finite queue stress,priority_fair,pressure_sensitivity,760,,544,,0.7157894736842105,216,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:102
+4,finite queue stress,reserved,pressure_sensitivity,760,,496,,0.6526315789473685,264,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:103
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,760,,496,,0.6526315789473685,264,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:104
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,760,,472,,0.6210526315789474,288,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:105
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,760,,480,,0.631578947368421,280,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:106
+4,finite queue stress,send_once,pressure_sensitivity,760,,608,,0.7263157894736842,152,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:107
+4,finite queue stress,durable_fifo,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:108
+4,finite queue stress,priority_fair,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:109
+4,finite queue stress,reserved,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:110
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:111
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:112
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:113
+4,finite queue stress,send_once,pressure_sensitivity,760,,432,,0.5263157894736842,328,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:114
+4,finite queue stress,durable_fifo,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:115
+4,finite queue stress,priority_fair,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:116
+4,finite queue stress,reserved,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:117
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,760,,760,,1.0,0,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:118
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,760,,752,,0.9894736842105263,8,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:119
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,760,,752,,0.9894736842105263,8,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:120
+4,finite queue stress,send_once,pressure_sensitivity,760,,208,,0.25263157894736843,552,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:121
+4,finite queue stress,durable_fifo,pressure_sensitivity,760,,736,,0.968421052631579,24,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:122
+4,finite queue stress,priority_fair,pressure_sensitivity,760,,736,,0.968421052631579,24,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:123
+4,finite queue stress,reserved,pressure_sensitivity,760,,624,,0.8210526315789474,136,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:124
+4,finite queue stress,adaptive_reserved,pressure_sensitivity,760,,600,,0.7894736842105263,160,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:125
+4,finite queue stress,adaptive_backpressure,pressure_sensitivity,760,,568,,0.7473684210526316,192,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:126
+4,finite queue stress,coarse_telemetry,pressure_sensitivity,760,,584,,0.7684210526315789,176,,,,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:127
+5,paired queue stress; policy frontier,durable_fifo,critical_burst,130,16,67,,67,63,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:2
+5,paired queue stress; policy frontier,static_reserve,critical_burst,130,16,66,,66,64,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:3
+5,paired queue stress; policy frontier,adaptive_reserve,critical_burst,130,16,66,,66,64,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:4
+5,paired queue stress; policy frontier,age_bounded_reserve,critical_burst,130,16,65,,65,65,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:5
+5,paired queue stress; policy frontier,durable_fifo,critical_burst,130,32,83,,83,47,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:6
+5,paired queue stress; policy frontier,static_reserve,critical_burst,130,32,79,,79,51,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:7
+5,paired queue stress; policy frontier,adaptive_reserve,critical_burst,130,32,78,,78,52,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:8
+5,paired queue stress; policy frontier,age_bounded_reserve,critical_burst,130,32,79,,79,51,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:9
+5,paired queue stress; policy frontier,durable_fifo,critical_burst,130,48,99,,99,31,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:10
+5,paired queue stress; policy frontier,static_reserve,critical_burst,130,48,93,,93,37,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:11
+5,paired queue stress; policy frontier,adaptive_reserve,critical_burst,130,48,92,,92,38,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:12
+5,paired queue stress; policy frontier,age_bounded_reserve,critical_burst,130,48,92,,92,38,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:13
+5,paired queue stress; policy frontier,durable_fifo,ordinary_burst,166,16,73,,73,93,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:14
+5,paired queue stress; policy frontier,static_reserve,ordinary_burst,166,16,71,,71,95,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:15
+5,paired queue stress; policy frontier,adaptive_reserve,ordinary_burst,166,16,71,,71,95,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:16
+5,paired queue stress; policy frontier,age_bounded_reserve,ordinary_burst,166,16,71,,71,95,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:17
+5,paired queue stress; policy frontier,durable_fifo,ordinary_burst,166,32,89,,89,77,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:18
+5,paired queue stress; policy frontier,static_reserve,ordinary_burst,166,32,83,,83,83,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:19
+5,paired queue stress; policy frontier,adaptive_reserve,ordinary_burst,166,32,82,,82,84,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:20
+5,paired queue stress; policy frontier,age_bounded_reserve,ordinary_burst,166,32,82,,82,84,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:21
+5,paired queue stress; policy frontier,durable_fifo,ordinary_burst,166,48,105,,105,61,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:22
+5,paired queue stress; policy frontier,static_reserve,ordinary_burst,166,48,95,,95,71,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:23
+5,paired queue stress; policy frontier,adaptive_reserve,ordinary_burst,166,48,93,,93,73,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:24
+5,paired queue stress; policy frontier,age_bounded_reserve,ordinary_burst,166,48,93,,93,73,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:25
+5,paired queue stress; policy frontier,durable_fifo,long_outage,100,16,35,,35,65,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:26
+5,paired queue stress; policy frontier,static_reserve,long_outage,100,16,33,,33,67,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:27
+5,paired queue stress; policy frontier,adaptive_reserve,long_outage,100,16,33,,33,67,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:28
+5,paired queue stress; policy frontier,age_bounded_reserve,long_outage,100,16,33,,33,67,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:29
+5,paired queue stress; policy frontier,durable_fifo,long_outage,100,32,51,,51,49,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:30
+5,paired queue stress; policy frontier,static_reserve,long_outage,100,32,45,,45,55,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:31
+5,paired queue stress; policy frontier,adaptive_reserve,long_outage,100,32,45,,45,55,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:32
+5,paired queue stress; policy frontier,age_bounded_reserve,long_outage,100,32,45,,45,55,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:33
+5,paired queue stress; policy frontier,durable_fifo,long_outage,100,48,67,,67,33,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:34
+5,paired queue stress; policy frontier,static_reserve,long_outage,100,48,57,,57,43,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:35
+5,paired queue stress; policy frontier,adaptive_reserve,long_outage,100,48,55,,55,45,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:36
+5,paired queue stress; policy frontier,age_bounded_reserve,long_outage,100,48,55,,55,45,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:37
+5,paired queue stress; policy frontier,durable_fifo,delayed_and_lost_ack,100,16,71,,71,29,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:38
+5,paired queue stress; policy frontier,static_reserve,delayed_and_lost_ack,100,16,67,,67,33,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:39
+5,paired queue stress; policy frontier,adaptive_reserve,delayed_and_lost_ack,100,16,67,,67,33,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:40
+5,paired queue stress; policy frontier,age_bounded_reserve,delayed_and_lost_ack,100,16,67,,67,33,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:41
+5,paired queue stress; policy frontier,durable_fifo,delayed_and_lost_ack,100,32,87,,87,13,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:42
+5,paired queue stress; policy frontier,static_reserve,delayed_and_lost_ack,100,32,80,,80,20,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:43
+5,paired queue stress; policy frontier,adaptive_reserve,delayed_and_lost_ack,100,32,79,,79,21,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:44
+5,paired queue stress; policy frontier,age_bounded_reserve,delayed_and_lost_ack,100,32,79,,79,21,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:45
+5,paired queue stress; policy frontier,durable_fifo,delayed_and_lost_ack,100,48,100,,100,0,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:46
+5,paired queue stress; policy frontier,static_reserve,delayed_and_lost_ack,100,48,92,,92,8,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:47
+5,paired queue stress; policy frontier,adaptive_reserve,delayed_and_lost_ack,100,48,90,,90,10,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:48
+5,paired queue stress; policy frontier,age_bounded_reserve,delayed_and_lost_ack,100,48,90,,90,10,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:49
+5,paired queue stress; policy frontier,durable_fifo,reboot_between_commit_and_ack,100,16,78,,78,22,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:50
+5,paired queue stress; policy frontier,static_reserve,reboot_between_commit_and_ack,100,16,75,,75,25,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:51
+5,paired queue stress; policy frontier,adaptive_reserve,reboot_between_commit_and_ack,100,16,75,,75,25,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:52
+5,paired queue stress; policy frontier,age_bounded_reserve,reboot_between_commit_and_ack,100,16,75,,75,25,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:53
+5,paired queue stress; policy frontier,durable_fifo,reboot_between_commit_and_ack,100,32,94,,94,6,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:54
+5,paired queue stress; policy frontier,static_reserve,reboot_between_commit_and_ack,100,32,87,,87,13,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:55
+5,paired queue stress; policy frontier,adaptive_reserve,reboot_between_commit_and_ack,100,32,86,,86,14,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:56
+5,paired queue stress; policy frontier,age_bounded_reserve,reboot_between_commit_and_ack,100,32,86,,86,14,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:57
+5,paired queue stress; policy frontier,durable_fifo,reboot_between_commit_and_ack,100,48,100,,100,0,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:58
+5,paired queue stress; policy frontier,static_reserve,reboot_between_commit_and_ack,100,48,98,,98,2,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:59
+5,paired queue stress; policy frontier,adaptive_reserve,reboot_between_commit_and_ack,100,48,96,,96,4,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:60
+5,paired queue stress; policy frontier,age_bounded_reserve,reboot_between_commit_and_ack,100,48,96,,96,4,,,,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:61
+8,same Mendeley experimental fleet frames,send_once,clean,351,,477,351,477,0,35,0.8888888888888888,1.0,adaptive_full,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:2
+8,same Mendeley experimental fleet frames,send_once,clean,351,,477,351,477,0,35,0.8888888888888888,1.0,adaptive_common,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:3
+8,same Mendeley experimental fleet frames,send_once,clean,351,,477,351,477,0,35,0.8888888888888888,1.0,adaptive_hybrid,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:4
+8,same Mendeley experimental fleet frames,durable_fifo,clean,351,,477,351,477,0,35,0.8888888888888888,1.0,adaptive_full,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:5
+8,same Mendeley experimental fleet frames,durable_fifo,clean,351,,477,351,477,0,35,0.8888888888888888,1.0,adaptive_common,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:6
+8,same Mendeley experimental fleet frames,durable_fifo,clean,351,,477,351,477,0,35,0.8888888888888888,1.0,adaptive_hybrid,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:7
+8,same Mendeley experimental fleet frames,send_once,interruption_25s,351,,428,309,342,49,14,0.8888888888888888,1.0,adaptive_full,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:8
+8,same Mendeley experimental fleet frames,send_once,interruption_25s,351,,428,309,342,49,14,0.8888888888888888,1.0,adaptive_common,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:9
+8,same Mendeley experimental fleet frames,send_once,interruption_25s,351,,428,309,342,49,14,0.8888888888888888,1.0,adaptive_hybrid,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:10
+8,same Mendeley experimental fleet frames,durable_fifo,interruption_25s,351,,477,351,477,0,35,0.8888888888888888,1.0,adaptive_full,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:11
+8,same Mendeley experimental fleet frames,durable_fifo,interruption_25s,351,,477,351,477,0,35,0.8888888888888888,1.0,adaptive_common,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:12
+8,same Mendeley experimental fleet frames,durable_fifo,interruption_25s,351,,477,351,477,0,35,0.8888888888888888,1.0,adaptive_hybrid,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:13
+8,same Mendeley experimental fleet frames,send_once,interruption_60s,351,,407,295,326,70,0,0.0,0.0,adaptive_full,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:14
+8,same Mendeley experimental fleet frames,send_once,interruption_60s,351,,407,295,326,70,0,0.0,0.0,adaptive_common,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:15
+8,same Mendeley experimental fleet frames,send_once,interruption_60s,351,,407,295,326,70,0,0.0,0.0,adaptive_hybrid,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:16
+8,same Mendeley experimental fleet frames,durable_fifo,interruption_60s,351,,477,316,477,0,0,0.0,0.0,adaptive_full,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:17
+8,same Mendeley experimental fleet frames,durable_fifo,interruption_60s,351,,477,316,477,0,0,0.0,0.0,adaptive_common,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:18
+8,same Mendeley experimental fleet frames,durable_fifo,interruption_60s,351,,477,316,477,0,0,0.0,0.0,adaptive_hybrid,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:19
+5,FR4019 integrated 24 slots 31s loss; matched,send_once,humidity_missing_outage_31s,968,24,672,672,,,136,0,1,selected Phase 5,docs/research/phase-5/INTEGRATED_EXPERIMENT_REPORT.md
+5,FR4019 integrated 24 slots 31s loss; matched,durable_fifo,humidity_missing_outage_31s,968,24,848,816,,,128,0,1,selected Phase 5,docs/research/phase-5/INTEGRATED_EXPERIMENT_REPORT.md
+5,FR4019 integrated 24 slots 31s loss; matched,adaptive_reserve,humidity_missing_outage_31s,968,24,800,784,,,96,0,1,selected Phase 5,docs/research/phase-5/INTEGRATED_EXPERIMENT_REPORT.md

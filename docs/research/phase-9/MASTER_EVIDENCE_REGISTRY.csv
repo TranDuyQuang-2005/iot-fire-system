@@ -1,0 +1,450 @@
+test_id,title,status,environment,evidence_commit,evidence,summary,remaining,source_phase,source_status
+FW-A01,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:2,31.9 remains NORMAL,,0B,NEW_PASS
+FW-A02,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:3,32 enters HOT in AUTO,,0B,NEW_PASS
+FW-A03,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:4,31 holds HOT,,0B,NEW_PASS
+FW-A04,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:5,30.01 holds HOT,,0B,NEW_PASS
+FW-A05,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:6,30 exits HOT,,0B,NEW_PASS
+FW-A06,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:7,29.99 stays NORMAL,,0B,NEW_PASS
+FW-A07,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:8,rising below 32 does not chatter,,0B,NEW_PASS
+FW-A08,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:9,MANUAL HOT respects fan request,,0B,NEW_PASS
+FW-A09,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:10,WARNING overrides cooling,,0B,NEW_PASS
+FW-B01,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:11,ADC 2000 does not switch gas on,,0B,NEW_PASS
+FW-B02,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:12,ADC 1999 switches gas on,,0B,NEW_PASS
+FW-B03,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:13,ADC 2600 retains gas flag,,0B,NEW_PASS
+FW-B04,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:14,ADC 2601 switches gas off,,0B,NEW_PASS
+FW-B05,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:15,ADC 1301 is warning,,0B,NEW_PASS
+FW-B06,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:16,ADC 1300 is critical,,0B,NEW_PASS
+FW-B07,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:17,ADC 1299 is critical,,0B,NEW_PASS
+FW-B08,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:18,just below rate threshold,,0B,NEW_PASS
+FW-B09,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:19,rate at threshold,,0B,NEW_PASS
+FW-B10,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:20,risk holds at 4999 ms,,0B,NEW_PASS
+FW-B11,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:21,risk confirms at 5000 ms,,0B,NEW_PASS
+FW-B12,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:22,flame confirmation excludes 999 ms,,0B,NEW_PASS
+FW-B13,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:23,flame confirmation includes 1000 ms,,0B,NEW_PASS
+FW-B14,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:24,clear excludes 2999 ms,,0B,NEW_PASS
+FW-B15,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:25,clear includes 3000 ms,,0B,NEW_PASS
+FW-B16,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:26,continuous runtime 29999 ms is permitted,,0B,NEW_PASS
+FW-F02,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:27,cutoff at 30000 retains FIRE and emits a reason,,0B,REGRESSION_PASS
+FW-F02-event,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:28,cutoff observation reflects output,,0B,REGRESSION_PASS
+FW-C-BOOT,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:29,boot default,,0B,REGRESSION_PASS
+FW-C-NORMAL-FIRE,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:30,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-NORMAL-HIGH_RISK,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:31,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-NORMAL-WARNING,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:32,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-NORMAL-HOT,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:33,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-NORMAL-NORMAL,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:34,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-HOT-FIRE,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:35,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-HOT-HIGH_RISK,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:36,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-HOT-WARNING,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:37,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-HOT-HOT,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:38,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-HOT-NORMAL,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:39,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-WARNING-FIRE,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:40,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-WARNING-HIGH_RISK,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:41,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-WARNING-WARNING,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:42,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-WARNING-HOT,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:43,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-WARNING-NORMAL,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:44,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-HIGH_RISK-FIRE,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:45,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-HIGH_RISK-HIGH_RISK,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:46,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-HIGH_RISK-WARNING,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:47,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-HIGH_RISK-HOT,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:48,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-HIGH_RISK-NORMAL,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:49,ordered branch with simultaneous candidate inputs,,0B,REGRESSION_PASS
+FW-C-INCIDENT-1,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:50,"incident hold, clear, reset or re-entry",,0B,REGRESSION_PASS
+FW-C-INCIDENT-2,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:51,"incident hold, clear, reset or re-entry",,0B,REGRESSION_PASS
+FW-C-INCIDENT-3,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:52,"incident hold, clear, reset or re-entry",,0B,REGRESSION_PASS
+FW-C-INCIDENT-4,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:53,"incident hold, clear, reset or re-entry",,0B,REGRESSION_PASS
+FW-C-INCIDENT-5,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:54,"incident hold, clear, reset or re-entry",,0B,REGRESSION_PASS
+FW-C-INCIDENT-6,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:55,"incident hold, clear, reset or re-entry",,0B,REGRESSION_PASS
+FW-C-INCIDENT-7,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:56,"incident hold, clear, reset or re-entry",,0B,REGRESSION_PASS
+FW-C-INCIDENT-8,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:57,"incident hold, clear, reset or re-entry",,0B,REGRESSION_PASS
+FW-C-INCIDENT-9,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:58,"incident hold, clear, reset or re-entry",,0B,REGRESSION_PASS
+FW-C-INCIDENT-10,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:59,"incident hold, clear, reset or re-entry",,0B,REGRESSION_PASS
+FW-F01,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:60,continuous timestamp crosses FIRE and SUPPRESSING,,0B,REGRESSION_PASS
+FW-F01-cutoff,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:61,continuous manual-to-fire runtime still capped,,0B,REGRESSION_PASS
+FW-F10-suppressing,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:62,manual requests invalidated at incident,,0B,REGRESSION_PASS
+FW-F09-fire,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:63,command lock at actual incident state,,0B,REGRESSION_PASS
+FW-F14-lock,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:64,buzzer cannot be turned off in suppression,,0B,REGRESSION_PASS
+FW-F01-cycle,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:65,restart after a real OFF records a new timestamp,,0B,REGRESSION_PASS
+FW-F14,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:66,warning LED phase advances with buzzer overridden,,0B,REGRESSION_PASS
+FW-F11-gas,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:67,active gas blocks reset,,0B,REGRESSION_PASS
+FW-F11-invalid,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:68,invalid DHT blocks reset,,0B,REGRESSION_PASS
+FW-F11-stale,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:69,stale DHT blocks reset,,0B,REGRESSION_PASS
+FW-F09-post-fire,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:70,POST_FIRE rejects a non-effective fan request,,0B,REGRESSION_PASS
+FW-F11-pending,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:71,reset remains pending until new environmental sample,,0B,REGRESSION_PASS
+FW-F11-safe,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:72,fresh valid quiet sensors allow firmware reset,,0B,REGRESSION_PASS
+FW-F06,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:73,new incident starts its own timer after reset,,0B,REGRESSION_PASS
+FW-R003,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:74,MQ2 digital is observable without driving state,,0B,REGRESSION_PASS
+FW-R026-off,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:75,GPIO OFF uses active-high polarity,,0B,REGRESSION_PASS
+FW-R026-on,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:76,fan and green GPIO follow HOT AUTO,,0B,REGRESSION_PASS
+FW-R032,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:77,HIGH_RISK output matrix,,0B,REGRESSION_PASS
+FW-R033,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:78,FIRE bơm HIGH with latch open,,0B,REGRESSION_PASS
+FW-R034,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:79,POST_FIRE output matrix,,0B,REGRESSION_PASS
+FW-R036,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:80,OLED and Serial run with fake peripheral,,0B,REGRESSION_PASS
+FW-R036-missing,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:81,OLED init guard suppresses writes,,0B,REGRESSION_PASS
+FW-R037-topic,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:82,wrong topic does not enqueue,,0B,REGRESSION_PASS
+FW-R037-json,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:83,malformed JSON rejects,,0B,REGRESSION_PASS
+FW-R038,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:84,AUTO revokes active manual requests,,0B,REGRESSION_PASS
+FW-R037-retry,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:85,duplicate ID replays result without applying request again,,0B,REGRESSION_PASS
+FW-F16-boot,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:86,command for an old boot is rejected,,0B,REGRESSION_PASS
+FW-F11-race,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:87,gas on next sample cancels pending reset,,0B,REGRESSION_PASS
+FW-F03-short,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:88,short signal stays below confirmation,,0B,REGRESSION_PASS
+FW-F03-gap,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:89,a sampled break restarts confirmation,,0B,REGRESSION_PASS
+FW-F03-phase,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:90,stable phase reaches firmware confirmation,,0B,REGRESSION_PASS
+FW-F03-phase-2,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:91,stable phase reaches firmware confirmation,,0B,REGRESSION_PASS
+FW-F03-phase-3,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:92,stable phase reaches firmware confirmation,,0B,REGRESSION_PASS
+FW-F03-phase-4,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:93,stable phase reaches firmware confirmation,,0B,REGRESSION_PASS
+FW-F03-phase-5,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:94,stable phase reaches firmware confirmation,,0B,REGRESSION_PASS
+FW-F04-local,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:95,local loop has no Wi-Fi/TLS/MQTT connect dependency,,0B,REGRESSION_PASS
+FW-F04-network,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:96,same connection fault confined to network service,,0B,REGRESSION_PASS
+FW-F04-recovery,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:97,local scheduler executes after fault,,0B,REGRESSION_PASS
+FW-F04-DNS,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:98,flame and environmental ticks progress while simulated I/O waits 8000 ms,,0B,REGRESSION_PASS
+FW-F04-TCP,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:99,flame and environmental ticks progress while simulated I/O waits 8000 ms,,0B,REGRESSION_PASS
+FW-F04-TLS,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:100,flame and environmental ticks progress while simulated I/O waits 8000 ms,,0B,REGRESSION_PASS
+FW-F04-MQTT,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:101,flame and environmental ticks progress while simulated I/O waits 8000 ms,,0B,REGRESSION_PASS
+FW-F05-offline,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:102,queues incident and recovery while disconnected,,0B,REGRESSION_PASS
+FW-F05-send-fail,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:103,publish failure keeps both events,,0B,REGRESSION_PASS
+FW-F05-replay,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:104,event replays as non-retained historical,,0B,REGRESSION_PASS
+FW-F05-retry,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:105,same event ID survives retry,,0B,REGRESSION_PASS
+FW-F05-ack,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:106,matching ACK releases exactly one entry,,0B,REGRESSION_PASS
+FW-F05-capacity,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:107,queue limit preserves existing entries and counts rejected enqueue,,0B,REGRESSION_PASS
+FW-F12,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:108,invalid DHT is explicit and not zero-filled,,0B,REGRESSION_PASS
+FW-F12-recovery,Firmware,PASS_HOST,"C++ host, fake GPIO/ADC/DHT/MQTT",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:109,first recovered sample does not span the bad interval,,0B,REGRESSION_PASS
+I01/F08/F09,Integration,PASS_STAGING,PostgreSQL/Aedes/ASP.NET/SignalR loopback,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:110,live unsampled MANUAL controls precheck; APPLIED does not invent output,,0B,REGRESSION_PASS
+I02/F02/F08,Integration,PASS_STAGING,PostgreSQL/Aedes/ASP.NET/SignalR loopback,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:111,changed safety state blocks new request and simulated firmware rejects in-flight command,,0B,REGRESSION_PASS
+I03/F16,Integration,PASS_STAGING,PostgreSQL/Aedes/ASP.NET/SignalR loopback,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:112,"duplicate, delayed sequence, retired boot and version downgrade do not replace the new state",,0B,REGRESSION_PASS
+I04/F13/F16,Integration,PASS_STAGING,PostgreSQL/Aedes/ASP.NET/SignalR loopback,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:113,command status endpoint preserves terminal TIMEOUT against late ACK,,0B,REGRESSION_PASS
+I05/F12,Integration,PASS_STAGING,PostgreSQL/Aedes/ASP.NET/SignalR loopback,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:114,invalid DHT is null in SignalR and persisted readings,,0B,REGRESSION_PASS
+I06/F05,Integration,PASS_STAGING,PostgreSQL/Aedes/ASP.NET/SignalR loopback,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:115,replay persisted once per event and alert; confirmed by ACK; event time differs from receive,,0B,REGRESSION_PASS
+I07/F05,Integration,PASS_STAGING,PostgreSQL/Aedes/ASP.NET/SignalR loopback,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:116,persisted uniqueness survives backend restart and retransmission,,0B,REGRESSION_PASS
+I08/F02/F05,Integration,PASS_STAGING,PostgreSQL/Aedes/ASP.NET/SignalR loopback,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:117,Worker RPC atomically deduplicates event and alert on test PostgreSQL,,0B,REGRESSION_PASS
+I10/F08/F16,Integration,PASS_STAGING,PostgreSQL/Aedes/ASP.NET/SignalR loopback,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:118,expired source telemetry after backend restart cannot authorize a command,,0B,REGRESSION_PASS
+I09,Integration,PASS_STAGING,PostgreSQL/Aedes/ASP.NET/SignalR loopback,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:119,C++ firmware replay JSON reaches backend and SignalR through dedicated broker,,0B,REGRESSION_PASS
+UI-01,Angular,INHERITED,"Chromium desktop và viewport App, mock",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:120,F13 ignores unrelated response and distinguishes APPLIED output,,0B,REGRESSION_PASS
+UI-02,Angular,INHERITED,"Chromium desktop và viewport App, mock",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:121,F13 missing hub reply releases controls with reconciled TIMEOUT,,0B,REGRESSION_PASS
+UI-03,Angular,INHERITED,"Chromium desktop và viewport App, mock",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:122,F05 historical FIRE cannot raise a live banner or toast,,0B,REGRESSION_PASS
+UI-04,Angular,INHERITED,"Chromium desktop và viewport App, mock",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:123,F02/F12 reports cutoff and invalid DHT without inventing output,,0B,REGRESSION_PASS
+UI-05,Angular,INHERITED,"Chromium desktop và viewport App, mock",545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:124,A10 52 C with NORMAL remains NORMAL and never sends a command,,0B,REGRESSION_PASS
+CMD-01,Angular,INHERITED,Node tracker,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:125,"F13 multiple devices, response out of order, wrong ID, duplicate",,0B,NEW_PASS
+CMD-02,Angular,INHERITED,Node tracker,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:126,F13 correlates SignalR reply arriving before HTTP 202,,0B,NEW_PASS
+CMD-03,Angular,INHERITED,Node tracker,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:127,F13 missing response expires without approving output or corrupting a new request,,0B,NEW_PASS
+W-N-01,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:128,F07 CRITICAL + DANGER,,0B,NEW_PASS
+W-N-02,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:129,F12 null rate,,0B,NEW_PASS
+W-N-03,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:130,F16 terminal TIMEOUT,,0B,NEW_PASS
+W-N-04,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:131,F12 thiếu DHT,,0B,NEW_PASS
+W-N-05,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:132,F16 ordering/reboot,,0B,NEW_PASS
+W-N-06,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:133,F05 ACK ứng dụng sau lưu,,0B,NEW_PASS
+W-N-07,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:134,F15 payload Firebase trung lập,,0B,NEW_PASS
+W-R-01,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:135,Capacitor CORS,,0B,REGRESSION_PASS
+W-R-02,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:136,Supabase headers,,0B,REGRESSION_PASS
+W-R-03,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:137,Webhook auth/malformed,,0B,REGRESSION_PASS
+W-R-04,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:138,Publish command có ID và deadline,,0B,REGRESSION_PASS
+W-R-05,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:139,Ghép command-response,,0B,REGRESSION_PASS
+W-R-06,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:140,Broadcast và sampling,,0B,REGRESSION_PASS
+W-R-07,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:141,FCM timestamp,,0B,REGRESSION_PASS
+W-R-08,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:142,Normal cadence,,0B,REGRESSION_PASS
+W-R-09,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:143,Critical bypass,,0B,REGRESSION_PASS
+W-R-10,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:144,Transition bypass,,0B,REGRESSION_PASS
+W-R-11,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:145,Offline cutoff,,0B,REGRESSION_PASS
+W-R-12,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:146,Legacy telemetry,,0B,REGRESSION_PASS
+W-R-13,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:147,Invalid telemetry,,0B,REGRESSION_PASS
+W-R-14,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:148,Event/response validation,,0B,REGRESSION_PASS
+W-R-15,Worker,INHERITED,Vitest DO/HTTP mock,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:149,Webhook header match,,0B,REGRESSION_PASS
+QA102-INH-04,Kế thừa,INHERITED,Chromium desktop và viewport App,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:150,Theo kết quả gốc,,0B,INHERITED_PASS
+QA102-INH-05,Kế thừa,INHERITED,Chromium,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:151,Theo kết quả gốc,,0B,INHERITED_PASS
+QA102-INH-08,Kế thừa,INHERITED,Chromium desktop và viewport App,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:152,Theo kết quả gốc,,0B,INHERITED_PASS
+QA102-UI-05,Kế thừa,INHERITED,Chromium với fixture SignalR,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:153,"Sprite phản ứng theo trạng thái, không phát lệnh",,0B,INHERITED_PASS
+QA102-UI-06,Kế thừa,INHERITED,Chromium Web/viewport App,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:154,Không có khung pet vượt làn hoặc giao cắt,,0B,INHERITED_PASS
+QA102-PERF-01,Kế thừa,INHERITED,Chromium/CDP trên Windows,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:155,"So sánh CPU, RAM, frame, long task và layout",,0B,INHERITED_PASS
+NATIVE-01,Android,BLOCKED,Ngoài phạm vi thử thật,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:156,WebView native/lifecycle và API thật,WebView native/lifecycle và API thật,0B,BLOCKED
+FCM-01,Android,BLOCKED,Ngoài phạm vi thử thật,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:157,FCM foreground/background giao đến hệ điều hành,FCM foreground/background giao đến hệ điều hành,0B,BLOCKED
+BENCH-01,ESP32,UNVERIFIED,Ngoài phạm vi thử thật,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:158,"GPIO, task RTOS, DHT/ADC và pha flame thật",,0B,UNVERIFIED
+BENCH-02,ESP32,UNVERIFIED,Ngoài phạm vi thử thật,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:159,"Mất nguồn, broker ACL và hàng đợi thật",,0B,UNVERIFIED
+SQL-01,DB,UNVERIFIED,Ngoài phạm vi thử thật,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:160,"Migration runtime SQL Server, PostgreSQL đã thử riêng",,0B,UNVERIFIED
+F16-STORE,Backend,UNVERIFIED,Ngoài phạm vi thử thật,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:161,Gói còn mới ngay sau ASP.NET restart hoặc legacy không có metadata,,0B,UNVERIFIED
+F02-POLICY,Bơm,BLOCKED,Ngoài phạm vi thử thật,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:162,Chính sách bơm ngoài mô hình,,0B,POLICY_APPROVAL_REQUIRED
+F11-POLICY,Reset,BLOCKED,Ngoài phạm vi thử thật,545f5a0,docs/audit/phase-0b/TEST_REGISTRY.csv:163,Tiêu chí nhiệt sau cháy,,0B,POLICY_APPROVAL_REQUIRED
+C-HOST-01,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:2,F05 atomic record append,,0C,NEW_PASS
+C-HOST-02,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:3,F05 one NVS write per durable append,,0C,NEW_PASS
+C-HOST-03,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:4,F05 failed erase retains ACKed head for retry,,0C,NEW_PASS
+C-HOST-04,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:5,F05 simulated interrupted write does not publish,,0C,NEW_PASS
+C-HOST-05,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:6,F05 reboot before ACK recovers stable ID,,0C,NEW_PASS
+C-HOST-06,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:7,F05 wrong-device ACK rejected,,0C,NEW_PASS
+C-HOST-07,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:8,F05 out-of-order ACK rejected,,0C,NEW_PASS
+C-HOST-08,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:9,F05 duplicate ACK idempotent,,0C,NEW_PASS
+C-HOST-09,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:10,F05 reboot after ACK does not resend,,0C,NEW_PASS
+C-HOST-10,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:11,F05 full queue preserves committed history,,0C,NEW_PASS
+C-HOST-11,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:12,F05 corrupt slot quarantined and later records recover,,0C,NEW_PASS
+C-HOST-12,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:13,F02 must persist fence before energizing,,0C,NEW_PASS
+C-HOST-13,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:14,F02 starts after durable fence,,0C,NEW_PASS
+C-HOST-14,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:15,F02 transition to SUPPRESSING preserves runtime origin,,0C,NEW_PASS
+C-HOST-15,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:16,F02 permits 29999 ms offline,,0C,NEW_PASS
+C-HOST-16,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:17,F02 cutoff at 30000 keeps alarm,,0C,NEW_PASS
+C-HOST-17,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:18,F02 duplicate manual request cannot rearm,,0C,NEW_PASS
+C-HOST-18,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:19,F02 reboot preserves protection and unresolved alarm,,0C,NEW_PASS
+C-HOST-19,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:20,F02 suppression on reboot remains pump OFF,,0C,NEW_PASS
+C-HOST-20,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:21,F02 output independent of incident state,,0C,NEW_PASS
+C-HOST-21,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:22,F11 on-site confirmation required,,0C,NEW_PASS
+C-HOST-22,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:23,F11 raw flame blocks reset,,0C,NEW_PASS
+C-HOST-23,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:24,F11 smoke blocks reset,,0C,NEW_PASS
+C-HOST-24,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:25,F11 gas blocks reset,,0C,NEW_PASS
+C-HOST-25,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:26,F11 invalid DHT blocks reset,,0C,NEW_PASS
+C-HOST-26,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:27,F11 stale DHT blocks reset,,0C,NEW_PASS
+C-HOST-27,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:28,F11 expired reset rejected,,0C,NEW_PASS
+C-HOST-28,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:29,F11 accepted only as pending until fresh read,,0C,NEW_PASS
+C-HOST-29,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:30,F11 duplicate pending command is not reapplied,,0C,NEW_PASS
+C-HOST-30,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:31,F11 reset applied after a fresh sample,,0C,NEW_PASS
+C-HOST-31,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:32,F02 new incident can arm after verified recovery,,0C,NEW_PASS
+C-HOST-32,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:33,F11 verified reset awaits a new environment sample,,0C,NEW_PASS
+C-HOST-33,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:34,F11 confirmed reignition cancels pending reset and wins priority,,0C,NEW_PASS
+C-HOST-34,Firmware,PASS_HOST,"C++ host / GPIO, MQTT và NVS giả",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:35,F11 reignition reports the flame rejection,,0C,NEW_PASS
+C-INT-01,Integration,PASS_STAGING,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:36,I01/F08/F09 live unsampled MANUAL controls precheck; APPLIED does not invent output,,0C,REGRESSION_PASS
+C-INT-02,Integration,PASS_STAGING,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:37,I02/F02/F08 changed safety state blocks new request and simulated firmware rejects in-flight command,,0C,REGRESSION_PASS
+C-INT-03,Integration,PASS_STAGING,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:38,"I03/F16 duplicate, delayed sequence, retired boot and version downgrade do not replace the new state",,0C,REGRESSION_PASS
+C-INT-04,Integration,PASS_STAGING,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:39,I04/F13/F16 command status endpoint preserves terminal TIMEOUT against late ACK,,0C,REGRESSION_PASS
+C-INT-05,Integration,PASS_STAGING,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:40,I05/F12 invalid DHT is null in SignalR and persisted readings,,0C,REGRESSION_PASS
+C-INT-06,Integration,PASS_STAGING,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:41,I06/F05 replay persisted once per event and alert; confirmed by ACK; event time differs from receive,,0C,REGRESSION_PASS
+C-INT-07,Integration,PASS_STAGING,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:42,I07/F05 persisted uniqueness survives backend restart and retransmission,,0C,REGRESSION_PASS
+C-INT-08,Integration,PASS_STAGING,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:43,I08/F02/F05 Worker RPC atomically deduplicates event and alert on test PostgreSQL,,0C,REGRESSION_PASS
+C-INT-09,Integration,PASS_STAGING,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:44,I11/F11/F16 persistent replay fence; reset requires permitted device and explicit field check; audited reason,,0C,NEW_PASS
+C-INT-10,Integration,PASS_STAGING,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:45,I13/F16 v3 boot counter and concurrently interleaved devices remain isolated; legacy still accepted separately,,0C,NEW_PASS
+C-INT-11,Integration,PASS_STAGING,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:46,I14/F11 authenticated non-ADMIN cannot reset a device,,0C,NEW_PASS
+C-INT-12,Integration,PASS_STAGING,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:47,I12/F11/F16 command actor and verified attestation persisted; watermark remains per device,,0C,NEW_PASS
+C-INT-13,Integration,PASS_STAGING,"ASP.NET, PostgreSQL, Aedes và SignalR loopback",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:48,I10/F08/F16 expired source telemetry after backend restart cannot authorize a command,,0C,REGRESSION_PASS
+C-WEB-01,Web,INHERITED,"Angular build, Edge Chromium và API stub",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:49,F13 ignores unrelated response and distinguishes APPLIED output,,0C,REGRESSION_PASS
+C-WEB-02,Web,INHERITED,"Angular build, Edge Chromium và API stub",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:50,F13 missing hub reply releases controls with reconciled TIMEOUT,,0C,REGRESSION_PASS
+C-WEB-03,Web,INHERITED,"Angular build, Edge Chromium và API stub",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:51,F05 historical FIRE cannot raise a live banner or toast,,0C,REGRESSION_PASS
+C-WEB-04,Web,INHERITED,"Angular build, Edge Chromium và API stub",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:52,F02/F12 reports cutoff and invalid DHT without inventing output,,0C,REGRESSION_PASS
+C-WEB-05,Web,INHERITED,"Angular build, Edge Chromium và API stub",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:53,F11 RESET sends attestation only after confirmation,,0C,NEW_PASS
+C-WEB-06,Web,INHERITED,"Angular build, Edge Chromium và API stub",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:54,A10 52 C with NORMAL remains NORMAL and never sends a command,,0C,REGRESSION_PASS
+C-ACL-01,Security,PASS_STAGING,Aedes loopback với ACL fixture,545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:55,"ACL API ACK delivered only to assigned device, wildcard and cross-device denied",,0C,NEW_PASS
+C-WRK,Worker,INHERITED,Vitest / ba suite,545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:56,18 ca hồi quy và một ca v3 mới đạt; npx tsc --noEmit thành công,,0C,REGRESSION_PASS
+C-BLD-01,Build,INHERITED,Arduino CLI,545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:57,Build ESP32 fixture,,0C,NEW_PASS
+C-BLD-02,Build,INHERITED,PlatformIO manifest hiện hành,545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:58,Build ESP32 fixture,,0C,NEW_PASS
+C-SQL,Migration,UNVERIFIED,SQL Server,545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:59,EF model và build đã kiểm tra; migration runtime chưa chạy,,0C,UNVERIFIED
+C-HW,Hardware,UNVERIFIED,"ESP32, relay, Android",545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:60,Nghiệm thu vật lý chờ bàn thử được cho phép,,0C,UNVERIFIED
+C-FULL,Storage,BLOCKED,Quá sức chứa cả hai tầng,545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:61,Chính sách xử lý áp lực kéo dài,,0C,POLICY_APPROVAL_REQUIRED
+B-QA102-INH-04,Kế thừa,INHERITED,Chromium desktop và viewport App,545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:62,Theo kết quả gốc,,0C,INHERITED_PASS
+B-QA102-INH-05,Kế thừa,INHERITED,Chromium,545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:63,Theo kết quả gốc,,0C,INHERITED_PASS
+B-QA102-INH-08,Kế thừa,INHERITED,Chromium desktop và viewport App,545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:64,Theo kết quả gốc,,0C,INHERITED_PASS
+B-QA102-UI-05,Kế thừa,INHERITED,Chromium với fixture SignalR,545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:65,"Sprite phản ứng theo trạng thái, không phát lệnh",,0C,INHERITED_PASS
+B-QA102-UI-06,Kế thừa,INHERITED,Chromium Web/viewport App,545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:66,Không có khung pet vượt làn hoặc giao cắt,,0C,INHERITED_PASS
+B-QA102-PERF-01,Kế thừa,INHERITED,Chromium/CDP trên Windows,545f5a0,docs/audit/phase-0c/TEST_REGISTRY.csv:67,"So sánh CPU, RAM, frame, long task và layout",,0C,INHERITED_PASS
+T-VERIFY-01,Twin,PASS_HOST,C++ host + Python,545f5a0,docs/audit/phase-1a/TEST_REGISTRY.csv:2,"TWIN replay deterministic, cooling/fire/cutoff/reboot/reset, namespaces",,1A,NEW_PASS
+T-VERIFY-02,Twin,PASS_HOST,C++ host + Python,545f5a0,docs/audit/phase-1a/TEST_REGISTRY.csv:3,TWIN warning/high-risk/fire and invalid DHT,,1A,NEW_PASS
+T-VERIFY-03,Twin,PASS_HOST,C++ host + Python,545f5a0,docs/audit/phase-1a/TEST_REGISTRY.csv:4,TWIN stale environmental sample blocks RESET and fast flame can reignite,,1A,NEW_PASS
+T-VERIFY-04,Twin,PASS_HOST,C++ host + Python,545f5a0,docs/audit/phase-1a/TEST_REGISTRY.csv:5,"TWIN adapter parity on 4 timestamps (state, timing, actuator)",,1A,NEW_PASS
+T-VERIFY-05,Twin,PASS_HOST,C++ host + Python,545f5a0,docs/audit/phase-1a/TEST_REGISTRY.csv:6,TWIN real-device namespace denied,,1A,NEW_PASS
+T-MULTI-001,Multi-device,INHERITED,SQLite / dispatch trong tiến trình,545f5a0,docs/audit/phase-1a/TEST_REGISTRY.csv:7,"6 telemetry; 4 event riêng; xác minh restart, ACL và ACK",,1A,NEW_PASS
+T-MULTI-005,Multi-device,INHERITED,SQLite / dispatch trong tiến trình,545f5a0,docs/audit/phase-1a/TEST_REGISTRY.csv:8,"30 telemetry; 20 event riêng; xác minh restart, ACL và ACK",,1A,NEW_PASS
+T-MULTI-020,Multi-device,INHERITED,SQLite / dispatch trong tiến trình,545f5a0,docs/audit/phase-1a/TEST_REGISTRY.csv:9,"120 telemetry; 80 event riêng; xác minh restart, ACL và ACK",,1A,NEW_PASS
+T-MULTI-100,Multi-device,INHERITED,SQLite / dispatch trong tiến trình,545f5a0,docs/audit/phase-1a/TEST_REGISTRY.csv:10,"600 telemetry; 400 event riêng; xác minh restart, ACL và ACK",,1A,NEW_PASS
+T-PHYSICAL,Physical,UNVERIFIED,ESP32 thật,545f5a0,docs/audit/phase-1a/TEST_REGISTRY.csv:11,Không có đối chiếu vật lý nhiều ESP32,,1A,UNVERIFIED
+T-NET,Realtime,UNVERIFIED,MQTT / SignalR end-to-end 100 thiết bị,545f5a0,docs/audit/phase-1a/TEST_REGISTRY.csv:12,Benchmark là dispatch nội bộ,,1A,UNVERIFIED
+STAGE-01,"PostgreSQL tenant migration apply, rollback and reapply",PASS_STAGING,SIMULATED/LOOPBACK,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:2,"PostgreSQL tenant migration apply, rollback and reapply",,1B,NEW_PASS
+STAGE-02,scale 1 iteration 1,PASS_STAGING,SIMULATED/LOOPBACK,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:3,scale 1 iteration 1,,1B,NEW_PASS
+STAGE-03,scale 1 iteration 2,PASS_STAGING,SIMULATED/LOOPBACK,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:4,scale 1 iteration 2,,1B,NEW_PASS
+STAGE-04,scale 5 iteration 1,PASS_STAGING,SIMULATED/LOOPBACK,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:5,scale 5 iteration 1,,1B,NEW_PASS
+STAGE-05,scale 5 iteration 2,PASS_STAGING,SIMULATED/LOOPBACK,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:6,scale 5 iteration 2,,1B,NEW_PASS
+STAGE-06,scale 20 iteration 1,PASS_STAGING,SIMULATED/LOOPBACK,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:7,scale 20 iteration 1,,1B,NEW_PASS
+STAGE-07,scale 20 iteration 2,PASS_STAGING,SIMULATED/LOOPBACK,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:8,scale 20 iteration 2,,1B,NEW_PASS
+STAGE-08,scale 100 iteration 1,PASS_STAGING,SIMULATED/LOOPBACK,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:9,scale 100 iteration 1,,1B,NEW_PASS
+STAGE-09,scale 100 iteration 2,PASS_STAGING,SIMULATED/LOOPBACK,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:10,scale 100 iteration 2,,1B,NEW_PASS
+STAGE-10,"tenant REST, history, owner move audit, Operator/Viewer and RESET role",PASS_STAGING,SIMULATED/LOOPBACK,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:11,"tenant REST, history, owner move audit, Operator/Viewer and RESET role",,1B,NEW_PASS
+STAGE-11,"broker rejects wrong principal, cross-device subscription and unauthorized publisher",PASS_STAGING,SIMULATED/LOOPBACK,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:12,"broker rejects wrong principal, cross-device subscription and unauthorized publisher",,1B,NEW_PASS
+STAGE-12,"command wrong device, successful response, TIMEOUT, late response and stale/offline",PASS_STAGING,SIMULATED/LOOPBACK,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:13,"command wrong device, successful response, TIMEOUT, late response and stale/offline",,1B,NEW_PASS
+STAGE-13,"broker restart, five reconnects, PostgreSQL/backend restart, watermark and legacy upgrade",PASS_STAGING,SIMULATED/LOOPBACK,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:14,"broker restart, five reconnects, PostgreSQL/backend restart, watermark and legacy upgrade",,1B,NEW_PASS
+STAGE-14,"Angular live staging portal, selector and SignalR telemetry",PASS_STAGING,SIMULATED/LOOPBACK,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:15,"Angular live staging portal, selector and SignalR telemetry",,1B,NEW_PASS
+WEB-01,F13 ignores unrelated response and distinguishes APPLIED output,INHERITED,Chromium API fixture,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:16,F13 ignores unrelated response and distinguishes APPLIED output,,1B,REGRESSION_PASS
+WEB-02,F13 missing hub reply releases controls with reconciled TIMEOUT,INHERITED,Chromium API fixture,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:17,F13 missing hub reply releases controls with reconciled TIMEOUT,,1B,REGRESSION_PASS
+WEB-03,F05 historical FIRE cannot raise a live banner or toast,INHERITED,Chromium API fixture,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:18,F05 historical FIRE cannot raise a live banner or toast,,1B,REGRESSION_PASS
+WEB-04,F02/F12 reports cutoff and invalid DHT without inventing output,INHERITED,Chromium API fixture,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:19,F02/F12 reports cutoff and invalid DHT without inventing output,,1B,REGRESSION_PASS
+WEB-05,F11 RESET sends attestation only after confirmation,INHERITED,Chromium API fixture,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:20,F11 RESET sends attestation only after confirmation,,1B,REGRESSION_PASS
+WEB-06,A10 52 C with NORMAL remains NORMAL and never sends a command,INHERITED,Chromium API fixture,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:21,A10 52 C with NORMAL remains NORMAL and never sends a command,,1B,REGRESSION_PASS
+COMPAT-01,I01/F08/F09 live unsampled MANUAL controls precheck; APPLIED does not invent output,PASS_STAGING,"ASP.NET profile hiện hữu, PostgreSQL loopback",545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:22,I01/F08/F09 live unsampled MANUAL controls precheck; APPLIED does not invent output,,1B,REGRESSION_PASS
+COMPAT-02,I02/F02/F08 changed safety state blocks new request and simulated firmware rejects in-flight command,PASS_STAGING,"ASP.NET profile hiện hữu, PostgreSQL loopback",545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:23,I02/F02/F08 changed safety state blocks new request and simulated firmware rejects in-flight command,,1B,REGRESSION_PASS
+COMPAT-03,"I03/F16 duplicate, delayed sequence, retired boot and version downgrade do not replace the new state",PASS_STAGING,"ASP.NET profile hiện hữu, PostgreSQL loopback",545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:24,"I03/F16 duplicate, delayed sequence, retired boot and version downgrade do not replace the new state",,1B,REGRESSION_PASS
+COMPAT-04,I04/F13/F16 command status endpoint preserves terminal TIMEOUT against late ACK,PASS_STAGING,"ASP.NET profile hiện hữu, PostgreSQL loopback",545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:25,I04/F13/F16 command status endpoint preserves terminal TIMEOUT against late ACK,,1B,REGRESSION_PASS
+COMPAT-05,I05/F12 invalid DHT is null in SignalR and persisted readings,PASS_STAGING,"ASP.NET profile hiện hữu, PostgreSQL loopback",545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:26,I05/F12 invalid DHT is null in SignalR and persisted readings,,1B,REGRESSION_PASS
+COMPAT-06,I06/F05 replay persisted once per event and alert; confirmed by ACK; event time differs from receive,PASS_STAGING,"ASP.NET profile hiện hữu, PostgreSQL loopback",545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:27,I06/F05 replay persisted once per event and alert; confirmed by ACK; event time differs from receive,,1B,REGRESSION_PASS
+COMPAT-07,I07/F05 persisted uniqueness survives backend restart and retransmission,PASS_STAGING,"ASP.NET profile hiện hữu, PostgreSQL loopback",545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:28,I07/F05 persisted uniqueness survives backend restart and retransmission,,1B,REGRESSION_PASS
+COMPAT-08,I08/F02/F05 Worker RPC atomically deduplicates event and alert on test PostgreSQL,PASS_STAGING,"ASP.NET profile hiện hữu, PostgreSQL loopback",545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:29,I08/F02/F05 Worker RPC atomically deduplicates event and alert on test PostgreSQL,,1B,REGRESSION_PASS
+COMPAT-09,I11/F11/F16 persistent replay fence; reset requires permitted device and explicit field check; audited reason,PASS_STAGING,"ASP.NET profile hiện hữu, PostgreSQL loopback",545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:30,I11/F11/F16 persistent replay fence; reset requires permitted device and explicit field check; audited reason,,1B,REGRESSION_PASS
+COMPAT-10,I13/F16 v3 boot counter and concurrently interleaved devices remain isolated; legacy still accepted separately,PASS_STAGING,"ASP.NET profile hiện hữu, PostgreSQL loopback",545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:31,I13/F16 v3 boot counter and concurrently interleaved devices remain isolated; legacy still accepted separately,,1B,REGRESSION_PASS
+COMPAT-11,I14/F11 authenticated non-ADMIN cannot reset a device,PASS_STAGING,"ASP.NET profile hiện hữu, PostgreSQL loopback",545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:32,I14/F11 authenticated non-ADMIN cannot reset a device,,1B,REGRESSION_PASS
+COMPAT-12,I12/F11/F16 command actor and verified attestation persisted; watermark remains per device,PASS_STAGING,"ASP.NET profile hiện hữu, PostgreSQL loopback",545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:33,I12/F11/F16 command actor and verified attestation persisted; watermark remains per device,,1B,REGRESSION_PASS
+COMPAT-13,I10/F08/F16 expired source telemetry after backend restart cannot authorize a command,PASS_STAGING,"ASP.NET profile hiện hữu, PostgreSQL loopback",545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:34,I10/F08/F16 expired source telemetry after backend restart cannot authorize a command,,1B,REGRESSION_PASS
+WORKER-SIM,20 tests gồm guard SIM; tsc đạt,INHERITED,Vitest,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:35,20 tests gồm guard SIM; tsc đạt,,1B,NEW_PASS
+CAPTURE,Manifest pass với observation tổng hợp,INHERITED,Script offline,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:36,Manifest pass với observation tổng hợp,,1B,NEW_PASS
+F02-HOST,Cutoff 30 s và recovery latch,PASS_HOST,C++ host,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:37,Cutoff 30 s và recovery latch,,1B,INHERITED_PASS
+F11-HOST,RESET race và môi trường,PASS_HOST,C++ host,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:38,RESET race và môi trường,,1B,INHERITED_PASS
+TWIN-HOST,Phase 1A parity adapter,PASS_HOST,C++ host,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:39,Phase 1A parity adapter,,1B,INHERITED_PASS
+F05-QUOTA,Retention và quota giữ hiện trạng,BLOCKED,Proposal,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:40,Retention và quota giữ hiện trạng,,1B,POLICY_APPROVAL_REQUIRED
+ANDROID,Chưa có thiết bị hoặc project được cấp,BLOCKED,Native Android / Firebase staging,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:41,Chưa có thiết bị hoặc project được cấp,Chưa có thiết bị hoặc project được cấp,1B,BLOCKED
+SQLSERVER,Chưa có runtime staging được xác minh,UNVERIFIED,SQL Server,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:42,Chưa có runtime staging được xác minh,,1B,UNVERIFIED
+PARITY,Chưa có trace vật lý tương ứng,UNVERIFIED,ESP32,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:43,Chưa có trace vật lý tương ứng,,1B,UNVERIFIED
+WORKER-DUAL,Chưa chạy joint ingress,UNVERIFIED,Worker + ASP.NET đồng ingest,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:44,Chưa chạy joint ingress,,1B,UNVERIFIED
+HW-01,Chờ COM và phê duyệt bàn thử,BLOCKED,ESP32 vật lý,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:45,Chờ COM và phê duyệt bàn thử,Chờ COM và phê duyệt bàn thử,1B,BLOCKED
+HW-02,Chờ COM và phê duyệt bàn thử,BLOCKED,ESP32 vật lý,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:46,Chờ COM và phê duyệt bàn thử,Chờ COM và phê duyệt bàn thử,1B,BLOCKED
+HW-03,Chờ COM và phê duyệt bàn thử,BLOCKED,ESP32 vật lý,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:47,Chờ COM và phê duyệt bàn thử,Chờ COM và phê duyệt bàn thử,1B,BLOCKED
+HW-04,Chờ COM và phê duyệt bàn thử,BLOCKED,ESP32 vật lý,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:48,Chờ COM và phê duyệt bàn thử,Chờ COM và phê duyệt bàn thử,1B,BLOCKED
+HW-05,Chờ COM và phê duyệt bàn thử,BLOCKED,ESP32 vật lý,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:49,Chờ COM và phê duyệt bàn thử,Chờ COM và phê duyệt bàn thử,1B,BLOCKED
+HW-06,Chờ COM và phê duyệt bàn thử,BLOCKED,ESP32 vật lý,545f5a0,docs/audit/phase-1b/TEST_REGISTRY.csv:50,Chờ COM và phê duyệt bàn thử,Chờ COM và phê duyệt bàn thử,1B,BLOCKED
+USB-ROM,"COM7 CP210x, D0WD-V3 4 MB",PASS_REAL,ESP32 ROM read-only,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:2,"COM7 CP210x, D0WD-V3 4 MB",,HW,NEW_PASS
+FW-BUILD,"Pin 6.12.0, build/hash verified",INHERITED,PlatformIO fixture private,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:3,"Pin 6.12.0, build/hash verified",,HW,NEW_PASS
+FW-BACKUP,DPAPI full verification,PASS_REAL,ESP32,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:4,DPAPI full verification,,HW,NEW_PASS
+FW-FLASH,Flash slot measured,PASS_REAL,ESP32,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:5,Flash slot measured,,HW,NEW_PASS
+WD-REPRO,"IDLE0 watchdog while mqtt-io running, followed by SW_CPU_RESET",FAIL,First staging app,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:6,"IDLE0 watchdog while mqtt-io running, followed by SW_CPU_RESET",,HW,FAIL
+WD-FIX-FLASH,Verified watchdog fix app0 write,PASS_REAL,ESP32,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:7,Verified watchdog fix app0 write,,HW,NEW_PASS
+WD-FIX-SERIAL,Bounded observation after fix,PASS_REAL,ESP32,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:8,Bounded observation after fix,,HW,REGRESSION_PASS
+NET-TLS,TLS 1.2 certificate and hostname validated,PASS_STAGING,Laptop cross-network staging,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:9,TLS 1.2 certificate and hostname validated,,HW,NEW_PASS
+ESP-WIRE,MQTT and DB acceptance,PASS_REAL,REAL_DEVICE,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:10,MQTT and DB acceptance,,HW,NEW_PASS
+APK,Stage package only,INHERITED,Android build and verified v2 signature,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:11,Stage package only,,HW,NEW_PASS
+ADB,Installed and launched staging beside production,PASS_REAL,Android 15,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:12,Installed and launched staging beside production,,HW,NEW_PASS
+WV-REST,"Login, staging selection and latest telemetry",INHERITED,Native Android with SIM source,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:13,"Login, staging selection and latest telemetry",,HW,NEW_PASS
+WV-HUB,Direct staging SignalR telemetry in WebView,INHERITED,Native Android with SIM source,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:14,Direct staging SignalR telemetry in WebView,,HW,NEW_PASS
+WV-BADGE,Dashboard realtime status after clock alignment,INHERITED,Native dashboard,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:15,Dashboard realtime status after clock alignment,,HW,NEW_PASS
+WV-REAL,ESP32 data presented realtime,PASS_REAL,Native dashboard REAL_DEVICE,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:16,ESP32 data presented realtime,,HW,NEW_PASS
+WV-UI,"Charts, activity page, three themes, two languages, pets and reduced motion",INHERITED,Native WebView,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:17,"Charts, activity page, three themes, two languages, pets and reduced motion",,HW,NEW_PASS
+WV-OFFLINE,Live indicator clears on staging shutdown,INHERITED,Native WebView,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:18,Live indicator clears on staging shutdown,,HW,NEW_PASS
+TWIN-NORMAL,"Steady state, actuator flags, DHT quality and flame flags",PASS_HOST,ESP32 inputs replayed in host Twin,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:19,"Steady state, actuator flags, DHT quality and flame flags",,HW,NEW_PASS
+F02-HOST,Pump fencing and state cases after transport patch,PASS_HOST,Firmware host,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:20,Pump fencing and state cases after transport patch,,HW,REGRESSION_PASS
+F11-HOST,"Reject unsafe reset, verify fresh sample and prioritize reignition",PASS_HOST,Firmware host,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:21,"Reject unsafe reset, verify fresh sample and prioritize reignition",,HW,REGRESSION_PASS
+F05,Keep existing FIFO pending HW-06,BLOCKED,Firmware storage,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:22,Keep existing FIFO pending HW-06,,HW,POLICY_APPROVAL_REQUIRED
+SB112,Five source checksums and 44567 rows,INHERITED,Public data quality,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:23,Five source checksums and 44567 rows,,HW,NEW_PASS
+UART-REAL,30-second capture; 12 rows; no boot/epoch/sequence metadata,PASS_REAL,Authorized REAL_DEVICE UART,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:24,30-second capture; 12 rows; no boot/epoch/sequence metadata,,HW,NEW_PASS
+MQTT-REAL,"30-second capture, 15 canonical observations",PASS_REAL,Authorized REAL_DEVICE MQTT,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:25,"30-second capture, 15 canonical observations",,HW,NEW_PASS
+H1,"MQTT, PostgreSQL and SignalR observations",PASS_SIMULATED,REAL_DEVICE with SIMULATED load,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:26,"MQTT, PostgreSQL and SignalR observations",,HW,NEW_PASS
+H5,"MQTT, PostgreSQL and SignalR observations",PASS_SIMULATED,REAL_DEVICE with SIMULATED load,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:27,"MQTT, PostgreSQL and SignalR observations",,HW,NEW_PASS
+H20,"MQTT, PostgreSQL and SignalR observations",PASS_SIMULATED,REAL_DEVICE with SIMULATED load,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:28,"MQTT, PostgreSQL and SignalR observations",,HW,NEW_PASS
+H100,"MQTT, PostgreSQL and SignalR observations",PASS_SIMULATED,REAL_DEVICE with SIMULATED load,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:29,"MQTT, PostgreSQL and SignalR observations",,HW,NEW_PASS
+FCM-01,Staging Firebase project is unavailable,BLOCKED,Android phone,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:30,Staging Firebase project is unavailable,Staging Firebase project is unavailable,HW,BLOCKED
+FCM-02,Staging Firebase project is unavailable,BLOCKED,Android phone,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:31,Staging Firebase project is unavailable,Staging Firebase project is unavailable,HW,BLOCKED
+FCM-03,Staging Firebase project is unavailable,BLOCKED,Android phone,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:32,Staging Firebase project is unavailable,Staging Firebase project is unavailable,HW,BLOCKED
+FCM-04,Staging Firebase project is unavailable,BLOCKED,Android phone,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:33,Staging Firebase project is unavailable,Staging Firebase project is unavailable,HW,BLOCKED
+FCM-05,Staging Firebase project is unavailable,BLOCKED,Android phone,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:34,Staging Firebase project is unavailable,Staging Firebase project is unavailable,HW,BLOCKED
+FCM-06,Staging Firebase project is unavailable,BLOCKED,Android phone,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:35,Staging Firebase project is unavailable,Staging Firebase project is unavailable,HW,BLOCKED
+FCM-07,Staging Firebase project is unavailable,BLOCKED,Android phone,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:36,Staging Firebase project is unavailable,Staging Firebase project is unavailable,HW,BLOCKED
+FCM-08,Staging Firebase project is unavailable,BLOCKED,Android phone,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:37,Staging Firebase project is unavailable,Staging Firebase project is unavailable,HW,BLOCKED
+HW-01,Physical measurements not recorded,UNVERIFIED,ESP32 bench,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:38,Physical measurements not recorded,,HW,UNVERIFIED
+HW-02,Physical measurements not recorded,UNVERIFIED,ESP32 bench,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:39,Physical measurements not recorded,,HW,UNVERIFIED
+HW-03,Physical measurements not recorded,UNVERIFIED,ESP32 bench,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:40,Physical measurements not recorded,,HW,UNVERIFIED
+HW-04,Physical measurements not recorded,UNVERIFIED,ESP32 bench,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:41,Physical measurements not recorded,,HW,UNVERIFIED
+HW-05,Physical measurements not recorded,UNVERIFIED,ESP32 bench,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:42,Physical measurements not recorded,,HW,UNVERIFIED
+HW-06,Physical measurements not recorded,UNVERIFIED,ESP32 bench,545f5a0,docs/audit/hardware-acceptance/TEST_REGISTRY.csv:43,Physical measurements not recorded,,HW,UNVERIFIED
+SC-01,Khởi động và chọn hồ sơ đã lưu,PARTIAL,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:2,Telemetry hiện chạy. Chưa xác định hồ sơ được chọn và thời gian boot.,Telemetry hiện chạy. Chưa xác định hồ sơ được chọn và thời gian boot.,2A,PARTIAL
+SC-02,Bo chưa có hồ sơ,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:3,Điều kiện đủ mở phiên đạt host. Cần bo thử sạch.,Điều kiện đủ mở phiên đạt host. Cần bo thử sạch.,2A,BLOCKED_STAGING
+SC-03,Mọi hồ sơ thất bại,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:4,Chính sách host đạt. Cần mạng thử độc lập.,Chính sách host đạt. Cần mạng thử độc lập.,2A,BLOCKED_STAGING
+SC-04,SoftAP và Captive Portal,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:5,Build đạt. Cần bo thử ngoài production.,Build đạt. Cần bo thử ngoài production.,2A,BLOCKED_STAGING
+SC-05,BLE discovery và mã OLED,INHERITED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:6,Đã yêu cầu quét và xác thực tại chỗ theo phiên chỉ đọc hồ sơ.,,2A,PENDING_ANDROID
+SC-06,Không cần nút vật lý,INHERITED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:7,Kiểm luồng mở phiên BLE. Đổi mạng thật chờ staging.,,2A,PENDING_ANDROID
+SC-07,Đổi mạng không qua USB Serial,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:8,Giữ mạng production. Cần bo và mạng thử.,Giữ mạng production. Cần bo và mạng thử.,2A,BLOCKED_STAGING
+SC-08,Đổi mạng khi đang online,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:9,Cần hai SSID thử và theo dõi MQTT staging.,Cần hai SSID thử và theo dõi MQTT staging.,2A,BLOCKED_STAGING
+SC-09,BLE khi Android không có Internet,INHERITED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:10,Có thể thử local mà vẫn giữ Wi-Fi của bo.,,2A,PENDING_ANDROID
+SC-10,Mật khẩu Wi-Fi sai,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:11,Giữ cấu hình cũ đạt host. Ca thật cần mạng thử.,Giữ cấu hình cũ đạt host. Ca thật cần mạng thử.,2A,BLOCKED_STAGING
+SC-11,Mạng dự phòng,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:12,Chọn hồ sơ ưu tiên đạt host. Cần hai AP thử.,Chọn hồ sơ ưu tiên đạt host. Cần hai AP thử.,2A,BLOCKED_STAGING
+SC-12,Hotspot Android,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:13,Cần hotspot 2.4 GHz riêng và bo thử.,Cần hotspot 2.4 GHz riêng và bo thử.,2A,BLOCKED_STAGING
+SC-13,Mất Wi-Fi tạm thời,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:14,Cooldown đạt host. Không ngắt AP production.,Cooldown đạt host. Không ngắt AP production.,2A,BLOCKED_STAGING
+SC-14,STA online và MQTT offline,PASS_HOST,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:15,Không tự mở setup khi chỉ MQTT lỗi. Ca runtime chưa chủ động tạo.,,2A,INHERITED_PASS_HOST
+SC-15,BLE mất kết nối khi cấu hình,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:16,Cần test phiên đang thử Wi-Fi trên bo staging.,Cần test phiên đang thử Wi-Fi trên bo staging.,2A,BLOCKED_STAGING
+SC-16,Hết hạn và tự đóng phiên,PASS_HOST,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:17,Quan sát RF thật hoặc hoàn tất đổi mạng trên staging còn mở.,,2A,INHERITED_PASS_HOST
+SC-17,Yêu cầu sai quyền,PASS_HOST,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:18,Ngân sách thử mã và guard được kiểm trong host. GATT thật còn mở.,,2A,INHERITED_PASS_HOST
+SC-18,Replay và nhiều phiên,PASS_HOST,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:19,Giới hạn chủ phiên đã kiểm logic. RF còn mở.,,2A,INHERITED_PASS_HOST
+SC-19,Mất nguồn khi lưu,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:20,Cần bo và bộ tải cách ly. Không reset production.,Cần bo và bộ tải cách ly. Không reset production.,2A,BLOCKED_ISOLATION
+SC-20,NVS và tối đa năm hồ sơ,PASS_HOST,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:21,Giới hạn và thứ tự hồ sơ đạt host. Chưa lưu năm hồ sơ trên bo production.,,2A,INHERITED_PASS_HOST
+SC-21,MQTT reconnect sau đổi mạng,PARTIAL,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:22,Đã quan sát phiên production kết nối lại trước đó. Chưa có thử nghiệm sau đổi SSID.,Đã quan sát phiên production kết nối lại trước đó. Chưa có thử nghiệm sau đổi SSID.,2A,PARTIAL
+SC-22,Không lộ credential,INHERITED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:23,Kiểm tra mã đã có. Chưa ghi trace runtime.,,2A,INHERITED_PASS_STATIC
+SC-23,Rule V3 khi provisioning,PASS_HOST,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:24,Giữ nguyên source Rule V3. Chưa đo GPIO trong cửa sổ radio.,,2A,INHERITED_PASS_HOST
+SC-24,Watchdog và tài nguyên,PARTIAL,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:25,Host pass scheduler. Realtime có cửa sổ ổn định. Chưa đo uptime/watchdog dưới tải BLE.,Host pass scheduler. Realtime có cửa sổ ổn định. Chưa đo uptime/watchdog dưới tải BLE.,2A,PARTIAL
+SC-25,MQTT và telemetry realtime production,PASS_PRODUCTION,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:26,44 frame WebSocket trong 90 giây và 55 bản ghi Supabase ở cửa sổ riêng.,,2A,PASS_LIVE
+HW-01,Flame và jitter,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:27,Cần kích thích mô phỏng an toàn trên bàn thử.,Cần kích thích mô phỏng an toàn trên bàn thử.,2A,BLOCKED_ISOLATION
+HW-02,GPIO relay và cutoff bơm,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:28,Cutoff 30000 ms đạt host. Cần đo GPIO và tiếp điểm dưới tải thử an toàn.,Cutoff 30000 ms đạt host. Cần đo GPIO và tiếp điểm dưới tải thử an toàn.,2A,BLOCKED_ISOLATION
+HW-03,Relay khi reset hoặc mất nguồn,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:29,Cần xác minh khóa đầu ra và bàn đo đã duyệt.,Cần xác minh khóa đầu ra và bàn đo đã duyệt.,2A,BLOCKED_ISOLATION
+HW-04,Mất Wi-Fi và hồi phục,PARTIAL,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:30,Production quan sát thụ động. Chưa thử ngắt mạng hoặc đo jitter trên bàn thử.,Production quan sát thụ động. Chưa thử ngắt mạng hoặc đo jitter trên bàn thử.,2A,PARTIAL
+HW-05,Mất nguồn và durable ACK,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:31,Host kiểm reboot và ACK. Chưa đo bo dưới mất nguồn có kiểm soát.,Host kiểm reboot và ACK. Chưa đo bo dưới mất nguồn có kiểm soát.,2A,BLOCKED_ISOLATION
+HW-06,NVS pressure và đuôi phân phối,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:32,Chưa đo free entries và độ trễ commit/erase vật lý.,Chưa đo free entries và độ trễ commit/erase vật lý.,2A,BLOCKED_ISOLATION
+F02,Fence và cutoff 30 giây,PASS_HOST,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:33,Host giữ alarm và chống rearm trong cùng incident.,,2A,PASS_HOST
+F05,Outbox và ACK đúng thứ tự,PASS_HOST,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:34,ACK sai device và out-of-order bị từ chối. Replay idempotent. Ca bo thật còn mở.,,2A,PASS_HOST
+F05-OVERFLOW,Chính sách tràn journal,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:35,Giữ FIFO hiện hành. Cần phép đo HW-06 và quyết định chính sách trước khi đổi.,Giữ FIFO hiện hành. Cần phép đo HW-06 và quyết định chính sách trước khi đổi.,2A,BLOCKED_POLICY
+F11,RESET xác nhận hiện trường,PASS_HOST,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:36,Host từ chối khi flame gas smoke hoặc DHT lỗi/cũ. Không chạy RESET trên production.,,2A,PASS_HOST
+F16,Watermark và freshness,PARTIAL,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:37,Đã quan sát V3 trên production và kế thừa staging replay/order. Reboot bo thật có kiểm soát còn mở.,Đã quan sát V3 trên production và kế thừa staging replay/order. Reboot bo thật có kiểm soát còn mở.,2A,PARTIAL
+FCM-01-08,Foreground background và closed,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:38,Cần project staging và thiết bị nhận qua APK phù hợp. Không phát sự kiện thử vào production.,Cần project staging và thiết bị nhận qua APK phù hợp. Không phát sự kiện thử vào production.,2A,BLOCKED_STAGING
+TWIN-NORMAL,So khớp telemetry thật và host,PASS_HOST,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:39,42/44 cửa sổ ghép được. Không quan sát chuyển trạng thái vật lý.,,2A,PASS_PAIRED
+TWIN-TIMING,Thời gian chuyển trạng thái vật lý,BLOCKED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:40,Host kiểm timeline mô phỏng. Chưa có trace GPIO và đồng hồ vật lý.,Host kiểm timeline mô phỏng. Chưa có trace GPIO và đồng hồ vật lý.,2A,BLOCKED_ISOLATION
+HYBRID-1B,Một bo thật với mô phỏng,INHERITED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:41,Giữ bằng chứng H1 H5 H20 H100. Không suy ra physical ACK.,,2A,INHERITED_PASS_STAGING
+HYBRID-PASSIVE,Thu thật đồng thời chạy bốn Twin,INHERITED,See source,b21d00c,docs/audit/phase-2a/ACCEPTANCE_HANDOVER_MATRIX.csv:42,10 frame production thụ động và 24 telemetry mô phỏng trong SQLite. Hai đường lưu riêng.,,2A,PASS_ISOLATED
+SC-01,Khởi động và Wi-Fi cũ,PARTIAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:2,A dùng để hồi phục. Không reset để đo boot.,A dùng để hồi phục. Không reset để đo boot.,SC,PARTIAL_REAL
+SC-02,Bo không có hồ sơ,BLOCKED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:3,Không xóa hồ sơ hoặc NVS.,Không xóa hồ sơ hoặc NVS.,SC,BLOCKED
+SC-03,Tất cả AP đã lưu ngừng,BLOCKED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:4,Không kiểm soát toàn bộ AP mà vẫn bảo đảm phục hồi.,Không kiểm soát toàn bộ AP mà vẫn bảo đảm phục hồi.,SC,BLOCKED
+SC-04,SoftAP captive portal tự bật,BLOCKED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:5,Không có điều kiện ngắt mọi AP an toàn.,Không có điều kiện ngắt mọi AP an toàn.,SC,BLOCKED
+SC-05,BLE discovery và OLED,PASS_REAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:6,Đúng ESP32_001 và đọc được trạng thái/hồ sơ sau xác thực.,,SC,PASS_REAL
+SC-06,Chủ động cấu hình không nút,PASS_REAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:7,Phiên BLE mở qua Android.,,SC,PASS_REAL
+SC-07,Đổi Wi-Fi không dùng Serial,PASS_REAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:8,A sang B qua giao diện Android; COM7 không mở.,,SC,PASS_REAL
+SC-08,Đổi Wi-Fi đang online,PASS_REAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:9,Windows hotspot khớp ESP32; MQTT và realtime trở lại.,,SC,PASS_REAL
+SC-09,BLE khi Android offline,PARTIAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:10,Không có default network vẫn discovery và mở GATT tới lời nhắc OLED. Chưa xác minh lượt xác thực hoàn tất trước khi Internet được bật lại.,Không có default network vẫn discovery và mở GATT tới lời nhắc OLED. Chưa xác minh lượt xác thực hoàn tất trước khi Internet được bật lại.,SC,PARTIAL_REAL
+SC-10,Mật khẩu Wi-Fi không hợp lệ,BLOCKED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:11,Chưa tạo thêm gián đoạn production để thử mật khẩu sai.,Chưa tạo thêm gián đoạn production để thử mật khẩu sai.,SC,BLOCKED
+SC-11,Mạng dự phòng và hồ sơ gốc,PASS_REAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:12,Tắt B do phiên quản lý; A trở lại và được chủ thiết bị xác nhận.,,SC,PASS_REAL
+SC-12,Hotspot,PARTIAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:13,Windows hotspot 2.4 GHz đạt; Android hotspot chưa thử.,Windows hotspot 2.4 GHz đạt; Android hotspot chưa thử.,SC,PARTIAL_REAL
+SC-13,Mất mạng tạm và phục hồi,PASS_REAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:14,Tắt riêng B; Worker phát OFFLINE rồi ONLINE.,,SC,PASS_REAL
+SC-14,STA online nhưng MQTT riêng lẻ offline,BLOCKED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:15,Chưa có môi trường tách riêng broker để gây lỗi.,Chưa có môi trường tách riêng broker để gây lỗi.,SC,BLOCKED
+SC-15,Mất BLE khi đang lưu,BLOCKED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:16,Không cắt GATT giữa thao tác ghi.,Không cắt GATT giữa thao tác ghi.,SC,BLOCKED
+SC-16,Hết hạn và tự đóng,PARTIAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:17,Tự rời giao diện phiên sau thành công và đóng chủ động đạt; thời hạn 5 phút chưa đo.,Tự rời giao diện phiên sau thành công và đóng chủ động đạt; thời hạn 5 phút chưa đo.,SC,PARTIAL_REAL
+SC-17,Quyền và mã không hợp lệ,PASS_REAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:18,Đã xác thực mã đúng. Một mã đối chứng online bị từ chối và không mở cấu hình.,,SC,PASS_REAL
+SC-18,Replay và nhiều phiên,BLOCKED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:19,Chưa thử RF có chủ đích; không lặp lại host.,Chưa thử RF có chủ đích; không lặp lại host.,SC,BLOCKED
+SC-19,Mất nguồn khi lưu,BLOCKED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:20,Chưa có bảo vệ tải khi reset đã xác minh.,Chưa có bảo vệ tải khi reset đã xác minh.,SC,BLOCKED_ISOLATION
+SC-20,NVS và năm hồ sơ,PARTIAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:21,Đọc thấy ba hồ sơ sau khi chủ thiết bị báo nạp. Không đổi A/B. Chưa ép đủ năm hoặc so ảnh NVS.,Đọc thấy ba hồ sơ sau khi chủ thiết bị báo nạp. Không đổi A/B. Chưa ép đủ năm hoặc so ảnh NVS.,SC,PARTIAL_REAL
+SC-21,MQTT reconnect sau đổi Wi-Fi,PASS_REAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:22,EMQX thấy phiên mới ở B và khi quay lại A.,,SC,PASS_REAL
+SC-22,Bảo mật credential,PARTIAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:23,Chủ thiết bị nhập cục bộ. Artifact không giữ credential hoặc mã OLED.,,SC,OBSERVED
+SC-23,Rule khi provisioning,PARTIAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:24,Không thấy cờ tải bật trong trace mạng. Không đo GPIO/relay.,Không thấy cờ tải bật trong trace mạng. Không đo GPIO/relay.,SC,PARTIAL_REAL
+SC-24,Watchdog và độ ổn định,PARTIAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:25,Epoch 60 trước/sau khôi phục. Chưa đo watchdog qua Serial.,Epoch 60 trước/sau khôi phục. Chưa đo watchdog qua Serial.,SC,PARTIAL_REAL
+SC-25,Realtime production,PASS_REAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:26,REST/WS và Android/Web đã kiểm trong production.,,SC,PASS_REAL
+BLE-SCAN,ESP32 quét danh sách Wi-Fi,FAIL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:27,0/4 lượt hiện SSID. Source và ELF cục bộ chứa 120 ms. Chưa đối chiếu được image đang chạy.,,SC,FAIL_REAL
+FCM-01,Project token và channel,PASS_REAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:28,Project khớp; đăng ký tương quan khởi chạy đúng máy; quyền và ba channel đã kiểm.,,SC,PASS_REAL
+FCM-02,Foreground delivery,UNVERIFIED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:29,FCM HTTP 200 trong 377 ms cho đúng máy. Chưa thấy nội dung TEST trên Android.,,SC,UNVERIFIED
+FCM-03,Background delivery,UNVERIFIED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:30,FCM HTTP 200 trong 281 ms cho đúng máy. Chưa thấy notification record tương ứng.,,SC,UNVERIFIED
+FCM-04,Màn hình khóa và vuốt đóng,BLOCKED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:31,Chưa có test staging.,Chưa có test staging.,SC,BLOCKED_STAGING
+FCM-05,Force Stop và khôi phục Internet,BLOCKED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:32,Force Stop chỉ dùng trước khi tái đăng ký để đối chiếu token.,Force Stop chỉ dùng trước khi tái đăng ký để đối chiếu token.,SC,BLOCKED_STAGING
+FCM-06,Nội dung âm thanh và rung,UNVERIFIED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:33,Không quan sát thông báo TEST trên máy.,,SC,UNVERIFIED
+FCM-07,Deep-link và cold start,BLOCKED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:34,Chưa giao thông báo đủ bằng chứng tại Android.,Chưa giao thông báo đủ bằng chứng tại Android.,SC,BLOCKED_STAGING
+FCM-08,Chống trùng và lọc lịch sử,BLOCKED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:35,Không tạo sự kiện cháy/test trùng trên production.,Không tạo sự kiện cháy/test trùng trên production.,SC,BLOCKED_STAGING
+MQ2-AO,Phân tích dữ liệu production,INHERITED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:36,360/360 dòng ở 4095; chưa xác định nguyên nhân điện.,,SC,PASS_OBSERVATION
+MQ2-DO,Quan sát GPIO35,BLOCKED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:37,Payload không mang DO; COM7 không mở.,Payload không mang DO; COM7 không mở.,SC,BLOCKED_SERIAL
+RECOVERY,Phục hồi mạng và dashboard,PASS_REAL,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:38,A gần nhất; giữ B theo chủ thiết bị; hotspot Windows Off và Auto.,,SC,PASS_REAL
+FINAL-FIRMWARE-ID,Đối chiếu binary nạp,UNVERIFIED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:39,Người dùng xác nhận nạp. Không có log verify hoặc phiên bản image từ thiết bị.,,SC,UNVERIFIED
+FINAL-FCM-TIMING,Độ trễ giao tới Android,UNVERIFIED,Real-device report,f8efafb,docs/audit/smart-connectivity-real-device/ACCEPTANCE_MATRIX.csv:40,Chưa quan sát được tin thử trên máy. Chỉ có thời gian HTTP API.,,SC,UNVERIFIED
+P9-USB,Nhận cổng ESP32,PASS_REAL,Windows Plug and Play,26b7f02 (current probe source base),docs/research/phase-9/ESP32_USB_ACCEPTANCE_REPORT.md,CP210x COM7 tồn tại; không mở cổng,Runtime chip và firmware hash chưa xác minh trực tiếp.,9,PASS_REAL
+P9-ADB,ADB kết nối đúng một Android,PASS_REAL,Android 15 API35,26b7f02 (current probe source base),docs/research/phase-9/ANDROID_ADB_ACCEPTANCE_REPORT.md,"USB, model 2510DRA23E, USB debugging được chủ thiết bị cho phép",,9,PASS_REAL
+P9-APK,APK chính thức và WebView,PASS_REAL,Android production,26b7f02 (current probe source base),docs/research/phase-9/ANDROID_ADB_ACCEPTANCE_REPORT.md,"1.3.0/6, SHA-256 và apksigner khớp",,9,PASS_REAL
+P9-REST,Login thật và REST,PASS_PRODUCTION,Web session do chủ dự án đăng nhập,26b7f02 (current probe source base),evidence/web/WEB_OWNER_SESSION.json,"Login, device list, latest, readings đều 200; thiếu auth 401",Kiểm riêng tenant nếu có scope hai tenant.,9,PASS_PRODUCTION
+P9-WS,WebSocket production và sequence,PASS_PRODUCTION,Owner Web session,26b7f02 (current probe source base),evidence/web/WEB_OWNER_SESSION.json,"3 frame thật, epoch 65, sequence 41090–41092, badge online",Không ép stale/replay.,9,PASS_PRODUCTION
+P9-EMQX,MQTT session và TLS,PASS_PRODUCTION,Broker management GET và TLS endpoint,26b7f02 (current probe source base),evidence/PRODUCTION_FINAL.json,"Một phiên ESP32_001 online, counter tăng, laptop TLS 1.3 hợp lệ",Device-side negotiated TLS version chưa đo.,9,PASS_PRODUCTION
+P9-DB,Supabase ghi mới,PASS_PRODUCTION,Supabase SELECT,26b7f02 (current probe source base),evidence/PRODUCTION_FINAL.json,Bản ghi thật tiến theo ReceivedAt và uptime,,9,PASS_PRODUCTION
+F16,Watermark và freshness,PARTIAL,"Worker WebSocket cùng boot, staging và ASP.NET ledger",26b7f02 (current probe source base),docs/research/phase-9/PRODUCTION_END_TO_END_REPORT.md,"Sequence tăng, DB nhận mới. ASP.NET ledger trả 403; Worker dùng Durable Object",Không tạo mẫu stale/reordered trong production.,9,PARTIAL
+P9-WEBHOOK,Webhook auth/payload,PASS_PRODUCTION,Worker production,26b7f02 (current probe source base),evidence/PRODUCTION_SECOND.json,Ba endpoint trả 401 khi thiếu auth và 400 với payload null có auth,,9,PASS_PRODUCTION
+P9-TENANT,Tenant isolation production,UNVERIFIED,Worker single device production,26b7f02 (current probe source base),docs/research/phase-9/PRODUCTION_END_TO_END_REPORT.md,Có login và đọc đúng device code; kế thừa staging tenant,Cần hai tenant được phép và policy scope trước khi dùng multi-tenant production.,9,UNVERIFIED
+P9-DEPLOY-INFO,Metadata deployment hiện hành,PARTIAL,Hosting/Worker HTTPS và rollout,26b7f02 (current probe source base),docs/research/phase-9/PRODUCTION_END_TO_END_REPORT.md,"Hosting asset hash khớp evidence, Worker health hoạt động",Cloudflare dashboard ID mới chưa được xác minh bằng Management.,9,PARTIAL
+P9-EVENT-ACK,Event ACK tự nhiên,UNVERIFIED,Production không tạo event giả,26b7f02 (current probe source base),evidence/PRODUCTION_FINAL.json,Đọc lịch sử event; chưa có event nguồn mới gắn ACK trong cửa sổ,Chờ event phù hợp hoặc fixture cô lập.,9,UNVERIFIED
+SC-05,BLE discovery và OLED,PASS_REAL,Discovery mới Android/ESP32; OLED kế thừa,26b7f02 (current probe source base),docs/research/phase-9/SMART_CONNECTIVITY_FINAL_REPORT.md,Discovery nhận AnTam-ESP32_001; OLED đạt ở phiên thật cũ,Phiên mới HOT/MANUAL nên không mở.,9,PASS_REAL
+BLE-SCAN,Wi-Fi scan sau GATT xác thực,FAIL,Hồ sơ prior thật; Phase 9 cửa safety gate,f8efafb,docs/audit/smart-connectivity-real-device/FINAL_FIX_FCM_ACCEPTANCE.md,"0/4 trong đợt cũ, code 120 ms nhưng image runtime chưa đối chiếu",Chờ NORMAL và mã kết quả SDK/UART an toàn.,9,FAIL
+SC-09,BLE offline full flow,PARTIAL,"Prior Android thật, không Internet",f8efafb,docs/research/phase-9/SMART_CONNECTIVITY_FINAL_REPORT.md,Prior discovery/GATT tới OLED; Phase 9 không thử ghi hồ sơ,Xác thực offline và Wi-Fi scan chờ NORMAL.,9,PARTIAL
+P9-WIFI-BENCH,Multi-WiFi và SoftAP còn mở,BLOCKED,ESP32 production độc nhất,26b7f02 (current probe source base),docs/research/phase-9/SMART_CONNECTIVITY_FINAL_REPORT.md,Giữ hồ sơ A/B và bằng chứng recovery đã đạt,Maintenance độc lập và phương án khôi phục.,9,BLOCKED
+FINAL-FIRMWARE-ID,Xác minh binary firmware đang chạy,UNVERIFIED,ESP32 qua MQTT không có build ID,26b7f02 (current probe source base),docs/research/phase-9/ESP32_USB_ACCEPTANCE_REPORT.md,"Boot_epoch/uptime telemetry quan sát được, COM7 vẫn đóng",Cần cửa quan sát không reset hoặc verify log lần nạp.,9,UNVERIFIED
+HW-01,Độ trễ Flame,BLOCKED,ESP32 thật,26b7f02 (current probe source base),docs/research/phase-9/HARDWARE_ACCEPTANCE_REPORT.md,Thụ động: thấy cờ Flame=false,Bench đã duyệt và chuẩn thời gian.,9,BLOCKED
+HW-02,GPIO relay và cutoff,BLOCKED,"Host kế thừa, ESP32 chỉ báo output",26b7f02 (current probe source base),docs/research/phase-9/HARDWARE_ACCEPTANCE_REPORT.md,"Host cutoff 30000 ms, production cờ tải OFF",Bench/circuit đo tại site.,9,BLOCKED
+HW-03,Đầu ra reset,BLOCKED,COM7 thụ động,26b7f02 (current probe source base),docs/research/phase-9/ESP32_USB_ACCEPTANCE_REPORT.md,CP210x có mặt; chưa xác minh DTR/RTS/khóa tải,"Bảo vệ cả bơm, quạt, còi.",9,BLOCKED
+HW-04,Mất mạng và phục hồi,PARTIAL,Real device A/B kế thừa,f8efafb,docs/audit/smart-connectivity-real-device/END_TO_END_REPORT.md,"A được phục hồi, MQTT reconnect thật đã có",Không có jitter/network recovery mới dưới scope hiện tại.,9,PARTIAL
+HW-05,"Mất nguồn, outbox, ACK",BLOCKED,Host evidence only for outage/power,26b7f02 (current probe source base),docs/research/phase-9/F05_POLICY_FINAL_STATUS.md,Kế thừa host tests và policy,Cần safe bench và số đo event/ACK thực tế.,9,BLOCKED
+HW-06,NVS/storage pressure,BLOCKED,Host simulation only,26b7f02 (current probe source base),docs/research/phase-9/F05_POLICY_FINAL_STATUS.md,Production FIFO giữ nguyên,Cần measured NVS và quyết định policy.,9,BLOCKED
+MQ2-AO,"AO, DHT, Flame thụ động",PASS_PRODUCTION,Snapshot và production read,26b7f02 (current probe source base),docs/research/phase-9/SENSOR_QUALITY_REPORT.md,"DHT OK, AO rail phổ biến, một lượt gas đã xác nhận",Không suy stuck/hiệu chuẩn từ rail.,9,PASS_PRODUCTION
+MQ2-DO,MQ2 DO hiện tại,BLOCKED,Firmware GPIO35; không có trường telemetry,26b7f02 (current probe source base),docs/research/phase-9/ESP32_USB_ACCEPTANCE_REPORT.md,Đã xác định đường Serial trong firmware,Chờ quan sát an toàn.,9,BLOCKED
+FCM-01,"Project, token binding, quyền và channel",PASS_REAL,Android USB và Firebase hiện hành,26b7f02 (current probe source base),evidence/FCM_PHASE9.json,"Unique active token checked via correlated launch; GMS 26.49.34, ba channel",,9,PASS_REAL
+FCM-02,Foreground notification,PASS_REAL,"Android OS record, TEST token duy nhất",26b7f02 (current probe source base),evidence/FCM_PHASE9.json,"HTTP 200, record đúng tag 6,139 s",Capacitor listener không có marker dương.,9,PASS_REAL
+FCM-03,Background notification,PASS_REAL,"Android OS record, TEST token duy nhất",26b7f02 (current probe source base),evidence/FCM_PHASE9.json,"HTTP 200, record đúng tag 0,366 s",,9,PASS_REAL
+FCM-04-LOCK,Notification khi keyguard khóa,PASS_REAL,Android OS record,26b7f02 (current probe source base),evidence/FCM_LOCKED.json,"Keyguard showing và record khớp tag sau 4,391 s",,9,PASS_REAL
+FCM-04-SWIPE,Thông báo khi vuốt khỏi Recents,BLOCKED,Android thật,26b7f02 (current probe source base),evidence/FCM_SWIPED.json,Lượt kế tiếp không đối chiếu được thời điểm đăng ký token; không gửi,Cần liên kết lại đúng recipient rồi kiểm removal không force-stop.,9,BLOCKED
+FCM-05,Force Stop và phục hồi Wi-Fi,PASS_REAL,"Android thật, test riêng",26b7f02 (current probe source base),evidence/FCM_FORCE_STOP.json|evidence/FCM_FOLLOWUP.json,Force Stop không thấy record trong 23 s; offline thử độc lập giao sau bật lại Wi-Fi,"Scope observation, không suy tất cả OEM.",9,PASS_REAL
+FCM-06,Âm và rung,UNVERIFIED,Android channel metadata,26b7f02 (current probe source base),docs/research/phase-9/FCM_FINAL_REPORT.md,"System channel importance=3, chưa có xác nhận vật lý",Cần chủ thiết bị xác nhận nghe/thấy rung.,9,UNVERIFIED
+FCM-07,Deep-link,UNVERIFIED,Android thật,26b7f02 (current probe source base),evidence/FCM_DEEP_LINK.json,Không tìm được đúng marker cũ trong notification shade,Cần ca mới với đúng notification và route payload.,9,UNVERIFIED
+FCM-08,Chống trùng và lịch sử,PARTIAL,Android OS notification tag,26b7f02 (current probe source base),evidence/FCM_FOLLOWUP.json,"2 HTTP 200 cùng tag, một Android record cuối",JS dedup và historical replay giữ bằng chứng staging.,9,PARTIAL
+FINAL-FCM-TIMING,Độ trễ giao FCM tới OS,PASS_REAL,Polling ADB,26b7f02 (current probe source base),evidence/FCM_PHASE9.json,"6,139 s foreground; 0,366 s background; thời gian quan sát gồm polling",Chưa xác minh timestamp callback JavaScript.,9,PASS_REAL
+RECOVERY,Production giữ trạng thái và mạng điện thoại khôi phục,PASS_PRODUCTION,"USB settings, EMQX, Supabase, Worker",26b7f02 (current probe source base),evidence/PRODUCTION_FINAL.json|evidence/FCM_FORCE_STOP.json,"Wi-Fi 1/mobile 0/Bluetooth 1 khớp baseline, app mở lại và production mới",Không thay đổi Wi-Fi ESP32.,9,PASS_PRODUCTION
+P9-NULL-DATA,Mô hình AI và validation field,BLOCKED,Inherited research,26b7f02,docs/research/phase-9/AI_DEPLOYMENT_READINESS.md,Không có SHADOW_READY hoặc cohort độc lập mới,"Ground truth hai lớp, clock, tài nguyên.",9,BLOCKED
+P9-RESEARCH,Tổng hợp và demo,INHERITED,Offline consolidation,26b7f02 (current probe source base),docs/research/phase-9/UNIFIED_RESEARCH_ARCHITECTURE.md,"Ba hướng nghiên cứu, báo cáo song ngữ và kịch bản demo",,9,INHERITED
+P9-ANDROID-HISTORY,Android lịch sử và bảng thông báo,PASS_REAL,Android WebView production,26b7f02 (current probe source base),evidence/ANDROID_RECOVERY.json,"Mở đúng Lịch sử và Thông báo, online; quay lại dashboard",Đa tenant vẫn theo staging.,9,PASS_REAL

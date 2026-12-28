@@ -1,0 +1,17 @@
+id,phase,task,status,artifact
+9A-01,9A,Checkpoint and historical evidence,COMPLETED,MASTER_EVIDENCE_REGISTRY.csv
+9A-02,9A,Prior hardware software and research checkpoints,INHERITED,REPRODUCIBILITY_MASTER_GUIDE.md
+9B-01,9B,ADB and installed official APK,COMPLETED,ANDROID_ADB_ACCEPTANCE_REPORT.md
+9B-02,9B,Passive COM enumeration,COMPLETED,ESP32_USB_ACCEPTANCE_REPORT.md
+9B-03,9B,Production authentication and realtime,COMPLETED,PRODUCTION_END_TO_END_REPORT.md
+9B-04,9B,BLE Wi-Fi scan and offline OLED under NORMAL,BLOCKED,SMART_CONNECTIVITY_FINAL_REPORT.md
+9B-05,9B,Multi-WiFi stress and SoftAP,BLOCKED,SMART_CONNECTIVITY_FINAL_REPORT.md
+9B-06,9B,Targeted FCM and Wi-Fi recovery,COMPLETED,FCM_FINAL_REPORT.md
+9B-07,9B,FCM remaining UI and scope,PARTIAL,FCM_FINAL_REPORT.md
+9C-01,9C,Physical reset cutoff watchdog and NVS,BLOCKED,HARDWARE_ACCEPTANCE_REPORT.md
+9C-02,9C,Natural event ACK confirmation,UNVERIFIED,PRODUCTION_END_TO_END_REPORT.md
+9D-01,9D,Twin transport and Hybrid AI consolidation,COMPLETED,UNIFIED_RESEARCH_ARCHITECTURE.md
+9E-01,9E,AI independent verification and deployment,BLOCKED,AI_DEPLOYMENT_READINESS.md
+9F-01,9F,Bilingual research and demo,COMPLETED,RESEARCH_REPORT_FINAL_VI.md
+9F-02,9F,Private package and GitHub main,COMPLETED,FINAL_PHASE_9_SUMMARY.md
+9F-03,9F,Physical lab and remaining product acceptance,TODO,REMAINING_CRITICAL_TASKS.md
