@@ -2,8 +2,8 @@
   "dataset": "UCI 309",
   "source": "https://doi.org/10.24432/C5JS5P",
   "archive_sha256": "5e9b707e7a44b3dcaf39b62bb46597403fcdd98ec89814b15e4876694db5f41e",
-  "code_sha256_lf": "da96a16d2a749083b84272f82162a17629e0f196f71fd76a78ea1bbef1973f43",
-  "frozen_utc": "2026-12-28T07:02:00.581687+00:00",
+  "code_sha256_lf": "4b4a9f2d25bbe13775a8f3e537c07cf1b34ec7adc677e60e8ffd41baf0085374",
+  "frozen_utc": "2026-12-28T07:02:43.075321+00:00",
   "seed": 60731,
   "roles": {
     "CO_N_L": "test",
