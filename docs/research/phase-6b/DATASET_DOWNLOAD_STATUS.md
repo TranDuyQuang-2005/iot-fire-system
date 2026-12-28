@@ -1,0 +1,9 @@
+# Trạng thái tải và cách cung cấp tệp
+
+**UCI 309.** Đã tải bản chính thức qua HTTPS, 23.403.793 byte. ZIP CRC hợp lệ, SHA‑256 `5e9b707e7a44b3dcaf39b62bb46597403fcdd98ec89814b15e4876694db5f41e`. Có 180 lượt raw và bản downsample tương ứng. Chỉ dùng raw trong benchmark. [UCI](https://archive.ics.uci.edu/dataset/309/gas+sensor+array+exposed+to+turbulent+gas+mixtures) · [Bài báo dữ liệu](https://doi.org/10.1016/j.dib.2015.02.022)
+
+**Mendeley Multi-node.** Nhà xuất bản liệt kê v1 năm 2023 và v2 ngày 20/06/2025. v2 liệt kê tệp 44.149.547 byte của v1 và tệp thêm 52.891.092 byte. HTTP 200 cho trang và metadata, HTTP 403 cho cả hai URL tải. Bài báo tác giả dẫn về deposit Mendeley. Chưa xác minh được một mirror chính thức khác. Trang chính thức là [v2](https://data.mendeley.com/datasets/npk2zcm85h/2). Nếu trình duyệt của bạn tải được, mở mục **Files** và chọn **Download** cho CSV cần đối chiếu, giữ tên tệp và gửi tệp hoặc đường dẫn cục bộ. Tệp bổ sung là **indoor_fire_detection_multisensornodes_dataset.csv**. Tệp đầu là **Indoor Fire Dataset with Distributed Multi-Sensor Nodes.csv**. [Bài báo của Vorwerk và cộng sự](https://doi.org/10.3390/fire6080323)
+
+**Zayed Indoor Laboratory Fire Dataset.** Metadata DOI và trang trường xác nhận tám chuỗi thử dương, có MQ139 và các kênh nhiệt/ẩm. Public API ở thư mục gốc không liệt kê tệp có thể tải. Nhận định về phạm vi nhãn dựa trên hồ sơ công bố. [Trang trường](https://zuscholars.zu.ac.ae/datasets/1/) · [DOI](https://doi.org/10.17632/f3mjnbm9b3.1)
+
+**Các nguồn khác.** UCI 361 dừng tại timeout, chỉ dùng metadata trong registry. Kaggle Smoke Detection được sàng lọc qua metadata chính thức, chưa đủ thông tin quyền sử dụng và độ độc lập của nhãn. NIST TN2305 dùng làm nguồn phương pháp nuisance, chưa xác nhận bản xuất dữ liệu thô. EN‑54 Small Scale, FR4019 và TN1947 được kế thừa từ checkpoint cũ.

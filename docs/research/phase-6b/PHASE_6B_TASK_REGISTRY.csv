@@ -1,0 +1,15 @@
+task,scope,status,evidence
+6B-01,Inherit Phase 6A snapshot,COMPLETE,Verified prior ZIP member hashes and Phase 6A raw/source checksums
+6B-02,Prepare 34 historical incident clusters,COMPLETE,Private catalog and 34 figures with UTC and ICT
+6B-03,Offline multi-label review and resume,COMPLETE,7 automated Python checks and desktop/mobile browser roundtrip
+6B-04,Import owner annotations,WAITING_ON_OWNER,Existing gas confirmation retained; 33 pending; no new owner export
+6B-05,AN_TAM_REAL_V3,PROVISIONAL,Exact inherited frames plus incident-only overlay and provenance
+6B-06,Screen new public sources,COMPLETE,Official source and license registry plus compatibility matrix
+6B-07,Fetch Indoor Fire Multi-node,ACCESS_BLOCKED,Official v1/v2 file returns HTTP 403
+6B-08,Verify and profile UCI 309 download,COMPLETE,Publisher archive SHA-256 and CRC; 180 raw runs
+6B-09,Training readiness,COMPLETE,0 local eligible train/test; UCI in-domain benchmark eligible
+6B-10,Freeze and evaluate new UCI benchmark,COMPLETE,36 held-out trials; comparison and missing-channel ablation
+6B-11,Supervised fire evaluation and early warning,BLOCKED,No verified independent fire+negative cohort or onset on An Tam
+6B-12,Test and hand over local results and public code,COMPLETE,Public docs and repository checkpoint; private checksummed archive
+6B-13,Digital Twin and fault-tolerance continuation,INHERITED,No new trial with sufficient independent provenance for replay
+6B-14,Production preservation,COMPLETE,Historical local snapshot only; no production execution

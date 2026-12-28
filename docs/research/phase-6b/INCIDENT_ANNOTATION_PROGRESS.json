@@ -1,0 +1,28 @@
+{
+  "total": 34,
+  "reviewed": 1,
+  "confirmed": 1,
+  "pending": 33,
+  "explicit_unknown": 0,
+  "unknown_including_pending": 33,
+  "confirmed_trial_groups_after_user_links": 1,
+  "independent_ground_truth": 0,
+  "independent_fire": 0,
+  "verified_negative_exposure": 0,
+  "labels_confirmed": {
+    "GAS_SENSOR_TEST": 1
+  },
+  "leakage_overlap_blocks": 6,
+  "supervised_an_tam_train_eligible": 0,
+  "supervised_an_tam_test_eligible": 0,
+  "owner_export_imported": false,
+  "families": {
+    "actuator_command": 6,
+    "connectivity": 9,
+    "gas_smoke": 3,
+    "mode_command": 2,
+    "reset": 2,
+    "safety_fire": 5,
+    "telemetry_gap": 7
+  }
+}

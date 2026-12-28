@@ -1,0 +1,5 @@
+# Protocol cho lần đánh giá tiếp theo
+
+Với AN_TAM_REAL, xác nhận nhiều thử độc lập có positive và negative theo endpoint, tách loại gas/khói/Flame/cháy, ghi cơ sở thời gian. Sau khi loại overlap và cùng lượt, khóa phân bổ train/calibration/test theo phiên, thiết bị hoặc site. Nếu không còn đủ strata độc lập sau phân bổ, báo descriptive hoặc weak agreement. Xem false background alert, Recall và UNKNOWN cùng nhau. Khi có tập kiểm định đủ, cố định feature causal, thử Rule proxy, AI only, Hybrid, ablation có/bỏ AO, temporal persistence và sensor reliability. Đánh giá mô hình theo incident và confidence interval theo nhóm. Đánh giá early warning yêu cầu onset độc lập cùng exposure đã đo.
+
+Với nguồn công khai, dùng benchmark nội miền khi train/test có thể tách theo run và nhóm điều kiện. Đối chứng gas thực nghiệm chỉ trả lời câu hỏi về detector gas trong nguồn đó. Không dùng tên tệp, loại đã gán hay thời gian tuyệt đối để tạo feature. Không điều chỉnh ngưỡng trên tập holdout. Dataset V3 ở thời điểm này chưa đạt để train supervised trên An Tâm. Tham chiếu kết quả Phase 6A thay vì fit lại.

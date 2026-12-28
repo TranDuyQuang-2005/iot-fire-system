@@ -1,0 +1,9 @@
+channel,AN_TAM_REAL_V3,UCI309,Indoor_Fire_Multinode_v2,Zayed_Indoor_Lab,decision
+temperature,degC,degC,manifest air temperature,degC metadata,comparable unit only; verify calibration and placement
+relative_humidity,percent,percent,manifest humidity,RH metadata,comparable unit only; verify calibration and placement
+gas_signal,MQ2 AO ADC12,TGS raw resistance-related signal,CO CO2 H2 instruments,MQ139 TVOC eCO2,do not convert or merge without calibration
+flame,firmware raw bool,absent,UV signal per metadata,not verified,UV magnitude not a firmware Flame flag
+smoke_aerosol,not directly measured,absent,particle sizes per metadata,not verified,instrument-specific response
+time,backend receive time,source logger and release markers,source timestamps reported,trigger to alarm metadata,different clocks and observation scope
+nuisance,operator annotation pending,controlled gas runs with baseline,reported nuisance scenarios,no documented control group,do not equate pre-release air with site-level negative events
+target,owner gas or firmware provenance,phase within controlled exposure,fire nuisance progress candidate,positive laboratory fire conditions,benchmark within each measurement domain

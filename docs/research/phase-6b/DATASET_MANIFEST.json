@@ -1,0 +1,86 @@
+{
+  "phase": "6B",
+  "base_git": "5d802a5323c81bf8c068b4a71140ada1909900dc",
+  "inputs": {
+    "phase_6a_local": {
+      "file": "An-Tam-Phase-6A-Historical-Data-AI-Handover.zip",
+      "bytes": 2588162,
+      "sha256": "053e0ed281280393a2938781114c55cbb0bdf54c59f43488e5c156988138d511"
+    },
+    "an_tam_real_v3": {
+      "disposition": "private local handover; exact Phase 6A V2 frames plus incident overlay",
+      "frames": {
+        "file": "FRAMES_INHERITED_V2.csv.gz",
+        "bytes": 91899,
+        "sha256": "52396767ff0a7d7276cc8754f04b5684d566fb2e2e55fc649e443f6c9aafb02d"
+      },
+      "frame_rows": 5675,
+      "incident_summary": {
+        "total": 34,
+        "reviewed": 1,
+        "confirmed": 1,
+        "pending": 33,
+        "explicit_unknown": 0,
+        "unknown_including_pending": 33,
+        "confirmed_trial_groups_after_user_links": 1,
+        "independent_ground_truth": 0,
+        "independent_fire": 0,
+        "verified_negative_exposure": 0,
+        "labels_confirmed": {
+          "GAS_SENSOR_TEST": 1
+        },
+        "leakage_overlap_blocks": 6,
+        "supervised_an_tam_train_eligible": 0,
+        "supervised_an_tam_test_eligible": 0,
+        "owner_export_imported": false,
+        "families": {
+          "actuator_command": 6,
+          "connectivity": 9,
+          "gas_smoke": 3,
+          "mode_command": 2,
+          "reset": 2,
+          "safety_fire": 5,
+          "telemetry_gap": 7
+        }
+      }
+    },
+    "uci309": {
+      "source": "https://doi.org/10.24432/C5JS5P",
+      "download": "https://archive.ics.uci.edu/static/public/309/gas+sensor+array+exposed+to+turbulent+gas+mixtures.zip",
+      "license": "CC BY 4.0",
+      "archive": {
+        "file": "uci309-release.zip",
+        "bytes": 23403793,
+        "sha256": "5e9b707e7a44b3dcaf39b62bb46597403fcdd98ec89814b15e4876694db5f41e"
+      },
+      "raw_runs": 180,
+      "raw_rows": 3451372,
+      "raw_in_handover": false,
+      "frozen_protocol": {
+        "file": "UCI309_LOCK.json",
+        "bytes": 32528,
+        "sha256": "66e141f9c7997ee1213d3769247f9bfad9f21b279d4f2cb8379cd2da7eb333b0"
+      },
+      "held_out_runs": 36,
+      "native_only": true
+    },
+    "mendeley_multi_node": {
+      "release_1": "https://doi.org/10.17632/npk2zcm85h.1",
+      "release_2": "https://doi.org/10.17632/npk2zcm85h.2",
+      "license": "CC BY 4.0",
+      "download_status": "blocked by upstream HTTP 403",
+      "provider_reported_unverified_file_digests": [
+        {
+          "bytes": 44149547,
+          "sha256": "65a568cf84bf17c0e7d25fe89f3547c93a097a18c65b9f357eab3c7104c97c1a"
+        },
+        {
+          "bytes": 52891092,
+          "sha256": "091db2c5754f432ce71bdaecb95aa4f55ab805085b5c2b73083a112320614e06"
+        }
+      ]
+    }
+  },
+  "other_sources": "NEW_DATASET_SCREENING.csv",
+  "private_file_integrity": "MANIFEST.sha256 inside the local ZIP"
+}
