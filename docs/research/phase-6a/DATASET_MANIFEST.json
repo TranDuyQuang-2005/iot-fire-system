@@ -1,0 +1,131 @@
+{
+  "dataset": "AN_TAM_REAL_V2",
+  "base_commit": "9c74569a6d8dcbe653d18c7ab6691fbea11f9224",
+  "snapshot_cutoff_utc": "2026-12-28T05:57:03.518988+00:00",
+  "scope": "ESP32_001 only; retained rows visible in API; no user or message fields read",
+  "raw_files": [
+    {
+      "table": "SensorReadings",
+      "timestamp_column": "ReceivedAt",
+      "rows": 5675,
+      "exact_server_count_before": 5675,
+      "exact_server_count_after": 5675,
+      "null_clock_rows_outside_timestamp_filter": 0,
+      "first_utc": "2026-12-09T15:47:37.259000+00:00",
+      "last_utc": "2026-12-28T05:57:00.623000+00:00",
+      "pages": 12,
+      "selected_columns": [
+        "Id",
+        "ReceivedAt",
+        "Temperature",
+        "Humidity",
+        "TemperatureRate",
+        "SmokeRaw",
+        "SmokeLevel",
+        "FlameDetected",
+        "FlameConfirmed",
+        "SystemState",
+        "Mode",
+        "FanOn",
+        "PumpOn",
+        "BuzzerOn",
+        "DhtOk",
+        "WifiRssi",
+        "UptimeMs",
+        "DhtQuality",
+        "PumpLimitReason",
+        "PumpLimited"
+      ],
+      "sha256": "c985bd428bc0b3f4a283ae640dbf1695851f57bcca5840d995f24c0039acaa2f",
+      "scope": "raw export is local only",
+      "file": "SensorReadings.csv"
+    },
+    {
+      "table": "Events",
+      "timestamp_column": "CreatedAt",
+      "rows": 218,
+      "exact_server_count_before": 218,
+      "exact_server_count_after": 218,
+      "null_clock_rows_outside_timestamp_filter": 0,
+      "first_utc": "2026-11-17T07:06:55.203102+00:00",
+      "last_utc": "2026-12-28T05:51:04.589390+00:00",
+      "pages": 1,
+      "selected_columns": [
+        "Id",
+        "CreatedAt",
+        "OccurredAt",
+        "SentAt",
+        "EventType",
+        "Severity",
+        "State",
+        "Historical",
+        "PumpLimited",
+        "PumpOn",
+        "SourceEventId",
+        "SourceUptimeMs"
+      ],
+      "sha256": "85c3c5707c743c36968801c0f6ec4da610235d0704a2211c143c7a5deb5cce56",
+      "scope": "raw export is local only",
+      "file": "Events.csv"
+    },
+    {
+      "table": "Alerts",
+      "timestamp_column": "CreatedAt",
+      "rows": 94,
+      "exact_server_count_before": 94,
+      "exact_server_count_after": 94,
+      "null_clock_rows_outside_timestamp_filter": 0,
+      "first_utc": "2026-11-17T07:06:55.221306+00:00",
+      "last_utc": "2026-12-28T05:51:04.589390+00:00",
+      "pages": 1,
+      "selected_columns": [
+        "Id",
+        "CreatedAt",
+        "Type",
+        "Severity",
+        "IsAcknowledged",
+        "AcknowledgedAt"
+      ],
+      "sha256": "0470474a127fc368d4efcfec0850462341ba432769cfcea7ce0e3990899fe94b",
+      "scope": "raw export is local only",
+      "file": "Alerts.csv"
+    },
+    {
+      "table": "Commands",
+      "timestamp_column": "RequestedAt",
+      "rows": 118,
+      "exact_server_count_before": 118,
+      "exact_server_count_after": 118,
+      "null_clock_rows_outside_timestamp_filter": 0,
+      "first_utc": "2026-11-17T07:09:37.930374+00:00",
+      "last_utc": "2026-12-27T15:37:42.228000+00:00",
+      "pages": 1,
+      "selected_columns": [
+        "Id",
+        "RequestedAt",
+        "ExecutedAt",
+        "CommandType",
+        "Status",
+        "VerifiedOnSite"
+      ],
+      "sha256": "aacbc4ef811a2ed34910e368d565ab564c34578664239720afb77a20258a6c96",
+      "scope": "raw export is local only",
+      "file": "Commands.csv"
+    }
+  ],
+  "access_denied": {
+    "TelemetryWatermarks": 403
+  },
+  "private_normalized_dataset": {
+    "file": "AN_TAM_REAL_V2.csv.gz",
+    "sha256": "52396767ff0a7d7276cc8754f04b5684d566fb2e2e55fc649e443f6c9aafb02d",
+    "sensor_rows": 5675,
+    "device_alias": "AN-TAM-01"
+  },
+  "labels": {
+    "owner_confirmed_gas_incidents": 1,
+    "independent_fire_onset_incidents": 0,
+    "firmware_warning_rows": 3
+  },
+  "privacy": "Raw files remain in restricted local directory. Public catalogue uses relative day bins and research IDs. Archive contains local pseudonymous production research data."
+}
