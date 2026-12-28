@@ -1,0 +1,5 @@
+# Tin cậy cảm biến và dữ liệu
+
+Gate kiểm từng kênh theo baseline đủ mẫu, số mẫu gần đây, độ mới tối đa 14 giây và tín hiệu không hằng. Loại record đến sau deadline, ID trùng trong nhánh đã xác minh và clock bất nhất. Tình huống ADC dùng cờ rail tổng hợp trên hai kênh riêng. Giá trị 4095 trong fault fixture không được diễn giải là ngưỡng của điện áp EN‑54. V5 yêu cầu hai trong bốn nhóm tin cậy và điều hòa trọng số giữa các nhóm. Nếu thiếu đủ nhóm, trả UNKNOWN.
+
+Phiên An Tâm mới có 714 bản lịch sử và 35 frame realtime, thu ở hai cửa sổ riêng và không có mốc nhận trùng. Tất cả 749 mẫu có ADC=4095. Lịch sử median 10,051 giây, realtime khoảng 2,033 giây. Realtime p95 nội suy của độ lệch tuyệt đối nguồn–nhận là 0,787 giây và có một boot quan sát được. Lịch sử thiếu source timestamp, boot ID và sequence. Toàn bộ trạng thái quan sát là NORMAL và không có nhãn cháy. Giữ quyết định nghiên cứu loại MQ‑2 AO khỏi tín hiệu đáng tin cho advisory. Ablation Phase 3 được kế thừa vì ADC vẫn không biến thiên. Drift không thể xác định từ đoạn bão hòa hoặc từ thay đổi môi trường không có chuẩn tham chiếu.

@@ -1,0 +1,6 @@
+scenario,frames,changed_edges,states,observed_guards,expected_guards,missing_guards,trace_reproducible,advisory_invariant_checks,trace_sha256,read_only_scope
+normal_risk_then_flame_with_stale_dht_and_packet_failure,16,4,FIRE|HIGH_RISK|NORMAL|POST_FIRE|SUPPRESSING,T004|T018|T024|T029,T004|T018,,True,48,564049c90ad3699c593dcac52ceeda31f9c6f49096199e16fbe1bf6b6110f6b4,SIMULATED
+hot_to_risk_then_warning,14,4,HIGH_RISK|HOT|NORMAL|WARNING,T006|T009|T017|T021,T009|T021,,True,42,7cbdac446e77830df15310922d0a3bb122897165b2a963bb98b7ae09efba423a,SIMULATED
+risk_to_hot_when_adc_clears,7,2,HIGH_RISK|HOT|NORMAL,T004|T022,T004|T022,,True,21,0287edba012d728b0c5a349c34c8ae454ad053fac03b824d3eb6b540d9500da9,SIMULATED
+risk_timer_then_fire_without_flame_and_relapse,23,6,FIRE|HIGH_RISK|NORMAL|POST_FIRE|SUPPRESSING,T004|T019|T024|T026|T029|T031,T019|T026|T031,,True,69,62e6eeb34806a387d2a034022c493fcc5704dd40572f47eed087758d40e62fc9,SIMULATED
+cutoff_reboot_storage_and_transport,21,5,FIRE|NORMAL|POST_FIRE|SUPPRESSING,T002|T024|T029|T034,,,True,63,f1cc4b944c48758fba3e709a033fa4499e9b646f520f73d515ce968da082e4c3,SIMULATED

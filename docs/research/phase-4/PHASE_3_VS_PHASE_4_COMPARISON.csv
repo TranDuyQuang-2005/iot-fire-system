@@ -1,0 +1,10 @@
+dimension,phase3,phase4,comparison_scope
+clean_model,NIST G1–G4 RF F1 0.762,EN54 Large Scale 3 RF F1 0.621 and primary V5 F1 0.615,different datasets and settings
+global_gate_combined,NIST full hybrid coverage 0%,EN54 matched V1 global gate 0% and V5 coverage 100%,demonstrated within Phase 4 matched cohort
+independent_data,EN54 98 verified runs grouped and closed,23 and 33 opened separately and 20 primary eligible on Large Scale 3,Small Scale duration blocks efficacy
+data_quality,580 history plus 32 realtime and six overlaps,714 history plus 35 realtime and zero receive overlaps,separate time windows all ADC endpoint
+transition_evidence,92 frames and 73 directly compared,81 new frames and all eight previously missing transition entries observed in host,physical parity unchanged from inherited scope
+queue_pressure,55 lost of 95 in Phase 3 workload,27 of 95 FIFO versus 33 of 95 adaptive with critical lost 9 versus 3,only compare matched Phase 4 workloads
+transport_ai_relation,separate transport and model perturbations,2000 vs 1620 packets at 120s and F1 0.750 vs 0.522 FIFO vs send once,same matched labeled traces in Phase 4
+advisory_separation,14 preserved frames,243 invariance checks on 81 simulated frames,host traces only
+fire_onset,no independent onset,FR4019 action anchors and MHN40 late flame marker verified but smolder onset unavailable,early-warning performance remains blocked

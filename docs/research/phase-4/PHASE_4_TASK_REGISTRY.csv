@@ -1,0 +1,19 @@
+id,phase,status,checkpoint_or_evidence,scope
+P40,baseline,INHERITED,6d6d0a3,Prior verified archive with 86 hashed entries
+P41,4A,COMPLETED,EN54_DATASET_REPORT.md,98 runs and 727138 normalized records
+P42,4A,COMPLETED,FR4019_DATASET_REPORT.md,Four workbook clocks and source-based anchors
+P43,4A,BLOCKED,ONSET_VALIDATION_REPORT.md,Independent per-run smolder onset and hardware truth unavailable
+P44,4A,COMPLETED,SENSOR_RELIABILITY_REPORT.md,749 new passive production observations
+P45,4A,INHERITED,../DATA_QUALITY_REPORT.md,Constant ADC with vs without ablation
+P46,4B,COMPLETED,a789112,Causal EN54 development and feature reliability V1 to V6
+P47,4C,COMPLETED,808f30d,Manifest and decision lock before opening test archives
+P48,4C,COMPLETED,INDEPENDENT_VALIDATION_REPORT.md,Campaign test on 20 primary and 23 nominal runs
+P49,4C,BLOCKED,INDEPENDENT_VALIDATION_REPORT.md,Small Scale source-clock basis insufficient for locked 120 s window
+P50,4C,BLOCKED,FR4019_DATASET_REPORT.md,Four pilot runs and incompatible measurement domains
+P51,4D,COMPLETED,QUEUE_PRESSURE_METRICS.csv,126 matched simulated cases
+P52,4D,TODO,F05_POLICY_RECOMMENDATION.md,Hardware NVS and lifecycle testing before choosing an F05 policy
+P53,4E,COMPLETED,TWIN_COVERAGE_UPDATE.csv,Five scenarios and eight previously unobserved host transition entries
+P54,4E,COMPLETED,INTEGRATED_RESEARCH_EXPERIMENT.md,Shared EN54 trials for transport and AI plus separate firmware Twin
+P55,4E,BLOCKED,TWIN_VALIDATION_REPORT.md,HW-01–06 lack safe fixture
+P56,4F,COMPLETED,FINAL_PHASE_4_SUMMARY.md,Reports tables model plots and checksums
+P57,4F,TODO,NEXT_PHASE_ROADMAP.md,Prospective labeled external cohort without prior evaluation

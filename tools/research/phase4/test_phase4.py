@@ -7,7 +7,7 @@ import numpy as np
 from en54 import Run, SENSORS, deduplicate, observation_grid
 from evaluate import summarize
 from hybrid_phase4 import Sample, decide, inject, snapshot
-from transport import Record, simulate
+from transport import Pending, Record, choose, simulate
 
 
 class DataTests(unittest.TestCase):
@@ -46,6 +46,11 @@ class DataTests(unittest.TestCase):
 
 
 class TransportTests(unittest.TestCase):
+    def test_priority_yields_to_a_ready_ordinary_record(self):
+        entries={1:Pending(Record("A",1,0,True),0),2:Pending(Record("A",2,0,False),0)}
+        self.assertTrue(choose(entries,3,True,2).record.critical)
+        self.assertFalse(choose(entries,3,True,3).record.critical)
+
     def test_priority_reserves_space_with_matched_capacity(self):
         records=[Record("A",seq,seq,seq in (8,9)) for seq in range(15)]
         fifo=simulate(records,"durable_fifo",4,(0,12))

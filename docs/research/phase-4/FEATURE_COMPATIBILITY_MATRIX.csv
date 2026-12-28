@@ -1,0 +1,12 @@
+feature,NIST_TN1947,EN54,FR4019,UCI357,UCI224,SB112,AN_TAM_REAL,decision
+temperature,degC,absent from CSV,degC,degC,absent,unverified for joined streams,degC,nominal units align where present and calibration still needed
+relative_humidity,percent,absent from CSV,percent,percent,absent,unverified for joined streams,percent,compare only compatible calibrated streams
+CO,ppm,CO-B4 response native scale,per-position ppm,absent,gas MOS responses,ppm,absent,no voltage to ppm without calibration
+CO2,vol percent,NDIR response native scale,not evidenced,ppm,absent,absent,absent,no direct pressure or voltage conversion
+MOX,absent,eight conductance channels,absent,absent,16 MOS derived sensor records,unverified,absent,different sensor transfer functions
+MQ2_AO,absent,absent,absent,absent,absent,unit-specific sensor sheets,12-bit counts at endpoint,do not derive from CO or MOX
+flame_raw,experiment condition only,experiment condition only,observed flame marker only,absent,absent,flame stream,bool,experiment label distinct from detector reading
+smoke_or_aerosol,smoke-related readings,not evidenced in released CSV,PE and particle concentration,absent,absent,source-specific smoke stream,ADC proxy saturated,keep modality-specific
+timestep,counter seconds,Seconds or ambiguous mSeconds,independent relative sheets,local timestamps,chronological batch,dataset-specific logs,receive time and WS source time,retain source clock and age
+fire_onset,unverified per run,unverified per run,one flame transition and preheating anchors,absent,absent,unverified,none,do not pool outcomes
+safe_outputs,absent,absent,absent,absent,absent,absent,firmware flags,exclude from fire prediction features
