@@ -2,8 +2,8 @@
   "dataset": "UCI 309",
   "source": "https://doi.org/10.24432/C5JS5P",
   "archive_sha256": "5e9b707e7a44b3dcaf39b62bb46597403fcdd98ec89814b15e4876694db5f41e",
-  "code_sha256_lf": "4b4a9f2d25bbe13775a8f3e537c07cf1b34ec7adc677e60e8ffd41baf0085374",
-  "frozen_utc": "2026-12-28T07:02:43.075321+00:00",
+  "code_sha256_lf": "4730ce5e110518c79ba1c0d3cea0521e3b2758f7f794529439d59903986d3e3a",
+  "frozen_utc": "2026-12-28T07:03:38.112097+00:00",
   "seed": 60731,
   "roles": {
     "CO_N_L": "test",
@@ -1302,6 +1302,7 @@
   "scope": "same-site experiment, hold out mixture configurations, original raw files only",
   "labels": "negative window 35-55 s before release; positive window 95-115 s during scheduled 60-240 s release",
   "feature_protocol": "baseline 0-20 s; each raw run reduced to 1 sample per completed second; relative response by channel; slope and dispersion; no experiment timestamps, IDs, mixtures or setpoints as predictor",
+  "missing_windows": "at least 15 samples in baseline and each scoring window without imputation; unavailable training or validation pairs excluded; held-out unavailable pairs retained with UNKNOWN",
   "variants": [
     "clean",
     "three_mox_missing",
