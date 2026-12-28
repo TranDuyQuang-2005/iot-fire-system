@@ -1,0 +1,91 @@
+{
+  "source": "https://doi.org/10.24432/C5MK6M",
+  "archive_sha256": "98fe3a30981a222dd4518fbcc3dddd45d5c0ce9b03ef6dc6fe5cf7a04cfbff5e",
+  "source_code_sha256": "d3674760241ff44ebad88e769923b4f057e35acf6cb270531f513c3b7be265e4",
+  "locked_utc": "2026-12-28T14:46:05.075033+00:00",
+  "grouping": "chronological batches only; each row already aggregated from one source measurement",
+  "split_batches": {
+    "train": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "validation": [
+      6,
+      7
+    ],
+    "test": [
+      8,
+      9,
+      10
+    ]
+  },
+  "zip_crc_index": {
+    "batch10.dat": 3462894489,
+    "batch9.dat": 2419084934,
+    "batch8.dat": 497553266,
+    "batch7.dat": 949926450,
+    "batch6.dat": 3783150714,
+    "batch5.dat": 1769238597,
+    "batch4.dat": 3342357328,
+    "batch3.dat": 3196717637,
+    "batch2.dat": 3993387013,
+    "batch1.dat": 2991050839
+  },
+  "input_labels": "six posed gas classes, no ambient negatives",
+  "exclude_features": "gas ID, concentration, batch index, test timestamps",
+  "duplicate_policy": "exclude exact 128-feature match in earlier partition or earlier within same partition",
+  "methods": [
+    "amplitude_prototype",
+    "extra_trees_full",
+    "extra_trees_steady",
+    "channel_logit",
+    "hybrid_reliability"
+  ],
+  "missing_sensor_zero_based": {
+    "clean": [],
+    "four_missing": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "eight_missing": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ],
+    "all_missing": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "prototype": "train-only class median on robust-scaled two steady features per valid sensor; distance softmax",
+  "extra_trees": "96 trees max_features 0.55 min_samples_leaf 2 balanced class weights seed 270 single-thread",
+  "channel_logit": "16 train-only balanced logistic models, validation macro-recall weights with 0.05 floor",
+  "hybrid": "available pooled full RF-like Extra Trees 0.50, channel logit 0.40, prototype 0.10; renormalize",
+  "selective_threshold": "validation 10th percentile of clean max scores (lower quantile); unchanged on test",
+  "metrics": "macro over six classes; abstentions count as missed class; AUC on scored one-v-rest where valid",
+  "study_limits": "retrospective whole-experiment features; no early warning, field safety or An Tam transfer claim"
+}
