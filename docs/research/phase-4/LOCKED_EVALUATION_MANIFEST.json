@@ -1,0 +1,253 @@
+{
+  "frozen_utc": "2026-12-28T01:46:29.439064+00:00",
+  "checkpoint": "a78911273d73298eedac9d66f371ca89d77c2bab",
+  "source": {
+    "doi": "10.5281/zenodo.5707399",
+    "sha256": "b13e2accfa2dbe7978ea1ffed402250713de4a1d8844a515915fc095de20d124",
+    "member_index_sha256": "008c5826a54a568c9c2f22b4834e68b123878640397271aeb066c622a1ee7918"
+  },
+  "roles": {
+    "Large Scale 1": [
+      "fit",
+      "Seconds",
+      1
+    ],
+    "Large Scale 2": [
+      "validation",
+      "Seconds",
+      1
+    ],
+    "Large Scale 3": [
+      "campaign_test",
+      "Seconds",
+      1
+    ],
+    "Small Scale": [
+      "site_test",
+      "mSeconds",
+      1000
+    ]
+  },
+  "development_members": {
+    "fit": [
+      "Large Scale 1/Experiment_1",
+      "Large Scale 1/Experiment_10",
+      "Large Scale 1/Experiment_11",
+      "Large Scale 1/Experiment_12",
+      "Large Scale 1/Experiment_13",
+      "Large Scale 1/Experiment_14",
+      "Large Scale 1/Experiment_15",
+      "Large Scale 1/Experiment_16",
+      "Large Scale 1/Experiment_17",
+      "Large Scale 1/Experiment_18",
+      "Large Scale 1/Experiment_19",
+      "Large Scale 1/Experiment_2",
+      "Large Scale 1/Experiment_3",
+      "Large Scale 1/Experiment_4",
+      "Large Scale 1/Experiment_5",
+      "Large Scale 1/Experiment_6",
+      "Large Scale 1/Experiment_7",
+      "Large Scale 1/Experiment_8",
+      "Large Scale 1/Experiment_9"
+    ],
+    "calibration": [
+      "Large Scale 2/Experiment_1",
+      "Large Scale 2/Experiment_17",
+      "Large Scale 2/Experiment_2",
+      "Large Scale 2/Experiment_6",
+      "Large Scale 2/Experiment_10",
+      "Large Scale 2/Experiment_14",
+      "Large Scale 2/Experiment_18",
+      "Large Scale 2/Experiment_21",
+      "Large Scale 2/Experiment_23",
+      "Large Scale 2/Experiment_4"
+    ],
+    "threshold": [
+      "Large Scale 2/Experiment_12",
+      "Large Scale 2/Experiment_19",
+      "Large Scale 2/Experiment_5",
+      "Large Scale 2/Experiment_7",
+      "Large Scale 2/Experiment_13",
+      "Large Scale 2/Experiment_16",
+      "Large Scale 2/Experiment_20",
+      "Large Scale 2/Experiment_22",
+      "Large Scale 2/Experiment_3"
+    ]
+  },
+  "evaluation_roles": [
+    "campaign_test",
+    "site_test"
+  ],
+  "duplicate_policy": "SHA-256 on first 61 causal bins. Exclude development-matching and conflicting held-out prefixes from primary; first run per exact prefix by archive order; retain all nominal rows in descriptive comparisons. Less than 10 populated bins counted as insufficient rather than deduplicated.",
+  "scoring_code_sha256": {
+    "en54.py": "5c8988a88e3d8b6737aa2e210ac99b228b7fb0e7ccf4d1f2066ad7577e0b0161",
+    "hybrid_phase4.py": "364d9c2487a66e1a00787183a784ce7694357ad3fd4a0652010a55442ad096e5",
+    "evaluate.py": "a54c51fb178c3daa3957637e7cce719b348290d2b808ea5c15a109cd1c0ba6e0",
+    "transport.py": "b05f4fbfed5b1285f36ca96a072921ab1074f984b99b4392fb96f21db335cade"
+  },
+  "model": {
+    "artifact": "EN54_FROZEN_MODELS.pkl",
+    "artifact_sha256": "8cc992270a244fc8d45b3c340d1faa99dacd2a4cab1ecb81ee6e058e2f1b91a1",
+    "seed": 41027,
+    "numpy": "2.2.6",
+    "sklearn": "1.7.2",
+    "python": "3.10.0",
+    "rf": {
+      "trees": 48,
+      "depth": 4,
+      "min_leaf": 2,
+      "class_weight": "balanced",
+      "n_jobs": 1
+    },
+    "logistic": {
+      "C": 0.25,
+      "scale": "RobustScaler",
+      "fit_median_retains_empty": true,
+      "class_weight": "balanced"
+    },
+    "calibration": {
+      "type": "one-dimensional sigmoid on clean V2",
+      "C": 4,
+      "fit": "disjoint subset of Large Scale 2"
+    },
+    "thresholds": {
+      "rule_proxy": 0.25,
+      "rf": 0.25,
+      "hybrid_v1": 0.25,
+      "v1_global_gate": 0.35,
+      "hybrid_v2": 0.25,
+      "hybrid_v3": 0.6,
+      "hybrid_v4": 0.45,
+      "hybrid_v5": 0.3,
+      "hybrid_v6": 0.3
+    }
+  },
+  "features": {
+    "channels": [
+      "MLX_259",
+      "MLC_259",
+      "MLV_259",
+      "MLN_259",
+      "MLX_446",
+      "MLC_446",
+      "MLV_446",
+      "MLN_446",
+      "CO2",
+      "CO",
+      "PID"
+    ],
+    "groups": [
+      [
+        "mox",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      [
+        "co2",
+        [
+          8
+        ]
+      ],
+      [
+        "co",
+        [
+          9
+        ]
+      ],
+      [
+        "pid",
+        [
+          10
+        ]
+      ]
+    ],
+    "units": "as-published native numerical scale",
+    "windows_s": [
+      60,
+      90,
+      120
+    ],
+    "preprocessing": "unit conversion from named clock column, first segment, 1 s causal bins, relative to baseline 0–19 s, feature vector clipped at +/-50",
+    "summaries": [
+      "median of relative change",
+      "latest relative change",
+      "p90-p10",
+      "endpoint slope per second",
+      "fraction above 10% absolute change"
+    ]
+  },
+  "label_definition": "Archive Type stable across experiment; Fire=1, Nuisance=0. No onset target.",
+  "decision": {
+    "primary": "hybrid_v5",
+    "policy": "minimum 2 trusted modalities; UNKNOWN when insufficient",
+    "quality_min": 0.5,
+    "cost": "0.7 clean + 0.3 combined, each cost = 3 FN + FP + 0.25 UNKNOWN; ties prefer F1 then higher threshold",
+    "false_alarm_basis": "per nuisance run at acquisition+120 s"
+  },
+  "metrics": {
+    "whole_population": "UNKNOWN has no alert; report UNKNOWN fire separately",
+    "accepted": "confusion, F1, risk = error count / accepted; AUPRC (average precision), AUROC, Brier, five fixed bins among scored rows",
+    "uncertainty": "stratified bootstrap with 600 replications per campaign/condition/method, seed 41027",
+    "risk_coverage_grid": [
+      0,
+      0.25,
+      0.5,
+      0.65,
+      0.8,
+      0.9,
+      1
+    ],
+    "faults": [
+      "clean",
+      "missing_sensor",
+      "adc_saturation",
+      "constant_signal",
+      "burst_loss",
+      "delayed",
+      "duplicate",
+      "out_of_order",
+      "clock_drift",
+      "combined"
+    ],
+    "methods": [
+      "rule_proxy",
+      "rf",
+      "hybrid_v1",
+      "v1_global_gate",
+      "hybrid_v2",
+      "hybrid_v3",
+      "hybrid_v4",
+      "hybrid_v5",
+      "hybrid_v6"
+    ]
+  },
+  "transport_integration": {
+    "policies": [
+      "original",
+      "send_once",
+      "durable_fifo",
+      "adaptive_reserved"
+    ],
+    "conditions": [
+      "clean",
+      "interrupted",
+      "combined"
+    ],
+    "capacity": 24,
+    "outage": [
+      70,
+      101
+    ],
+    "deadline_s": 120,
+    "observable_priority": "fixed cadence markers, independent of labels and readings",
+    "twin_scope": "separate matched trace, no mapping EN-54 voltages to firmware ADC"
+  }
+}
