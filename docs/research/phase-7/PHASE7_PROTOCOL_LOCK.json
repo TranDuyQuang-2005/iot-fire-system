@@ -1,0 +1,156 @@
+{
+  "locked_at_utc": "2026-12-28T15:11:57.711859+00:00",
+  "source_files": {
+    "source": {
+      "file": "Indoor Fire Dataset with Distributed Multi-Sensor Nodes.csv",
+      "bytes": 44149547,
+      "sha256": "65a568cf84bf17c0e7d25fe89f3547c93a097a18c65b9f357eab3c7104c97c1a"
+    },
+    "curated": {
+      "file": "indoor_fire_detection_multisensornodes_dataset.csv",
+      "bytes": 52891092,
+      "sha256": "091db2c5754f432ce71bdaecb95aa4f55ab805085b5c2b73083a112320614e06"
+    }
+  },
+  "source_code_sha256": {
+    "audit.py": "8d9ac13361d9a0e3c42a470ef1b5b1ef7ed45c26a29f4a47473a6d1b3473cf5f",
+    "features.py": "ba20190f659b5a3999d3f99e09b1cc5c4fd2b81463dee6c0c317a6d82d142133",
+    "benchmark.py": "e774490a0a3c60fc775f1243e59361a24065e2d81c63f0f74f5d55478ba6fd73"
+  },
+  "site": "EN54_ROOM_1",
+  "split": {
+    "train": [
+      "Wood-E0",
+      "Wood-E1",
+      "Cable-E0",
+      "Cable-E1",
+      "Candles-E0",
+      "Lunts-E0",
+      "Ethanol-E0",
+      "Deodorant-E0"
+    ],
+    "validation": [
+      "Lunts-E1",
+      "Candles-E1",
+      "Ethanol-E1",
+      "Ethanol-E2"
+    ],
+    "test": [
+      "Wood-E2",
+      "Cable-E3",
+      "Candles-E2",
+      "Lunts-E2",
+      "Ethanol-E3",
+      "Deodorant-E1",
+      "Hairspray-E0"
+    ]
+  },
+  "seed": 7323,
+  "channels": [
+    "Temperature_Room",
+    "Humidity_Room",
+    "CO_Room",
+    "CO2_Room",
+    "H2_Room",
+    "PM05_Room",
+    "PM10_Room",
+    "PM25_Room",
+    "UV_Room",
+    "VOC_Room_RAW"
+  ],
+  "features": [
+    "median_delta",
+    "last_delta",
+    "spread",
+    "slope_per_tick",
+    "persistence"
+  ],
+  "modality_indices": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3,
+      4
+    ],
+    [
+      5,
+      6,
+      7
+    ],
+    [
+      8
+    ],
+    [
+      9
+    ]
+  ],
+  "methods": [
+    "rule_proxy",
+    "logistic",
+    "random_forest",
+    "hybrid_v5",
+    "hybrid_temporal",
+    "hybrid_reliability_no_history",
+    "thermal_only_logistic"
+  ],
+  "fault_variants": [
+    "clean",
+    "without_pm",
+    "without_combustion_gas",
+    "without_uv",
+    "without_voc",
+    "near_node_removed",
+    "single_far_node",
+    "all_sensors_missing",
+    "burst_loss",
+    "duplicates",
+    "delayed_reordered",
+    "combined"
+  ],
+  "grouping": "contiguous fleet experiment area, scenario + repetition, all nodes and 2 versions in same role",
+  "split_policy": "incident-grouped within one site, prespecified stratified by material and nuisance; no site generalization",
+  "reference": "earliest majority curated Fire + active phase, or earliest majority nuisance label",
+  "endpoint": "one decision per trial at reference+120 seconds, fire anchor must still be active",
+  "baseline_seconds_before_trial_start": [
+    180,
+    70
+  ],
+  "comparison_history_seconds": [
+    -50,
+    300
+  ],
+  "background": "five time ticks before experiment start; contextual, not independent trials",
+  "fit_seconds_relative_reference": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+  ],
+  "fit_background_seconds_relative_start": [
+    -40,
+    -10
+  ],
+  "node_aggregation": "median across available nodes",
+  "primary_precision_recall": "abstention positive counts as non-detection; separate coverage and negative abstentions",
+  "probability_calibration": "regularized Platt on 4 validation trial anchors if two scored per class; otherwise identity",
+  "threshold_grid": [
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65
+  ],
+  "validation_policy": "minimize 2*FN+FP+0.25*negative_abstentions; ties toward 0.5",
+  "label_policy": "omit Ventilating/End_of_Experiment/Unknown, mixed with no majority and pre-reference fire intervals",
+  "timing_policy": "first two consecutive alerts, only dataset reference and phase marker, no independent onset claim",
+  "transport_policy": "right-closed receipt bins; simulated copied node/time ids deduplicated before trailing features",
+  "trial_footprints_nonoverlap": 19,
+  "fault_scope": "all experiments use original raw signals only; row-wise curated features are never used"
+}
