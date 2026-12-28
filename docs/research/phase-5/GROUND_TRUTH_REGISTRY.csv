@@ -1,0 +1,13 @@
+run,cohort,label,source_clock_landmark_s,source_clock_landmark,secondary_landmark_s,secondary_landmark,physical_fire_onset_s,reference,scope
+MHN06,phase4_excluded,nuisance,0,toaster on,240,toaster off,,TN1455-1 revised fig.147,no fire-onset label required
+MHN22,phase4_excluded,nuisance,0,toaster on,255,toaster off,,TN1455-1 revised fig.149,no fire-onset label required
+MHN40,phase4_excluded,controlled_incipient,0,igniter energized,798,observed transition to flaming,,TN1455-1 revised fig.182,smolder onset unknown
+MHN41,phase4_excluded,controlled_incipient,0,igniter energized,800,approximate test stop,,TN1455-1 revised section 6.4.3 and fig.183,smolder onset unknown
+MHN07,phase5_external,nuisance,0,toaster on,255,toaster off,,TN1455-1 revised fig.148,open window
+MHN15,phase5_external,nuisance,0,cigarettes lit,,,,TN1455-1 revised fig.176,condition label independent of sensors
+MHN32,phase5_external,nuisance,0,pizza in,630,broil switched,,TN1455-1 revised fig.168,condition label independent of sensors
+MHN36,phase5_external,nuisance,,published acquisition clock zero,120,bacon put into pan,,TN1455-1 revised fig.155,action boundary equals decision horizon
+MHN42,phase5_external,controlled_incipient,0,igniter energized,,,,TN1455-1 revised section 6.4.3 FR4019 catalogue,fan on stated by catalogue
+MHN43,phase5_external,controlled_incipient,0,igniter energized,,,,TN1455-1 revised section 6.4.3 FR4019 catalogue,fan condition conflicts with revised figure caption
+MHN44,phase5_external,controlled_incipient,0,hotplate energized,,,,TN1455-1 revised fig.180,smolder onset unknown
+MHN46,phase5_external,controlled_incipient,30,ignition sequence initiated,,,,TN1455-1 revised fig.178,operator sequence start only; no synchronized first visible sample combustion

@@ -1,0 +1,17 @@
+id,phase,status,acceptance,evidence,scope
+P50,baseline,INHERITED,PASS,INHERITED_RESULTS.md,Two archives verified and remote main matched
+P51,5A,COMPLETED,PASS,EN54_TIMEBASE_VALIDATION.md,Clock hypotheses and author draft documented
+P52,5A,BLOCKED,BLOCKED,EN54_SMALL_SCALE_CORRECTED_EVALUATION.md,Clock export mapping not verified
+P53,5B,COMPLETED,PASS,NEW_DATASET_SCREENING.csv,Eight FR4019 target workbooks with catalogue and hashes
+P54,5B,BLOCKED,BLOCKED,FR4019_ONSET_VALIDATION.md,Insufficient per-run independently clocked combustion onset
+P55,5C,COMPLETED,PASS,MODEL_SELECTION_REPORT.md,Source fit calibration and validation separated
+P56,5D,COMPLETED,PASS,INDEPENDENT_TEST_MANIFEST.json,Unopened FR4019 files scored after protocol freeze
+P57,5D,COMPLETED,FAIL,INDEPENDENT_VALIDATION_REPORT.md,Hypothesis of consistently improved FP and recall not supported
+P58,5D,BLOCKED,BLOCKED,EARLY_WARNING_EVALUATION.md,No qualified early-warning cohort
+P59,5D,TODO,PARTIAL,RESEARCH_LIMITATIONS.md,More external sites and a prospective validation cohort needed
+P5A,5E,COMPLETED,PASS,QUEUE_POLICY_PARETO_ANALYSIS.csv,Targeted queue including reboot between commit and ACK
+P5B,5E,COMPLETED,PASS,TWIN_SAFETY_INVARIANTS.md,Host cutoff and RESET guard checks passed
+P5C,5E,COMPLETED,PASS,INTEGRATED_EXPERIMENT_REPORT.md,Paired transport on the labelled external pilot
+P5D,5E,BLOCKED,BLOCKED,TWIN_SAFETY_INVARIANTS.md,HW-01 to HW-06 remain blocked
+P5E,5E,INHERITED,PASS,MQ2_RESEARCH_LIMITATIONS.md,749 samples already at ADC endpoint no additional capture
+P5F,5F,COMPLETED,PASS,RESEARCH_REPORT_VI.md,Vietnamese report and English draft with artefact references

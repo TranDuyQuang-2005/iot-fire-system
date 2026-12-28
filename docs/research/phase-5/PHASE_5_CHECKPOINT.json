@@ -1,0 +1,14 @@
+{
+  "base_main": "d02a365a8cefa2496c22d6c2773c857c0c7887a4",
+  "research_protocol_commit": "4829550c487a696a4492a934f70b6ceb4a2feed9",
+  "independent_lock_commit": "0feb86fd3cd23c10875ca3440d03c921b2b0a326",
+  "phase_5a": "EN-54 export mapping blocked; evidence and correspondence draft",
+  "phase_5b": "FR4019 external workbook registry with SHA-256; onset endpoint constrained",
+  "phase_5c": "calibrated temporal selected on source validation",
+  "phase_5d": "external test evaluated after freeze; negative discrimination result retained",
+  "phase_5e": "targeted outbox Pareto, Twin cutoff/RESET and paired transport",
+  "phase_5f": "bilingual reports, metrics, reproducibility and package",
+  "current_bundled_commit": "See CHECKPOINT.json at archive root",
+  "manifest_sha256": "15aaef41c06ebbb94591a71352f96b434b745cbe855d8115da8009dc706de2a2",
+  "evaluation_started_utc": "2026-12-28T05:30:23.161714+00:00"
+}

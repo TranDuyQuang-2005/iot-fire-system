@@ -1,0 +1,11 @@
+feature,TN1947,EN54,FR4019,UCI357,UCI224,SB112,AN_TAM_REAL,decision
+temperature,degC,not exported,degC,degC,absent,source-dependent,degC,eligible thermal transfer between NIST sources with calibration caveat
+RH,percent,not exported,percent,percent,absent,source-dependent,percent,eligible thermal transfer between NIST sources with placement caveat
+CO,ppm,CO-B4 native response,ppm by location,absent,disparate MOS derived responses,ppm,absent,excluded from transfer because site calibration and alignment require study
+CO2,vol percent,NDIR native response,not in Instruments,ppm,absent,absent,absent,no mixed transfer
+MOX,absent,eight native conductance channels,absent,absent,derived response by batch,unknown,absent,no conversion to MQ2
+MQ2_AO,absent,absent,absent,absent,absent,source-specific,raw 12-bit counts at endpoint,unusable as field predictor
+flame,condition only,condition only,MHN40 report marker,absent,absent,sensor stream,detector bool,experimental event and raw detector reading separate
+smoke_or_aerosol,smoke instrumentation,not exported,PE ion and particulate,absent,absent,source-specific smoke stream,ADC proxy saturated,no common calibrated modalities
+onset,condition only,clock unresolved,device actions and one flaming marker,none,none,unverified,no independent event,none pooled
+clock,source run counter,Seconds or mSeconds,relative workbook clock,session clock,ordinal batch,source log,source and receive UTC by stream,no alignment across runs

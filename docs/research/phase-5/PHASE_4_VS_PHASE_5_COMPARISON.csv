@@ -1,0 +1,10 @@
+topic,phase4,phase5,interpretation
+EN54_small_scale,33 UNKNOWN under literal mSeconds,clock hypotheses tested; conversion unresolved,historical evaluation retained
+independent_evaluation,EN54 Large Scale 3 n20,V5-style refit and selected thermal model on FR4019 n8,different domains and models; no direct effect estimate
+combined_coverage,EN54 V5 100 percent,FR4019 selected thermal 100 percent; recall zero,coverage does not guarantee recall
+cross-domain_metrics,EN54 chamber too short after locked interpretation,TN1947 to FR4019 pilot; selected F1 0.500 compared with RF 0.667,same horizon within target compare only
+queue,126 prior simulated cases,60 targeted comparisons in 15 groups including ACK and reboot,new workloads and explicit commit ACK split
+transport_ai,EN54 FIFO raised F1 over send-once,FR4019 FIFO preserved more packets with no selected-model F1 gain,different tasks and source; benefit conditional
+twin,81 frames and 243 projection checks,50 frames and 200 checks plus 30000 ms cutoff and RESET interlock,virtual host evidence
+field_MQ2,749 of 749 at 4095,carry forward without duplicate collection,requires independent reference
+early_warning,blocked,blocked; FR4019 landmark distinctions strengthened,physical onset and exposure missing
