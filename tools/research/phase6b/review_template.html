@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>An Tâm · Xác nhận sự kiện</title>
+<style>
+:root{color-scheme:light;--ink:#192b2a;--muted:#526865;--line:#d5e0df;--teal:#175c55;--light:#eff6f4;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f7;color:var(--ink);font:15px/1.47 "Segoe UI",system-ui,sans-serif}
+header{padding:clamp(16px,4vw,40px) max(20px,5vw) 22px;background:#153d3a;color:white}
+h1{margin:0;font-size:clamp(25px,4vw,39px);letter-spacing:-.035em}h2,h3{line-height:1.25;margin:.45em 0}
+header p{margin:.35em 0}.subtle{color:#a9d1c7}main{width:min(1450px,100%);margin:auto;padding:18px clamp(12px,3vw,34px);display:grid;grid-template-columns:minmax(215px,280px) minmax(0,1fr);gap:18px}
+aside,article{background:var(--paper);border:1px solid var(--line);border-radius:12px;min-width:0;padding:16px}
+aside{align-self:start}label{display:block;margin:.3em 0;color:var(--ink)}select,textarea,input:not([type=checkbox]),button{font:inherit;border:1px solid #9bb3ae;border-radius:7px;padding:.42em .55em;background:white;color:var(--ink)}
+select,textarea,input:not([type=checkbox]){width:100%}button{cursor:pointer;padding:.48em .75em}button:hover{background:var(--light)}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button:disabled{opacity:.55;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.toolbar{background:#eef5f3;border-bottom:1px solid var(--line);padding:10px max(20px,5vw)}
+.toolbar .tools{margin:0}.field{margin-bottom:9px}.incidents{list-style:none;padding:0;margin:12px 0;max-height:660px;overflow:auto}.incidents button{display:block;width:100%;text-align:left;margin-bottom:5px;border-color:#e0eae7}.incidents [aria-current=true]{border-color:var(--teal);background:#e2f1ed;font-weight:650}.line2,small,.muted{color:var(--muted)}progress{width:100%;accent-color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}.metric{border:1px solid var(--line);background:#f9fcfb;border-radius:8px;padding:8px}
+img{display:block;width:100%;height:auto;margin:8px 0;border:1px solid var(--line);border-radius:8px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:.87rem}th,td{border-bottom:1px solid var(--line);text-align:left;padding:5px;overflow-wrap:anywhere} td{vertical-align:top}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:2px 11px}.choices label{display:flex;gap:7px;align-items:start}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:10px;margin:12px 0}legend{font-weight:650}.scroll{overflow:auto}
+#status,#formStatus{min-height:1.4em;color:var(--teal)}.invalid{color:#a13c2b!important}
+@media(max-width:720px){main{grid-template-columns:1fr}.incidents{max-height:230px}article{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Xác nhận sự kiện An Tâm</h1>
+  <p class="subtle">34 cụm có dữ liệu cảm biến · UTC+7 và UTC</p>
+  <p>Chọn những gì bạn nhớ. Nếu chưa xác định được hiện tượng, chọn “Không nhớ hoặc không xác định”.</p>
+</header>
+<section class="toolbar" aria-label="Nhập và xuất kết quả">
+  <div class="tools">
+    <button id="exportJSON">Xuất JSON</button><button id="exportCSV">Xuất CSV</button>
+    <button id="importButton">Mở JSON đã lưu</button>
+    <input id="importFile" type="file" accept=".json,application/json" hidden>
+  </div>
+  <div id="status" role="status"></div>
+</section>
+<main>
+  <aside>
+    <label for="filterDay">Ngày Việt Nam</label><select id="filterDay"></select>
+    <label for="filterType">Loại sự kiện</label><select id="filterType"></select>
+    <label for="filterProgress">Tiến độ</label><select id="filterProgress"><option value="">Tất cả</option><option value="pending">Chưa xem</option><option value="saved">Đã lưu</option></select>
+    <p id="progressText"></p><progress id="progress" max="34" value="1"></progress>
+    <ul class="incidents" id="list"></ul>
+  </aside>
+  <article id="detail"><p>Đang mở dữ liệu cục bộ.</p></article>
+</main>
+<script id="payload" type="application/json">__PHASE6B_PAYLOAD__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("payload").textContent);
+const byId=new Map(data.incidents.map(x=>[x.incident_id,x]));
+const key="an-tam-phase6b-"+data.cohort_sha256;
+const confidenceLabels={HIGH:"Cao",MEDIUM:"Vừa",LOW:"Thấp",UNKNOWN:"Không xác định"};
+const annotationMap=new Map(data.resume.map(a=>[a.incident_id,a]));
+annotationMap.set("I123",data.inherited);
+let selected=null;
+let storageOK=true;
+function notice(id,message,error=false){const e=el(id);e.textContent=message;e.classList.toggle("invalid",error);}
+function node(tag,value){const n=document.createElement(tag);if(value!==undefined)n.textContent=value;return n;}
+function validateRow(a,seen){
+  if(!a||!byId.has(a.incident_id)||seen.has(a.incident_id)||!Array.isArray(a.labels)||!a.labels.length
+    || new Set(a.labels).size!==a.labels.length || a.labels.some(l=>!Object.hasOwn(data.labels,l))
+    || (a.labels.includes("UNKNOWN")&&a.labels.length>1) || !Object.hasOwn(confidenceLabels,a.confidence)
+    || (!a.labels.includes("UNKNOWN")&&a.confidence==="UNKNOWN")
+    || (a.same_trial_as&&(!byId.has(a.same_trial_as)||a.same_trial_as===a.incident_id))
+    || ["notes","reference"].some(k=>typeof(a[k]??"")!=="string")) throw Error("Tệp có nhãn hoặc mã cụm không hợp lệ.");
+  seen.add(a.incident_id);
+}
+function readExport(doc){
+  if(doc.version!==data.version||doc.cohort_sha256!==data.cohort_sha256||!Array.isArray(doc.annotations))
+    throw Error("Tệp không khớp phiên bản hoặc danh sách cụm.");
+  const seen=new Set();for(const a of doc.annotations)validateRow(a,seen);
+  return doc.annotations.filter(a=>a.incident_id!=="I123");
+}
+function makeExport(){return {version:data.version,cohort_sha256:data.cohort_sha256,annotations:[...annotationMap.values()]};}
+try{
+  const cached=localStorage.getItem(key);
+  if(cached)for(const row of readExport(JSON.parse(cached)))annotationMap.set(row.incident_id,row);
+}catch(e){storageOK=false;notice("status","Không đọc được lưu trữ trình duyệt. Có thể mở lại tệp JSON đã xuất.",true);}
+function saveStore(){
+  try{localStorage.setItem(key,JSON.stringify(makeExport()));return true;}
+  catch(e){storageOK=false;notice("status","Trình duyệt không lưu được qua lần mở tiếp theo. Hãy xuất JSON ngay.",true);return false;}
+}
+function option(s,label,value){s.append(new Option(label,value));}
+option(el("filterDay"),"Tất cả ngày","");
+for(const day of [...new Set(data.incidents.map(x=>x.start_ict.slice(0,10)))].sort())option(el("filterDay"),day,day);
+option(el("filterType"),"Tất cả loại","");
+for(const item of new Map(data.incidents.map(x=>[x.family,x.family_vi])))option(el("filterType"),item[1],item[0]);
+function filtered(){return data.incidents.filter(x=>
+  (!el("filterDay").value||x.start_ict.startsWith(el("filterDay").value)) &&
+  (!el("filterType").value||x.family===el("filterType").value) &&
+  (!el("filterProgress").value||annotationMap.has(x.incident_id)===(el("filterProgress").value==="saved"))
+);}
+function renderList(){
+  const list=el("list");list.replaceChildren();
+  const items=filtered();
+  for(const x of items){
+    const li=node("li"),button=node("button",x.incident_id+" · "+x.family_vi);
+    button.type="button";button.setAttribute("aria-current",String(selected===x.incident_id));
+    const second=node("div",x.start_ict.slice(0,19).replace("T"," ")+" · "+(annotationMap.has(x.incident_id)?"Đã lưu":"Chưa xem"));
+    second.className="line2";button.append(second);
+    button.onclick=()=>{selected=x.incident_id;renderList();show(x);};
+    li.append(button);list.append(li);
+  }
+  if(!items.length)list.append(node("li","Không có cụm phù hợp."));
+  el("progress").value=annotationMap.size;
+  el("progressText").textContent=annotationMap.size+"/34 đã lưu · "+items.length+" cụm trong bộ lọc";
+}
+function fmt(v){return v===null||v===undefined?"—":String(v).replace("T"," ");}
+function range(v){return v?fmt(v.min)+" – "+fmt(v.max)+" · Δ "+fmt(v.first_to_last):"Không có mẫu";}
+function metric(p,title,value){const card=node("div");card.className="metric";card.append(node("small",title),node("div",value));p.append(card);}
+function logTable(body,title,rows,cols){
+  const d=node("details"),s=node("summary",title+" ("+rows.length+")");d.append(s);
+  if(rows.length){
+    const scroll=node("div");scroll.className="scroll";const table=node("table"),head=node("tr");
+    for(const col of cols)head.append(node("th",col[1]));
+    table.append(head);
+    for(const item of rows){const tr=node("tr");for(const col of cols)tr.append(node("td",fmt(item[col[0]])));table.append(tr);}
+    scroll.append(table);d.append(scroll);
+  }
+  body.append(d);
+}
+function show(x){
+  const box=el("detail");box.replaceChildren();
+  const saved=annotationMap.get(x.incident_id),locked=x.incident_id==="I123";
+  box.append(node("h2",x.incident_id+" · "+x.family_vi),node("p",x.hypothesis),node("p","Marker · "+x.tags));
+  const metrics=node("div");metrics.className="metrics";
+  metric(metrics,"Giờ Việt Nam",fmt(x.start_ict)+" → "+fmt(x.end_ict));metric(metrics,"UTC",fmt(x.start_utc)+" → "+fmt(x.end_utc));
+  metric(metrics,"Khoảng giữa marker (s)",fmt(x.marker_span_s));metric(metrics,"Chất lượng",x.quality);
+  metric(metrics,"Mẫu trước / trong / sau",Object.values(x.sample_counts).join(" / "));
+  metric(metrics,"State trước / trong / sau",Object.values(x.states).map(v=>v.join(", ")||"—").join(" / "));
+  metric(metrics,"Nhiệt độ (°C)",range(x.temperature));metric(metrics,"Độ ẩm (% RH)",range(x.humidity));metric(metrics,"MQ-2 AO (ADC raw)",range(x.mq2));
+  for(const [col,label] of [["FlameDetected","Flame"],["FanOn","Quạt"],["PumpOn","Bơm"],["BuzzerOn","Còi"]]){
+    const p=x.flags[col];metric(metrics,label,"ON "+p.on+" · OFF "+p.off+" · đổi "+p.changes);
+  }
+  box.append(metrics);
+  const picture=node("img");picture.alt="Biểu đồ nhiệt, ẩm, MQ-2, Flame và firmware của cụm "+x.incident_id;picture.src=x.image;box.append(picture);
+  box.append(node("p","Chấm theo thời điểm Supabase nhận dữ liệu. Đường đứt nâu là event, đường xanh là lệnh. Mốc sự kiện và lệnh có thể lệch thời điểm lấy mẫu."));
+  logTable(box,"Event gần hai đầu cửa sổ",x.events,[["type","Loại"],["state","State"],["device_occurred_utc","Device xảy ra UTC"],["device_sent_utc","Device gửi UTC"],["database_receive_utc","Database nhận UTC"]]);
+  logTable(box,"Alert gần marker",x.alerts,[["type","Loại"],["database_receive_utc","Database nhận UTC"]]);
+  logTable(box,"Lệnh gần marker",x.commands,[["type","Lệnh"],["status","Trạng thái"],["requested_utc","Yêu cầu UTC"],["executed_utc","Thực thi UTC"]]);
+  if(locked){box.append(node("h3","Đã xác nhận ở Phase 6A"),node("p",data.inherited.notes));return;}
+  const fieldset=node("fieldset");fieldset.append(node("legend","Nhãn hiện tượng"));
+  const choices=node("div");choices.className="choices";
+  for(const [value,label] of Object.entries(data.labels)){
+    const wrap=node("label"),check=node("input");check.type="checkbox";check.value=value;check.checked=saved?.labels.includes(value)||false;
+    wrap.append(check,node("span",label));choices.append(wrap);
+    check.onchange=()=>{if(check.checked)for(const other of choices.querySelectorAll("input:checked"))
+      if(other!==check&&(check.value==="UNKNOWN"||other.value==="UNKNOWN"))other.checked=false;};
+  }
+  fieldset.append(choices);
+  const confidence=node("select");option(confidence,"Chọn mức chắc chắn","");for(const [v,l] of Object.entries(confidenceLabels))option(confidence,l,v);
+  confidence.value=saved?.confidence||"";
+  const notes=node("textarea");notes.rows=3;notes.maxLength=2500;notes.value=saved?.notes||"";
+  const reference=node("input");reference.maxLength=600;reference.value=saved?.reference||"";reference.placeholder="Tên log hoặc video đối chiếu, nếu có";
+  const same=node("select");option(same,"Chưa xác định","");
+  for(const item of data.incidents)if(item.incident_id!==x.incident_id)option(same,item.incident_id+" · "+item.family_vi,item.incident_id);
+  same.value=saved?.same_trial_as||"";
+  for(const p of [["Mức độ chắc chắn",confidence],["Ghi chú",notes],["Tài liệu đối chiếu",reference],["Cùng lượt thử với một cụm khác",same]]){
+    const wrap=node("label",p[0]);wrap.append(p[1]);fieldset.append(wrap);
+  }
+  const actions=node("div");actions.className="tools";
+  const button=node("button","Lưu xác nhận");button.type="button";button.className="primary";
+  const next=node("button","Cụm chưa xem tiếp theo");next.type="button";
+  next.onclick=()=>{const item=filtered().find(r=>!annotationMap.has(r.incident_id))||data.incidents.find(r=>!annotationMap.has(r.incident_id));if(item){selected=item.incident_id;renderList();show(item);}};
+  actions.append(button,next);fieldset.append(actions);const status=node("div");status.id="formStatus";status.setAttribute("role","status");fieldset.append(status);
+  button.onclick=()=>{
+    const labels=[...choices.querySelectorAll("input:checked")].map(e=>e.value);
+    const unknown=labels.length===1&&labels[0]==="UNKNOWN";
+    const row={incident_id:x.incident_id,labels,confidence:unknown?"UNKNOWN":confidence.value,notes:notes.value,
+      reference:reference.value,same_trial_as:same.value,updated_at_utc:new Date().toISOString()};
+    try{validateRow(row,new Set());annotationMap.set(x.incident_id,row);const local=saveStore();
+      renderList();notice("formStatus",local?"Đã lưu. Có thể xuất JSON để chuyển sang máy khác.":"Đã ghi trong trang này. Hãy xuất JSON trước khi đóng.");
+    }catch(e){notice("formStatus",labels.length?"Chọn mức chắc chắn hợp lệ.":"Chọn ít nhất một nhãn hoặc chọn Không xác định.",true);}
+  };
+  box.append(fieldset);
+}
+function refresh(){const items=filtered();const x=items.find(item=>item.incident_id===selected)||items[0];selected=x?.incident_id??null;renderList();if(x)show(x);else el("detail").replaceChildren(node("p","Không có cụm phù hợp."));}
+for(const id of ["filterDay","filterType","filterProgress"]) el(id).addEventListener("change",refresh);
+function download(name,text,type){const blob=new Blob([text],{type}),url=URL.createObjectURL(blob);const a=node("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+el("exportJSON").onclick=()=>download("An-Tam-Annotations-6B.json",JSON.stringify(makeExport(),null,2),"application/json");
+const csvCell=v=>{let x=String(v??"");if(/^\s*[=+\-@]/.test(x))x="'"+x;return '"'+x.replaceAll('"','""')+'"';};
+el("exportCSV").onclick=()=>{
+  const field=["incident_id","labels","confidence","notes","reference","same_trial_as","updated_at_utc","cohort_sha256"];
+  const rows=[field.join(",")];
+  for(const a of annotationMap.values())rows.push(field.map(k=>csvCell(k==="labels"?a.labels.join("|"):k==="cohort_sha256"?data.cohort_sha256:a[k])).join(","));
+  download("An-Tam-Annotations-6B.csv","\ufeff"+rows.join("\r\n"),"text/csv;charset=utf-8");
+};
+el("importButton").onclick=()=>el("importFile").click();
+el("importFile").onchange=async ()=>{
+  const file=el("importFile").files[0];if(!file)return;
+  try{for(const a of readExport(JSON.parse(await file.text())))annotationMap.set(a.incident_id,a);
+    const ok=saveStore();refresh();if(ok)notice("status","Đã mở kết quả đã lưu.");
+  }catch(e){notice("status",e.message,true);}finally{el("importFile").value="";}
+};
+selected=data.incidents.find(x=>!annotationMap.has(x.incident_id))?.incident_id??data.incidents[0].incident_id;
+refresh();
+</script>
+</body>
+</html>
