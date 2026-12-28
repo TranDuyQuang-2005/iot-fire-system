@@ -24,3 +24,10 @@ Combined robustness and advisory trace,3,COMPLETED,INTEGRATED_EXPERIMENT_REPORT.
 Single labeled physical end-to-end pipeline,3,BLOCKED,RESEARCH_LIMITATIONS.md,missing independent labels and hardware conditions
 Advisory dashboard runtime,3,TODO,UNIFIED_RESEARCH_ARCHITECTURE.md,offline plots and view supplied
 Research handover,3,COMPLETED,EXPERIMENT_REPRODUCIBILITY.md,artifact and manifest
+Thermal compatibility and sensor dependency,8A,COMPLETED,phase-8/SENSOR_DEPENDENCY_REPORT.md,supervised development source is the Mendeley lab
+Native diagnostic feasibility,8B,COMPLETED,phase-8/AN_TAM_NATIVE_MODEL_REPORT.md,retained telemetry and weak rule agreement
+Causal fallback and paired fault experiments,8C,COMPLETED,phase-8/ROBUSTNESS_BENCHMARK.csv,Phase 7 cohort reused for exploratory comparison only
+Transport advisory and host invariants,8D,COMPLETED,phase-8/INTEGRATED_RESEARCH_ARCHITECTURE.md,offline simulation only
+Phase 8 independent confirmation,8E,BLOCKED,phase-8/INDEPENDENT_VALIDATION_REPORT.md,missing compatible independent site or campaign
+Physical edge profiling and HW acceptance,8E,BLOCKED,phase-8/EDGE_VS_BACKEND_EVALUATION.md,host results inherited without testing hardware
+Deployment readiness and handover,8,COMPLETED,phase-8/FINAL_PHASE_8_SUMMARY.md,research handover only

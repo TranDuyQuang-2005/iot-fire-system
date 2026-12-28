@@ -1,0 +1,11 @@
+{
+  "model_sha256": "e5da531104364ac30af5f779c673f19cb8b256a1ff12dc617276df2f3e34cbf1",
+  "thresholds": {
+    "adaptive_full": 0.5,
+    "adaptive_common": 0.5,
+    "adaptive_hybrid": 0.5
+  },
+  "evaluation_manifest_sha256": "4008a51978d34c0ff0180ec4e3920c90fe48e615490e07a17181424015a06d63",
+  "saved_at_utc": "2026-12-28T15:31:52.320760+00:00",
+  "training_rows_after_augmentation": 320
+}

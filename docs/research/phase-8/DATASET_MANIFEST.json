@@ -1,0 +1,34 @@
+{
+  "phase": "8",
+  "base_commit": "63bff23925cf029377e1818a0757d2618c178a38",
+  "exploratory_lock_git": "ccc4031",
+  "prior_archives": {
+    "6c": {
+      "archive": "An-Tam-Phase-6C-Automatic-Annotation-AI-Handover.zip",
+      "sha256": "adc9de82b124741a7f35648cd9266fcc92c92a53bea76c5d37cda53714418c7a",
+      "members": 61
+    },
+    "7": {
+      "archive": "An-Tam-Phase-7-Multi-Sensor-Fire-AI-Handover.zip",
+      "sha256": "1937e66b6e23b652084464d244043de87288fb2cc84eb384ab4921bc416b8a5e",
+      "members": 50
+    }
+  },
+  "input_digests": {
+    "source": "65a568cf84bf17c0e7d25fe89f3547c93a097a18c65b9f357eab3c7104c97c1a",
+    "curated": "091db2c5754f432ce71bdaecb95aa4f55ab805085b5c2b73083a112320614e06",
+    "phase7_model": "e443a2dec05df77c8da3ac9d8fe35b5963ba31d13369aeb58530809845ecd567",
+    "native_frame_snapshot": "52396767ff0a7d7276cc8754f04b5684d566fb2e2e55fc649e443f6c9aafb02d"
+  },
+  "independent_confirmatory_validation": "BLOCKED",
+  "git_scope": "research code and aggregate evidence only",
+  "source_license": "Mendeley CC BY 4.0; see Phase 7 dataset card",
+  "source": "https://doi.org/10.17632/npk2zcm85h.2",
+  "included_raw_datasets": false,
+  "test_units": 8,
+  "fixture_counts": {
+    "models_faults": 63,
+    "transport_model_rows": 18,
+    "native_conditions": 8
+  }
+}

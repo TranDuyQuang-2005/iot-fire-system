@@ -1,0 +1,15 @@
+task,scope,status,evidence
+8-00,Phase 0 through 7 archives and baselines,INHERITED,6C and 7 archive member CRC and SHA verified
+8A-01,Hardware and actual telemetry inventory,COMPLETED,firmware pin map plus historical V4 schema
+8A-02,Sensor dependence and feature ablation,COMPLETED,group ablation and training-only sensitivity
+8B-01,Common-sensor and adaptive full/hybrid,COMPLETED,locked fit and exploratory cohort
+8B-02,Native sensor diagnostics,COMPLETED,causal observation and weak firmware agreement
+8C-01,Causal fallback and matched faults,COMPLETED,per-trial diagnostics and risk-coverage
+8D-01,Durable versus send-once bridge,COMPLETED,inherited queue simulator plus Phase 8 model
+8D-02,Twin host and safety readout,COMPLETED,inherited cutoff/reset trace isolation and new synthetic replay
+8E-01,Independent confirmatory cohort,BLOCKED,no compatible independent fire and nuisance dataset
+8E-02,Supervised field fire detection,BLOCKED,insufficient independent native labels
+8E-03,Host sizing,COMPLETED,inference and feature timing and host RSS
+8E-04,Physical HW-01–06 and edge profiling,BLOCKED,no authorized safe hardware bench
+8E-05,Implement future shadow trial,TODO,research-only gate requires independent labels
+8F-01,Git and local package,COMPLETED,scoped source reports and checksum artifact

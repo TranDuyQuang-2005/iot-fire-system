@@ -1,0 +1,13 @@
+channel,mendeley,an_tam_hardware,telemetry_or_snapshot,use
+Temperature,Temperature_Room degC,DHT22 GPIO18,Temperature and quality,COMMON_SENSOR with placement and calibration caveat
+Humidity,Humidity_Room RH percent,DHT22 GPIO18,Humidity and quality,COMMON_SENSOR with placement and calibration caveat
+MQ-2 AO,no native ADC,MQ2 GPIO34,SmokeRaw 0-4095,AN_TAM_NATIVE response diagnostic only
+MQ-2 DO,no digital MQ2,MQ2 GPIO35,not sent; seen in source and Serial,excluded from backend features
+Flame digital,no digital Flame,active-low GPIO23,FlameDetected and FlameConfirmed,AN_TAM_NATIVE flag only
+CO,CO_Room ppm,no equivalent verified,absent,FULL_SENSOR only
+CO2,CO2_Room ppm,no dedicated sensor,absent,FULL_SENSOR only
+H2,H2_Room ppm,no dedicated sensor,absent,FULL_SENSOR only
+PM,particle count by bin,no dedicated sensor,absent,FULL_SENSOR only
+VOC,VOC_Room_RAW arbitrary units,no traceably equivalent sensor,absent,FULL_SENSOR only
+UV,photon counts,Flame output has different measurement,not available as count,FULL_SENSOR only
+OLED plus load outputs,not an AI input,GPIO32/33 OLED and GPIO21/25/19 outputs,load flags only,excluded from feature and advisory cannot command
