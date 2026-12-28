@@ -1,0 +1,1319 @@
+{
+  "dataset": "UCI 309",
+  "source": "https://doi.org/10.24432/C5JS5P",
+  "archive_sha256": "5e9b707e7a44b3dcaf39b62bb46597403fcdd98ec89814b15e4876694db5f41e",
+  "code_sha256_lf": "da96a16d2a749083b84272f82162a17629e0f196f71fd76a78ea1bbef1973f43",
+  "frozen_utc": "2026-12-28T07:02:00.581687+00:00",
+  "seed": 60731,
+  "roles": {
+    "CO_N_L": "test",
+    "CO_H_L": "test",
+    "CO_M_L": "test",
+    "CO_M_M": "validation",
+    "CO_N_M": "validation",
+    "CO_L_N": "validation",
+    "CO_H_M": "train",
+    "CO_L_M": "train",
+    "CO_H_N": "train",
+    "CO_L_L": "train",
+    "CO_H_H": "train",
+    "CO_M_N": "train",
+    "CO_N_H": "train",
+    "CO_L_H": "train",
+    "CO_M_H": "train",
+    "ME_N_M": "test",
+    "ME_M_N": "test",
+    "ME_N_L": "test",
+    "ME_M_M": "validation",
+    "ME_L_M": "validation",
+    "ME_H_N": "validation",
+    "ME_L_H": "train",
+    "ME_N_H": "train",
+    "ME_L_N": "train",
+    "ME_L_L": "train",
+    "ME_H_L": "train",
+    "ME_M_H": "train",
+    "ME_H_M": "train",
+    "ME_M_L": "train",
+    "ME_H_H": "train"
+  },
+  "members": [
+    {
+      "path": "dataset_twosources_raw/000_Et_H_CO_n",
+      "run": "000",
+      "gas_family": "CO",
+      "group": "CO_H_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/001_Et_L_Me_H",
+      "run": "001",
+      "gas_family": "ME",
+      "group": "ME_L_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/002_Et_H_CO_H",
+      "run": "002",
+      "gas_family": "CO",
+      "group": "CO_H_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/003_Et_H_Me_n",
+      "run": "003",
+      "gas_family": "ME",
+      "group": "ME_H_N",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/004_Et_L_CO_H",
+      "run": "004",
+      "gas_family": "CO",
+      "group": "CO_L_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/005_Et_L_Me_M",
+      "run": "005",
+      "gas_family": "ME",
+      "group": "ME_L_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/006_Et_M_CO_M",
+      "run": "006",
+      "gas_family": "CO",
+      "group": "CO_M_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/007_Et_L_Me_L",
+      "run": "007",
+      "gas_family": "ME",
+      "group": "ME_L_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/008_Et_H_CO_L",
+      "run": "008",
+      "gas_family": "CO",
+      "group": "CO_H_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/009_Et_M_Me_L",
+      "run": "009",
+      "gas_family": "ME",
+      "group": "ME_M_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/010_Et_M_CO_n",
+      "run": "010",
+      "gas_family": "CO",
+      "group": "CO_M_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/011_Et_n_Me_L",
+      "run": "011",
+      "gas_family": "ME",
+      "group": "ME_N_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/012_Et_n_CO_H",
+      "run": "012",
+      "gas_family": "CO",
+      "group": "CO_N_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/013_Et_L_Me_n",
+      "run": "013",
+      "gas_family": "ME",
+      "group": "ME_L_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/014_Et_L_CO_n",
+      "run": "014",
+      "gas_family": "CO",
+      "group": "CO_L_N",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/015_Et_n_Me_M",
+      "run": "015",
+      "gas_family": "ME",
+      "group": "ME_N_M",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/016_Et_L_CO_L",
+      "run": "016",
+      "gas_family": "CO",
+      "group": "CO_L_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/017_Et_H_Me_H",
+      "run": "017",
+      "gas_family": "ME",
+      "group": "ME_H_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/018_Et_L_CO_M",
+      "run": "018",
+      "gas_family": "CO",
+      "group": "CO_L_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/019_Et_M_Me_H",
+      "run": "019",
+      "gas_family": "ME",
+      "group": "ME_M_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/020_Et_n_CO_H",
+      "run": "020",
+      "gas_family": "CO",
+      "group": "CO_N_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/021_Et_L_Me_n",
+      "run": "021",
+      "gas_family": "ME",
+      "group": "ME_L_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/022_Et_M_CO_L",
+      "run": "022",
+      "gas_family": "CO",
+      "group": "CO_M_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/023_Et_H_Me_L",
+      "run": "023",
+      "gas_family": "ME",
+      "group": "ME_H_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/024_Et_n_CO_M",
+      "run": "024",
+      "gas_family": "CO",
+      "group": "CO_N_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/025_Et_n_Me_H",
+      "run": "025",
+      "gas_family": "ME",
+      "group": "ME_N_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/026_Et_M_CO_H",
+      "run": "026",
+      "gas_family": "CO",
+      "group": "CO_M_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/027_Et_M_Me_M",
+      "run": "027",
+      "gas_family": "ME",
+      "group": "ME_M_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/028_Et_H_CO_M",
+      "run": "028",
+      "gas_family": "CO",
+      "group": "CO_H_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/029_Et_M_Me_n",
+      "run": "029",
+      "gas_family": "ME",
+      "group": "ME_M_N",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/030_Et_n_CO_L",
+      "run": "030",
+      "gas_family": "CO",
+      "group": "CO_N_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/031_Et_H_Me_M",
+      "run": "031",
+      "gas_family": "ME",
+      "group": "ME_H_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/032_Et_H_CO_n",
+      "run": "032",
+      "gas_family": "CO",
+      "group": "CO_H_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/033_Et_L_Me_H",
+      "run": "033",
+      "gas_family": "ME",
+      "group": "ME_L_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/034_Et_H_CO_H",
+      "run": "034",
+      "gas_family": "CO",
+      "group": "CO_H_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/035_Et_H_Me_n",
+      "run": "035",
+      "gas_family": "ME",
+      "group": "ME_H_N",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/036_Et_L_CO_H",
+      "run": "036",
+      "gas_family": "CO",
+      "group": "CO_L_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/037_Et_L_Me_M",
+      "run": "037",
+      "gas_family": "ME",
+      "group": "ME_L_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/038_Et_M_CO_M",
+      "run": "038",
+      "gas_family": "CO",
+      "group": "CO_M_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/039_Et_L_Me_L",
+      "run": "039",
+      "gas_family": "ME",
+      "group": "ME_L_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/040_Et_H_CO_L",
+      "run": "040",
+      "gas_family": "CO",
+      "group": "CO_H_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/041_Et_M_Me_L",
+      "run": "041",
+      "gas_family": "ME",
+      "group": "ME_M_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/042_Et_L_CO_n",
+      "run": "042",
+      "gas_family": "CO",
+      "group": "CO_L_N",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/043_Et_n_Me_M",
+      "run": "043",
+      "gas_family": "ME",
+      "group": "ME_N_M",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/044_Et_M_CO_n",
+      "run": "044",
+      "gas_family": "CO",
+      "group": "CO_M_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/045_Et_n_Me_L",
+      "run": "045",
+      "gas_family": "ME",
+      "group": "ME_N_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/046_Et_n_CO_H",
+      "run": "046",
+      "gas_family": "CO",
+      "group": "CO_N_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/047_Et_L_Me_n",
+      "run": "047",
+      "gas_family": "ME",
+      "group": "ME_L_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/048_Et_L_CO_n",
+      "run": "048",
+      "gas_family": "CO",
+      "group": "CO_L_N",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/049_Et_n_Me_M",
+      "run": "049",
+      "gas_family": "ME",
+      "group": "ME_N_M",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/050_Et_L_CO_L",
+      "run": "050",
+      "gas_family": "CO",
+      "group": "CO_L_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/051_Et_H_Me_H",
+      "run": "051",
+      "gas_family": "ME",
+      "group": "ME_H_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/052_Et_L_CO_M",
+      "run": "052",
+      "gas_family": "CO",
+      "group": "CO_L_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/053_Et_M_Me_H",
+      "run": "053",
+      "gas_family": "ME",
+      "group": "ME_M_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/054_Et_M_CO_L",
+      "run": "054",
+      "gas_family": "CO",
+      "group": "CO_M_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/055_Et_H_Me_L",
+      "run": "055",
+      "gas_family": "ME",
+      "group": "ME_H_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/056_Et_n_CO_M",
+      "run": "056",
+      "gas_family": "CO",
+      "group": "CO_N_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/057_Et_n_Me_H",
+      "run": "057",
+      "gas_family": "ME",
+      "group": "ME_N_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/058_Et_M_CO_H",
+      "run": "058",
+      "gas_family": "CO",
+      "group": "CO_M_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/059_Et_M_Me_M",
+      "run": "059",
+      "gas_family": "ME",
+      "group": "ME_M_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/060_Et_H_CO_M",
+      "run": "060",
+      "gas_family": "CO",
+      "group": "CO_H_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/061_Et_M_Me_n",
+      "run": "061",
+      "gas_family": "ME",
+      "group": "ME_M_N",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/062_Et_n_CO_L",
+      "run": "062",
+      "gas_family": "CO",
+      "group": "CO_N_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/063_Et_H_Me_M",
+      "run": "063",
+      "gas_family": "ME",
+      "group": "ME_H_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/064_Et_L_CO_L",
+      "run": "064",
+      "gas_family": "CO",
+      "group": "CO_L_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/065_Et_H_Me_H",
+      "run": "065",
+      "gas_family": "ME",
+      "group": "ME_H_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/066_Et_H_CO_n",
+      "run": "066",
+      "gas_family": "CO",
+      "group": "CO_H_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/067_Et_L_Me_H",
+      "run": "067",
+      "gas_family": "ME",
+      "group": "ME_L_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/068_Et_H_CO_H",
+      "run": "068",
+      "gas_family": "CO",
+      "group": "CO_H_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/069_Et_H_Me_n",
+      "run": "069",
+      "gas_family": "ME",
+      "group": "ME_H_N",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/070_Et_L_CO_H",
+      "run": "070",
+      "gas_family": "CO",
+      "group": "CO_L_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/071_Et_L_Me_M",
+      "run": "071",
+      "gas_family": "ME",
+      "group": "ME_L_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/072_Et_M_CO_M",
+      "run": "072",
+      "gas_family": "CO",
+      "group": "CO_M_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/073_Et_L_Me_L",
+      "run": "073",
+      "gas_family": "ME",
+      "group": "ME_L_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/074_Et_H_CO_L",
+      "run": "074",
+      "gas_family": "CO",
+      "group": "CO_H_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/075_Et_M_Me_L",
+      "run": "075",
+      "gas_family": "ME",
+      "group": "ME_M_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/076_Et_M_CO_n",
+      "run": "076",
+      "gas_family": "CO",
+      "group": "CO_M_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/077_Et_n_Me_L",
+      "run": "077",
+      "gas_family": "ME",
+      "group": "ME_N_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/078_Et_n_CO_H",
+      "run": "078",
+      "gas_family": "CO",
+      "group": "CO_N_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/079_Et_L_Me_n",
+      "run": "079",
+      "gas_family": "ME",
+      "group": "ME_L_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/080_Et_L_CO_n",
+      "run": "080",
+      "gas_family": "CO",
+      "group": "CO_L_N",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/081_Et_n_Me_M",
+      "run": "081",
+      "gas_family": "ME",
+      "group": "ME_N_M",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/082_Et_L_CO_L",
+      "run": "082",
+      "gas_family": "CO",
+      "group": "CO_L_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/083_Et_H_Me_H",
+      "run": "083",
+      "gas_family": "ME",
+      "group": "ME_H_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/084_Et_L_CO_M",
+      "run": "084",
+      "gas_family": "CO",
+      "group": "CO_L_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/085_Et_M_Me_H",
+      "run": "085",
+      "gas_family": "ME",
+      "group": "ME_M_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/086_Et_L_CO_M",
+      "run": "086",
+      "gas_family": "CO",
+      "group": "CO_L_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/087_Et_M_Me_H",
+      "run": "087",
+      "gas_family": "ME",
+      "group": "ME_M_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/088_Et_M_CO_L",
+      "run": "088",
+      "gas_family": "CO",
+      "group": "CO_M_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/089_Et_H_Me_L",
+      "run": "089",
+      "gas_family": "ME",
+      "group": "ME_H_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/090_Et_n_CO_M",
+      "run": "090",
+      "gas_family": "CO",
+      "group": "CO_N_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/091_Et_n_Me_H",
+      "run": "091",
+      "gas_family": "ME",
+      "group": "ME_N_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/092_Et_M_CO_H",
+      "run": "092",
+      "gas_family": "CO",
+      "group": "CO_M_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/093_Et_M_Me_M",
+      "run": "093",
+      "gas_family": "ME",
+      "group": "ME_M_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/094_Et_H_CO_M",
+      "run": "094",
+      "gas_family": "CO",
+      "group": "CO_H_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/095_Et_M_Me_n",
+      "run": "095",
+      "gas_family": "ME",
+      "group": "ME_M_N",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/096_Et_n_CO_L",
+      "run": "096",
+      "gas_family": "CO",
+      "group": "CO_N_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/097_Et_H_Me_M",
+      "run": "097",
+      "gas_family": "ME",
+      "group": "ME_H_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/098_Et_H_CO_n",
+      "run": "098",
+      "gas_family": "CO",
+      "group": "CO_H_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/099_Et_L_Me_H",
+      "run": "099",
+      "gas_family": "ME",
+      "group": "ME_L_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/100_Et_H_CO_H",
+      "run": "100",
+      "gas_family": "CO",
+      "group": "CO_H_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/101_Et_H_Me_n",
+      "run": "101",
+      "gas_family": "ME",
+      "group": "ME_H_N",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/102_Et_L_CO_H",
+      "run": "102",
+      "gas_family": "CO",
+      "group": "CO_L_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/103_Et_L_Me_M",
+      "run": "103",
+      "gas_family": "ME",
+      "group": "ME_L_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/104_Et_M_CO_M",
+      "run": "104",
+      "gas_family": "CO",
+      "group": "CO_M_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/105_Et_L_Me_L",
+      "run": "105",
+      "gas_family": "ME",
+      "group": "ME_L_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/106_Et_H_CO_L",
+      "run": "106",
+      "gas_family": "CO",
+      "group": "CO_H_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/107_Et_M_Me_L",
+      "run": "107",
+      "gas_family": "ME",
+      "group": "ME_M_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/108_Et_M_CO_L",
+      "run": "108",
+      "gas_family": "CO",
+      "group": "CO_M_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/109_Et_H_Me_L",
+      "run": "109",
+      "gas_family": "ME",
+      "group": "ME_H_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/110_Et_M_CO_n",
+      "run": "110",
+      "gas_family": "CO",
+      "group": "CO_M_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/111_Et_n_Me_L",
+      "run": "111",
+      "gas_family": "ME",
+      "group": "ME_N_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/112_Et_n_CO_H",
+      "run": "112",
+      "gas_family": "CO",
+      "group": "CO_N_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/113_Et_L_Me_n",
+      "run": "113",
+      "gas_family": "ME",
+      "group": "ME_L_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/114_Et_L_CO_n",
+      "run": "114",
+      "gas_family": "CO",
+      "group": "CO_L_N",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/115_Et_n_Me_M",
+      "run": "115",
+      "gas_family": "ME",
+      "group": "ME_N_M",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/116_Et_L_CO_L",
+      "run": "116",
+      "gas_family": "CO",
+      "group": "CO_L_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/117_Et_H_Me_H",
+      "run": "117",
+      "gas_family": "ME",
+      "group": "ME_H_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/118_Et_L_CO_M",
+      "run": "118",
+      "gas_family": "CO",
+      "group": "CO_L_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/119_Et_M_Me_H",
+      "run": "119",
+      "gas_family": "ME",
+      "group": "ME_M_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/120_Et_M_CO_L",
+      "run": "120",
+      "gas_family": "CO",
+      "group": "CO_M_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/121_Et_H_Me_L",
+      "run": "121",
+      "gas_family": "ME",
+      "group": "ME_H_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/122_Et_n_CO_M",
+      "run": "122",
+      "gas_family": "CO",
+      "group": "CO_N_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/123_Et_n_Me_H",
+      "run": "123",
+      "gas_family": "ME",
+      "group": "ME_N_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/124_Et_M_CO_H",
+      "run": "124",
+      "gas_family": "CO",
+      "group": "CO_M_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/125_Et_M_Me_M",
+      "run": "125",
+      "gas_family": "ME",
+      "group": "ME_M_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/126_Et_H_CO_M",
+      "run": "126",
+      "gas_family": "CO",
+      "group": "CO_H_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/127_Et_M_Me_n",
+      "run": "127",
+      "gas_family": "ME",
+      "group": "ME_M_N",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/128_Et_n_CO_L",
+      "run": "128",
+      "gas_family": "CO",
+      "group": "CO_N_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/129_Et_H_Me_M",
+      "run": "129",
+      "gas_family": "ME",
+      "group": "ME_H_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/130_Et_n_CO_M",
+      "run": "130",
+      "gas_family": "CO",
+      "group": "CO_N_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/131_Et_n_Me_H",
+      "run": "131",
+      "gas_family": "ME",
+      "group": "ME_N_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/132_Et_H_CO_n",
+      "run": "132",
+      "gas_family": "CO",
+      "group": "CO_H_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/133_Et_L_Me_H",
+      "run": "133",
+      "gas_family": "ME",
+      "group": "ME_L_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/134_Et_H_CO_H",
+      "run": "134",
+      "gas_family": "CO",
+      "group": "CO_H_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/135_Et_H_Me_n",
+      "run": "135",
+      "gas_family": "ME",
+      "group": "ME_H_N",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/136_Et_L_CO_H",
+      "run": "136",
+      "gas_family": "CO",
+      "group": "CO_L_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/137_Et_L_Me_M",
+      "run": "137",
+      "gas_family": "ME",
+      "group": "ME_L_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/138_Et_M_CO_M",
+      "run": "138",
+      "gas_family": "CO",
+      "group": "CO_M_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/139_Et_L_Me_L",
+      "run": "139",
+      "gas_family": "ME",
+      "group": "ME_L_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/140_Et_H_CO_L",
+      "run": "140",
+      "gas_family": "CO",
+      "group": "CO_H_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/141_Et_M_Me_L",
+      "run": "141",
+      "gas_family": "ME",
+      "group": "ME_M_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/142_Et_M_CO_n",
+      "run": "142",
+      "gas_family": "CO",
+      "group": "CO_M_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/143_Et_n_Me_L",
+      "run": "143",
+      "gas_family": "ME",
+      "group": "ME_N_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/144_Et_n_CO_H",
+      "run": "144",
+      "gas_family": "CO",
+      "group": "CO_N_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/145_Et_L_Me_n",
+      "run": "145",
+      "gas_family": "ME",
+      "group": "ME_L_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/146_Et_L_CO_n",
+      "run": "146",
+      "gas_family": "CO",
+      "group": "CO_L_N",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/147_Et_n_Me_M",
+      "run": "147",
+      "gas_family": "ME",
+      "group": "ME_N_M",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/148_Et_L_CO_L",
+      "run": "148",
+      "gas_family": "CO",
+      "group": "CO_L_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/149_Et_H_Me_H",
+      "run": "149",
+      "gas_family": "ME",
+      "group": "ME_H_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/150_Et_L_CO_M",
+      "run": "150",
+      "gas_family": "CO",
+      "group": "CO_L_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/151_Et_M_Me_H",
+      "run": "151",
+      "gas_family": "ME",
+      "group": "ME_M_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/152_Et_M_CO_H",
+      "run": "152",
+      "gas_family": "CO",
+      "group": "CO_M_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/153_Et_M_Me_M",
+      "run": "153",
+      "gas_family": "ME",
+      "group": "ME_M_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/154_Et_M_CO_L",
+      "run": "154",
+      "gas_family": "CO",
+      "group": "CO_M_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/155_Et_H_Me_L",
+      "run": "155",
+      "gas_family": "ME",
+      "group": "ME_H_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/156_Et_n_CO_M",
+      "run": "156",
+      "gas_family": "CO",
+      "group": "CO_N_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/157_Et_n_Me_H",
+      "run": "157",
+      "gas_family": "ME",
+      "group": "ME_N_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/158_Et_M_CO_H",
+      "run": "158",
+      "gas_family": "CO",
+      "group": "CO_M_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/159_Et_M_Me_M",
+      "run": "159",
+      "gas_family": "ME",
+      "group": "ME_M_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/160_Et_H_CO_M",
+      "run": "160",
+      "gas_family": "CO",
+      "group": "CO_H_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/161_Et_M_Me_n",
+      "run": "161",
+      "gas_family": "ME",
+      "group": "ME_M_N",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/162_Et_n_CO_L",
+      "run": "162",
+      "gas_family": "CO",
+      "group": "CO_N_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/163_Et_H_Me_M",
+      "run": "163",
+      "gas_family": "ME",
+      "group": "ME_H_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/164_Et_H_CO_n",
+      "run": "164",
+      "gas_family": "CO",
+      "group": "CO_H_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/165_Et_L_Me_H",
+      "run": "165",
+      "gas_family": "ME",
+      "group": "ME_L_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/166_Et_H_CO_H",
+      "run": "166",
+      "gas_family": "CO",
+      "group": "CO_H_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/167_Et_H_Me_n",
+      "run": "167",
+      "gas_family": "ME",
+      "group": "ME_H_N",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/168_Et_L_CO_H",
+      "run": "168",
+      "gas_family": "CO",
+      "group": "CO_L_H",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/169_Et_L_Me_M",
+      "run": "169",
+      "gas_family": "ME",
+      "group": "ME_L_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/170_Et_M_CO_M",
+      "run": "170",
+      "gas_family": "CO",
+      "group": "CO_M_M",
+      "role": "validation"
+    },
+    {
+      "path": "dataset_twosources_raw/171_Et_L_Me_L",
+      "run": "171",
+      "gas_family": "ME",
+      "group": "ME_L_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/172_Et_H_CO_L",
+      "run": "172",
+      "gas_family": "CO",
+      "group": "CO_H_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/173_Et_M_Me_L",
+      "run": "173",
+      "gas_family": "ME",
+      "group": "ME_M_L",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/174_Et_H_CO_M",
+      "run": "174",
+      "gas_family": "CO",
+      "group": "CO_H_M",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/175_Et_M_Me_n",
+      "run": "175",
+      "gas_family": "ME",
+      "group": "ME_M_N",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/176_Et_M_CO_n",
+      "run": "176",
+      "gas_family": "CO",
+      "group": "CO_M_N",
+      "role": "train"
+    },
+    {
+      "path": "dataset_twosources_raw/177_Et_n_Me_L",
+      "run": "177",
+      "gas_family": "ME",
+      "group": "ME_N_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/178_Et_n_CO_L",
+      "run": "178",
+      "gas_family": "CO",
+      "group": "CO_N_L",
+      "role": "test"
+    },
+    {
+      "path": "dataset_twosources_raw/179_Et_H_Me_M",
+      "run": "179",
+      "gas_family": "ME",
+      "group": "ME_H_M",
+      "role": "train"
+    }
+  ],
+  "scope": "same-site experiment, hold out mixture configurations, original raw files only",
+  "labels": "negative window 35-55 s before release; positive window 95-115 s during scheduled 60-240 s release",
+  "feature_protocol": "baseline 0-20 s; each raw run reduced to 1 sample per completed second; relative response by channel; slope and dispersion; no experiment timestamps, IDs, mixtures or setpoints as predictor",
+  "variants": [
+    "clean",
+    "three_mox_missing",
+    "all_mox_missing"
+  ],
+  "methods": [
+    "proxy",
+    "rf_snapshot",
+    "rf_temporal",
+    "hybrid_reliability"
+  ],
+  "optimization": "validation only, equal costs FN and FP; choose larger threshold at ties; initial hybrid threshold 0.5 is a candidate; no target optimization",
+  "confidence": "a minimum of four available MOX channels for hybrid or proxy; RF needs all eight; missing returns UNKNOWN",
+  "source_understanding": "operation phases from lab protocol, not local concentration onset or fire onset"
+}
