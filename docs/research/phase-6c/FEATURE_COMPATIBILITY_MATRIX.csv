@@ -1,0 +1,8 @@
+channel_or_endpoint,AN_TAM_REAL_V4,Mendeley,UCI_309,UCI_270,NIST_TN1947,EN54,FR4019,decision
+Temperature,degC retained DHT,degC per publisher,recorded; excluded in 6B,unavailable,T channels,native sensor ranges,T channels,Compare only after calibration placement and response time
+Humidity,percent RH DHT,percent RH per metadata,recorded; excluded in 6B,unavailable,RH available in selected runs,check native RH protocol,RH where available,Check calibration and temporal comparability
+Gas,MQ-2 ADC 0 to 4095,CO CO2 H2 per publisher,TGS MOX native,derived MOX features,CO in selected configurations,gas channels by release,CO in source workbook,No direct feature equivalence
+Smoke particulate,no calibrated PM,PM per publisher,unavailable,unavailable,optical/aerosol related channels,protocol-specific,workbook-specific,Keep native measurement units
+UV or Flame,firmware digital flags,UV per publisher,unavailable,unavailable,timing labels separate,clock/label audit prior,phase metadata in selected runs,Do not equate UV and binary Flame
+Endpoint,one owner confirmed gas trial,experiment labels await CSV,source release phase,six controlled gas identities,fire and nuisance campaigns,condition-only tasks by clock proof,locked source-transfer task,No shared field fire endpoint
+Early warning,unverified physical onset,progress and onset unverified,scheduled gas input only,full exposure aggregates,prior protocol by verified clock,prior EN54 time constraints,prior selected timestamp evidence,No new lead-time estimate

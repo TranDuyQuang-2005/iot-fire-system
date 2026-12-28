@@ -1,0 +1,7 @@
+# Hồ sơ phân tích Mendeley
+
+**Nội dung CSV đang bị chặn.** Trang công bố mô tả 305.304 hàng, 16 cột, nhiều node trong một phòng EN 54, mỗi node đo khoảng 10 giây/lần. Kênh công bố gồm nhiệt độ, RH, CO, CO₂, H₂, PM nhiều cỡ và UV. Metadata có các trường scenario_label, anomaly_label, ternary_label, progress_label và Sensor_ID. Phiên bản 2 gọi tệp thứ hai là bản curated từ bản gốc. Vì vậy cần kiểm overlap, không tính như nguồn độc lập thứ hai. Không xác nhận UV là cảm biến Flame digital tương đương An Tâm.
+
+Trang hiện ghi 4 loại fire × 3 lần và 3 loại nuisance với 3, 2, 1 lượt, tức **18 lượt danh nghĩa** theo chính trang, khác số 19 dùng để sàng lọc trong Phase 6B. Khi chưa có CSV và sơ đồ thực nghiệm theo phiên, không dùng cả hai con số để chia train/test. Tỷ lệ hàng do nhà xuất bản công bố không thay thế số lượt, nhóm hoặc mốc đánh dấu cháy. Không suy mốc onset từ lần đầu cột anomaly đổi giá trị.
+
+Sau khi có tệp, kiểm hash và kích thước, đọc schema từng phiên bản, kiểm thiếu, duplicate, rail/đo đứng, đơn vị và clock. Phân biệt mốc bắt đầu thí nghiệm, mốc cháy theo nhân viên, mốc response theo node và progress label. Dựng khóa nhóm theo run/session, để mọi node và mọi bản v1/v2 chứa cùng trial vào cùng partition. Đối chiếu số địa điểm, loại vật liệu, nuisance và cách annotate với bài báo. Chỉ khóa protocol mới nếu còn đủ nhóm hai lớp. [Bài báo](https://doi.org/10.3390/fire6080323) · [Deposit](https://doi.org/10.17632/npk2zcm85h.2)

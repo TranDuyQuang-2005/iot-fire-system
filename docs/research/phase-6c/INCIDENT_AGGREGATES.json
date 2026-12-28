@@ -1,0 +1,32 @@
+{
+  "total": 34,
+  "target": 33,
+  "system_evidence_present": 33,
+  "system_log_activity": 32,
+  "phenomenon_classified": 30,
+  "unknown_phenomenon": 3,
+  "unknown_with_system_activity": 3,
+  "groups_descriptive": 21,
+  "group_edges": 13,
+  "overlap_blocks": 6,
+  "owner_confirmed_trials": 1,
+  "independent_fire": 0,
+  "independent_negative_exposure": 0,
+  "fire_train_eligible": 0,
+  "fire_test_eligible": 0,
+  "phenomenon_counts": {
+    "NETWORK_DISCONNECT": 7,
+    "MULTIPLE_ACTIVITIES": 19,
+    "RESET_ACTIVITY": 2,
+    "UNKNOWN": 3,
+    "MANUAL_FAN_COMMAND": 1,
+    "GAS_SENSOR_RESPONSE": 1
+  },
+  "evidence_counts": {
+    "CONFIRMED_LOG_ACTIVITY": 11,
+    "HIGH_CONFIDENCE_INFERENCE": 19,
+    "UNKNOWN": 3
+  },
+  "uptime_signature_distinct_frames": 6,
+  "frames_inherited_sha256": "52396767ff0a7d7276cc8754f04b5684d566fb2e2e55fc649e443f6c9aafb02d"
+}

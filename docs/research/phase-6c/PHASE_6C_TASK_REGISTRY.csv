@@ -1,0 +1,14 @@
+task,scope,status,evidence
+6C-01,Verify 6A and 6B checkpoints and immutable snapshots,COMPLETE,archive CRC and member SHA and V2/V3 equality
+6C-02,Recross 33 incident sequences and 1 inherited trial,COMPLETE,private 34-row evidence matrix and independent annotation tier
+6C-03,Detect related incident groups and retain overlap,COMPLETE,21 descriptive groups and 6 overlap blocks and 1 owner trial
+6C-04,Generate AN_TAM_REAL_V4,COMPLETE,exact inherited frame bytes and separate incident overlay
+6C-05,Retry official Mendeley v1/v2 browser and CLI,BLOCKED,official file response 403; content and run audit pending
+6C-06,Expand external source screening,COMPLETE,UCI 270 verified; UCI 361 and Nazir documented as incomplete/blocked
+6C-07,Training readiness assessment,COMPLETE,in-domain gas drift eligible; local supervised fire blocked
+6C-08,Lock and run UCI 270 temporal test,COMPLETE,4364 held-out measurements in 3 batches and 80 metric rows
+6C-09,Analyze local MQ-2 fault response,COMPLETE,8 weak-agreement metric rows; no supervised fit
+6C-10,Replay new archived AUTO suppression sequence,COMPLETE,three deterministic host projections; virtual outputs
+6C-11,Maintain production scope,COMPLETE,offline inputs only
+6C-12,Verify tests and handover,COMPLETE,10 unit tests and private archive plus GitHub checkpoint
+6C-13,Audit independently labeled field fire,PARTIALLY_BLOCKED,no positive and negative independent exposure cohort

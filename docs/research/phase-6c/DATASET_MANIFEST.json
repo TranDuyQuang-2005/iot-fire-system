@@ -1,0 +1,66 @@
+{
+  "phase": "6C",
+  "base_git": "e5a94664855df4be8bf5e7aa4c3cfeaf429f0de5",
+  "inputs": {
+    "phase_6a": {
+      "file": "An-Tam-Phase-6A-Historical-Data-AI-Handover.zip",
+      "bytes": 2588162,
+      "sha256": "053e0ed281280393a2938781114c55cbb0bdf54c59f43488e5c156988138d511"
+    },
+    "phase_6b": {
+      "file": "An-Tam-Phase-6B-Incident-Annotation-Dataset-Handover.zip",
+      "bytes": 3836646,
+      "sha256": "b1931495a1e9e47c742d508193935f0209004f454c6e7af705e99b2e0e48bd04"
+    },
+    "an_tam_real_v4": {
+      "frame_snapshot": {
+        "file": "FRAMES_INHERITED_V3.csv.gz",
+        "bytes": 91899,
+        "sha256": "52396767ff0a7d7276cc8754f04b5684d566fb2e2e55fc649e443f6c9aafb02d"
+      },
+      "frame_rows": 5675,
+      "private_overlay": true,
+      "incident_aggregates": "INCIDENT_AGGREGATES.json"
+    },
+    "uci_270": {
+      "source": "https://doi.org/10.24432/C5MK6M",
+      "download": "https://archive.ics.uci.edu/static/public/270/gas+sensor+array+drift+dataset+at+different+concentrations.zip",
+      "archive": {
+        "file": "uci270.zip",
+        "bytes": 10118308,
+        "sha256": "98fe3a30981a222dd4518fbcc3dddd45d5c0ce9b03ef6dc6fe5cf7a04cfbff5e"
+      },
+      "protocol": {
+        "file": "UCI270_LOCK.json",
+        "bytes": 2565,
+        "sha256": "f4356a65216b3135ce0b3b1198b77238a96e066d4abf1154f23d40a3402d0217"
+      },
+      "public_terms_note": "CC BY 4.0 page plus research-only metadata",
+      "counts": {
+        "train": 3633,
+        "validation": 5913,
+        "test": 4364
+      },
+      "raw_in_handover": false,
+      "scope": "native temporal drift"
+    },
+    "mendeley": {
+      "landing": "https://data.mendeley.com/datasets/npk2zcm85h/2",
+      "download_status": "403 on official browser and CLI links",
+      "verified_file_count": 0,
+      "license": "CC BY 4.0"
+    },
+    "nazir": {
+      "source": "https://doi.org/10.17632/f3mjnbm9b3.1",
+      "folder_csv_count": 8,
+      "verified_file_count": 0,
+      "license": "CC BY 4.0"
+    },
+    "uci_361": {
+      "source": "https://doi.org/10.24432/C5MW3K",
+      "download_status": "partial only; timeout and interrupted TLS",
+      "archive_verified": false
+    }
+  },
+  "private_file_integrity": "MANIFEST.sha256 inside the local ZIP"
+}

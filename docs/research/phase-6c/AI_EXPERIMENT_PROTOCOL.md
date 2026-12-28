@@ -1,0 +1,7 @@
+# Protocol nghiên cứu Phase 6C
+
+**An Tâm.** Giữ ngưỡng phân tích lịch sử ADC ≤2.000. So ngưỡng đơn với điều kiện hai mẫu liên tiếp cách nhau tối đa 30 giây. Khi không đủ dữ liệu thì abstain. Đánh giá cả snapshot nguyên bản và ba can thiệp mô phỏng cố định, gồm chèn xung thấp lẻ, mất MQ-2 hoàn toàn, và kẹt trần 4095. Không fit tham số trên nhãn WARNING. Cùng lượt I123 có ba mẫu WARNING, chỉ đếm một lượt vật lý. Metrics theo frame ghi rõ chữ weak. Cột unscored tách khỏi cột TN/FN đã chấm.
+
+**UCI 270.** Benchmark mới về nồng độ/điều kiện khí có drift theo thời gian. Nhiệm vụ là nhận diện sáu chất đã dosed trong thiết bị đo, với đặc trưng resistance và EMA tổng hợp. So sánh prototype biên độ, Extra Trees đủ đặc trưng, Extra Trees steady-only, ensemble Logistic Regression từng kênh và Hybrid dựa trên kênh còn hợp lệ. Mất bốn, tám và toàn bộ sensor là can thiệp mô phỏng theo chỉ số cố định. Khoá model, role, chính sách dedup và ablation trước khi test. Validation chọn độ phủ sạch mục tiêu khoảng 90% và trọng số kênh. Một lần đánh giá batch 8–10 với các ngưỡng đông cứng. Hiển thị AP/PR-AUC/ROC-AUC trên dữ liệu được chấm, macro-F1 tính abstention như một lần bỏ lỡ lớp thực, và cột coverage.
+
+Đánh giá ngoài miền yêu cầu đơn vị tương thích và nguy cơ domain shift được xác minh trước. Không đánh giá early-warning khi feature đã tổng hợp toàn bộ đáp ứng hoặc chưa có onset riêng. [Khóa UCI 270](UCI270_LOCK.json)
