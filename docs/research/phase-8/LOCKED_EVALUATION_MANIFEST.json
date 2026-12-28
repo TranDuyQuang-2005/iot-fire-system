@@ -1,0 +1,119 @@
+{
+  "created_utc": "2026-12-28T15:31:17.670207+00:00",
+  "base_commit": "63bff23925cf029377e1818a0757d2618c178a38",
+  "scope": "exploratory; Phase 7 roster reused and already opened",
+  "independent_validation": "BLOCKED_NO_NEW_COMPATIBLE_COHORT",
+  "phase7_input_hashes": {
+    "source": "65a568cf84bf17c0e7d25fe89f3547c93a097a18c65b9f357eab3c7104c97c1a",
+    "curated": "091db2c5754f432ce71bdaecb95aa4f55ab805085b5c2b73083a112320614e06",
+    "phase7_model": "e443a2dec05df77c8da3ac9d8fe35b5963ba31d13369aeb58530809845ecd567"
+  },
+  "code_sha256": {
+    "integration.py": "6c24532a27e094035a28375c60daed08056efeb1be2e786779c1474477bb85ef",
+    "native.py": "468d5d8986af55970b28aabe26bf28ce69683404ea289bebf6a4271a0b0d88f7",
+    "robust.py": "89afb0fe43838bc6bad38be084a2c4bb8ab073dbc5f173a206cfb0327775510b",
+    "twin_isolation.py": "75813bb37a9692bb78b627c886eacd0d0a59a1cb34e3fcc35ed92227ae75c4b0"
+  },
+  "roles": {
+    "train": [
+      "Wood-E0",
+      "Wood-E1",
+      "Cable-E0",
+      "Cable-E1",
+      "Candles-E0",
+      "Lunts-E0",
+      "Ethanol-E0",
+      "Deodorant-E0"
+    ],
+    "validation": [
+      "Lunts-E1",
+      "Candles-E1",
+      "Ethanol-E1",
+      "Ethanol-E2"
+    ],
+    "test": [
+      "Wood-E2",
+      "Cable-E3",
+      "Candles-E2",
+      "Lunts-E2",
+      "Ethanol-E3",
+      "Deodorant-E1",
+      "Hairspray-E0"
+    ]
+  },
+  "sensor_mapping": {
+    "COMMON_SENSOR": [
+      "Temperature_Room",
+      "Humidity_Room"
+    ],
+    "FULL_SENSOR": [
+      "Temperature_Room",
+      "Humidity_Room",
+      "CO_Room",
+      "CO2_Room",
+      "H2_Room",
+      "PM05_Room",
+      "PM10_Room",
+      "PM25_Room",
+      "UV_Room",
+      "VOC_Room_RAW"
+    ],
+    "AN_TAM_NATIVE": [
+      "Temperature",
+      "Humidity",
+      "SmokeRaw",
+      "FlameDetected"
+    ],
+    "excluded_native": [
+      "MQ-2 DO",
+      "CO",
+      "CO2",
+      "PM",
+      "H2",
+      "VOC",
+      "UV"
+    ]
+  },
+  "sampling_s": 10,
+  "trailing_history_s": 120,
+  "max_sample_age_s": 40,
+  "minimum_samples": 3,
+  "minimum_baseline": 4,
+  "fit_variants": [
+    "clean",
+    "random_loss",
+    "missing_temperature",
+    "missing_humidity",
+    "without_pm"
+  ],
+  "diagnostic_baseline": "Phase 7 model and features, original faults reused",
+  "normalization": "RobustScaler fitted on train only; no future interpolation; missing masks explicit",
+  "thresholds": "select 0.40,0.50,0.60 by validation cost 2FN+FP+0.25 UNKNOWN-negative for clean/partial/delay equally; tie nearest 0.50",
+  "probability_claim": "uncalibrated scores; risk–coverage is descriptive and not a threshold selection",
+  "abstention": "require sufficient samples, recent delivery, paired modalities for full; thermal one-channel selective at margin .12",
+  "variants": [
+    "clean",
+    "burst_loss",
+    "random_loss",
+    "delayed_reordered",
+    "duplicates",
+    "out_of_order",
+    "clock_skew",
+    "missing_temperature",
+    "missing_humidity",
+    "without_combustion_gas",
+    "without_uv",
+    "without_pm",
+    "saturation",
+    "all_sensors_missing",
+    "combined"
+  ],
+  "seed": 80427,
+  "endpoint": "one window per group at annotation +120 s; wider timing exploratory",
+  "transport": "inherited Phase 5 finite-outbox host simulation over fleet frames, capacity 24, two sends/s, outages 80–105/80–140 s plus lost ACK",
+  "native_scope": "sensor-domain observations and diagnostic agreement only, zero fit fire labels",
+  "locks_after_development": [
+    "MODEL_LOCK.json"
+  ],
+  "heldout_already_seen": true
+}
