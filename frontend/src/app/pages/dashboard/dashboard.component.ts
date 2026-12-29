@@ -93,6 +93,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   private historyAnchor = Date.now();
   transport: 'connecting' | 'live' | 'interrupted' = 'connecting';
   private historyRequest?: Subscription;
+  private historyRequestKey?: string;
   private activitiesRequest?: Subscription;
   private hasConnected = false;
   private latestRequest?: Subscription;
@@ -100,7 +101,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   private liveReadings: Reading[] = [];
   private historyRows: Reading[] = [];
   private overviewRows: Reading[] = [];
-  private readonly pageFromLocation = () => this.page = this.urlPage();
+  private readonly pageFromLocation = () => this.showPage(this.urlPage());
 
   private api = inject(ApiService);
   private auth = inject(AuthService);
@@ -312,13 +313,19 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   navigate(page: Page, moveFocus = false): void {
     if (page === this.page) return;
-    this.page = page;
+    this.showPage(page);
     const url = new URL(location.href);
     if (page === 'home') url.searchParams.delete('view');
     else url.searchParams.set('view', page);
     history.pushState(history.state, '', url);
     window.scrollTo({ top: 0 });
     if (moveFocus) requestAnimationFrame(() => document.getElementById('main-heading')?.focus());
+  }
+
+  private showPage(page: Page): void {
+    if (this.page === page) return;
+    this.page = page;
+    if (page === 'charts' && this.historyError && this.selectedDevice && !this.historyLoading) this.reloadHistory();
   }
 
   showStatusDetails(): void {
@@ -372,7 +379,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     window.addEventListener('popstate', this.pageFromLocation);
     this.bindRealtime();
     this.subs.push(this.router.events.subscribe(event => {
-      if (event instanceof NavigationEnd) this.page = this.urlPage();
+      if (event instanceof NavigationEnd) this.showPage(this.urlPage());
     }));
     void this.push.initializeAfterLogin(false);
     this.realtime.selectDevice(this.selectedDevice);
@@ -388,7 +395,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.subs.push(this.push.foregroundNotification$.subscribe(event => this.receiveNotification(event)));
     this.subs.push(this.realtime.connected$.subscribe(() => {
       this.realtimeError = '';
-      if (this.devices.length) this.reloadDevice();
+      if (this.hasConnected && this.devices.length) this.reloadDevice();
       if (this.hasConnected) this.loadActivities();
       this.hasConnected = true;
     }));
@@ -503,6 +510,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
             : null;
           this.latestUnavailable = false;
         }
+        if (this.latest && !this.historyRows.length) this.updateChartRows();
         this.loading = false;
       },
       error: () => {
@@ -544,8 +552,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   reloadHistory(): void {
-    this.historyRequest?.unsubscribe();
     if (!this.device) return;
+    const key = JSON.stringify([this.selectedDevice, this.historyRange, this.historyRange === 'recent' ? 0 : this.historyAnchor, this.historyPage]);
+    if (this.historyLoading && this.historyRequestKey === key) return;
+    this.historyRequest?.unsubscribe();
+    this.historyRequestKey = key;
     this.historyLoading = true;
     this.historyError = false;
     const hours = historyHours[this.historyRange];
@@ -556,7 +567,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
     } : undefined;
     this.historyRequest = this.api.readings(this.selectedDevice, options ? this.historyPageSize : 100, options).subscribe({
       next: response => {
-        this.historyRows = response.items ?? [];
+        const items = Array.isArray(response) ? response : response?.items;
+        if (!Array.isArray(items)) {
+          this.historyLoading = false;
+          this.historyError = true;
+          return;
+        }
+        this.historyRows = items;
         if (this.historyPage === 1 && this.historyRows.length) this.overviewRows = this.historyRows.slice(0, 100);
         this.historyTotal = response.total ?? this.historyRows.length;
         this.historyLoading = false;
@@ -573,8 +590,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const hours = historyHours[this.historyRange];
     const cutoff = this.historyAnchor - hours * HOUR_MS;
     const live = this.historyPage === 1 ? this.liveReadings : [];
-    this.overviewReadings = mergeReadings(this.overviewRows, this.liveReadings).slice(-100);
-    const rows = mergeReadings(this.historyRows, live);
+    const latestFallback = this.latest && !this.overviewRows.length && !this.liveReadings.length ? [this.latest] : [];
+    this.overviewReadings = mergeReadings(this.overviewRows, [...latestFallback, ...this.liveReadings]).slice(-100);
+    const rows = mergeReadings(this.historyRows, this.historyPage === 1 ? [...latestFallback, ...live] : []);
     this.readings = hours ? rows.filter(row => Date.parse(row.receivedAt) >= cutoff) : this.overviewReadings;
   }
 

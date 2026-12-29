@@ -20,6 +20,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.ParcelUuid;
+import android.util.Log;
 
 import com.espressif.provisioning.security.Security1;
 import com.getcapacitor.JSArray;
@@ -195,9 +196,18 @@ public final class ConnectivityPlugin extends Plugin {
             try {
                 send(CONTROL, security.encrypt(plain), data -> {
                     byte[] response = security.decrypt(data);
-                    JSObject result = new JSObject(new String(response, StandardCharsets.UTF_8));
-                    if (result.has("error")) rejectActive(result.optString("error", "connection"));
-                    else resolveActive(result);
+                    try {
+                        JSObject result = new JSObject(new String(response, StandardCharsets.UTF_8));
+                        Log.d("AnTamConnectivity", "BLE settings parsed: requestBytes=" + plain.length
+                            + " responseBytes=" + data.length + " mtu=" + mtu);
+                        if (result.has("error")) rejectActive(result.optString("error", "connection"));
+                        else resolveActive(result);
+                    } catch (Exception failure) {
+                        Log.w("AnTamConnectivity", "BLE settings parse failed: responseBytes=" + data.length);
+                        close("connection");
+                    } finally {
+                        Arrays.fill(response, (byte) 0);
+                    }
                 });
             } catch (RuntimeException e) { close("connection"); }
             finally { Arrays.fill(plain, (byte) 0); }
@@ -217,7 +227,11 @@ public final class ConnectivityPlugin extends Plugin {
         @Override public void onConnectionStateChange(BluetoothGatt link, int status, int next) {
             main.post(() -> {
                 if (link != gatt) return;
-                if (status != BluetoothGatt.GATT_SUCCESS || next == BluetoothProfile.STATE_DISCONNECTED) close("connection");
+                if (status != BluetoothGatt.GATT_SUCCESS || next == BluetoothProfile.STATE_DISCONNECTED) {
+                    boolean sessionWasOpen = setupReady || verified;
+                    close("connection");
+                    if (sessionWasOpen) notifyListeners("sessionEnded", new JSObject());
+                }
                 else if (next == BluetoothProfile.STATE_CONNECTED) {
                     try { if (!link.requestMtu(247)) close("connection"); }
                     catch (SecurityException e) { close("permission"); }
