@@ -75,13 +75,16 @@ struct WifiProfiles {
   }
 
   uint8_t next(uint8_t tried) const {
-    if (recent < count && !(tried & (1U << recent))) return recent;
     uint8_t chosen = NoProfile;
     for (uint8_t index = 0; index < count; ++index) {
-      if (!(tried & (1U << index)) &&
-          (chosen == NoProfile || entries[index].priority > entries[chosen].priority ||
-           (entries[index].priority == entries[chosen].priority &&
-            entries[index].lastSuccessUtc > entries[chosen].lastSuccessUtc))) chosen = index;
+      if (tried & (1U << index)) continue;
+      if (chosen == NoProfile || entries[index].priority > entries[chosen].priority) {
+        chosen = index;
+      } else if (entries[index].priority == entries[chosen].priority &&
+                 (index == recent || (chosen != recent &&
+                  entries[index].lastSuccessUtc > entries[chosen].lastSuccessUtc))) {
+        chosen = index;
+      }
     }
     return chosen;
   }
