@@ -1,5 +1,7 @@
 # Tổng kết Phase 9A–9F
 
+**Cập nhật 29/12/2026.** Kiểm lại ADB và COM7 đạt. Android hiển thị mất kết nối ESP32, EMQX không có phiên và Supabase chưa có telemetry mới. Một lần quét Wi-Fi mới thấy SoftAP. [Kiểm tra ngày 29/12/2026](PRODUCTION_RECHECK_2026-12-29.md)
+
 ADB đã xác minh APK production An Tâm 1.3.0/6 có chữ ký và hash đúng trên Android 15. COM7 CP210x được nhận diện thụ động. Kiểm production xác nhận MQTT session, Supabase nhận mới, REST xác thực và WebSocket nhận ba frame theo sequence, Web/Android online. ESP32 báo HOT/MANUAL, ba cờ tải OFF. Phép thử BLE nhận đúng thiết bị, dừng trước mở phiên provisioning vì firmware cần NORMAL. Lỗi Wi-Fi scan 0/4 từ hồ sơ trước còn mở, không sửa theo phỏng đoán.
 
 FCM TEST tới một điện thoại được Android ghi nhận khi foreground, background, khóa màn hình và sau phục hồi Wi-Fi. Force Stop được kiểm tách riêng. Cùng tag còn một record OS. Một số ca UI của FCM và hardware còn chờ theo ma trận. Rule V3, firmware, APK và production giữ checkpoint phát hành đã có.

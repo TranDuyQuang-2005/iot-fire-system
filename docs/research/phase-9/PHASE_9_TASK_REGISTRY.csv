@@ -15,3 +15,4 @@ id,phase,task,status,artifact
 9F-01,9F,Bilingual research and demo,COMPLETED,RESEARCH_REPORT_FINAL_VI.md
 9F-02,9F,Private package and GitHub main,COMPLETED,FINAL_PHASE_9_SUMMARY.md
 9F-03,9F,Physical lab and remaining product acceptance,TODO,REMAINING_CRITICAL_TASKS.md
+9B-08,9B,Current ESP32 outage and SoftAP recovery,PARTIAL,PRODUCTION_RECHECK_2026-12-29.md

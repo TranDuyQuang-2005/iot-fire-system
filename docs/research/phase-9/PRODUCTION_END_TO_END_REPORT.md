@@ -1,5 +1,7 @@
 # Production end-to-end Phase 9
 
+Bảng dưới đây ghi kết quả của đợt nghiệm thu Phase 9 ban đầu. **Cập nhật 29/12/2026.** Kiểm lại ADB và COM7 đạt. Android hiển thị mất kết nối ESP32, EMQX không có phiên và Supabase chưa có telemetry mới. Một lần quét Wi-Fi mới thấy SoftAP. [Kiểm tra ngày 29/12/2026](PRODUCTION_RECHECK_2026-12-29.md)
+
 | Lớp | Kết quả hiện thời |
 |---|---|
 | EMQX | Management GET 200, một phiên khớp ESP32_001, connected. Counter nhận tăng trong probe. Máy laptop xác minh chứng thư/hostname endpoint TLS 1.3 cổng 8883; cấu hình MQTT/TLS của board kế thừa. |
