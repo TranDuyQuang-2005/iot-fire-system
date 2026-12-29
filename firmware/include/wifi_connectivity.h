@@ -53,6 +53,12 @@ class WifiConnectivity {
     hasDisplay_ = hasDisplay;
     WiFi.onEvent([this](arduino_event_id_t, arduino_event_info_t) { ++ipGeneration_; },
                  ARDUINO_EVENT_WIFI_STA_GOT_IP);
+#if defined(ANTAM_SCAN_DIAGNOSTICS)
+    WiFi.onEvent([this](arduino_event_id_t, arduino_event_info_t) { ++associationGeneration_; },
+                 ARDUINO_EVENT_WIFI_STA_CONNECTED);
+    WiFi.onEvent([this](arduino_event_id_t, arduino_event_info_t info) { lastStaReason_.store(info.wifi_sta_disconnected.reason); },
+                 ARDUINO_EVENT_WIFI_STA_DISCONNECTED);
+#endif
     WiFi.mode(WIFI_STA);
     WiFi.setAutoReconnect(false);
     wifi_config_t old{};
@@ -195,6 +201,9 @@ class WifiConnectivity {
 #if defined(ANTAM_SCAN_DIAGNOSTICS)
   uint32_t scanDiagnosticId_ = 0;
   uint32_t scanDiagnosticStarted_ = 0;
+  std::atomic<uint32_t> associationGeneration_{0};
+  std::atomic<unsigned> lastStaReason_{0};
+  uint32_t startingAssociationGeneration_ = 0;
 #endif
   uint32_t connectDeadline_ = 0;
   uint32_t startingIpGeneration_ = 0;
@@ -337,6 +346,10 @@ class WifiConnectivity {
       result["phase"] = phase_;
       result["profiles"] = profiles_.count;
       result["networks"] = scanCount_;
+      if (stationReady()) result["activeSsid"] = WiFi.SSID();
+#if defined(ANTAM_SCAN_DIAGNOSTICS)
+      if (scanDiagnosticId_) result["scanId"] = scanDiagnosticId_;
+#endif
 #if defined(ANTAM_BUILD_ID)
       result["build"] = ANTAM_BUILD_ID;
 #endif
@@ -506,6 +519,10 @@ class WifiConnectivity {
     WiFi.disconnect(false, false);
     wifiOnline_ = false;
     startingIpGeneration_ = ipGeneration_.load();
+#if defined(ANTAM_SCAN_DIAGNOSTICS)
+    startingAssociationGeneration_ = associationGeneration_.load();
+    lastStaReason_.store(0);
+#endif
     WiFi.begin(profile.ssid, profile.password[0] ? profile.password : nullptr);
     connecting_ = true;
     connectDeadline_ = now + (testing_ ? TrialConnectMs : SavedConnectMs);
@@ -569,7 +586,15 @@ class WifiConnectivity {
         return;
       }
       if (!deadlineReached(now, connectDeadline_)) return;
-      if (testing_) { abortTest(now, "failed"); return; }
+      if (testing_) {
+#if defined(ANTAM_SCAN_DIAGNOSTICS)
+        Serial.printf("[WIFI_TRIAL] association_event=%u ip_event=%u last_disconnect_reason=%u\n",
+                      unsigned(associationGeneration_.load() != startingAssociationGeneration_),
+                      unsigned(ipGeneration_.load() != startingIpGeneration_), lastStaReason_.load());
+#endif
+        abortTest(now, "failed");
+        return;
+      }
       connecting_ = false;
       attempt_ = {};
       if (wifiOnline_) {
