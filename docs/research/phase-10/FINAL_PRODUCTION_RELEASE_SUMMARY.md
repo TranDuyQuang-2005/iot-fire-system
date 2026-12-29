@@ -38,7 +38,7 @@ Bộ lọc và tra mẫu bằng bàn phím đã qua kiểm staging, lịch sử 
 | ESP32 production | Image đang chạy trước phát hành | af01c21 | af01c2100f8dc92579109fdedf0a9caaa47eb5c1 | FLASH_VERIFIED; runtime af01c21 |
 | Android | 1.3.0, versionCode 6 | 1.3.1, versionCode 7 | 74cd730993fc54e12352adb98cbe605f93cc3da5 | Chữ ký khớp, ADB thấy bản đang cài |
 | Web | main-XRZEWNOC.js | main-Q4UV3CQ7.js | 74cd730993fc54e12352adb98cbe605f93cc3da5 | PASS_PRODUCTION |
-| GitHub main | 7e3e2266e9249cc0d70c952b5a7e061569b52c53 | 7e3e2266e9249cc0d70c952b5a7e061569b52c53 | 7e3e2266e9249cc0d70c952b5a7e061569b52c53 | Đủ điều kiện đồng bộ theo chủ dự án; xem evidence/github-sync.json |
+| GitHub main | 7e3e2266e9249cc0d70c952b5a7e061569b52c53 | a9fa02016c2e36748f9046363ce7f16a31302778 | a9fa02016c2e36748f9046363ce7f16a31302778 | Đã xác minh origin/main |
 
 Rule Baseline V3 bảo toàn theo đối chiếu diff. I07/FCM tiếp tục PASS_OWNER_CONFIRMED. Firmware BIN và ELF lưu trong kho cục bộ riêng. APK và SHA-256 kèm hồ sơ. Nếu cần quay lui Android, phát hành mã nguồn tương ứng với versionCode cao hơn bằng cùng chứng thư.
 
