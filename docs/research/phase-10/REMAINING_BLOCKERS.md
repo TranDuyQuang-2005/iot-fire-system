@@ -8,8 +8,7 @@
 
 ## Phát hành An Tâm 1.3.1
 
-- BLE offline, SoftAP và mạng A thật cần cần chủ tương tác OLED và xác nhận thiết bị.
+- Multi-WiFi A → B → A cần chủ dự án không có quyền làm AP A ngừng phát; giữ nguyên mạng A và B..
 - HW-01–06 cần cần bàn thử, thiết bị đo và điều kiện an toàn.
-- GitHub cần thiếu ca thật bắt buộc.
 - Nghiệm thu cuối theo ca thiết bị thật mới quyết định merge main.
 - Mạng A, Wi-Fi Scan thật, BLE offline và SoftAP cần bằng chứng riêng trước khi chốt.

@@ -6,4 +6,4 @@ Mốc hiện tại chưa có lượt đầu-cuối gồm mở app khi Android of
 
 ## Phát hành An Tâm 1.3.1
 
-Phiên BLE hiển thị từng bước và có phản hồi khi kết nối kết thúc. Kiểm thử giao diện cục bộ dùng bridge giả lập, mốc BLE thiết bị thật kế thừa ở đoạn trên. Nghiệm thu toàn trình offline ở 1.3.1 Đã mở phiên BLE và quét 3/3 khi điện thoại offline theo xác nhận của chủ. Đang thử lưu A và xác minh phục hồi MQTT..
+Phiên BLE hiển thị từng bước và có phản hồi khi kết nối kết thúc. Kiểm thử giao diện cục bộ dùng bridge giả lập, mốc BLE thiết bị thật kế thừa ở đoạn trên. Nghiệm thu toàn trình offline ở 1.3.1 PASS_REAL. Điện thoại offline mở BLE, quét 3/3, chủ xác nhận ESP32 vào A và lưu hồ sơ. Sau đó EMQX thấy một phiên và Supabase có thêm mẫu, trong khi B đang tắt..

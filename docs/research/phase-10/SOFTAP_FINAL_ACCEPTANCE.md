@@ -10,4 +10,4 @@ Trong source, route HTTP trả trạng thái accepted sau xác thực và kiểm
 
 ## Phát hành An Tâm 1.3.1
 
-Portal có giao diện tự chứa, ẩn mã OLED và mật khẩu, hỗ trợ hiện mật khẩu, kiểm dữ liệu trước khi gửi. Kiểm thử HTTP giả lập xác nhận báo trạng thái ngay, xóa mật khẩu và hiển thị thất bại có thể thử lại. Kết quả thật từ portal đến MQTT Chưa có bằng chứng.
+Portal có giao diện tự chứa, ẩn mã OLED và mật khẩu, hỗ trợ hiện mật khẩu, kiểm dữ liệu trước khi gửi. Kiểm thử HTTP giả lập xác nhận báo trạng thái ngay, xóa mật khẩu và hiển thị thất bại có thể thử lại. Portal trên bo af01c21 đã mở sau cooldown trong lượt đo qua COM7. Kết quả thật từ portal đến MQTT PASS_REAL ở lượt 2. Portal xác thực OLED, chủ chọn A từ danh sách và xác nhận thông báo đã kết nối Wi-Fi và lưu. COM7 ghi MQTT Connected, EMQX thấy một phiên và Supabase có thêm mẫu. Lượt 1 timeout Wi-Fi 39 trước association/IP, rồi tự quay về hồ sơ đã lưu. Việc tự mở SoftAP khi toàn bộ mạng đã lưu không truy cập được là phép thử riêng.
