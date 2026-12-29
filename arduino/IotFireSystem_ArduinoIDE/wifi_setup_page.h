@@ -16,9 +16,8 @@ button{font:inherit;padding:.45rem .65rem;margin:.25rem 0}#status{min-height:2.5
 <form id="network"><label>Tên mạng (SSID) <input id="ssid" required maxlength="32" autocomplete="off"></label>
 <label>Mật khẩu Wi-Fi <input id="password" type="password" maxlength="64" autocomplete="off"></label>
 <label><input id="remember" type="checkbox" checked> Ghi nhớ mạng</label>
-<button type="submit">Lưu và kết nối</button></form></section>
+<button type="submit">Lưu và kết nối</button><p id="status" role="status" aria-live="polite"></p></form></section>
 <section><strong>Mạng đã lưu</strong><ul id="profiles"></ul></section>
-<p id="status" role="status"></p>
 <script>
 const el=id=>document.getElementById(id);
 const status=m=>{el('status').textContent=m;};
@@ -84,9 +83,10 @@ el('networks').onchange=()=>{if(el('networks').value)el('ssid').value=el('networ
 el('network').onsubmit=event=>{
   event.preventDefault();
   run(async()=>{
+    status('Đang gửi yêu cầu kết nối Wi-Fi…');
     try{await call('connect',{ssid:el('ssid').value,password:el('password').value,remember:el('remember').checked});}
     finally{el('password').value='';}
-    status('Đang kết nối Wi-Fi…');
+    status('ESP32 đang thử kết nối Wi-Fi…');
     const value=await awaitResult(['connected','temporary','failed','storage','full']);
     status(messages[value.phase]+' '+(value.mqtt?'MQTT online.':'MQTT chưa được xác nhận online.'));
   });
