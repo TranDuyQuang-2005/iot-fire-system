@@ -181,7 +181,7 @@
     "shadow_mode": "BLOCKED"
   },
   "final_production_release": {
-    "checked_at_utc": "2026-12-29T19:42:33.606Z",
+    "checked_at_utc": "2026-12-29T19:44:05.578Z",
     "base_commit": "7e3e2266e9249cc0d70c952b5a7e061569b52c53",
     "firmware_commit": "af01c2100f8dc92579109fdedf0a9caaa47eb5c1",
     "ui_commit": "74cd730993fc54e12352adb98cbe605f93cc3da5",
@@ -348,7 +348,8 @@
         "status": "NOT_REQUIRED",
         "reason": "Chủ dự án đã nghiệm thu fallback và yêu cầu không lặp lại bằng hotspot C."
       },
-      "sourceSyncAuthorized": true
+      "sourceSyncAuthorized": true,
+      "gitMain": "a9fa02016c2e36748f9046363ce7f16a31302778"
     },
     "tasks": [
       {
@@ -640,11 +641,11 @@
         "id": "R16",
         "title": "GitHub",
         "inherited": "main đã xác minh",
-        "status": "FIXED_LOCAL",
+        "status": "PASS_PRODUCTION",
         "root_cause": "Nghiệm thu sản phẩm là điều kiện merge main.",
         "fix": "Giữ điểm rollback Git theo baseline và lịch sử release.",
         "files": "release/final-ui-connectivity",
-        "commit": "74cd730993fc54e12352adb98cbe605f93cc3da5",
+        "commit": "a9fa02016c2e36748f9046363ce7f16a31302778",
         "evidence": "diff và báo cáo release",
         "build_id": "af01c21",
         "sha256": "3ea8079cf4cff0ad9ee7c10bfbd617a7239cdf68f18a043403699c1ca659b1d7",

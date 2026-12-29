@@ -25,6 +25,6 @@ Provisioning tách bước thiết bị, OLED và Wi-Fi, dùng bố cục hai c�
 | R13 | Multi-WiFi A → B → A | BLOCKED | Theo dõi kết nối dài hạn |
 | R14 | HW-01–06 | BLOCKED | Đo các HW còn thiếu |
 | R15 | Nghiên cứu và FCM | INHERITED_PASS | Giữ kết quả I07 PASS_OWNER_CONFIRMED |
-| R16 | GitHub | FIXED_LOCAL | Xác minh origin/main |
+| R16 | GitHub | PASS_PRODUCTION | Xác minh origin/main |
 | R17 | Bàn giao | BUILD_PASS | Đối chiếu SHA-256 với tệp nhận được |
 | R18 | Checkpoint | FIXED_LOCAL | Tiếp tục theo các điều kiện chưa đạt |
