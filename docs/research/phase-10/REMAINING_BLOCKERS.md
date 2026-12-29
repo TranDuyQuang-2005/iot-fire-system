@@ -5,3 +5,11 @@
 3. **Web xác thực.** Phiên mới yêu cầu tài khoản được phép để ghi mã 101, frame sequence, watermark và client đồng nhất. Endpoint public và chứng từ Phase 9 đã đủ cho kiểm tra kết nối ở các phạm vi riêng.
 4. **Phần cứng.** Nghiệm thu HW-01–03, HW-05–06 cần thiết bị đo và biện pháp bảo vệ tải. HW-04 còn cần dữ liệu recovery latency/jitter dài hơn.
 5. **AI.** Cần cohort mới có nhãn dương, âm và mốc thời gian độc lập trước Shadow Mode. Tiếp tục công việc tại phạm vi ngoại tuyến.
+
+## Phát hành An Tâm 1.3.1
+
+- BLE offline, SoftAP và mạng A thật cần cần chủ tương tác OLED và xác nhận thiết bị.
+- HW-01–06 cần cần bàn thử, thiết bị đo và điều kiện an toàn.
+- GitHub cần thiếu ca thật bắt buộc.
+- Nghiệm thu cuối theo ca thiết bị thật mới quyết định merge main.
+- Mạng A, Wi-Fi Scan thật, BLE offline và SoftAP cần bằng chứng riêng trước khi chốt.

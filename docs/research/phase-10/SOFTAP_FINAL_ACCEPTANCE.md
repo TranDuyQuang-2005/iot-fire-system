@@ -7,3 +7,7 @@ Trong source, route HTTP trả trạng thái accepted sau xác thực và kiểm
 Ứng viên sửa điểm phản hồi xác định được ở portal. Trạng thái hiện ngay cạnh nút lưu và được đặt trước lúc chờ HTTP. Bài kiểm mock xác minh yêu cầu connect được gửi, password được xoá khỏi ô sau lượt gửi, kết quả thất bại hiển thị và form có thể dùng lại. Semantics ghi NVS và guard giữ nguyên. Chưa nghiệm thu portal trên image mới.
 
 Để nghiệm thu end-to-end cần cửa sổ bảo trì được xác nhận, một mạng hợp lệ, giữ hồ sơ gốc và quan sát HTTP, STA/DHCP, DNS, TLS, MQTT, Supabase và Android/Web. Mất toàn bộ AP có chủ đích chỉ trong cửa sổ đã chuẩn bị. [Phase 9](../phase-9/PRODUCTION_RECHECK_2026-12-29.md)
+
+## Phát hành An Tâm 1.3.1
+
+Portal có giao diện tự chứa, ẩn mã OLED và mật khẩu, hỗ trợ hiện mật khẩu, kiểm dữ liệu trước khi gửi. Kiểm thử HTTP giả lập xác nhận báo trạng thái ngay, xóa mật khẩu và hiển thị thất bại có thể thử lại. Kết quả thật từ portal đến MQTT Chưa có bằng chứng.
