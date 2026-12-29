@@ -1,0 +1,7 @@
+"ID","Màn hình","Vấn đề","Bản sửa","Trạng thái","Bằng chứng"
+"R03","Form kết nối Wi-Fi","Luồng cũ khó theo dõi và các biến màu cục bộ thiếu định nghĩa.","Ba bước, danh sách mạng, độ mạnh theo firmware và tiến trình có trạng thái.","PASS_STAGING","wifi-ui.log"
+"R04","Nhập mã OLED","Mã hai dòng chưa có hướng dẫn độ dài và định dạng.","Mã nhập dạng ẩn, hướng dẫn thứ tự 24 ký tự hex và phản hồi phiên hết hạn.","PASS_STAGING","wifi-ui.log"
+"R05","Tương phản và thông báo","Một số lớp dùng token màu cục bộ thiếu giá trị và nội dung toast phụ thuộc màu mức độ.","Dùng token chung, viền có phân cấp, tiêu đề dễ đọc và nhãn mức độ ở danh sách.","PASS_STAGING","wifi-ui.log"
+"R06","Responsive","Form và thông tin kết nối thiếu phân nhóm trên màn hình nhỏ.","Bố cục theo bước, nút nằm trong luồng cuộn và biểu đồ chọn chỉ số ở mobile.","PASS_STAGING","charts-after.log; wifi-ui.log"
+"R07","Biểu đồ","Xác nhận lần mở đầu có hai yêu cầu lịch sử và thiếu retry khi trở lại sau lỗi. Màn hình trống thực địa chưa tái hiện.","Quản lý Chart.js theo canvas, hợp nhất yêu cầu đang chạy, retry và mẫu thật gần nhất.","PASS_REAL","charts-after.log"
+"R08","Portal SoftAP","Portal có thể không phản hồi sớm khi kết nối STA chờ.","Phản hồi trước HTTP, theo dõi kết quả và xử lý lỗi. Portal tự chứa.","PASS_STAGING","portal-host.log"

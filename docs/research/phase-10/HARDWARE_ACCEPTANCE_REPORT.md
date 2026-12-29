@@ -10,3 +10,7 @@
 | HW-06 | Benchmark queue và NVS host | Đo thời gian ghi/commit/erase NVS và áp lực journal/staging trên phần cứng với tải cách ly. |
 
 Giữ FIFO production theo checklist F05. COM7 giữ đóng trong phiên thụ động. [Bàn thử Phase 9](../phase-9/HARDWARE_ACCEPTANCE_REPORT.md) · [An toàn reset](../../smart-connectivity-release/HARDWARE_SAFETY_VERIFICATION.md)
+
+## Phát hành An Tâm 1.3.1
+
+HW-03 có xác nhận thao tác với ba tải được cách ly độc lập. Có log sao lưu và readback app0 COM7. Phép đo điện hoặc tiếp điểm qua reset, ROM và boot còn thiếu. HW-01 cần đo Flame, HW-02 cutoff bơm vật lý, HW-04 cần độ trễ phục hồi mạng có kiểm soát, HW-05 thử mất nguồn với event chưa ACK, và HW-06 cần đo áp lực và thời gian commit NVS thật.

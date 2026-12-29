@@ -13,3 +13,29 @@
 - [ ] Cohort độc lập và nhãn xác nhận trước Shadow Mode.
 
 [Ma trận](PRODUCT_ACCEPTANCE_MATRIX.csv) · [Blocker](REMAINING_BLOCKERS.md)
+
+## Phát hành An Tâm 1.3.1
+
+| ID | Hạng mục | Trạng thái | Bước kiểm tra tiếp |
+|---|---|---|---|
+| R01 | Hợp nhất firmware | FIXED_LOCAL | Nghiệm thu quét trên ESP32 |
+| R02 | Smart Connectivity | PASS_STAGING | Kiểm tra A 2,4 GHz và fallback B |
+| R03 | Form kết nối Wi-Fi | PASS_STAGING | Chạy trên APK đã cài |
+| R04 | Nhập mã OLED | PASS_STAGING | Nghiệm thu phiên mới trên bo |
+| R05 | Tương phản và thông báo | PASS_STAGING | Xem lớp thông báo trong Android thực |
+| R06 | Responsive | PASS_STAGING | Kiểm bàn phím Android |
+| R07 | Biểu đồ | PASS_REAL | Kiểm thêm cập nhật realtime trong phiên live |
+| R08 | Portal SoftAP | PASS_STAGING | Chạy captive portal đến MQTT thật |
+| R09 | Build firmware thật | BUILD_PASS | Kiểm image đang chạy |
+| R10 | Nạp COM7 | FLASH_VERIFIED | Xác minh build runtime và kết nối |
+| R11 | Web và APK | PASS_REAL | Nghiệm thu các màn hình kết nối trên 1.3.1 |
+| R12 | Hosting | PASS_PRODUCTION | Kiểm tra phiên Web xác thực |
+| R13-SCAN | Wi-Fi Scan online và offline | PASS_REAL | Lưu kết quả 3/3 online và 3/3 Android offline |
+| R13 | BLE offline, SoftAP và mạng A thật | BLOCKED | 3 lượt online và 3 offline, SoftAP đến MQTT |
+| R14 | HW-01–06 | BLOCKED | Đo các HW còn thiếu |
+| R15 | Nghiên cứu và FCM | INHERITED_PASS | Giữ kết quả I07 PASS_OWNER_CONFIRMED |
+| R16 | GitHub | BLOCKED | Merge sau nghiệm thu |
+| R17 | Bàn giao | BUILD_PASS | Đối chiếu SHA-256 với tệp nhận được |
+| R18 | Checkpoint | FIXED_LOCAL | Tiếp tục theo các điều kiện chưa đạt |
+
+Rule V3 giữ nguyên 141 rule, 33 chuyển trạng thái, 7 trạng thái, HOT 32/30 °C, cutoff bơm 30 giây, F11, guard GPIO, watchdog, durable outbox, ACK và watermark theo đối chiếu vùng mã thay đổi. FCM kế thừa PASS_OWNER_CONFIRMED.
