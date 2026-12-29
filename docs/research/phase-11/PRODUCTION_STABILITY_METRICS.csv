@@ -1,0 +1,20 @@
+Chỉ số,Kết quả,Đơn vị,Khoảng từ UTC,Khoảng đến UTC,Nguồn,Giới hạn
+Thời lượng,21.0,phút,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,Supabase server Date,Snapshot tạm
+Record đã lưu,115,record,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Không phải số gói MQTT
+Gap P50,10090,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Không gồm biên cửa sổ
+Gap P95,12058,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Không gồm biên cửa sổ
+Gap max,15459,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Không gồm biên cửa sổ
+Gap lớn hơn 25s,0,khoảng,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Cần bằng chứng riêng để xác định nguyên nhân
+Biên đầu,10890,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Đến mẫu đầu tiên
+Biên cuối,1486,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Từ mẫu cuối đến lúc chốt
+Jitter P95,1968,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Độ lệch tuyệt đối khỏi median của gap dương tới 25s
+DEVICE_OFFLINE,0,event,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,Events,Góc nhìn backend
+DEVICE_ONLINE,0,event,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,Events,Góc nhìn backend
+Cặp OFFLINE→ONLINE,0,cặp,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,Events,Không đại diện số reconnect MQTT
+P95 OFFLINE→ONLINE,Chưa đo,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,Events,Chỉ tính khi thấy cặp
+Timestamp trùng,0,record,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Record đã được backend chấp nhận
+ID trùng,0,record,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Record đã được backend chấp nhận
+Timestamp lỗi,0,record,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Timestamp truy vấn được
+Uptime giảm,1,lần,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Chưa xác định nguyên nhân hoặc reset/watchdog
+Latency Wi-Fi/MQTT,Chưa đo,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,Thiếu quan sát tại từng chặng,Không suy từ gap giữa record
+Sequence/watermark lịch sử,Không có,—,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,Schema hiện có,WS Phase 10 chỉ có chuỗi điểm

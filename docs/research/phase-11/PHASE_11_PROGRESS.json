@@ -1,0 +1,377 @@
+{
+  "project": "An Tâm",
+  "phase": "11A–11F",
+  "checkpoint": "Release and research handover with observation pending",
+  "parentMain": "62c6f1d4792ed4267f2d169f40096b23f562eb0d",
+  "sourceCommit": "9a36960d307f93e4568c2235734564765633366e",
+  "githubVerification": "evidence/github-sync.json",
+  "observation": {
+    "status": "OBSERVATION_PENDING",
+    "fromUtc": "2026-12-29T21:35:40Z",
+    "chosen48hUtc": "2026-12-31T21:35:40Z",
+    "limit72hUtc": "2027-01-01T21:35:40Z"
+  },
+  "tasks": [
+    {
+      "id": "A1",
+      "phase": "11A",
+      "inherited": "Android 1.3.1 reproduced",
+      "status": "PASS_REAL",
+      "commit": "9a36960d307f93e4568c2235734564765633366e",
+      "commitEvidence": null,
+      "evidence": [
+        "ANDROID_UI_FINAL_POLISH.md",
+        "evidence/android-wifi-before.png",
+        "evidence/android-wifi-after.png",
+        "evidence/android-wifi-keyboard.png"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": "1.3.2 / 8",
+      "checksum": "d7390e473978d0e4e11ac36ec37218272a2e099b72938161947534aeb22c07e9",
+      "deployStatus": "signed_local_artifact_installed_with_owner_authorization",
+      "observedAtUtc": null,
+      "remaining": null,
+      "blockedCondition": null,
+      "nextAction": "Use the 1.3.2 APK"
+    },
+    {
+      "id": "A2",
+      "phase": "11A",
+      "inherited": "Web five charts; Android temperature 24h",
+      "status": "PASS_REAL",
+      "commit": "9a36960d307f93e4568c2235734564765633366e",
+      "commitEvidence": null,
+      "evidence": [
+        "ANDROID_CHARTS_ACCEPTANCE.md",
+        "evidence/android-chart-review.jpg"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": "1.3.2 / 8",
+      "checksum": "d7390e473978d0e4e11ac36ec37218272a2e099b72938161947534aeb22c07e9",
+      "deployStatus": "signed_local_artifact_installed_with_owner_authorization",
+      "observedAtUtc": null,
+      "remaining": "Direct canvas tooltip tap and full offline UI on phone",
+      "blockedCondition": null,
+      "nextAction": "Use the verified five series; keep other branches scoped to observed checks"
+    },
+    {
+      "id": "A3",
+      "phase": "11A",
+      "inherited": "Existing visual design and Android navigation",
+      "status": "PASS_REAL",
+      "commit": "9a36960d307f93e4568c2235734564765633366e",
+      "commitEvidence": null,
+      "evidence": [
+        "ANDROID_UI_FINAL_POLISH.md",
+        "evidence/insets-regression.log"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": "1.3.2 / 8",
+      "checksum": "d7390e473978d0e4e11ac36ec37218272a2e099b72938161947534aeb22c07e9",
+      "deployStatus": "signed_local_artifact_installed_with_owner_authorization",
+      "observedAtUtc": null,
+      "remaining": null,
+      "blockedCondition": null,
+      "nextAction": "On-device appearance restored"
+    },
+    {
+      "id": "A4",
+      "phase": "11A",
+      "inherited": "1.3.1 production certificate",
+      "status": "BUILD_PASS",
+      "commit": "9a36960d307f93e4568c2235734564765633366e",
+      "commitEvidence": null,
+      "evidence": [
+        "PRODUCTION_RELEASE_REPORT.md",
+        "evidence/android-release.json"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": "1.3.2 / 8",
+      "checksum": "d7390e473978d0e4e11ac36ec37218272a2e099b72938161947534aeb22c07e9",
+      "deployStatus": "signed_local_artifact_installed_with_owner_authorization",
+      "observedAtUtc": null,
+      "remaining": null,
+      "blockedCondition": null,
+      "nextAction": "Distribute signed APK file"
+    },
+    {
+      "id": "B",
+      "phase": "11B",
+      "inherited": "Phase 10 authenticated HTTP 101 and firmware readback",
+      "status": "OBSERVATION_PENDING",
+      "commit": "9a36960d307f93e4568c2235734564765633366e",
+      "commitEvidence": null,
+      "evidence": [
+        "PRODUCTION_STABILITY_REPORT.md",
+        "PRODUCTION_STABILITY_METRICS.csv",
+        "evidence/observation-job.json"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": null,
+      "checksum": null,
+      "deployStatus": "existing_production_release",
+      "observedAtUtc": "2026-12-29T21:35:40Z",
+      "remaining": "48-hour fixed window open",
+      "blockedCondition": null,
+      "nextAction": "Read Supabase at the scheduled closeout"
+    },
+    {
+      "id": "C1",
+      "phase": "11C",
+      "inherited": "Scan 3/3 online; 3/3 offline; BLE offline; SoftAP save; MQTT recovery",
+      "status": "INHERITED_PASS",
+      "commit": null,
+      "commitEvidence": "Phase 11 docs commit in evidence/github-sync.json",
+      "evidence": [
+        "NETWORK_RECOVERY_FINAL_REPORT.md"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": null,
+      "checksum": null,
+      "deployStatus": "existing_production_release",
+      "observedAtUtc": null,
+      "remaining": null,
+      "blockedCondition": null,
+      "nextAction": "Use Phase 10 evidence without repeating passed tests"
+    },
+    {
+      "id": "C2",
+      "phase": "11C",
+      "inherited": "SoftAP open session saved A",
+      "status": "BLOCKED",
+      "commit": null,
+      "commitEvidence": "Phase 11 docs commit in evidence/github-sync.json",
+      "evidence": [
+        "SOFTAP_AUTO_ACTIVATION_REPORT.md"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": null,
+      "checksum": null,
+      "deployStatus": "existing_production_release",
+      "observedAtUtc": null,
+      "remaining": "Autonomous SoftAP with all stored APs down",
+      "blockedCondition": "A is outside owner administration; no approved isolated network window",
+      "nextAction": "Keep installed profiles and fallback"
+    },
+    {
+      "id": "C3",
+      "phase": "11C",
+      "inherited": "Timeout 39 then successful retry",
+      "status": "INHERITED_PASS",
+      "commit": null,
+      "commitEvidence": "Phase 11 docs commit in evidence/github-sync.json",
+      "evidence": [
+        "NETWORK_RECOVERY_FINAL_REPORT.md"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": null,
+      "checksum": null,
+      "deployStatus": "existing_production_release",
+      "observedAtUtc": null,
+      "remaining": "Environment-level timeout cause not established",
+      "blockedCondition": null,
+      "nextAction": "Keep current firmware absent a reproducible regression"
+    },
+    {
+      "id": "C4",
+      "phase": "11C",
+      "inherited": "Fallback and MQTT recovery reported by owner",
+      "status": "PASS_OWNER_CONFIRMED",
+      "commit": null,
+      "commitEvidence": "Phase 11 docs commit in evidence/github-sync.json",
+      "evidence": [
+        "NETWORK_RECOVERY_FINAL_REPORT.md",
+        "PRODUCTION_STABILITY_METRICS.csv"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": null,
+      "checksum": null,
+      "deployStatus": "existing_production_release",
+      "observedAtUtc": null,
+      "remaining": "Instrumented Wi-Fi and MQTT recovery latency and jitter",
+      "blockedCondition": "Need aligned link, DHCP, MQTT and telemetry clocks",
+      "nextAction": "Keep backend gap metrics separately"
+    },
+    {
+      "id": "C5",
+      "phase": "11C",
+      "inherited": "af01c21 verified via COM7",
+      "status": "NOT_APPLICABLE",
+      "commit": null,
+      "commitEvidence": "Phase 11 docs commit in evidence/github-sync.json",
+      "evidence": [
+        "PRODUCTION_RELEASE_REPORT.md"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": null,
+      "checksum": null,
+      "deployStatus": "existing_production_release",
+      "observedAtUtc": null,
+      "remaining": null,
+      "blockedCondition": null,
+      "nextAction": "Use af01c21"
+    },
+    {
+      "id": "D01-D03",
+      "phase": "11D",
+      "inherited": "Host timing and prior ROM flashing readback",
+      "status": "BLOCKED",
+      "commit": null,
+      "commitEvidence": "Phase 11 docs commit in evidence/github-sync.json",
+      "evidence": [
+        "HARDWARE_ACCEPTANCE_FINAL.md"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": null,
+      "checksum": null,
+      "deployStatus": "existing_production_release",
+      "observedAtUtc": null,
+      "remaining": "Flame, GPIO/relay, actual cutoff and reset pulses",
+      "blockedCondition": "Suitable isolated bench and instruments not verified",
+      "nextAction": "Use existing host results with scope labels"
+    },
+    {
+      "id": "D04",
+      "phase": "11D",
+      "inherited": "Automatic fallback and MQTT recovery tested by owner",
+      "status": "PASS_OWNER_CONFIRMED",
+      "commit": null,
+      "commitEvidence": "Phase 11 docs commit in evidence/github-sync.json",
+      "evidence": [
+        "HARDWARE_ACCEPTANCE_FINAL.md",
+        "NETWORK_RECOVERY_FINAL_REPORT.md"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": null,
+      "checksum": null,
+      "deployStatus": "existing_production_release",
+      "observedAtUtc": null,
+      "remaining": "Recovery latency and handoff jitter unmeasured",
+      "blockedCondition": null,
+      "nextAction": "Keep owner-confirmed status"
+    },
+    {
+      "id": "D05-D06",
+      "phase": "11D",
+      "inherited": "Host ACK/outbox and storage pressure scenarios",
+      "status": "BLOCKED",
+      "commit": null,
+      "commitEvidence": "Phase 11 docs commit in evidence/github-sync.json",
+      "evidence": [
+        "HARDWARE_ACCEPTANCE_FINAL.md"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": null,
+      "checksum": null,
+      "deployStatus": "existing_production_release",
+      "observedAtUtc": null,
+      "remaining": "Power cut, physical ACK replay and NVS measurements",
+      "blockedCondition": "Instrumented isolated bench and approved safe procedure unavailable",
+      "nextAction": "Retain FIFO production"
+    },
+    {
+      "id": "E1-E4-E6",
+      "phase": "11E",
+      "inherited": "Digital Twin, delivery and Hybrid benchmark evidence",
+      "status": "FIXED_LOCAL",
+      "commit": null,
+      "commitEvidence": "Phase 11 docs commit in evidence/github-sync.json",
+      "evidence": [
+        "SCIENTIFIC_EVIDENCE_MATRIX.csv",
+        "DIGITAL_TWIN_VALIDATION_SUMMARY.md",
+        "FAULT_TOLERANCE_VALIDATION_SUMMARY.md",
+        "RELATED_WORK_COMPARISON.md",
+        "SCIENTIFIC_NOVELTY_FINAL.md"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": null,
+      "checksum": null,
+      "deployStatus": "existing_production_release",
+      "observedAtUtc": null,
+      "remaining": null,
+      "blockedCondition": null,
+      "nextAction": "Use reported host/fixture/cohort scope"
+    },
+    {
+      "id": "E5",
+      "phase": "11E",
+      "inherited": "Seven previously opened Mendeley runs",
+      "status": "BLOCKED",
+      "commit": null,
+      "commitEvidence": "Phase 11 docs commit in evidence/github-sync.json",
+      "evidence": [
+        "HYBRID_AI_INDEPENDENT_VALIDATION.md"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": null,
+      "checksum": null,
+      "deployStatus": "existing_production_release",
+      "observedAtUtc": null,
+      "remaining": "New independent validation",
+      "blockedCondition": "No verified test cohort meeting all required criteria",
+      "nextAction": "Freeze protocol and model until a qualifying cohort is available"
+    },
+    {
+      "id": "F1-F2-F4",
+      "phase": "11F",
+      "inherited": "Existing VI and EN reports, 23-slide deck, A1 and defense",
+      "status": "FIXED_LOCAL",
+      "commit": null,
+      "commitEvidence": "Phase 11 docs commit in evidence/github-sync.json",
+      "evidence": [
+        "COMPETITION_READINESS_REPORT.md",
+        "MANUSCRIPT_UPDATE_VI.md",
+        "MANUSCRIPT_UPDATE_EN.md",
+        "DEFENSE_QA_FINAL.md",
+        "competition-assets/An-Tam-Bao-Ve-Phase-11.pptx",
+        "competition-assets/An-Tam-Poster-Phase-11-A1.pdf"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": null,
+      "checksum": null,
+      "deployStatus": "existing_production_release",
+      "observedAtUtc": null,
+      "remaining": "Event-specific submission tailoring",
+      "blockedCondition": "Competition venue and rules not provided",
+      "nextAction": "Demo materials are usable"
+    },
+    {
+      "id": "F3",
+      "phase": "11F",
+      "inherited": "Phase 10 storyboard",
+      "status": "FIXED_LOCAL",
+      "commit": null,
+      "commitEvidence": "Phase 11 docs commit in evidence/github-sync.json",
+      "evidence": [
+        "DEMO_VIDEO_PRODUCTION_PLAN.md"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": null,
+      "checksum": null,
+      "deployStatus": "existing_production_release",
+      "observedAtUtc": null,
+      "remaining": "Actual video footage and cut",
+      "blockedCondition": "No actual footage collected in this phase",
+      "nextAction": "Record against 1/3/5 min script"
+    },
+    {
+      "id": "FCM",
+      "phase": "11C",
+      "inherited": "I07 confirmation by owner",
+      "status": "PASS_OWNER_CONFIRMED",
+      "commit": null,
+      "commitEvidence": "Phase 11 docs commit in evidence/github-sync.json",
+      "evidence": [
+        "MASTER_PROJECT_CHECKLIST.md"
+      ],
+      "buildId": "af01c21",
+      "releaseVersion": null,
+      "checksum": null,
+      "deployStatus": "existing_production_release",
+      "observedAtUtc": null,
+      "remaining": null,
+      "blockedCondition": null,
+      "nextAction": "Reuse Phase 10 evidence"
+    }
+  ]
+}
