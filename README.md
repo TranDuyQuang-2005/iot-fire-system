@@ -119,7 +119,12 @@ Khoảng tin cậy chính xác 95% cho recall ở ca COMMON_SENSOR sạch là 0,
 
 Một quyết định có thể thất bại ở logic nguồn, trong đường giao nhận hoặc tại điều kiện sử dụng dữ liệu. Twin kiểm tra state và actuator ở cùng logic nguồn. Replay đường truyền thay đổi policy giao nhận trên cùng workload và đo riêng commit, deadline và freshness. Hybrid công bố cả dự báo và UNKNOWN trên đầu vào còn hợp lệ. Kiểm thử thay advisory mà giữ nguyên state và actuator nối phần đánh giá nghiên cứu với ranh giới Rule V3. Kịch bản Mendeley có thêm 21 commit đến hạn và vẫn có 0 frame live đủ điều kiện minh họa vì sao ba lớp cần được đánh giá cùng nhau. [Thiết kế tích hợp](docs/research/phase-8/INTEGRATED_RESEARCH_ARCHITECTURE.md) · [Kết quả đối chứng](docs/research/phase-8/FAULT_TOLERANCE_AI_IMPACT.md)
 
-```mermaid
+![Sơ đồ tích hợp Digital Twin, giao nhận, freshness và Hybrid AI](docs/assets/readme/research-integration.png)
+
+<details>
+<summary>Mã nguồn Mermaid</summary>
+
+```text
 flowchart TD
     Rule["ESP32 · Rule V3"] --> Loads["Điều khiển tại biên"]
     Rule --> Source["Telemetry và sự kiện"]
@@ -132,9 +137,16 @@ flowchart TD
     Hybrid --> Evidence
 ```
 
+</details>
+
 ## Kiến trúc và công nghệ
 
-```mermaid
+![Sơ đồ kiến trúc ESP32, production, development và nghiên cứu ngoại tuyến](docs/assets/readme/system-architecture.png)
+
+<details>
+<summary>Mã nguồn Mermaid</summary>
+
+```text
 flowchart TD
     Sensors["DHT22 · MQ-2 · Flame"] --> Board["ESP32 · Rule Engine V3"]
     Board --> Hardware["OLED · Relay bơm và quạt · Còi · LED"]
@@ -160,6 +172,8 @@ flowchart TD
     end
     DB -. "Trích xuất được phép" .-> Research
 ```
+
+</details>
 
 Android thực hiện provisioning qua BLE hoặc SoftAP trực tiếp với ESP32. Firmware dùng nhóm topic `iot/fire/device/<device-id>/` cho `telemetry`, `event`, `command`, `command-response` và `event-ack`. Production dùng WebSocket xác thực tại `/realtime`, REST và webhook EMQX; gói Android dùng cấu hình Worker production đã xác minh. SignalR `/iotHub` thuộc hướng ASP.NET Core và cấu hình frontend development. Đường lệnh production qua API phân quyền và EMQX, sau đó firmware kiểm tra mode, trạng thái và guard. [Nghiệm thu end-to-end](docs/research/phase-10/PRODUCTION_END_TO_END_REPORT.md) · [Cấu hình frontend](frontend/src/environments/environment.ts) · [Hợp đồng Worker](cloudflare/worker/src/index.ts) · [Compose development](docker-compose.yml)
 
@@ -189,7 +203,12 @@ Android thực hiện provisioning qua BLE hoặc SoftAP trực tiếp với ESP
 
 Sơ đồ rút gọn nhóm bốn trạng thái trước xử lý cháy để thể hiện đường ưu tiên chung. Sau các nhánh giữ trạng thái xử lý cháy, firmware xét Flame xác nhận, tổ hợp HIGH_RISK, khí/khói, rồi HOT. HOT vào từ 32 °C khi thỏa điều kiện đo, giữ khi trên 30 °C và thoát tại 30 °C hoặc thấp hơn nếu không có nhánh ưu tiên khác. ADC MQ-2 dùng hysteresis; tín hiệu Flame xác nhận có thể dẫn đến FIRE độc lập với MQ-2. Cutoff bơm 30 giây thuộc logic actuator, không tự đổi FIRE thành POST_FIRE. [Rule Baseline V3](docs/audit/phase-0c/RULE_BASELINE_V3.json) · [33 điều kiện chuyển/giữ](docs/audit/phase-0c/STATE_TRANSITIONS_V3.csv) · [Hàm state machine](firmware/src/main.cpp#L364)
 
-```mermaid
+![Sơ đồ bảy trạng thái và các nhóm chuyển của Rule Engine V3](docs/assets/readme/rule-v3-state-machine.png)
+
+<details>
+<summary>Mã nguồn Mermaid</summary>
+
+```text
 stateDiagram-v2
     direction TB
     state "Trước xử lý cháy" as Monitoring {
@@ -216,6 +235,8 @@ stateDiagram-v2
     POST_FIRE --> FIRE : Flame xác nhận lại
     POST_FIRE --> Monitoring : RESET F11 về NORMAL
 ```
+
+</details>
 
 Baseline ghi 141 rule và 33 điều kiện chuyển/giữ, gồm boot, hold và guard. Cạnh đi vào POST_FIRE cần mẫu môi trường mới, lửa sạch đủ lâu và khói dưới mức nghiêm trọng. Khi phục hồi fence sau boot, đầu ra bơm bị khóa theo guard. RESET F11 cần dữ liệu DHT hợp lệ và còn mới, điều kiện sạch lửa/khí và xác minh tại chỗ theo hợp đồng lệnh. AUTO/MANUAL chịu các guard an toàn; ví dụ quạt bị chặn ở trạng thái nguy cơ tương ứng. Firmware có cơ chế watchdog và fence bơm khi reboot. F05 lưu sự kiện có giới hạn và chống trùng qua ID; F16 giữ watermark để hạn chế frame cũ. Bằng chứng host xác nhận hành vi logic trong fixture; số đo điện lúc reset, cutoff tại tiếp điểm và độ trễ Flame vẫn còn thiếu. [Parity firmware](docs/audit/phase-0c/FIRMWARE_PARITY_REPORT.md) · [RESET F11](docs/audit/hardware-acceptance/F11_ACCEPTANCE_REPORT.md) · [F16](docs/audit/hardware-acceptance/F16_STAGING_REPORT.md) · [HW‑01–06](docs/research/phase-11/HARDWARE_ACCEPTANCE_FINAL.md)
 
