@@ -12,6 +12,7 @@
 #include <time.h>
 #include "provisioning_policy.h"
 #include "wifi_profiles.h"
+#include "wifi_scan_schedule.h"
 #include "wifi_setup_page.h"
 
 #ifndef ANTAM_BLE_PROVISIONING
@@ -191,6 +192,10 @@ class WifiConnectivity {
   uint8_t activeIndex_ = NoProfile;
   uint32_t finishAt_ = 0;
   uint32_t setupRetryAt_ = 0;
+#if defined(ANTAM_SCAN_DIAGNOSTICS)
+  uint32_t scanDiagnosticId_ = 0;
+  uint32_t scanDiagnosticStarted_ = 0;
+#endif
   uint32_t connectDeadline_ = 0;
   uint32_t startingIpGeneration_ = 0;
   uint32_t nextAttemptAt_ = 0;
@@ -332,6 +337,9 @@ class WifiConnectivity {
       result["phase"] = phase_;
       result["profiles"] = profiles_.count;
       result["networks"] = scanCount_;
+#if defined(ANTAM_BUILD_ID)
+      result["build"] = ANTAM_BUILD_ID;
+#endif
       String response;
       serializeJson(result, response);
       return response;
@@ -404,6 +412,8 @@ class WifiConnectivity {
   }
 
   void applyPending(uint32_t now) {
+    // An association already in flight owns the station radio until it settles.
+    if (pending_.op == Op::Scan && !wifiScanCanStart(connecting_)) return;
     const auto request = pending_;
     pending_ = {};
     if (mode_ == Mode::None || !permitted_.load()) return;
@@ -412,13 +422,25 @@ class WifiConnectivity {
       case Op::Close:
         stopSetup();
         break;
-      case Op::Scan:
+      case Op::Scan: {
         scanCount_ = 0;
+#if defined(ANTAM_SCAN_DIAGNOSTICS)
+        ++scanDiagnosticId_;
+        scanDiagnosticStarted_ = now;
+        const auto heapBefore = ESP.getFreeHeap();
+#endif
         WiFi.scanDelete();
         // Arduino ESP32 2.0.17 sets the active minimum to 100 ms.
-        scanActive_ = WiFi.scanNetworks(true, false, false, 120) == WIFI_SCAN_RUNNING;
+        const int started = WiFi.scanNetworks(true, false, false, 120);
+        scanActive_ = started == WIFI_SCAN_RUNNING;
         phase_ = scanActive_ ? "busy" : "failed";
+#if defined(ANTAM_SCAN_DIAGNOSTICS)
+        Serial.printf("[WIFI_SCAN] id=%lu stage=start rc=%d mode=%d sta=%d reconnect=%u heap_before=%lu heap_after=%lu\n",
+                      (unsigned long)scanDiagnosticId_, started, int(WiFi.getMode()), int(WiFi.status()),
+                      unsigned(connecting_), (unsigned long)heapBefore, (unsigned long)ESP.getFreeHeap());
+#endif
         break;
+      }
       case Op::Connect:
         testing_ = true;
         remember_ = request.remember;
@@ -469,6 +491,12 @@ class WifiConnectivity {
     }
     WiFi.scanDelete();
     phase_ = result >= 0 ? "scan_ready" : "failed";
+#if defined(ANTAM_SCAN_DIAGNOSTICS)
+    Serial.printf("[WIFI_SCAN] id=%lu stage=complete rc=%d elapsed_ms=%lu networks=%u mode=%d sta=%d reconnect=%u heap_after=%lu\n",
+                  (unsigned long)scanDiagnosticId_, result, (unsigned long)(millis() - scanDiagnosticStarted_),
+                  unsigned(scanCount_), int(WiFi.getMode()), int(WiFi.status()), unsigned(connecting_),
+                  (unsigned long)ESP.getFreeHeap());
+#endif
   }
 
   void startStation(const WifiProfile& profile, uint8_t index, uint32_t now) {
@@ -572,7 +600,8 @@ class WifiConnectivity {
       }
       return;
     }
-    if (!volatileWifi_ || scanActive_ || !deadlineReached(now, nextAttemptAt_)) return;
+    if (!volatileWifi_ || wifiScanOwnsRadio(pending_.op == Op::Scan, scanActive_) ||
+        !deadlineReached(now, nextAttemptAt_)) return;
     const auto index = profiles_.next(tried_);
     if (index < profiles_.count) {
       tried_ |= 1U << index;
@@ -719,6 +748,13 @@ class WifiConnectivity {
                                               session, input, size, &output, &length);
     if (result == ESP_OK && output && length > 0) item.setValue(output, length);
     else if (handshake) self.policy_.rejectedProof();
+#if defined(ANTAM_SCAN_DIAGNOSTICS)
+    if (!handshake && self.scanDiagnosticId_) {
+      Serial.printf("[WIFI_SCAN] id=%lu stage=gatt request_bytes=%u response_bytes=%u result=%d att=write_read\n",
+                    (unsigned long)self.scanDiagnosticId_, unsigned(size), length > 0 ? unsigned(length) : 0,
+                    int(result));
+    }
+#endif
     free(output);
   }
 
