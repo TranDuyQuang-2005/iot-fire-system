@@ -1,4 +1,14 @@
 :host { display: block; }
+:host(.android-insets)::before {
+  content:"";
+  position:fixed;
+  inset:0 0 auto;
+  block-size:var(--app-safe-top);
+  background:var(--mobile-background);
+  z-index:15;
+  pointer-events:none;
+}
+:host(.android-insets) a.secondary-button { color:var(--accent); }
 .app-shell { min-height: 100dvh; padding-inline: var(--app-safe-left) var(--app-safe-right); }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px max(22px, calc((100% - 1240px) / 2)); background: var(--surface); border-bottom: 1px solid var(--line); min-height: 70px; }
 .brand, .nav-item, .icon-button, .language-choices button, .text-button, .primary-button, .secondary-button, .quick-pets { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }

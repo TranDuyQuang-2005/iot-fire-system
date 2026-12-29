@@ -1,5 +1,19 @@
 :host { display:block; min-height:100dvh; color:var(--foreground); background:var(--background); }
 .setup-page { max-width:67rem; margin:auto; padding: max(1rem,var(--app-safe-top)) max(1rem,var(--app-safe-right)) calc(2rem + var(--app-safe-bottom)) max(1rem,var(--app-safe-left)); }
+:host(.android-insets) {
+  block-size:100dvh;
+  min-block-size:0;
+  padding-block:var(--app-safe-top) var(--app-safe-bottom);
+  box-sizing:border-box;
+}
+:host(.android-insets) .setup-page {
+  block-size:100%;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  padding-block:1rem 2rem;
+  scroll-padding-block:1rem;
+  box-sizing:border-box;
+}
 .back-link { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; color:var(--accent); font-weight:700; text-decoration-thickness:.08em; text-underline-offset:.2em; }
 .setup-heading { display:flex; align-items:center; gap:1rem; margin:.65rem 0 1.2rem; padding: clamp(1rem,4vw,2rem); border-radius:1.3rem; background:var(--accent-soft); border:1px solid var(--accent-border); }
 .setup-heading h1 { font-size:clamp(1.65rem,4vw,2.45rem); line-height:1.13; letter-spacing:-.035em; margin:0 0 .35rem; }
