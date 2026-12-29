@@ -53,6 +53,10 @@ class WifiConnectivity {
     hasDisplay_ = hasDisplay;
     WiFi.onEvent([this](arduino_event_id_t, arduino_event_info_t) { ++ipGeneration_; },
                  ARDUINO_EVENT_WIFI_STA_GOT_IP);
+    WiFi.onEvent([this](arduino_event_id_t, arduino_event_info_t info) {
+      scanStatus_.store(info.wifi_scan_done.status);
+      ++scanEvents_;
+    }, ARDUINO_EVENT_WIFI_SCAN_DONE);
 #if defined(ANTAM_SCAN_DIAGNOSTICS)
     WiFi.onEvent([this](arduino_event_id_t, arduino_event_info_t) { ++associationGeneration_; },
                  ARDUINO_EVENT_WIFI_STA_CONNECTED);
@@ -126,7 +130,7 @@ class WifiConnectivity {
     serviceBleDiscovery(now);
 #endif
     if (pending_.op != Op::None) applyPending(now);
-    if (scanActive_) finishScan();
+    if (scanActive_) finishScan(now);
     serviceStation(now);
     if (mode_ == Mode::None && policy_.mayOpenAutomatically(
           now, permitted_.load(), wifiOnline_, cycleExhausted_)) open(Mode::Automatic, now);
@@ -185,6 +189,11 @@ class WifiConnectivity {
   bool wifiOnline_ = false;
   bool mqttOnline_ = false;
   bool scanActive_ = false;
+  std::atomic<uint32_t> scanEvents_{0};
+  std::atomic<uint32_t> scanStatus_{0};
+  uint32_t scanEventsAtStart_ = 0;
+  uint32_t scanStarted_ = 0;
+  uint32_t scanRetryAfter_ = 0;
   bool connecting_ = false;
   bool testing_ = false;
   bool remember_ = false;
@@ -200,7 +209,6 @@ class WifiConnectivity {
   uint32_t setupRetryAt_ = 0;
 #if defined(ANTAM_SCAN_DIAGNOSTICS)
   uint32_t scanDiagnosticId_ = 0;
-  uint32_t scanDiagnosticStarted_ = 0;
   std::atomic<uint32_t> associationGeneration_{0};
   std::atomic<unsigned> lastStaReason_{0};
   uint32_t startingAssociationGeneration_ = 0;
@@ -426,7 +434,8 @@ class WifiConnectivity {
 
   void applyPending(uint32_t now) {
     // An association already in flight owns the station radio until it settles.
-    if (pending_.op == Op::Scan && !wifiScanCanStart(connecting_)) return;
+    if (pending_.op == Op::Scan && (!wifiScanCanStart(connecting_) ||
+        (scanRetryAfter_ && !deadlineReached(now, scanRetryAfter_)))) return;
     const auto request = pending_;
     pending_ = {};
     if (mode_ == Mode::None || !permitted_.load()) return;
@@ -439,10 +448,12 @@ class WifiConnectivity {
         scanCount_ = 0;
 #if defined(ANTAM_SCAN_DIAGNOSTICS)
         ++scanDiagnosticId_;
-        scanDiagnosticStarted_ = now;
         const auto heapBefore = ESP.getFreeHeap();
 #endif
         WiFi.scanDelete();
+        scanRetryAfter_ = 0;
+        scanEventsAtStart_ = scanEvents_.load();
+        scanStarted_ = now;
         // Arduino ESP32 2.0.17 sets the active minimum to 100 ms.
         const int started = WiFi.scanNetworks(true, false, false, 120);
         scanActive_ = started == WIFI_SCAN_RUNNING;
@@ -485,9 +496,19 @@ class WifiConnectivity {
     }
   }
 
-  void finishScan() {
-    const int result = WiFi.scanComplete();
-    if (result == WIFI_SCAN_RUNNING) return;
+  void finishScan(uint32_t now) {
+    const bool eventReceived = scanEvents_.load() != scanEventsAtStart_;
+    if (wifiScanWaiting(now, scanStarted_, eventReceived)) return;
+    int result = WIFI_SCAN_FAILED;
+    if (eventReceived) {
+      // The Arduino event dispatcher has already cached the completed scan records.
+      if (scanStatus_.load() == 0) result = WiFi.scanComplete();
+    } else {
+      esp_wifi_scan_stop();
+      // Release the Arduino scanning flag after an aborted scan whose callback is missing.
+      WiFi.scanComplete();
+      scanRetryAfter_ = now + 500;
+    }
     scanActive_ = false;
     for (int i = 0; i < result; ++i) {
       const auto ssid = WiFi.SSID(i);
@@ -502,13 +523,14 @@ class WifiConnectivity {
       scan_[index].rssi = signal;
       scan_[index].secured = WiFi.encryptionType(i) != WIFI_AUTH_OPEN;
     }
-    WiFi.scanDelete();
+    if (eventReceived) WiFi.scanDelete();
     phase_ = result >= 0 ? "scan_ready" : "failed";
 #if defined(ANTAM_SCAN_DIAGNOSTICS)
-    Serial.printf("[WIFI_SCAN] id=%lu stage=complete rc=%d elapsed_ms=%lu networks=%u mode=%d sta=%d reconnect=%u heap_after=%lu\n",
-                  (unsigned long)scanDiagnosticId_, result, (unsigned long)(millis() - scanDiagnosticStarted_),
+    Serial.printf("[WIFI_SCAN] id=%lu stage=complete rc=%d elapsed_ms=%lu networks=%u mode=%d sta=%d reconnect=%u heap_after=%lu sdk_event=%u sdk_status=%lu\n",
+                  (unsigned long)scanDiagnosticId_, result, (unsigned long)(now - scanStarted_),
                   unsigned(scanCount_), int(WiFi.getMode()), int(WiFi.status()), unsigned(connecting_),
-                  (unsigned long)ESP.getFreeHeap());
+                  (unsigned long)ESP.getFreeHeap(), unsigned(eventReceived),
+                  (unsigned long)(eventReceived ? scanStatus_.load() : UINT32_MAX));
 #endif
   }
 
