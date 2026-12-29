@@ -265,7 +265,7 @@
           @for (item of visibleNotifications; track item.id) {
             <button class="notification-item" type="button" [class.unread]="!item.read" [ngClass]="severityTone(item.severity)" (click)="openNotification(item)">
               <span class="metric-icon"><svg aria-hidden="true"><use [attr.href]="item.severity === 'CRITICAL' ? '#icon-flame' : '#icon-bell'"></use></svg></span>
-              <span><strong>{{ ui.text(item.title) }}</strong><small>{{ item.category === "CONTROL" ? commandFeedback(item.message) : ui.text(item.message) }}</small><time>{{ ui.date(item.createdAt) }}</time></span>
+              <span><span class="notification-title"><strong>{{ ui.text(item.title) }}</strong><span class="severity-badge">{{ ui.text(severityLabel(item.severity)) }}</span></span><small>{{ item.category === "CONTROL" ? commandFeedback(item.message) : ui.text(item.message) }}</small><time>{{ ui.date(item.createdAt) }}</time></span>
             </button>
           } @empty { <p class="empty-state">{{ ui.text('Chưa có thông báo phù hợp.') }}</p> }
         </section>
