@@ -3,15 +3,18 @@
     <strong>{{ display(metricValue(latest(), metric())) }}</strong></div>
   @if (!compact() && extent(); as range) {
     <div class="trend-stats"><span>{{ ui.text("Thấp nhất") }} <b>{{ display(range.min) }}</b></span>
-      <span>{{ ui.text("Cao nhất") }} <b>{{ display(range.max) }}</b></span></div>
+      <span>{{ ui.text("Cao nhất") }} <b>{{ display(range.max) }}</b></span>
+      @if (metric() !== 'flameConfirmed') { <span>{{ ui.text('Trung bình mẫu') }} <b>{{ display(range.average) }}</b></span> }
+      <span>{{ ui.number(range.count) }} {{ ui.text('mẫu đang xem') }}</span></div>
   }
   @if (extent()) {
     <div class="trend-plot" [class.compact]="compact()">
       <canvas #plot role="img" [attr.aria-label]="ui.text(config().label) + ' · ' + ui.text('Xu hướng theo thời gian')"></canvas>
     </div>
     @if (!compact()) {
+      @if (validSamples().at(-1); as last) { <p class="chart-updated">{{ ui.text('Mẫu cuối đang xem') }} · {{ ui.date(sampleTime(last.x), true) }}</p> }
       <label class="chart-inspect">{{ ui.text("Xem giá trị theo thời điểm") }}
-        <input type="range" min="0" [max]="readings().length - 1" [value]="cursor() ?? readings().length - 1"
+        <input type="range" min="0" [max]="validSamples().length - 1" [value]="cursor() ?? validSamples().length - 1"
           (input)="inspect($any($event.target).valueAsNumber)" [attr.aria-valuetext]="sampleLabel()">
         <output>{{ sampleLabel() }}</output>
       </label>

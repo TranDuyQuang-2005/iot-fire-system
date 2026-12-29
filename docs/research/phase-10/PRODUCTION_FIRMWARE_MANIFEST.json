@@ -1,0 +1,30 @@
+{
+  "status": "BUILD_PASS",
+  "buildId": "af01c21",
+  "board": "esp32dev",
+  "device": "ESP32_001",
+  "configChecks": [
+    "productionBroker",
+    "tls8883",
+    "certificate",
+    "credentialPresent"
+  ],
+  "flashBytes": 1303520,
+  "slotBytes": 1310720,
+  "alignedBytes": 1306624,
+  "sectorHeadroom": 4096,
+  "sha256": "3ea8079cf4cff0ad9ee7c10bfbd617a7239cdf68f18a043403699c1ca659b1d7",
+  "elfSha256": "dd59d70d09700dfdfcc827d6f810e348bce32a784322f339d573fdf67dcbaf2f",
+  "programBytes": 1296945,
+  "ramBytes": 64536,
+  "ramCapacityBytes": 327680,
+  "firmwareCommit": "af01c2100f8dc92579109fdedf0a9caaa47eb5c1",
+  "toolchain": {
+    "platform": "espressif32@6.12.0",
+    "arduinoCore": "2.0.17",
+    "esptool": "4.9.0"
+  },
+  "privateLocation": "E:/iot-fire-secrets/esp32/release-af01c21/.pio/build/esp32dev/",
+  "flashStatus": "FLASH_VERIFIED",
+  "runtimeBuildId": "af01c21"
+}
