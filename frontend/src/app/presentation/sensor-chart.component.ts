@@ -1,6 +1,6 @@
 import { Component, ElementRef, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { Chart } from 'chart.js/auto';
-import type { Plugin } from 'chart.js';
+import type { ChartOptions, Plugin } from 'chart.js';
 import { Appearance } from './appearance';
 import { Metric, metricValue, metrics, Reading } from './dashboard-view';
 
@@ -25,15 +25,32 @@ export class SensorChartComponent {
   readonly metricValue = metricValue;
   private readonly rateNumbers = computed(() => new Intl.NumberFormat(this.ui.locale(), { maximumFractionDigits: 4 }));
 
-  private chart?: Chart<'line', Point[], number>;
+  private readonly instance = signal<Chart<'line', Point[], number> | null>(null);
   private chartLook = '';
 
   config() { return metrics[this.metric()]; }
 
-  readonly extent = computed(() => {
+  readonly samples = computed(() => {
     const metric = this.metric();
-    const values = this.readings().map(reading => metricValue(reading, metric)).filter(value => value !== null);
-    return values.length ? { min: Math.min(...values), max: Math.max(...values) } : null;
+    return this.readings().flatMap(reading => {
+      const x = Date.parse(reading.receivedAt);
+      return Number.isFinite(x) ? [{ x, y: metricValue(reading, metric) }] : [];
+    });
+  });
+
+  readonly validSamples = computed(() => this.samples()
+    .filter((point): point is { x: number; y: number } => point.y !== null));
+
+  readonly extent = computed(() => {
+    const points = this.validSamples();
+    if (!points.length) return null;
+    const values = points.map(point => point.y);
+    return {
+      min: Math.min(...values),
+      max: Math.max(...values),
+      average: values.reduce((sum, value) => sum + value, 0) / values.length,
+      count: values.length
+    };
   });
 
   display(value: number | null): string {
@@ -44,10 +61,12 @@ export class SensorChartComponent {
   }
 
   sampleLabel(): string {
-    const index = Math.min(this.cursor() ?? this.readings().length - 1, this.readings().length - 1);
-    const row = this.readings()[index];
-    return row ? this.ui.date(row.receivedAt, true) + ' · ' + this.display(metricValue(row, this.metric())) : '—';
+    const points = this.validSamples();
+    const row = points[Math.min(this.cursor() ?? points.length - 1, points.length - 1)];
+    return row ? this.ui.date(new Date(row.x).toISOString(), true) + ' · ' + this.display(row.y) : '—';
   }
+
+  sampleTime(timestamp: number): string { return new Date(timestamp).toISOString(); }
 
   inspect(index: number): void { this.cursor.set(index); }
 
@@ -55,48 +74,45 @@ export class SensorChartComponent {
     effect(onCleanup => {
       const canvas = this.plot()?.nativeElement;
       if (!canvas) return;
-      this.chartLook = '';
-      this.chart = new Chart<'line', Point[], number>(canvas, {
-        type: 'line',
-        data: { datasets: [] },
-        options: { responsive: true, maintainAspectRatio: false, animation: false, parsing: false },
-        plugins: [this.eventMarkers()]
+      const chart = new Chart<'line', Point[], number>(canvas, {
+        type: 'line', data: { datasets: [] }, plugins: [this.eventMarkers()]
       });
+      this.chartLook = '';
+      this.instance.set(chart);
       onCleanup(() => {
-        this.chart?.destroy();
-        this.chart = undefined;
+        chart.destroy();
+        this.instance.set(null);
       });
     });
+
     effect(() => {
-      const canvas = this.plot()?.nativeElement;
+      const chart = this.instance();
       const metric = this.metric();
       const palette = this.ui.palette();
       const locale = this.ui.locale();
-      const data: Point[] = [];
-      for (const reading of this.readings()) {
-        const x = Date.parse(reading.receivedAt);
-        const previous = data.at(-1);
-        if (previous && x - previous.x > DISPLAY_GAP_MS) data.push({ x: previous.x + 1, y: null });
-        data.push({ x, y: metricValue(reading, metric) });
-      }
+      const points = this.samples();
       this.events();
-      if (!canvas || !this.chart) return;
-      const look = [metric, palette, locale].join('|');
+      if (!chart) return;
+      const spansDay = (points.at(-1)?.x ?? 0) - (points[0]?.x ?? 0) >= 12 * 3_600_000;
+      const look = [metric, palette, locale, spansDay].join('|');
       if (this.chartLook !== look) {
         this.chartLook = look;
         const style = getComputedStyle(document.documentElement);
         const color = style.getPropertyValue(this.config().color).trim();
         const muted = style.getPropertyValue('--muted').trim();
         const grid = style.getPropertyValue('--line').trim();
-        const tickTime = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        this.chart.data.datasets = [{
+        const tickTime = new Intl.DateTimeFormat(locale, spansDay
+          ? { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }
+          : { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        chart.data.datasets = [{
           data: [], label: this.ui.text(this.config().label),
           borderColor: color, backgroundColor: color + '20', borderWidth: 2,
           spanGaps: false, stepped: metric === 'flameConfirmed', fill: true,
-          pointRadius: 0, pointHoverRadius: 4
+          pointRadius: 0, pointHoverRadius: 5
         }];
-        this.chart.options = {
-          ...this.chart.options, locale, color: muted, interaction: { intersect: false, mode: 'nearest', axis: 'x' },
+        const options: ChartOptions<'line'> = {
+          responsive: true, maintainAspectRatio: false, animation: false, parsing: false, locale,
+          color: muted, interaction: { intersect: false, mode: 'nearest', axis: 'x' },
           plugins: {
             legend: { display: false },
             tooltip: {
@@ -104,7 +120,7 @@ export class SensorChartComponent {
               titleColor: palette === 'dark' ? '#163530' : '#fff', bodyColor: palette === 'dark' ? '#163530' : '#fff',
               displayColors: false,
               callbacks: {
-                title: items => this.ui.date(new Date(items[0].parsed.x ?? 0).toISOString(), true),
+                title: items => items.length ? this.ui.date(new Date(items[0].parsed.x ?? 0).toISOString(), true) : '',
                 label: item => this.display(item.parsed.y)
               }
             }
@@ -121,11 +137,18 @@ export class SensorChartComponent {
             }
           }
         };
+        chart.options = options;
       }
-      const dataset = this.chart.data.datasets[0];
+      const data: Point[] = [];
+      for (const point of points) {
+        const previous = data.at(-1);
+        if (previous && point.x - previous.x > DISPLAY_GAP_MS) data.push({ x: previous.x + 1, y: null });
+        data.push(point);
+      }
+      const dataset = chart.data.datasets[0];
       dataset.data = data;
-      dataset.pointRadius = data.filter(point => point.y !== null).length < 3 ? 3 : 0;
-      this.chart.update('none');
+      dataset.pointRadius = this.validSamples().length < 3 ? 3 : 0;
+      chart.update('none');
     });
   }
 
@@ -135,9 +158,11 @@ export class SensorChartComponent {
       afterDatasetsDraw: chart => {
         if (this.compact()) return;
         const { ctx, chartArea, scales } = chart;
+        const time = scales['x'];
+        if (!time || !chartArea) return;
         for (const event of this.events()) {
           if (event.severity !== 'WARNING' && event.severity !== 'CRITICAL') continue;
-          const x = scales['x'].getPixelForValue(Date.parse(event.createdAt));
+          const x = time.getPixelForValue(Date.parse(event.createdAt));
           if (!Number.isFinite(x) || x < chartArea.left || x > chartArea.right) continue;
           ctx.save();
           ctx.strokeStyle = getComputedStyle(document.documentElement)

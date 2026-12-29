@@ -7,3 +7,7 @@
 Hồ sơ hợp nhất ba hướng nghiên cứu theo cùng phạm vi thí nghiệm. Digital Twin 73/73 frame host và cutoff ảo 30 giây. Chịu lỗi tăng commit từ 27/33 lên 33/33 trong một fixture mất MQTT. COMMON_SENSOR đạt F1 0,889 trên bảy lượt Mendeley đã mở, với giới hạn nhãn và generalization ghi trong bài báo. AI vẫn ở phạm vi nghiên cứu ngoại tuyến.
 
 Hồ sơ bảo vệ có báo cáo Việt, bài báo Anh, slide, poster, biểu đồ, demo theo ba thời lượng và storyboard. Phần còn lại là xác minh mạng A, WebSocket phiên có quyền, quét và SoftAP trên firmware runtime đã xác minh, cùng các phép đo phần cứng và cohort độc lập. [Ma trận](ROOT_CAUSE_RESOLUTION_MATRIX.csv) · [Checklist](MASTER_PROJECT_CHECKLIST.md)
+
+## Phát hành An Tâm 1.3.1
+
+Phiên bản Android 1.3.1 và Web Firebase đã phát hành. ESP32 chạy af01c21 với SHA-256 readback COM7. Wi-Fi Scan 3/3 online và 3/3 offline. BLE offline và SoftAP đã lưu A, MQTT và Supabase phục hồi. A ưu tiên 9, B dự phòng 4. Chủ xác nhận fallback PASS_OWNER_CONFIRMED. Xem FINAL_PRODUCTION_RELEASE_SUMMARY.md và evidence/github-sync.json trong gói.

@@ -1,91 +1,150 @@
-<main>
-  <a [routerLink]="back">{{ t('Quay lại An Tâm', 'Back to An Tâm') }}</a>
-  <h1>{{ t('Cài đặt kết nối', 'Connection settings') }}</h1>
+<main class="setup-page">
+  <a class="back-link" [routerLink]="back"><span aria-hidden="true">←</span> {{ t('Quay lại An Tâm', 'Back to An Tâm') }}</a>
+  <header class="setup-heading">
+    <div class="hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0m-9 3a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg></div>
+    <div><h1>{{ t('Cài đặt kết nối', 'Connection settings') }}</h1>
+      <p>{{ t('Kết nối ESP32 với Wi-Fi 2,4 GHz để gửi dữ liệu giám sát.', 'Connect your ESP32 to 2.4 GHz Wi-Fi to send monitoring data.') }}</p></div>
+  </header>
+
   @if (native) {
-    <section aria-labelledby="bluetooth">
-      <h2 id="bluetooth">{{ t('Bluetooth', 'Bluetooth') }}</h2>
-      @if (!connected && !setupReady) {
-        <p>{{ t('Quét thiết bị ở gần và yêu cầu mở phiên. Bạn có thể đổi Wi-Fi kể cả khi ESP32 không có Internet.', 'Find the nearby ESP32 and request a setup session. You can change its Wi-Fi even when it has no internet.') }}</p>
-        <button type="button" [disabled]="busy" (click)="scanDevices()">{{ t('Quét ESP32 gần đó', 'Scan for nearby ESP32 devices') }}</button>
+    <ol class="steps" [attr.aria-label]="t('Tiến trình cài đặt', 'Setup progress')">
+      <li [attr.aria-current]="!setupReady && !connected ? 'step' : null"><span aria-hidden="true">{{ setupReady || connected ? '✓' : '1' }}</span>{{ t('Tìm ESP32', 'Find ESP32') }}</li>
+      <li [attr.aria-current]="setupReady && !connected ? 'step' : null"><span aria-hidden="true">{{ connected ? '✓' : '2' }}</span>{{ t('Xác thực', 'Verify') }}</li>
+      <li [attr.aria-current]="connected ? 'step' : null"><span aria-hidden="true">3</span>{{ t('Chọn Wi-Fi', 'Choose Wi-Fi') }}</li>
+    </ol>
+    @if (!setupReady && !connected) {
+      <section class="setup-panel" aria-labelledby="discover-title">
+        <div class="panel-head"><div><h2 id="discover-title">{{ t('Tìm thiết bị gần đây', 'Find a nearby device') }}</h2>
+          <p>{{ t('Giữ điện thoại gần ESP32 và bật Bluetooth. Điện thoại có thể thiết lập ngay cả khi không có Internet.', 'Keep the phone near your ESP32 and turn on Bluetooth. Setup works even when the phone is offline.') }}</p></div>
+        </div>
+        @if (notice && !operation) {
+          <div class="feedback" [attr.data-tone]="notice.tone" [attr.role]="notice.tone === 'error' ? 'alert' : 'status'"><span aria-hidden="true">{{ notice.tone === 'success' ? '✓' : '!' }}</span>{{ notice.text }}</div>
+        }
+        @if (operation) { <div class="feedback" role="status"><span class="spinner" aria-hidden="true"></span>{{ progress() }}</div> }
+        <button class="button" [class.primary]="!devices.length" type="button" [disabled]="busy" (click)="scanDevices()">{{ devices.length ? t('Tìm lại thiết bị', 'Scan again') : t('Quét ESP32 gần đó', 'Scan for nearby ESP32 devices') }}</button>
         @if (devices.length) {
           <form (ngSubmit)="openSetup()" autocomplete="off">
-            <label>{{ t('Thiết bị', 'Device') }}
+            <label>{{ t('Thiết bị tìm được', 'Discovered device') }}
               <select name="device" [(ngModel)]="selected" required>
                 <option value="" disabled>{{ t('Chọn ESP32', 'Choose an ESP32') }}</option>
                 @for (device of devices; track device.id) { <option [value]="device.id">{{ device.name }} · {{ device.id.slice(-5) }}</option> }
               </select>
             </label>
-            <button [disabled]="busy || !selected">{{ t('Mở phiên đổi Wi-Fi', 'Open Wi-Fi setup') }}</button>
+            <button class="button primary" [disabled]="busy || !selected">{{ t('Mở phiên đổi Wi-Fi', 'Open Wi-Fi setup') }}</button>
           </form>
         }
-      } @else if (!connected) {
+      </section>
+    } @else if (!connected) {
+      <section class="setup-panel proof-panel" aria-labelledby="proof-title">
+        <div class="oled-icon" aria-hidden="true"><svg viewBox="0 0 80 60"><rect x="5" y="10" width="66" height="39" rx="7"/><path d="M19 24h35M19 34h22M59 24h1M18 54h39"/></svg></div>
+        <h2 id="proof-title">{{ t('Xác thực trên màn hình OLED', 'Verify the OLED code') }}</h2>
+        @if (deviceName) { <p class="device-label">{{ deviceName }}</p> }
+        <p id="proof-help">{{ t('Nhìn hai dòng mã trên ESP32. Nhập liền 24 ký tự, bắt đầu từ dòng trên.', 'Look at the two lines on your ESP32. Enter all 24 characters in order, starting with the top line.') }}</p>
         <form (ngSubmit)="connect()" autocomplete="off">
-          <label>{{ t('Nhập hai dòng mã trên OLED', 'Enter both lines of the OLED code') }}
-            <input name="proof" type="password" autocomplete="off" [(ngModel)]="proof" maxlength="26" required>
+          <label>{{ t('Mã xác thực', 'Verification code') }}
+            <input class="proof-input" name="proof" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" maxlength="26"
+              [attr.aria-describedby]="'proof-help'" [disabled]="busy" [(ngModel)]="proof" required>
           </label>
+          <p class="meta">{{ t('Chỉ dùng 0–9 và A–F. Nếu OLED hiện mã khác, hãy dùng mã mới.', 'Use only 0–9 and A–F. If the OLED shows a new code, enter that one.') }}</p>
+          @if (operation) { <div class="feedback" role="status"><span class="spinner" aria-hidden="true"></span>{{ progress() }}</div> }
           <div class="actions">
-            <button [disabled]="busy || !proof">{{ t('Xác thực và kết nối', 'Verify and connect') }}</button>
-            <button type="button" [disabled]="busy" (click)="disconnect(false)">{{ t('Hủy', 'Cancel') }}</button>
+            <button class="button primary" [disabled]="busy || !proofValid">{{ t('Xác thực và kết nối', 'Verify and connect') }}</button>
+            <button class="button" type="button" [disabled]="busy" (click)="endSetup()">{{ t('Hủy', 'Cancel') }}</button>
           </div>
         </form>
-      } @else {
-        <div class="actions">
-          <button type="button" [disabled]="busy" (click)="scanNetworks()">{{ t('Quét Wi-Fi', 'Scan Wi-Fi') }}</button>
-          <button type="button" [disabled]="busy" (click)="readStatus()">{{ t('Làm mới trạng thái', 'Refresh status') }}</button>
-          <button type="button" [disabled]="busy" (click)="disconnect()">{{ t('Kết thúc phiên', 'Close setup') }}</button>
-        </div>
-        <form (ngSubmit)="save()" autocomplete="off">
-          @if (networks.length) {
-            <label>{{ t('Mạng tìm được', 'Nearby networks') }}
-              <select name="network" [ngModel]="ssid" (ngModelChange)="ssid = $event">
-                <option value="">{{ t('Chọn mạng', 'Choose a network') }}</option>
-                @for (network of networks; track network.ssid) { <option [value]="network.ssid">{{ network.ssid }} ({{ network.rssi }} dBm)</option> }
-              </select>
-            </label>
+      </section>
+    } @else {
+      <div class="network-layout">
+        <section class="setup-panel" aria-labelledby="network-title">
+          <div class="panel-head">
+            <div><h2 id="network-title">{{ t('Mạng Wi-Fi', 'Wi-Fi networks') }}</h2>
+              @if (deviceName) { <p class="device-label">{{ deviceName }}</p> }</div>
+            <span class="pill confirmed"><span aria-hidden="true">✓</span> {{ t('Bluetooth đã xác thực', 'Bluetooth verified') }}</span>
+          </div>
+          @if (status; as current) {
+            <div class="connection-state">
+              <strong>{{ current.activeSsid || (current.wifi ? t('ESP32 đang kết nối Wi-Fi', 'ESP32 is connected to Wi-Fi') : t('ESP32 chưa vào Wi-Fi', 'ESP32 is not on Wi-Fi')) }}</strong>
+              <span>{{ current.mqtt ? t('Đã xác nhận MQTT', 'MQTT confirmed') : t('Chưa xác nhận MQTT', 'MQTT unconfirmed') }}</span>
+            </div>
           }
-          <label>{{ t('Tên mạng (SSID)', 'Network name (SSID)') }}
-            <input name="ssid" [(ngModel)]="ssid" maxlength="32" required>
-          </label>
-          <label>{{ t('Mật khẩu Wi-Fi', 'Wi-Fi password') }}
-            <input name="wifiPassword" [(ngModel)]="password" type="password" maxlength="64" autocomplete="off">
-          </label>
-          <label class="check"><input name="keep" [(ngModel)]="keep" type="checkbox">{{ t('Ghi nhớ mạng', 'Remember this network') }}</label>
-          <button [disabled]="busy || !ssid">{{ t('Lưu và kết nối', 'Save and connect') }}</button>
-        </form>
-        @if (profiles.length) {
-          <h3>{{ t('Mạng đã lưu', 'Saved networks') }}</h3>
-          <ul>
+          <div class="actions">
+            <button class="button" type="button" [disabled]="busy" (click)="scanNetworks()">{{ scanState === 'idle' ? t('Quét Wi-Fi', 'Scan Wi-Fi') : t('Quét Wi-Fi lại', 'Scan Wi-Fi again') }}</button>
+            <button class="button quiet" type="button" [disabled]="busy" (click)="readStatus()">{{ t('Làm mới trạng thái', 'Refresh status') }}</button>
+          </div>
+          @if (networks.length) {
+            <ul class="network-list" [attr.aria-label]="t('Mạng tìm được', 'Discovered networks')">
+              @for (network of networks; track network.ssid) {
+                <li><button type="button" class="network-row" [attr.aria-pressed]="ssid === network.ssid" [disabled]="busy" (click)="ssid = network.ssid">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0m-9 3a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg>
+                  <span class="network-identity"><b>{{ network.ssid }}</b>
+                    <small>{{ network.secured ? t('Có mật khẩu', 'Secured') : t('Mạng mở', 'Open') }}
+                      @if (status?.activeSsid === network.ssid) { <span> · {{ t('Đang kết nối', 'Connected') }}</span> }
+                      @if (isSaved(network.ssid)) { <span> · {{ t('Đã lưu', 'Saved') }}</span> }
+                    </small></span>
+                  <span class="signal">{{ network.rssi }} dBm</span>
+                </button></li>
+              }
+            </ul>
+          }
+          <form (ngSubmit)="save()" autocomplete="off" class="network-form">
+            <h3>{{ t('Thêm hoặc chọn mạng', 'Add or choose a network') }}</h3>
+            <label>{{ t('Tên mạng (SSID)', 'Network name (SSID)') }}
+              <input name="ssid" [(ngModel)]="ssid" maxlength="32" [disabled]="busy" autocomplete="off" spellcheck="false" required>
+            </label>
+            <label for="wifi-key">{{ t('Mật khẩu Wi-Fi', 'Wi-Fi password') }}</label>
+            <div class="password-field">
+              <input id="wifi-key" name="wifiPassword" [(ngModel)]="password" [type]="revealPassword ? 'text' : 'password'" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" [disabled]="busy" aria-describedby="password-help">
+              <button class="button reveal" type="button" [disabled]="busy" [attr.aria-pressed]="revealPassword" (click)="revealPassword = !revealPassword">{{ revealPassword ? t('Ẩn', 'Hide') : t('Hiện', 'Show') }}</button>
+            </div>
+            <small id="password-help" class="meta">{{ password && !passwordValid ? t('Nhập 8–63 byte hoặc 64 ký tự hex.', 'Use 8–63 bytes or 64 hexadecimal characters.') : t('Để trống nếu mạng không có mật khẩu.', 'Leave blank for an open network.') }}</small>
+            <label class="check"><input name="keep" type="checkbox" [(ngModel)]="keep" [disabled]="busy">{{ t('Ghi nhớ mạng', 'Remember this network') }}</label>
+            @if (operation) { <div class="feedback" role="status"><span class="spinner" aria-hidden="true"></span>{{ progress() }}</div> }
+            @if (notice && !operation) {
+              <div class="feedback" [attr.data-tone]="notice.tone" [attr.role]="notice.tone === 'error' ? 'alert' : 'status'"><span aria-hidden="true">{{ notice.tone === 'success' ? '✓' : '!' }}</span>{{ notice.text }}</div>
+            }
+            <div class="actions"><button class="button primary" [disabled]="busy || !ssidValid || !passwordValid">{{ t('Lưu và kết nối', 'Save and connect') }}</button>
+              <button class="button quiet" type="button" [disabled]="busy" (click)="endSetup()">{{ t('Kết thúc phiên', 'Close setup') }}</button></div>
+          </form>
+        </section>
+        <section class="setup-panel profiles" aria-labelledby="profiles-title">
+          <h2 id="profiles-title">{{ t('Mạng đã lưu', 'Saved networks') }}</h2>
+          <p class="meta">{{ t('Điểm ưu tiên cao hơn được thử trước trên firmware mới. ESP32 giữ tối đa 5 mạng.', 'New firmware tries higher priorities first. The ESP32 stores up to five networks.') }}</p>
+          @if (!profiles.length) { <p class="meta">{{ t('Chưa có hồ sơ mạng đã lưu.', 'There are no saved networks.') }}</p> }
+          <ul class="network-list">
             @for (profile of profiles; track profile.ssid; let index = $index) {
-              <li>
+              <li class="profile">
                 <strong>{{ profile.ssid }}</strong>
-                @if (profile.recent) { <span>{{ t('Gần nhất', 'Most recent') }}</span> }
-                <label>{{ t('Ưu tiên', 'Priority') }}
+                <div class="badges">
+                  @if (profile.priority === highestPriority) { <span class="pill">{{ t('Ưu tiên cao', 'High priority') }}</span> }
+                  @else { <span class="pill">{{ t('Dự phòng', 'Fallback') }}</span> }
+                  @if (status?.activeSsid === profile.ssid) { <span class="pill confirmed">{{ t('Đang kết nối', 'Connected') }}</span> }
+                  @else if (profile.recent) { <span class="pill">{{ t('Dùng gần nhất', 'Most recent') }}</span> }
+                </div>
+                <div class="actions"><label class="priority-field">{{ t('Ưu tiên', 'Priority') }}
                   <select [value]="profile.priority" #choice [disabled]="busy" (change)="changeProfile(index, 'priority', choice.value)">
-                    @for (priority of [0,1,2,3,4,5,6,7,8,9]; track priority) { <option [value]="priority">{{ priority }}</option> }
+                    @for (priority of [9,8,7,6,5,4,3,2,1,0]; track priority) { <option [value]="priority">{{ priority }}</option> }
                   </select>
-                </label>
-                <button type="button" [disabled]="busy" (click)="changeProfile(index, 'forget')">{{ t('Xóa', 'Forget') }}</button>
+                </label><button class="button quiet remove" type="button" [disabled]="busy" (click)="changeProfile(index, 'forget')">{{ t('Xóa', 'Forget') }}</button></div>
               </li>
             }
           </ul>
-        }
-      }
-      @if (status; as current) {
-        <p role="status">
-          {{ current.wifi ? t('Wi-Fi đã kết nối.', 'Wi-Fi connected.') : t('Wi-Fi chưa kết nối.', 'Wi-Fi disconnected.') }}
-          {{ current.mqtt ? t('MQTT online.', 'MQTT online.') : t('MQTT chưa xác nhận online.', 'MQTT online status unconfirmed.') }}
-        </p>
-      }
-      <p class="note" role="status">{{ note }}</p>
-    </section>
+          @if (status?.build || status?.scanId) {
+            <details><summary>{{ t('Chi tiết', 'Details') }}</summary>
+              @if (status?.build) { <p>{{ t('Phiên bản firmware', 'Firmware build') }} <code>{{ status?.build }}</code></p> }
+              @if (status?.scanId) { <p>{{ t('Mã lượt quét', 'Scan ID') }} {{ status?.scanId }}</p> }
+            </details>
+          }
+        </section>
+      </div>
+    }
   }
-  <section aria-labelledby="softap">
-    <h2 id="softap">{{ t('Cài bằng điểm phát SoftAP', 'Set up with SoftAP') }}</h2>
+  <section class="setup-panel softap" aria-labelledby="softap-title">
+    <h2 id="softap-title">{{ t('Cài bằng điểm phát của ESP32', 'Set up through the ESP32 hotspot') }}</h2>
+    <p>{{ t('Dùng cách này nếu điện thoại không hỗ trợ BLE hoặc ESP32 đã tự bật mạng thiết lập.', 'Use this method if BLE is unavailable or the ESP32 has opened its setup hotspot.') }}</p>
     <ol>
-      <li>{{ t('Cấp điện. Nếu ESP32 không kết nối được mạng đã lưu, chờ mạng thiết lập tự mở và xem hai mã trên OLED.', 'Power on the ESP32. If its saved networks are unavailable, wait for the setup network and the two codes on the OLED.') }}</li>
-      <li>{{ t('Kết nối mạng AnTam-ESP32_001-Setup hoặc tên tương ứng với thiết bị bằng mật khẩu SoftAP trên OLED. Nếu điện thoại hỏi, giữ kết nối dù mạng không có Internet.', 'Join AnTam-ESP32_001-Setup or the corresponding device network using the OLED password. If prompted, stay connected without internet.') }}</li>
-      <li>{{ t('Mở trang tự hiện hoặc gõ http://192.168.4.1/. Nhập mã xác thực OLED, chọn mạng 2,4 GHz và lưu.', 'Open the captive page or enter http://192.168.4.1/. Enter the OLED verification code, choose a 2.4 GHz network and save.') }}</li>
+      <li>{{ t('Kết nối mạng AnTam-ESP32_001-Setup (hoặc tên tương ứng) bằng mật khẩu điểm phát trên OLED.', 'Join AnTam-ESP32_001-Setup (or the matching name) with the hotspot password shown on the OLED.') }}</li>
+      <li>{{ t('Giữ kết nối nếu điện thoại báo mạng không có Internet. Mở trang tự hiện hoặc gõ http://192.168.4.1/.', 'Stay connected if the phone reports no internet. Open the captive page or visit http://192.168.4.1/.') }}</li>
+      <li>{{ t('Nhập mã xác thực OLED và chọn mạng Wi-Fi 2,4 GHz. Sau khi lưu, kiểm tra ESP32 có gửi dữ liệu trở lại.', 'Enter the OLED verification code and choose a 2.4 GHz network. After saving, check that the ESP32 is sending data again.') }}</li>
     </ol>
-    <p>{{ t('Nếu ESP32 đang online, dùng Bluetooth để yêu cầu phiên đổi Wi-Fi. Nếu phiên hết hạn, ESP32 sẽ tiếp tục thử các mạng đã lưu.', 'If the ESP32 is already online, use Bluetooth to request Wi-Fi setup. After timeout, the ESP32 resumes trying saved networks.') }}</p>
   </section>
 </main>

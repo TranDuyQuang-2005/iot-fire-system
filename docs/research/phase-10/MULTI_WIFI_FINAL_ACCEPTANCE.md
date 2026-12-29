@@ -11,3 +11,7 @@ Kế thừa A → B → A và MQTT reconnect trong ma trận Phase 9. B được
 | Mạng ưu tiên lâu dài | Xem [lượt chuyển mạng](LONG_TERM_WIFI_RECOVERY_REPORT.md) |
 
 [Matrix Phase 9](../phase-9/MASTER_ACCEPTANCE_MATRIX.csv) · [Thông tin lưu profile](../../smart-connectivity-release/NVS_STORAGE_DESIGN.md)
+
+## Phát hành An Tâm 1.3.1
+
+Host test đối chiếu priority, tie, fallback và ghi đè hồ sơ trùng PASS. Priority kiểu số lớn được thử trước. Kết quả nối A và chuyển dự phòng B trên firmware release A = 9, B = 4 theo xác nhận của chủ. Chủ tự kiểm thử mất mạng, fallback tự động và MQTT phục hồi, PASS_OWNER_CONFIRMED. Ca tắt AP A tại chỗ có đo và thử có kiểm soát vẫn BLOCKED vì không có quyền quản trị A..
