@@ -1,5 +1,7 @@
 # FCM một điện thoại
 
+**Kiểm lại ngày 29/12/2026.** Một TEST nền đi đúng Android đã liên kết đăng ký, trả HTTP 200 và ghi NotificationRecord sau 707 ms từ lúc gửi theo polling ADB. Không chọn được đúng mục trong shade, chưa xác minh app callback hoặc deep-link. App được mở lại và các cờ Wi-Fi, dữ liệu di động và Bluetooth khớp trước thử. [Kiểm tra ngày 29/12/2026](PRODUCTION_RECHECK_2026-12-29.md)
+
 Cùng APK production 1.3.0/6, Firebase project khớp, app có native messaging service và Capacitor. Kiểm unique đăng ký active theo model và timestamp đăng ký tăng ngay sau khi mở lại đúng app qua ADB. OAuth Firebase v1 và token giữ trong bộ nhớ của công cụ. Gửi TEST riêng vào channel system, dùng payload notification/data và cho phép Android notification delegation. Không fire alert, topic hoặc fanout.
 
 | Ca | HTTP và dấu nhận trên Android | Kết quả |

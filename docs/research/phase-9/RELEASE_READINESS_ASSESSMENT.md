@@ -1,6 +1,6 @@
 # Mức sẵn sàng sản phẩm
 
-**Cập nhật 29/12/2026.** Kiểm lại ADB và COM7 đạt. Android hiển thị mất kết nối ESP32, EMQX không có phiên và Supabase chưa có telemetry mới. Một lần quét Wi-Fi mới thấy SoftAP. [Kiểm tra ngày 29/12/2026](PRODUCTION_RECHECK_2026-12-29.md) Nghiệm thu end-to-end hiện phụ thuộc vào việc xác minh phục hồi của ESP32.
+**Cập nhật 29/12/2026.** ESP32 mất kết nối ở đầu đợt kiểm, sau đó tự nối lại qua Wi-Fi B khi bật hotspot Windows 2,4 GHz. EMQX có phiên, Supabase nhận dữ liệu mới và Android hiện «Đã kết nối». B đang bật tạm theo xác nhận của chủ thiết bị. [Kiểm tra ngày 29/12/2026](PRODUCTION_RECHECK_2026-12-29.md) Cần đối chiếu một phiên Web xác thực mới, nguyên nhân scan và khả năng vận hành ổn định khi rời hotspot tạm.
 
 Production đang phục vụ luồng telemetry có xác thực và realtime. APK production 1.3.0/6 đã xác minh chữ ký và hash trên thiết bị. FCM TEST có bằng chứng Android nhận ở foreground/background và phục hồi Wi-Fi ở ca riêng. Không có lỗi mã mới đủ nguyên nhân để build/deploy. Giữ mốc rollback Worker/Hosting đã có và không phát hành APK mới. Đề tài nghiên cứu dùng artifacts khóa từ Phase 0–8.
 

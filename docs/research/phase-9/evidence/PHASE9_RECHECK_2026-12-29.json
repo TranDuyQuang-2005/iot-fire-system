@@ -36,7 +36,8 @@
     "post_notifications": true,
     "bluetooth_scan": true,
     "bluetooth_connect": true,
-    "shows_device_offline": true
+    "shows_device_offline": true,
+    "recovered_badge_cropped_in_handover": true
   },
   "esp32_usb": {
     "port": "COM7",
@@ -87,7 +88,13 @@
     "expected_ssid": "AnTam-ESP32_001-Setup",
     "first_cache_seen": false,
     "fresh_android_scan_seen": true,
-    "owner_confirmed_oled_proof_lines": true
+    "owner_confirmed_oled_proof_lines": true,
+    "owner_confirmed_ap_title_and_password_label": true,
+    "owner_reported_ssid_and_password_entered": true,
+    "owner_reported_no_portal_status_after_save": true,
+    "manually_verified_credentials": false,
+    "followup_emqx_connected": 0,
+    "followup_latest_received_utc": "2026-12-28T16:39:17.6+00:00"
   },
   "cloudflare_management": {
     "checked_utc": "2026-12-29T16:41:07.474Z",
@@ -113,5 +120,149 @@
     "supabase_http": 200,
     "latest_age_s": 86617.4,
     "latest_received_utc": "2026-12-28T16:39:17.6+00:00"
+  },
+  "recovery": {
+    "owner_approved_retaining_hotspot": true,
+    "windows_hotspot_start": {
+      "utc": "2026-12-29T16:52:54.5418359+00:00",
+      "result": "started_existing_configuration",
+      "state": "On",
+      "band": "TwoPointFourGigahertz",
+      "clients": 0
+    },
+    "windows_hotspot_after": {
+      "state": "On",
+      "band": "TwoPointFourGigahertz",
+      "upstream": "InternetAccess",
+      "clients": 1
+    },
+    "probe_start_utc": "2026-12-29T16:55:17.286Z",
+    "probe_end_utc": "2026-12-29T16:55:37.536Z",
+    "broker_first": {
+      "http": 200,
+      "matched": 1,
+      "connected": 1,
+      "receive_messages": 16
+    },
+    "broker_after": {
+      "http": 200,
+      "matched": 1,
+      "connected": 1,
+      "receive_messages": 31
+    },
+    "latest_before": {
+      "received_utc": "2026-12-29T16:56:01.966+00:00",
+      "uptime_ms": 1805837,
+      "state": "NORMAL",
+      "mode": "AUTO",
+      "all_load_flags_off": true,
+      "dht_quality": "OK",
+      "dht_ok": true,
+      "temp_present": true,
+      "humidity_present": true,
+      "ao_rail": true,
+      "flame": false
+    },
+    "latest_after": {
+      "received_utc": "2026-12-29T16:56:24.117+00:00",
+      "uptime_ms": 1827973,
+      "state": "NORMAL",
+      "mode": "AUTO",
+      "all_load_flags_off": true,
+      "dht_quality": "OK",
+      "dht_ok": true,
+      "temp_present": true,
+      "humidity_present": true,
+      "ao_rail": true,
+      "flame": false
+    },
+    "latest_after_age_seconds_from_http_date": 5.883,
+    "new_event": {
+      "at": "2026-12-29T16:55:29.121+00:00",
+      "kind": "DEVICE_ONLINE",
+      "source_uptime_present": false
+    },
+    "android_badge_online": true,
+    "web_login_rendered": true,
+    "web_new_authenticated_frames_verified": false,
+    "post_test": {
+      "probe_utc": "2026-12-29T17:04:56.478Z",
+      "emqx": {
+        "http": 200,
+        "matched": 1,
+        "connected": 1,
+        "receive_messages": 308
+      },
+      "latest_first_received_utc": "2026-12-29T17:05:27.537+00:00",
+      "latest_next_received_utc": "2026-12-29T17:05:47.701+00:00",
+      "latest_age_seconds_from_http_date": 1.299
+    }
+  },
+  "fcm": {
+    "target_bound_to_usb_phone": true,
+    "test_only": true,
+    "background_http": 200,
+    "observation": "OS_NOTIFICATION_RECORD",
+    "delivery_observed_ms": 707,
+    "app_filter_marker_lines": 0,
+    "deep_link": {
+      "notification_observed": true,
+      "exact_test_item_tapped": false,
+      "app_resumed": false,
+      "marker_in_app": false
+    },
+    "app_reopened": true,
+    "android_wifi_mobile_bluetooth_unchanged": true,
+    "app_restart_used_for_registration_correlation": true
+  },
+  "ble": {
+    "discovery_target_visible": true,
+    "production_normal_gate_verified": true,
+    "oled_prompt_reached": true,
+    "online_attempts": [
+      {
+        "attempt": 1,
+        "result": "UI_FAILURE",
+        "elapsed_observed_s": 9.53,
+        "network_list_visible": false
+      },
+      {
+        "attempt": 2,
+        "result": "FIRMWARE_REPORTED_FAILED",
+        "elapsed_observed_s": 9.31,
+        "network_list_visible": false
+      },
+      {
+        "attempt": 3,
+        "result": "FIRMWARE_REPORTED_FAILED",
+        "elapsed_observed_s": 9,
+        "network_list_visible": false
+      }
+    ],
+    "online_scan_count_success": 0,
+    "online_scan_count_total": 3,
+    "scoped_android_log_counts": {
+      "gatt_related_lines": 0,
+      "scan_failure_lines": 0
+    },
+    "android_only_offline": {
+      "started_utc": "2026-12-29T17:01:44+00:00",
+      "before": {
+        "wifi_on": "1",
+        "mobile_data": "0",
+        "bluetooth_on": "1"
+      },
+      "offline_default_network_absent": true,
+      "authenticated_session_existing": true,
+      "gatt_status_online_while_android_offline": true,
+      "wifi_scan": "FIRMWARE_REPORTED_FAILED",
+      "ble_session_closed": true,
+      "android_default_network_restored": true,
+      "after": {
+        "wifi_on": "1",
+        "mobile_data": "0",
+        "bluetooth_on": "1"
+      }
+    }
   }
 }

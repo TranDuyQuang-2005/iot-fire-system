@@ -1,6 +1,6 @@
 # Production end-to-end Phase 9
 
-Bảng dưới đây ghi kết quả của đợt nghiệm thu Phase 9 ban đầu. **Cập nhật 29/12/2026.** Kiểm lại ADB và COM7 đạt. Android hiển thị mất kết nối ESP32, EMQX không có phiên và Supabase chưa có telemetry mới. Một lần quét Wi-Fi mới thấy SoftAP. [Kiểm tra ngày 29/12/2026](PRODUCTION_RECHECK_2026-12-29.md)
+Bảng dưới đây ghi kết quả của đợt nghiệm thu Phase 9 ban đầu. **Cập nhật 29/12/2026.** ESP32 mất kết nối ở đầu đợt kiểm, sau đó tự nối lại qua Wi-Fi B khi bật hotspot Windows 2,4 GHz. EMQX có phiên, Supabase nhận dữ liệu mới và Android hiện «Đã kết nối». B đang bật tạm theo xác nhận của chủ thiết bị. [Kiểm tra ngày 29/12/2026](PRODUCTION_RECHECK_2026-12-29.md)
 
 | Lớp | Kết quả hiện thời |
 |---|---|

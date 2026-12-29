@@ -17,3 +17,19 @@ Trạng thái HOT/MANUAL, DHT OK, MQ-2 AO 4095, Flame=false và ba cờ tải OF
 Ca FCM qua OS trước đây đã thấy foreground, background, khóa màn hình và phục hồi Wi-Fi. Swipe, deep-link, âm/rung và dedupe tầng ứng dụng giữ giới hạn theo báo cáo FCM. HW-01–06 giữ điều kiện thử an toàn và bằng chứng thực tế theo ma trận.
 
 [Bằng chứng đã lọc](evidence/PHASE9_RECHECK_2026-12-29.json) · [Ma trận](MASTER_ACCEPTANCE_MATRIX.csv) · [Nghiệm thu ban đầu](PRODUCTION_END_TO_END_REPORT.md) · [Cloudflare List Worker Deployments](https://developers.cloudflare.com/api/workers/deployments/methods/list/)
+
+## Khôi phục qua Wi-Fi B
+
+Chủ thiết bị xác nhận OLED hiện «An Tam WiFi Setup» và có nhãn mật khẩu SoftAP. Android thấy điểm phát trong lần quét mới. Chủ thiết bị báo đã nhập mã và cấu hình Wi-Fi, rồi bấm «Lưu và kết nối» nhưng chưa thấy phản hồi. Probe sau thao tác vẫn không thấy MQTT session hoặc mẫu mới. Chưa xác định lỗi nằm ở phản hồi portal, kết nối STA hay điều kiện khác.
+
+Chủ thiết bị cho phép bật cấu hình Windows Mobile Hotspot B hiện có ở 2,4 GHz và giữ khi ESP32 phục hồi. B được lưu từ ca Multi-WiFi trước. Hotspot chuyển từ Off/Auto sang On/2,4 GHz và có một client. Probe ổn định thấy một phiên ESP32_001, event DEVICE_ONLINE, ReceivedAt tiến qua nhiều hàng và tuổi mẫu cuối khoảng 5,9 giây theo ngày HTTP của Supabase. Android hiện «Đã kết nối». Mẫu mới báo NORMAL/AUTO, DHT OK, Flame=false và ba cờ tải OFF. Trang Web mở được màn hình đăng nhập. Phép kiểm frame WebSocket xác thực mới cần phiên Web hợp lệ.
+
+## FCM và Smart Connectivity
+
+Android ghi nhận một notification TEST nền riêng cho thiết bị qua NotificationRecord sau 707 ms. Việc mở shade chưa chọn được đúng mục TEST, nên deep-link và callback UI vẫn chưa xác nhận. Công cụ khởi động lại riêng ứng dụng để liên kết đăng ký FCM và có thể kết thúc màn hình BLE đang mở. Sau đó An Tâm được mở lại và các cờ Wi-Fi, dữ liệu di động, Bluetooth khớp trước thử.
+
+Trong trạng thái NORMAL sau phục hồi, Android phát hiện đúng ESP32 và firmware cho mở phiên BLE đến lời nhắc mã OLED. Chủ thiết bị nhập mã OLED tại chỗ và ứng dụng vào màn hình đã xác thực. Quét 0/3 khi Android có Internet, mỗi lần quan sát kết quả khoảng 9,0–9,5 giây. Hai lần lặp hiện thông báo ứng với phase failed. Chỉ Android được đưa offline, đã xác nhận không default network và Bluetooth vẫn bật. Phiên đang mở đọc lại được trạng thái MQTT online qua GATT, thêm một lần scan trả failed. Đóng phiên qua nút Kết thúc phiên, Wi-Fi Android được bật lại và default network trở lại.
+
+Trong mã đang quản lý, Wi-Fi Scan gộp lỗi bắt đầu và lỗi hoàn tất về cùng phase failed. Dòng log được lọc theo ứng dụng không có mã driver. Phải xác định image runtime và ghi riêng giá trị trả về của WiFi.scanNetworks và WiFi.scanComplete trong điều kiện an toàn để xác định nguyên nhân. Các lượt này không ghi hay xóa hồ sơ ESP32.
+
+Sau khi đóng phiên BLE và khôi phục Wi-Fi Android, lần đọc cuối vẫn thấy một phiên MQTT, sample timestamp tiếp tục tiến và hotspot B có một client. Ảnh badge Android đã cắt nằm trong evidence/android-recovered-badge.png của gói bàn giao.
