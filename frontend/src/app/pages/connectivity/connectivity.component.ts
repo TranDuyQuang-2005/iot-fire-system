@@ -32,12 +32,13 @@ const bytes = (value: string) => new TextEncoder().encode(value).length;
   imports: [FormsModule, RouterLink],
   templateUrl: './connectivity.component.html',
   styleUrl: './connectivity.component.css',
-  host: { '(document:visibilitychange)': 'onVisibilityChange()' }
+  host: { '[class.android-insets]': 'android', '(document:visibilitychange)': 'onVisibilityChange()' }
 })
 export class ConnectivityComponent implements OnDestroy {
   readonly appearance = inject(Appearance);
   readonly back = inject(AuthService).isLoggedIn() ? '/' : '/login';
-  readonly native = Capacitor.getPlatform() === 'android' && Capacitor.isPluginAvailable('AnTamConnectivity');
+  readonly android = Capacitor.getPlatform() === 'android';
+  readonly native = this.android && Capacitor.isPluginAvailable('AnTamConnectivity');
   devices: Device[] = [];
   networks: Network[] = [];
   profiles: Profile[] = [];

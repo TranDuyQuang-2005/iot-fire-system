@@ -61,11 +61,13 @@ function loadReadNotificationIds(): string[] {
   standalone: true,
   imports: [CommonModule, FormsModule, HouseComponent, SensorChartComponent, RouterLink],
   templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.css']
+  styleUrls: ['./dashboard.component.css'],
+  host: { '[class.android-insets]': 'android' }
 })
 export class DashboardComponent implements OnInit, OnDestroy {
   readonly ui = inject(Appearance);
   readonly native = Capacitor.isNativePlatform();
+  readonly android = Capacitor.getPlatform() === 'android';
   readonly metrics = metrics;
   readonly chartMetrics = chartMetrics;
   readonly ranges: HistoryRange[] = ['recent', '1h', '24h', '7d'];
