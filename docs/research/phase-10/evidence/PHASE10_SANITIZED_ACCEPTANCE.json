@@ -1,0 +1,176 @@
+{
+  "checked_current_main_start": "25697c8f37d4cee4b1452e12bd626fb434e38603",
+  "production_before": {
+    "started_utc": "2026-12-29T17:14:16.358Z",
+    "finished_utc": "2026-12-29T17:14:38.069Z",
+    "health_http": 200,
+    "hosting_http": 200,
+    "unauthenticated_rest_http": 401,
+    "unauthenticated_realtime_http": 401,
+    "mqtt_tls_endpoint": {
+      "verified": true,
+      "protocol": "TLSv1.3"
+    },
+    "mqtt_first": {
+      "http": 200,
+      "matched": 1,
+      "connected": 1,
+      "receive_messages": 590
+    },
+    "mqtt_repeat": {
+      "http": 200,
+      "matched": 1,
+      "connected": 1,
+      "receive_messages": 597
+    },
+    "supabase_http": 200,
+    "first_sample": {
+      "received_utc": "2026-12-29T17:15:07.382+00:00",
+      "uptime_ms": 2951226,
+      "state": "NORMAL",
+      "mode": "AUTO",
+      "all_load_flags_off": true,
+      "dht_quality": "OK",
+      "dht_ok": true,
+      "temp_present": true,
+      "humidity_present": true,
+      "ao_rail": true,
+      "flame": false
+    },
+    "last_sample": {
+      "received_utc": "2026-12-29T17:15:29.499+00:00",
+      "uptime_ms": 2973377,
+      "state": "NORMAL",
+      "mode": "AUTO",
+      "all_load_flags_off": true,
+      "dht_quality": "OK",
+      "dht_ok": true,
+      "temp_present": true,
+      "humidity_present": true,
+      "ao_rail": true,
+      "flame": false
+    },
+    "freshness_s_by_http_date": 0.501
+  },
+  "production_after": {
+    "started_utc": "2026-12-29T17:41:43.208Z",
+    "finished_utc": "2026-12-29T17:42:03.453Z",
+    "health_http": 200,
+    "hosting_http": 200,
+    "unauthenticated_rest_http": 401,
+    "unauthenticated_realtime_http": 401,
+    "mqtt_tls_endpoint": {
+      "verified": true,
+      "protocol": "TLSv1.3"
+    },
+    "mqtt_first": {
+      "http": 200,
+      "matched": 1,
+      "connected": 1,
+      "receive_messages": 220
+    },
+    "mqtt_repeat": {
+      "http": 200,
+      "matched": 1,
+      "connected": 1,
+      "receive_messages": 228
+    },
+    "supabase_http": 200,
+    "first_sample": {
+      "received_utc": "2026-12-29T17:42:27.914+00:00",
+      "uptime_ms": 4591831,
+      "state": "NORMAL",
+      "mode": "AUTO",
+      "all_load_flags_off": true,
+      "dht_quality": "OK",
+      "dht_ok": true,
+      "temp_present": true,
+      "humidity_present": true,
+      "ao_rail": true,
+      "flame": false
+    },
+    "last_sample": {
+      "received_utc": "2026-12-29T17:42:50.054+00:00",
+      "uptime_ms": 4613969,
+      "state": "NORMAL",
+      "mode": "AUTO",
+      "all_load_flags_off": true,
+      "dht_quality": "OK",
+      "dht_ok": true,
+      "temp_present": true,
+      "humidity_present": true,
+      "ao_rail": true,
+      "flame": false
+    },
+    "freshness_s_by_http_date": 5.946
+  },
+  "android": {
+    "release": 15,
+    "version": "1.3.0",
+    "version_code": 6,
+    "transport": "USB",
+    "phase10c": "PASS_OWNER_CONFIRMED"
+  },
+  "usb": {
+    "port": "COM7",
+    "serial_opened": false
+  },
+  "wifi": {
+    "requested_preferred": "existing home network A",
+    "fallback": "laptop hotspot B at 2.4 GHz",
+    "first_trial": {
+      "seconds_since_ble_gate": 663,
+      "visible": "BLE session interrupted",
+      "save_attempted": true,
+      "scan_or_network_driver_reason": "unobserved"
+    },
+    "second_trial": {
+      "label": "ESP32 chưa kết nối được. Kiểm tra mạng và mật khẩu.",
+      "approved_in_person": true,
+      "poll_count": 17,
+      "emqx_connected_count_each_read": [
+        1
+      ],
+      "hotspot_clients_per_read": [
+        1
+      ],
+      "first_received_utc": "2026-12-29T17:34:06.744+00:00",
+      "last_received_utc": "2026-12-29T17:37:19.915+00:00",
+      "max_age_s_sampled_by_http_date": 32.027,
+      "link_a_verified": false
+    },
+    "fallback_preserved": true
+  },
+  "runtime": {
+    "binary": "UNVERIFIED",
+    "local_candidate": {
+      "source_commit": "a5c3e1f14a36da15763180c3ebb6d1932dde30ae",
+      "branch": "phase-10/wifi-scan-diagnostics",
+      "runtime_build_id": "a5c3e1f14a36-fixture",
+      "fixture": true,
+      "firmware": {
+        "bytes": 1298736,
+        "sha256": "d79f5190521374cf024b07b5f7e6354db2d18a86de668d0ef561c302d8e9bcf0",
+        "program_bytes": 1292153,
+        "ram_bytes": 64504
+      },
+      "elf_sha256": "2893185e5e74c0c147f2edd1d396953fcefb433a54c7af7fe0830dc3a5d1dc0d",
+      "partitions_sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+      "slot_bytes_historical": 1310720,
+      "sector_aligned_bytes": 1302528,
+      "sector_headroom_bytes": 8192,
+      "board": "esp32dev",
+      "platform": "espressif32@6.12.0",
+      "arduino_core": "2.0.17",
+      "flashed": false,
+      "configuration": "fixture Wi-Fi and broker fixture.invalid; source-only candidate for production"
+    }
+  },
+  "test_results": {
+    "host_wifi_schedule": "PASS",
+    "host_priority_fallback_duplicate": "PASS",
+    "portal_mock_submit_feedback": "PASS",
+    "full_esp32_fixture_build": "PASS",
+    "real_regression_on_candidate": "BLOCKED"
+  }
+}

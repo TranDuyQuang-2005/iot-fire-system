@@ -1,0 +1,8 @@
+criterion,baseline,phase10_candidate_or_observation,evidence
+Wifi scan real,"0/3 online, 0/1 offline",fixture compiled; real results remain open,WIFI_SCAN_ROOT_CAUSE_REPORT.md
+STA/scan overlap,scan accepted while station association in flight,serialized in host-tested candidate,Firmware-Fixture-Manifest.json
+Priority,recent beats any explicit priority,"higher priority first, recent breaks ties, host PASS",MULTI_WIFI_FINAL_ACCEPTANCE.md
+Portal,no visible submit feedback while HTTP is pending,"status shown beside save, mock PASS",SOFTAP_FINAL_ACCEPTANCE.md
+Firmware identity,no verifiable running build ID,fixture emits authenticated build ID,FIRMWARE_RUNTIME_VERIFICATION.md
+Long-term A,B carries monitoring,A trial returned failed; B remains fallback,LONG_TERM_WIFI_RECOVERY_REPORT.md
+FCM,Phase 9 partial automated,Phase 10C PASS_OWNER_CONFIRMED,FCM_OWNER_ACCEPTANCE.md

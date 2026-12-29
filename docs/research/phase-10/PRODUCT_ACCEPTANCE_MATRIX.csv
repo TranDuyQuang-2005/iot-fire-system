@@ -1,0 +1,14 @@
+id,requirement,status,evidence,acceptance_scope
+I01,Wi-Fi lâu dài,REPRODUCED,LONG_TERM_WIFI_RECOVERY_REPORT.md,A chưa xác minh; B một client và MQTT hoạt động.
+I02,Quét Wi-Fi,REPRODUCED,WIFI_SCAN_ROOT_CAUSE_REPORT.md,Image đang chạy chưa xác minh.
+I03,SoftAP và captive portal,FIXED_LOCAL,SOFTAP_FINAL_ACCEPTANCE.md,Luồng lưu → MQTT qua SoftAP chưa nghiệm thu trên bo.
+I04,Định danh binary,BLOCKED,FIRMWARE_RUNTIME_VERIFICATION.md,UNVERIFIED.
+I05,Provisioning BLE offline,OPEN,BLE_OFFLINE_FINAL_ACCEPTANCE.md,Provisioning thật chưa qua toàn trình offline.
+I06,WebSocket Web sau phục hồi,OPEN,PRODUCTION_END_TO_END_REPORT.md,Có dữ liệu mới và UI Android online.
+I07,FCM,PASS_OWNER_CONFIRMED,FCM_OWNER_ACCEPTANCE.md,Chủ dự án xác nhận PASS.
+I08,Phần cứng HW-01–06,BLOCKED,HARDWARE_ACCEPTANCE_REPORT.md,Telemetry và COM7 nhận diện thụ động.
+I09,Hybrid AI Shadow Mode,BLOCKED,HYBRID_AI_FINAL_EVALUATION.md,Phạm vi offline.
+I01-P,Priority mạng đã lưu,FIXED_LOCAL,MULTI_WIFI_FINAL_ACCEPTANCE.md,Host và build fixture PASS; production dùng image cũ.
+10A-CANDIDATE,Firmware fixture build,FIXED_LOCAL,FIRMWARE_RUNTIME_VERIFICATION.md,"Build không có credential production, được đối chiếu SHA."
+10D-HW04,Đường phục hồi qua hotspot B,INHERITED_PASS,HARDWARE_ACCEPTANCE_REPORT.md,B phục hồi ở Phase 9. Phase 10 giữ B qua các lượt thử A.
+10E-F,Nghiên cứu và hồ sơ bảo vệ,INHERITED_PASS,RESEARCH_REPORT_VI.md,Tổng hợp và đóng gói bằng chứng đã có.

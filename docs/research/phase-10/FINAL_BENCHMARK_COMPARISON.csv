@@ -1,0 +1,794 @@
+research_track,phase,dataset,scope,variant,domain_or_test_batch,method,observations,f1,precision,recall,coverage,fp,fn_scored_or_source,fire_or_positive_unknown,pr_auc,capacity,committed,by_deadline,ack,overflow_or_total_loss,fresh_frames,source_row
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,extra_trees,72,0.6363636363636364,0.7,0.5833333333333334,1.0,6,10,,0.7484331812480979,,,,,,,docs/research/MODEL_BENCHMARK.csv:2
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,hist_gradient,72,0.5306122448979592,0.52,0.5416666666666666,1.0,12,11,,0.5455862587343971,,,,,,,docs/research/MODEL_BENCHMARK.csv:3
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,hybrid_full,72,0.5106382978723404,0.5217391304347826,0.5,1.0,11,12,,0.4332471600537694,,,,,,,docs/research/MODEL_BENCHMARK.csv:4
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,hybrid_reliability,72,0.5106382978723404,0.5217391304347826,0.5,1.0,11,12,,0.4332471600537694,,,,,,,docs/research/MODEL_BENCHMARK.csv:5
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,hybrid_simple,72,0.6046511627906976,0.6842105263157895,0.5416666666666666,1.0,6,11,,0.7239879649951428,,,,,,,docs/research/MODEL_BENCHMARK.csv:6
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,hybrid_temporal,72,0.5106382978723404,0.5217391304347826,0.5,1.0,11,12,,0.4332471600537694,,,,,,,docs/research/MODEL_BENCHMARK.csv:7
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,logistic,72,0.5333333333333333,0.5714285714285714,0.5,1.0,9,12,,0.6263985035296893,,,,,,,docs/research/MODEL_BENCHMARK.csv:8
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,proxy_rule,72,0.0,0.0,0.0,1.0,2,24,,0.28472222222222215,,,,,,,docs/research/MODEL_BENCHMARK.csv:9
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,random_forest,72,0.6382978723404256,0.6521739130434783,0.625,1.0,8,9,,0.7077855847625378,,,,,,,docs/research/MODEL_BENCHMARK.csv:10
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,extra_trees,72,0.625,0.625,0.625,1.0,9,9,,0.6633373003851074,,,,,,,docs/research/MODEL_BENCHMARK.csv:11
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,hist_gradient,72,0.5581395348837209,0.631578947368421,0.5,1.0,7,12,,0.666044224516274,,,,,,,docs/research/MODEL_BENCHMARK.csv:12
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,hybrid_full,72,0.5423728813559322,0.45714285714285713,0.6666666666666666,1.0,19,8,,0.5235426680205505,,,,,,,docs/research/MODEL_BENCHMARK.csv:13
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,hybrid_reliability,72,0.5423728813559322,0.45714285714285713,0.6666666666666666,1.0,19,8,,0.5235426680205505,,,,,,,docs/research/MODEL_BENCHMARK.csv:14
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,hybrid_simple,72,0.6666666666666666,0.5757575757575758,0.7916666666666666,1.0,14,5,,0.7696182478319206,,,,,,,docs/research/MODEL_BENCHMARK.csv:15
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,hybrid_temporal,72,0.5423728813559322,0.45714285714285713,0.6666666666666666,1.0,19,8,,0.5169454457983282,,,,,,,docs/research/MODEL_BENCHMARK.csv:16
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,logistic,72,0.5660377358490566,0.5172413793103449,0.625,1.0,14,9,,0.7498300524945546,,,,,,,docs/research/MODEL_BENCHMARK.csv:17
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,proxy_rule,72,0.21621621621621623,0.3076923076923077,0.16666666666666666,1.0,9,20,,0.3354184622566976,,,,,,,docs/research/MODEL_BENCHMARK.csv:18
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,random_forest,72,0.6341463414634146,0.7647058823529411,0.5416666666666666,1.0,4,11,,0.7099849183050735,,,,,,,docs/research/MODEL_BENCHMARK.csv:19
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,burst_loss,,extra_trees,72,0.6363636363636364,0.7,0.5833333333333334,1.0,6,10,,0.7414930189778286,,,,,,,docs/research/MODEL_BENCHMARK.csv:20
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,burst_loss,,hist_gradient,72,0.56,0.5384615384615384,0.5833333333333334,1.0,12,10,,0.6073488243092765,,,,,,,docs/research/MODEL_BENCHMARK.csv:21
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,burst_loss,,hybrid_full,72,0.0,0.0,0.0,0.0,0,24,,0.45078842934176,,,,,,,docs/research/MODEL_BENCHMARK.csv:22
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,burst_loss,,hybrid_reliability,72,0.0,0.0,0.0,0.0,0,24,,0.45078842934176,,,,,,,docs/research/MODEL_BENCHMARK.csv:23
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,burst_loss,,hybrid_simple,72,0.6779661016949152,0.5714285714285714,0.8333333333333334,1.0,15,4,,0.7400490329406544,,,,,,,docs/research/MODEL_BENCHMARK.csv:24
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,burst_loss,,hybrid_temporal,72,0.6885245901639344,0.5675675675675675,0.875,1.0,16,3,,0.6624749760040167,,,,,,,docs/research/MODEL_BENCHMARK.csv:25
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,burst_loss,,logistic,72,0.625,0.625,0.625,1.0,9,9,,0.7738321867571804,,,,,,,docs/research/MODEL_BENCHMARK.csv:26
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,burst_loss,,proxy_rule,72,0.4782608695652174,0.5,0.4583333333333333,1.0,11,13,,0.40463597670250895,,,,,,,docs/research/MODEL_BENCHMARK.csv:27
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,burst_loss,,random_forest,72,0.7,0.875,0.5833333333333334,1.0,2,10,,0.8204624136530991,,,,,,,docs/research/MODEL_BENCHMARK.csv:28
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,extra_trees,72,0.6046511627906976,0.6842105263157895,0.5416666666666666,1.0,6,11,,0.7086906701571081,,,,,,,docs/research/MODEL_BENCHMARK.csv:29
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,hist_gradient,72,0.5833333333333334,0.5833333333333334,0.5833333333333334,1.0,10,10,,0.5731346850194836,,,,,,,docs/research/MODEL_BENCHMARK.csv:30
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,hybrid_full,72,0.6551724137931034,0.5588235294117647,0.7916666666666666,1.0,15,5,,0.6444456580437249,,,,,,,docs/research/MODEL_BENCHMARK.csv:31
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,hybrid_reliability,72,0.6551724137931034,0.5588235294117647,0.7916666666666666,1.0,15,5,,0.6444456580437249,,,,,,,docs/research/MODEL_BENCHMARK.csv:32
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,hybrid_simple,72,0.6896551724137931,0.5882352941176471,0.8333333333333334,1.0,14,4,,0.7628268822231349,,,,,,,docs/research/MODEL_BENCHMARK.csv:33
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,hybrid_temporal,72,0.6551724137931034,0.5588235294117647,0.7916666666666666,1.0,15,5,,0.6444456580437249,,,,,,,docs/research/MODEL_BENCHMARK.csv:34
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,logistic,72,0.6808510638297872,0.6956521739130435,0.6666666666666666,1.0,7,8,,0.781350444868135,,,,,,,docs/research/MODEL_BENCHMARK.csv:35
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,proxy_rule,72,0.4444444444444444,0.47619047619047616,0.4166666666666667,1.0,11,14,,0.39901857933467133,,,,,,,docs/research/MODEL_BENCHMARK.csv:36
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clean,,random_forest,72,0.7619047619047619,0.8888888888888888,0.6666666666666666,1.0,2,8,,0.8204989064148475,,,,,,,docs/research/MODEL_BENCHMARK.csv:37
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clock_skew,,extra_trees,72,0.6666666666666666,0.7777777777777778,0.5833333333333334,1.0,4,10,,0.7084301504512975,,,,,,,docs/research/MODEL_BENCHMARK.csv:38
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clock_skew,,hist_gradient,72,0.5818181818181818,0.5161290322580645,0.6666666666666666,1.0,15,8,,0.669178332400675,,,,,,,docs/research/MODEL_BENCHMARK.csv:39
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clock_skew,,hybrid_full,72,0.0,0.0,0.0,0.0,0,24,,0.6666666666666666,,,,,,,docs/research/MODEL_BENCHMARK.csv:40
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clock_skew,,hybrid_reliability,72,0.0,0.0,0.0,0.0,0,24,,0.6666666666666666,,,,,,,docs/research/MODEL_BENCHMARK.csv:41
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clock_skew,,hybrid_simple,72,0.6206896551724138,0.5294117647058824,0.75,1.0,16,6,,0.70390462133006,,,,,,,docs/research/MODEL_BENCHMARK.csv:42
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clock_skew,,hybrid_temporal,72,0.5714285714285714,0.46153846153846156,0.75,1.0,21,6,,0.49098293203587734,,,,,,,docs/research/MODEL_BENCHMARK.csv:43
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clock_skew,,logistic,72,0.6153846153846154,0.5714285714285714,0.6666666666666666,1.0,12,8,,0.6543779365087201,,,,,,,docs/research/MODEL_BENCHMARK.csv:44
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clock_skew,,proxy_rule,72,0.32558139534883723,0.3684210526315789,0.2916666666666667,1.0,12,17,,0.3037491877842755,,,,,,,docs/research/MODEL_BENCHMARK.csv:45
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,clock_skew,,random_forest,72,0.75,0.9375,0.625,1.0,1,9,,0.8162769738587986,,,,,,,docs/research/MODEL_BENCHMARK.csv:46
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,combined,,extra_trees,72,0.46511627906976744,0.5263157894736842,0.4166666666666667,1.0,9,14,,0.6291169736788811,,,,,,,docs/research/MODEL_BENCHMARK.csv:47
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,combined,,hist_gradient,72,0.36363636363636365,0.4,0.3333333333333333,1.0,12,16,,0.5089223708597408,,,,,,,docs/research/MODEL_BENCHMARK.csv:48
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,combined,,hybrid_full,72,0.0,0.0,0.0,0.0,0,24,,0.4201284947309249,,,,,,,docs/research/MODEL_BENCHMARK.csv:49
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,combined,,hybrid_reliability,72,0.0,0.0,0.0,0.0,0,24,,0.4177106329123254,,,,,,,docs/research/MODEL_BENCHMARK.csv:50
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,combined,,hybrid_simple,72,0.6666666666666666,0.5555555555555556,0.8333333333333334,1.0,16,4,,0.7033157911167389,,,,,,,docs/research/MODEL_BENCHMARK.csv:51
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,combined,,hybrid_temporal,72,0.6666666666666666,0.5555555555555556,0.8333333333333334,1.0,16,4,,0.5641331571082873,,,,,,,docs/research/MODEL_BENCHMARK.csv:52
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,combined,,logistic,72,0.6666666666666666,0.6296296296296297,0.7083333333333334,1.0,10,7,,0.719258342490154,,,,,,,docs/research/MODEL_BENCHMARK.csv:53
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,combined,,proxy_rule,72,0.35,0.4375,0.2916666666666667,1.0,9,17,,0.3813746104042157,,,,,,,docs/research/MODEL_BENCHMARK.csv:54
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,combined,,random_forest,72,0.4,0.6363636363636364,0.2916666666666667,1.0,4,17,,0.5512709882728059,,,,,,,docs/research/MODEL_BENCHMARK.csv:55
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,delay_reorder,,extra_trees,72,0.5714285714285714,0.6666666666666666,0.5,1.0,6,12,,0.7011041135346417,,,,,,,docs/research/MODEL_BENCHMARK.csv:56
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,delay_reorder,,hist_gradient,72,0.6,0.5769230769230769,0.625,1.0,11,9,,0.569477182323878,,,,,,,docs/research/MODEL_BENCHMARK.csv:57
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,delay_reorder,,hybrid_full,72,0.0,0.0,0.0,0.0,0,24,,0.48802008544349296,,,,,,,docs/research/MODEL_BENCHMARK.csv:58
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,delay_reorder,,hybrid_reliability,72,0.0,0.0,0.0,0.0,0,24,,0.5167126974185168,,,,,,,docs/research/MODEL_BENCHMARK.csv:59
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,delay_reorder,,hybrid_simple,72,0.6896551724137931,0.5882352941176471,0.8333333333333334,1.0,14,4,,0.7624664624141856,,,,,,,docs/research/MODEL_BENCHMARK.csv:60
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,delay_reorder,,hybrid_temporal,72,0.6779661016949152,0.5714285714285714,0.8333333333333334,1.0,15,4,,0.6597463242617487,,,,,,,docs/research/MODEL_BENCHMARK.csv:61
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,delay_reorder,,logistic,72,0.7083333333333334,0.7083333333333334,0.7083333333333334,1.0,7,7,,0.7854036330924491,,,,,,,docs/research/MODEL_BENCHMARK.csv:62
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,delay_reorder,,proxy_rule,72,0.4444444444444444,0.47619047619047616,0.4166666666666667,1.0,11,14,,0.39901857933467133,,,,,,,docs/research/MODEL_BENCHMARK.csv:63
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,delay_reorder,,random_forest,72,0.75,0.9375,0.625,1.0,1,9,,0.8103727742710247,,,,,,,docs/research/MODEL_BENCHMARK.csv:64
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,duplicate,,extra_trees,72,0.5714285714285714,0.6666666666666666,0.5,1.0,6,12,,0.7157588001282438,,,,,,,docs/research/MODEL_BENCHMARK.csv:65
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,duplicate,,hist_gradient,72,0.6,0.5769230769230769,0.625,1.0,11,9,,0.5773307582661277,,,,,,,docs/research/MODEL_BENCHMARK.csv:66
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,duplicate,,hybrid_full,72,0.6551724137931034,0.5588235294117647,0.7916666666666666,1.0,15,5,,0.6444456580437249,,,,,,,docs/research/MODEL_BENCHMARK.csv:67
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,duplicate,,hybrid_reliability,72,0.6666666666666666,0.5555555555555556,0.8333333333333334,1.0,16,4,,0.640039096368022,,,,,,,docs/research/MODEL_BENCHMARK.csv:68
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,duplicate,,hybrid_simple,72,0.6896551724137931,0.5882352941176471,0.8333333333333334,1.0,14,4,,0.7624664624141856,,,,,,,docs/research/MODEL_BENCHMARK.csv:69
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,duplicate,,hybrid_temporal,72,0.6666666666666666,0.5555555555555556,0.8333333333333334,1.0,16,4,,0.640039096368022,,,,,,,docs/research/MODEL_BENCHMARK.csv:70
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,duplicate,,logistic,72,0.6938775510204082,0.68,0.7083333333333334,1.0,8,7,,0.7815705410297558,,,,,,,docs/research/MODEL_BENCHMARK.csv:71
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,duplicate,,proxy_rule,72,0.4090909090909091,0.45,0.375,1.0,11,15,,0.3858020451770452,,,,,,,docs/research/MODEL_BENCHMARK.csv:72
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,duplicate,,random_forest,72,0.75,0.9375,0.625,1.0,1,9,,0.8324258547331024,,,,,,,docs/research/MODEL_BENCHMARK.csv:73
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,sensor_fault,,extra_trees,72,0.46511627906976744,0.5263157894736842,0.4166666666666667,1.0,9,14,,0.5921911773391793,,,,,,,docs/research/MODEL_BENCHMARK.csv:74
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,sensor_fault,,hist_gradient,72,0.4090909090909091,0.45,0.375,1.0,11,15,,0.5234642034218958,,,,,,,docs/research/MODEL_BENCHMARK.csv:75
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,sensor_fault,,hybrid_full,72,0.5098039215686274,0.48148148148148145,0.5416666666666666,1.0,14,11,,0.5140579577710376,,,,,,,docs/research/MODEL_BENCHMARK.csv:76
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,sensor_fault,,hybrid_reliability,72,0.5098039215686274,0.48148148148148145,0.5416666666666666,1.0,14,11,,0.5140579577710376,,,,,,,docs/research/MODEL_BENCHMARK.csv:77
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,sensor_fault,,hybrid_simple,72,0.6551724137931034,0.5588235294117647,0.7916666666666666,1.0,15,5,,0.7174966558973255,,,,,,,docs/research/MODEL_BENCHMARK.csv:78
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,sensor_fault,,hybrid_temporal,72,0.6551724137931034,0.5588235294117647,0.7916666666666666,1.0,15,5,,0.5470515391604035,,,,,,,docs/research/MODEL_BENCHMARK.csv:79
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,sensor_fault,,logistic,72,0.6530612244897959,0.64,0.6666666666666666,1.0,9,8,,0.6524885257822779,,,,,,,docs/research/MODEL_BENCHMARK.csv:80
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,sensor_fault,,proxy_rule,72,0.3076923076923077,0.4,0.25,1.0,9,18,,0.36884469696969696,,,,,,,docs/research/MODEL_BENCHMARK.csv:81
+hybrid_ai,2B,TN1947,fire/nuisance by run; windows and replay,sensor_fault,,random_forest,72,0.43243243243243246,0.6153846153846154,0.3333333333333333,1.0,5,16,,0.5615293051572583,,,,,,,docs/research/MODEL_BENCHMARK.csv:82
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,campaign_test,hybrid_v1,20,0.6666666666666666,0.5,1.0,1.0,10,0,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:2
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,campaign_test,hybrid_v2,20,0.6666666666666666,0.5,1.0,1.0,10,0,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:3
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,campaign_test,hybrid_v3,20,0.631578947368421,0.6666666666666666,0.6,1.0,3,4,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:4
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,campaign_test,hybrid_v4,20,0.6363636363636364,0.5833333333333334,0.7,0.9,5,3,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:5
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,campaign_test,hybrid_v5,20,0.6153846153846154,0.5,0.8,1.0,8,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:6
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,campaign_test,hybrid_v6,20,0.6153846153846154,0.5,0.8,1.0,8,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:7
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,campaign_test,rf,20,0.6206896551724138,0.47368421052631576,0.9,1.0,10,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:8
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,campaign_test,rule_proxy,20,0.34782608695652173,0.3076923076923077,0.4,1.0,9,6,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:9
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,campaign_test,v1_global_gate,20,0.7407407407407407,0.5882352941176471,1.0,0.9,7,0,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:10
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,campaign_test,hybrid_v1,20,0.5714285714285714,0.4444444444444444,0.8,1.0,10,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:11
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,campaign_test,hybrid_v2,20,0.6206896551724138,0.47368421052631576,0.9,1.0,10,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:12
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,campaign_test,hybrid_v3,20,0.4,0.6,0.3,1.0,2,7,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:13
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,campaign_test,hybrid_v4,20,0.3157894736842105,0.3333333333333333,0.3,0.9,6,7,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:14
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,campaign_test,hybrid_v5,20,0.56,0.4666666666666667,0.7,1.0,8,3,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:15
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,campaign_test,hybrid_v6,20,0.56,0.4666666666666667,0.7,1.0,8,3,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:16
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,campaign_test,rf,20,0.6206896551724138,0.47368421052631576,0.9,1.0,10,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:17
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,campaign_test,rule_proxy,20,0.46153846153846156,0.375,0.6,1.0,10,4,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:18
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,campaign_test,v1_global_gate,20,0.0,,0.0,0.0,0,10,10,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:19
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,campaign_test,hybrid_v1,20,0.5714285714285714,0.4444444444444444,0.8,1.0,10,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:20
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,campaign_test,hybrid_v2,20,0.6666666666666666,0.5,1.0,1.0,10,0,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:21
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,campaign_test,hybrid_v3,20,0.5555555555555556,0.625,0.5,1.0,3,5,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:22
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,campaign_test,hybrid_v4,20,0.6363636363636364,0.5833333333333334,0.7,0.9,5,3,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:23
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,campaign_test,hybrid_v5,20,0.6153846153846154,0.5,0.8,1.0,8,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:24
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,campaign_test,hybrid_v6,20,0.6666666666666666,0.5294117647058824,0.9,1.0,8,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:25
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,campaign_test,rf,20,0.6206896551724138,0.47368421052631576,0.9,1.0,10,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:26
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,campaign_test,rule_proxy,20,0.36363636363636365,0.3333333333333333,0.4,1.0,8,6,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:27
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,campaign_test,v1_global_gate,20,0.64,0.5333333333333333,0.8,0.9,7,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:28
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,campaign_test,hybrid_v1,20,0.5714285714285714,0.4444444444444444,0.8,1.0,10,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:29
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,campaign_test,hybrid_v2,20,0.6206896551724138,0.47368421052631576,0.9,1.0,10,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:30
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,campaign_test,hybrid_v3,20,0.42857142857142855,0.75,0.3,1.0,1,7,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:31
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,campaign_test,hybrid_v4,20,0.7,0.7,0.7,0.9,3,3,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:32
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,campaign_test,hybrid_v5,20,0.6153846153846154,0.5,0.8,1.0,8,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:33
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,campaign_test,hybrid_v6,20,0.6206896551724138,0.47368421052631576,0.9,1.0,10,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:34
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,campaign_test,rf,20,0.6206896551724138,0.47368421052631576,0.9,1.0,10,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:35
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,campaign_test,rule_proxy,20,0.43478260869565216,0.38461538461538464,0.5,1.0,8,5,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:36
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,campaign_test,v1_global_gate,20,0.0,,0.0,0.0,0,10,10,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:37
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,campaign_test,hybrid_v1,20,0.6923076923076923,0.5625,0.9,1.0,7,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:38
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,campaign_test,hybrid_v2,20,0.5,0.42857142857142855,0.6,1.0,8,4,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:39
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,campaign_test,hybrid_v3,20,0.75,0.6428571428571429,0.9,1.0,5,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:40
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,campaign_test,hybrid_v4,20,0.0,,0.0,0.0,0,10,10,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:41
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,campaign_test,hybrid_v5,20,0.6086956521739131,0.5384615384615384,0.7,1.0,6,3,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:42
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,campaign_test,hybrid_v6,20,0.6086956521739131,0.5384615384615384,0.7,1.0,6,3,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:43
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,campaign_test,rf,20,0.56,0.4666666666666667,0.7,1.0,8,3,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:44
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,campaign_test,rule_proxy,20,0.3157894736842105,0.3333333333333333,0.3,1.0,6,7,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:45
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,campaign_test,v1_global_gate,20,0.0,,0.0,0.0,0,10,10,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:46
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,campaign_test,hybrid_v1,20,0.6666666666666666,0.5,1.0,1.0,10,0,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:47
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,campaign_test,hybrid_v2,20,0.6666666666666666,0.5,1.0,1.0,10,0,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:48
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,campaign_test,hybrid_v3,20,0.0,,0.0,1.0,0,10,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:49
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,campaign_test,hybrid_v4,20,0.0,,0.0,0.0,0,10,10,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:50
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,campaign_test,hybrid_v5,20,0.6666666666666666,0.5294117647058824,0.9,1.0,8,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:51
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,campaign_test,hybrid_v6,20,0.6666666666666666,0.5294117647058824,0.9,1.0,8,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:52
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,campaign_test,rf,20,0.6666666666666666,0.5,1.0,1.0,10,0,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:53
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,campaign_test,rule_proxy,20,0.5714285714285714,0.4444444444444444,0.8,1.0,10,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:54
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,campaign_test,v1_global_gate,20,0.0,,0.0,0.0,0,10,10,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:55
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,campaign_test,hybrid_v1,20,0.5714285714285714,0.4444444444444444,0.8,1.0,10,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:56
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,campaign_test,hybrid_v2,20,0.6666666666666666,0.5,1.0,1.0,10,0,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:57
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,campaign_test,hybrid_v3,20,0.5555555555555556,0.625,0.5,1.0,3,5,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:58
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,campaign_test,hybrid_v4,20,0.6363636363636364,0.5833333333333334,0.7,0.9,5,3,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:59
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,campaign_test,hybrid_v5,20,0.64,0.5333333333333333,0.8,1.0,7,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:60
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,campaign_test,hybrid_v6,20,0.6923076923076923,0.5625,0.9,1.0,7,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:61
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,campaign_test,rf,20,0.6666666666666666,0.5,1.0,1.0,10,0,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:62
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,campaign_test,rule_proxy,20,0.36363636363636365,0.3333333333333333,0.4,1.0,8,6,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:63
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,campaign_test,v1_global_gate,20,0.0,,0.0,0.0,0,10,10,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:64
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,campaign_test,hybrid_v1,20,0.5714285714285714,0.4444444444444444,0.8,1.0,10,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:65
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,campaign_test,hybrid_v2,20,0.6666666666666666,0.5,1.0,1.0,10,0,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:66
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,campaign_test,hybrid_v3,20,0.5555555555555556,0.625,0.5,1.0,3,5,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:67
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,campaign_test,hybrid_v4,20,0.6363636363636364,0.5833333333333334,0.7,0.9,5,3,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:68
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,campaign_test,hybrid_v5,20,0.6153846153846154,0.5,0.8,1.0,8,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:69
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,campaign_test,hybrid_v6,20,0.6666666666666666,0.5294117647058824,0.9,1.0,8,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:70
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,campaign_test,rf,20,0.6206896551724138,0.47368421052631576,0.9,1.0,10,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:71
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,campaign_test,rule_proxy,20,0.36363636363636365,0.3333333333333333,0.4,1.0,8,6,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:72
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,campaign_test,v1_global_gate,20,0.64,0.5333333333333333,0.8,0.9,7,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:73
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,campaign_test,hybrid_v1,20,0.5833333333333334,0.5,0.7,1.0,7,3,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:74
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,campaign_test,hybrid_v2,20,0.5217391304347826,0.46153846153846156,0.6,1.0,7,4,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:75
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,campaign_test,hybrid_v3,20,0.6923076923076923,0.5625,0.9,1.0,7,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:76
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,campaign_test,hybrid_v4,20,0.0,,0.0,0.0,0,10,10,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:77
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,campaign_test,hybrid_v5,20,0.5833333333333334,0.5,0.7,1.0,7,3,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:78
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,campaign_test,hybrid_v6,20,0.64,0.5333333333333333,0.8,1.0,7,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:79
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,campaign_test,rf,20,0.5217391304347826,0.46153846153846156,0.6,1.0,7,4,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:80
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,campaign_test,rule_proxy,20,0.26666666666666666,0.4,0.2,1.0,3,8,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:81
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,campaign_test,v1_global_gate,20,0.0,,0.0,0.0,0,10,10,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:82
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,campaign_test,hybrid_v1,20,0.5714285714285714,0.4444444444444444,0.8,1.0,10,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:83
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,campaign_test,hybrid_v2,20,0.6666666666666666,0.5,1.0,1.0,10,0,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:84
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,campaign_test,hybrid_v3,20,0.47058823529411764,0.5714285714285714,0.4,1.0,3,6,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:85
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,campaign_test,hybrid_v4,20,0.6363636363636364,0.5833333333333334,0.7,0.9,5,3,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:86
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,campaign_test,hybrid_v5,20,0.6153846153846154,0.5,0.8,1.0,8,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:87
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,campaign_test,hybrid_v6,20,0.6666666666666666,0.5294117647058824,0.9,1.0,8,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:88
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,campaign_test,rf,20,0.6206896551724138,0.47368421052631576,0.9,1.0,10,1,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:89
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,campaign_test,rule_proxy,20,0.36363636363636365,0.3333333333333333,0.4,1.0,8,6,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:90
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,campaign_test,v1_global_gate,20,0.64,0.5333333333333333,0.8,0.9,7,2,0,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:91
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,site_test,hybrid_v1,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:92
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,site_test,hybrid_v2,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:93
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,site_test,hybrid_v3,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:94
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,site_test,hybrid_v4,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:95
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,site_test,hybrid_v5,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:96
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,site_test,hybrid_v6,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:97
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,site_test,rf,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:98
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,site_test,rule_proxy,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:99
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,adc_saturation,site_test,v1_global_gate,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:100
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,site_test,hybrid_v1,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:101
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,site_test,hybrid_v2,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:102
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,site_test,hybrid_v3,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:103
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,site_test,hybrid_v4,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:104
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,site_test,hybrid_v5,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:105
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,site_test,hybrid_v6,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:106
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,site_test,rf,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:107
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,site_test,rule_proxy,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:108
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,burst_loss,site_test,v1_global_gate,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:109
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,site_test,hybrid_v1,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:110
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,site_test,hybrid_v2,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:111
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,site_test,hybrid_v3,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:112
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,site_test,hybrid_v4,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:113
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,site_test,hybrid_v5,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:114
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,site_test,hybrid_v6,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:115
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,site_test,rf,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:116
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,site_test,rule_proxy,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:117
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clean,site_test,v1_global_gate,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:118
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,site_test,hybrid_v1,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:119
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,site_test,hybrid_v2,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:120
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,site_test,hybrid_v3,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:121
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,site_test,hybrid_v4,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:122
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,site_test,hybrid_v5,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:123
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,site_test,hybrid_v6,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:124
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,site_test,rf,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:125
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,site_test,rule_proxy,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:126
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,clock_drift,site_test,v1_global_gate,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:127
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,site_test,hybrid_v1,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:128
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,site_test,hybrid_v2,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:129
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,site_test,hybrid_v3,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:130
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,site_test,hybrid_v4,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:131
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,site_test,hybrid_v5,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:132
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,site_test,hybrid_v6,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:133
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,site_test,rf,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:134
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,site_test,rule_proxy,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:135
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,combined,site_test,v1_global_gate,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:136
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,site_test,hybrid_v1,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:137
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,site_test,hybrid_v2,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:138
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,site_test,hybrid_v3,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:139
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,site_test,hybrid_v4,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:140
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,site_test,hybrid_v5,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:141
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,site_test,hybrid_v6,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:142
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,site_test,rf,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:143
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,site_test,rule_proxy,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:144
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,constant_signal,site_test,v1_global_gate,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:145
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,site_test,hybrid_v1,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:146
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,site_test,hybrid_v2,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:147
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,site_test,hybrid_v3,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:148
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,site_test,hybrid_v4,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:149
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,site_test,hybrid_v5,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:150
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,site_test,hybrid_v6,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:151
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,site_test,rf,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:152
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,site_test,rule_proxy,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:153
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,delayed,site_test,v1_global_gate,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:154
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,site_test,hybrid_v1,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:155
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,site_test,hybrid_v2,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:156
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,site_test,hybrid_v3,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:157
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,site_test,hybrid_v4,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:158
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,site_test,hybrid_v5,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:159
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,site_test,hybrid_v6,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:160
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,site_test,rf,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:161
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,site_test,rule_proxy,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:162
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,duplicate,site_test,v1_global_gate,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:163
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,site_test,hybrid_v1,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:164
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,site_test,hybrid_v2,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:165
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,site_test,hybrid_v3,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:166
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,site_test,hybrid_v4,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:167
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,site_test,hybrid_v5,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:168
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,site_test,hybrid_v6,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:169
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,site_test,rf,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:170
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,site_test,rule_proxy,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:171
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,missing_sensor,site_test,v1_global_gate,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:172
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,site_test,hybrid_v1,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:173
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,site_test,hybrid_v2,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:174
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,site_test,hybrid_v3,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:175
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,site_test,hybrid_v4,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:176
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,site_test,hybrid_v5,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:177
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,site_test,hybrid_v6,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:178
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,site_test,rf,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:179
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,site_test,rule_proxy,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:180
+hybrid_ai,4,EN54,campaign-based fire/nuisance and stress,out_of_order,site_test,v1_global_gate,33,0.0,,0.0,0.0,0,16,16,,,,,,,,docs/research/phase-4/ROBUSTNESS_BENCHMARK.csv:181
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,clean,fr4019,phase5_selected,8,0.5,0.5,0.5,1.0,2,2,0,0.7535714285714286,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:2
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,clean,fr4019,thermal_proxy,8,0.7272727272727273,0.5714285714285714,1.0,1.0,3,0,0,0.4172619047619048,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:3
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,clean,fr4019,thermal_rf,8,0.6666666666666666,0.5,1.0,1.0,4,0,0,1.0,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:4
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,clean,fr4019,thermal_v5_analog,8,0.6666666666666666,0.6,0.75,1.0,2,1,0,0.8660714285714286,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:5
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,combined,fr4019,phase5_selected,8,0.0,,0.0,1.0,0,4,0,0.44166666666666665,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:6
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,combined,fr4019,thermal_proxy,8,0.4444444444444444,0.4,0.5,1.0,3,2,0,0.36547619047619045,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:7
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,combined,fr4019,thermal_rf,8,0.6666666666666666,0.5,1.0,1.0,4,0,0,0.6,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:8
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,combined,fr4019,thermal_v5_analog,8,0.0,,0.0,1.0,0,4,0,0.44166666666666665,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:9
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,constant_humidity,fr4019,phase5_selected,8,0.0,,0.0,1.0,0,4,0,0.4202380952380952,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:10
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,constant_humidity,fr4019,thermal_proxy,8,0.6666666666666666,0.5,1.0,1.0,4,0,0,0.3571428571428571,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:11
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,constant_humidity,fr4019,thermal_rf,8,0.6666666666666666,0.5,1.0,1.0,4,0,0,0.375,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:12
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,constant_humidity,fr4019,thermal_v5_analog,8,0.0,,0.0,1.0,0,4,0,0.3952380952380953,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:13
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,invalid_temp,fr4019,phase5_selected,8,0.6,0.5,0.75,0.875,3,1,1,1.0,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:14
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,invalid_temp,fr4019,thermal_proxy,8,0.6666666666666666,0.6,0.75,1.0,2,1,0,0.7,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:15
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,invalid_temp,fr4019,thermal_rf,8,0.6666666666666666,0.5,1.0,1.0,4,0,0,0.6172619047619048,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:16
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,invalid_temp,fr4019,thermal_v5_analog,8,0.5454545454545454,0.42857142857142855,0.75,0.875,4,1,1,1.0,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:17
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,missing_humidity,fr4019,phase5_selected,8,0.0,,0.0,1.0,0,4,0,0.4202380952380952,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:18
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,missing_humidity,fr4019,thermal_proxy,8,0.6,0.5,0.75,1.0,3,1,0,0.36041666666666666,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:19
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,missing_humidity,fr4019,thermal_rf,8,0.6666666666666666,0.5,1.0,1.0,4,0,0,0.375,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:20
+hybrid_ai,5,FR4019,frozen transfer at 120 s; eight runs,missing_humidity,fr4019,thermal_v5_analog,8,0.0,,0.0,1.0,0,4,0,0.3952380952380953,,,,,,,docs/research/phase-5/CROSS_DOMAIN_BENCHMARK.csv:21
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,clean,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_temperature_humidity,4532,0.0,0.0,0.0,0.9993380406001765,53,3,,0.0008778969621407225,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:2
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,clean,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_temperature_humidity_mq2,4532,0.0,0.0,0.0,0.999117387466902,53,3,,0.0008778969621407225,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:3
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,clean,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_mq2_temporal,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:4
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,clean,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_multi_sensor_fusion,4532,0.0,0.0,0.0,0.999117387466902,53,3,,0.0008778969621407225,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:5
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,clean,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,RULE_PROXY_ADC,4532,1.0,1.0,1.0,1.0,0,0,,1.0,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:6
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,clean,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,ADC_TEMPORAL_NOVELTY,4532,1.0,1.0,1.0,0.999117387466902,0,0,,1.0,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:7
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,clean,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,HYBRID_RELIABILITY,4532,0.1016949152542373,0.05357142857142857,1.0,0.9993380406001765,53,0,,1.0,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:8
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,clean,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,HYBRID_FULL,4532,0.1016949152542373,0.05357142857142857,1.0,0.9993380406001765,53,0,,1.0,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:9
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_temperature_humidity,4532,0.0,0.0,0.0,0.9993380406001765,53,3,,0.0008778969621407225,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:10
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_temperature_humidity_mq2,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:11
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_mq2_temporal,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:12
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_multi_sensor_fusion,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:13
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,RULE_PROXY_ADC,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:14
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,ADC_TEMPORAL_NOVELTY,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:15
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,HYBRID_RELIABILITY,4532,0.0,0.0,0.0,0.9993380406001765,53,3,,0.0008778969621407225,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:16
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,HYBRID_FULL,4532,0.0,0.0,0.0,0.9993380406001765,53,3,,0.0008778969621407225,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:17
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_temperature_humidity,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:18
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_temperature_humidity_mq2,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:19
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_mq2_temporal,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:20
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_multi_sensor_fusion,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:21
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,RULE_PROXY_ADC,4532,1.0,1.0,1.0,1.0,0,0,,1.0,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:22
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,ADC_TEMPORAL_NOVELTY,4532,1.0,1.0,1.0,0.999117387466902,0,0,,1.0,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:23
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,HYBRID_RELIABILITY,4532,1.0,1.0,1.0,0.999117387466902,0,0,,1.0,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:24
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,HYBRID_FULL,4532,1.0,1.0,1.0,0.999117387466902,0,0,,1.0,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:25
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_temperature_humidity,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:26
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_temperature_humidity_mq2,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:27
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_mq2_temporal,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:28
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_multi_sensor_fusion,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:29
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,RULE_PROXY_ADC,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:30
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,ADC_TEMPORAL_NOVELTY,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:31
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,HYBRID_RELIABILITY,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:32
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_dht_missing,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,HYBRID_FULL,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:33
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_flat_endpoint,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_temperature_humidity,4532,0.0,0.0,0.0,0.9993380406001765,53,3,,0.0008778969621407225,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:34
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_flat_endpoint,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_temperature_humidity_mq2,4532,0.0,0.0,0.0,0.999117387466902,53,3,,0.0008778969621407225,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:35
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_flat_endpoint,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_mq2_temporal,4532,0.0,,0.0,0.0,0,3,,,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:36
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_flat_endpoint,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,IF_multi_sensor_fusion,4532,0.0,0.0,0.0,0.999117387466902,53,3,,0.0008778969621407225,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:37
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_flat_endpoint,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,RULE_PROXY_ADC,4532,0.0,,0.0,1.0,0,3,,0.5003309796999117,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:38
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_flat_endpoint,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,ADC_TEMPORAL_NOVELTY,4532,0.0,,0.0,0.999117387466902,0,3,,0.5003312720848057,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:39
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_flat_endpoint,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,HYBRID_RELIABILITY,4532,0.0,0.0,0.0,0.9993380406001765,53,3,,0.0008778969621407225,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:40
+hybrid_ai,6A,AN_TAM_REAL,weak firmware agreement; no fire ground truth,mq2_flat_endpoint,FIRMWARE_WARNING_SAME_FRAME_EXPLORATORY,HYBRID_FULL,4532,0.0,0.0,0.0,0.9993380406001765,53,3,,0.0008778969621407225,,,,,,,docs/research/phase-6a/MODEL_BENCHMARK.csv:41
+hybrid_ai,6B,UCI309_TGS_NATIVE,source release-phase discrimination,clean,,proxy,36,0.8387096774193549,1.0,0.7222222222222222,1.0,0,10,0,0.9739550229791752,,,,,,,docs/research/phase-6b/MODEL_BENCHMARK_UPDATE.csv:2
+hybrid_ai,6B,UCI309_TGS_NATIVE,source release-phase discrimination,clean,,rf_snapshot,36,0.8923076923076924,1.0,0.8055555555555556,1.0,0,7,0,0.9946780827327784,,,,,,,docs/research/phase-6b/MODEL_BENCHMARK_UPDATE.csv:3
+hybrid_ai,6B,UCI309_TGS_NATIVE,source release-phase discrimination,clean,,rf_temporal,36,0.8923076923076924,1.0,0.8055555555555556,1.0,0,7,0,0.9861737844658789,,,,,,,docs/research/phase-6b/MODEL_BENCHMARK_UPDATE.csv:4
+hybrid_ai,6B,UCI309_TGS_NATIVE,source release-phase discrimination,clean,,hybrid_reliability,36,0.8656716417910447,0.9354838709677419,0.8055555555555556,1.0,2,7,0,0.9803175556551585,,,,,,,docs/research/phase-6b/MODEL_BENCHMARK_UPDATE.csv:5
+hybrid_ai,6B,UCI309_TGS_NATIVE,source release-phase discrimination,three_mox_missing,,proxy,36,0.8253968253968254,0.9629629629629629,0.7222222222222222,1.0,1,10,0,0.9473389376832936,,,,,,,docs/research/phase-6b/MODEL_BENCHMARK_UPDATE.csv:6
+hybrid_ai,6B,UCI309_TGS_NATIVE,source release-phase discrimination,three_mox_missing,,rf_snapshot,36,0.0,,0.0,0.0,0,36,36,,,,,,,,docs/research/phase-6b/MODEL_BENCHMARK_UPDATE.csv:7
+hybrid_ai,6B,UCI309_TGS_NATIVE,source release-phase discrimination,three_mox_missing,,rf_temporal,36,0.0,,0.0,0.0,0,36,36,,,,,,,,docs/research/phase-6b/MODEL_BENCHMARK_UPDATE.csv:8
+hybrid_ai,6B,UCI309_TGS_NATIVE,source release-phase discrimination,three_mox_missing,,hybrid_reliability,36,0.8656716417910447,0.9354838709677419,0.8055555555555556,1.0,2,7,0,0.9822443696407293,,,,,,,docs/research/phase-6b/MODEL_BENCHMARK_UPDATE.csv:9
+hybrid_ai,6B,UCI309_TGS_NATIVE,source release-phase discrimination,all_mox_missing,,proxy,36,0.0,,0.0,0.0,0,36,36,,,,,,,,docs/research/phase-6b/MODEL_BENCHMARK_UPDATE.csv:10
+hybrid_ai,6B,UCI309_TGS_NATIVE,source release-phase discrimination,all_mox_missing,,rf_snapshot,36,0.0,,0.0,0.0,0,36,36,,,,,,,,docs/research/phase-6b/MODEL_BENCHMARK_UPDATE.csv:11
+hybrid_ai,6B,UCI309_TGS_NATIVE,source release-phase discrimination,all_mox_missing,,rf_temporal,36,0.0,,0.0,0.0,0,36,36,,,,,,,,docs/research/phase-6b/MODEL_BENCHMARK_UPDATE.csv:12
+hybrid_ai,6B,UCI309_TGS_NATIVE,source release-phase discrimination,all_mox_missing,,hybrid_reliability,36,0.0,,0.0,0.0,0,36,36,,,,,,,,docs/research/phase-6b/MODEL_BENCHMARK_UPDATE.csv:13
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,pooled,amplitude_prototype,4364,0.20793778232673996,0.41118199863918997,0.2142640564392514,0.8551787351054079,,,,0.35049326908399897,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:2
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,8,amplitude_prototype,294,0.041407867494824016,0.023640661938534282,0.16666666666666666,0.9659863945578231,,,,0.40745572836712673,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:3
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,9,amplitude_prototype,470,0.05847953216374269,0.03546099290780142,0.16666666666666666,1.0,,,,0.26961787981236124,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:4
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,10,amplitude_prototype,3600,0.22159162076614403,0.40900085400107344,0.21777777777777776,0.8272222222222222,,,,0.36987200632167255,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:5
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,pooled,extra_trees_full,4364,0.40045556964793705,0.48101551650826974,0.37561530035938057,0.7972043996333639,,,,0.5454010702248923,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:6
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,8,extra_trees_full,294,0.21718186214336196,0.22861552028218693,0.24886363636363637,0.4387755102040816,,,,0.5502611498051652,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:7
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,9,extra_trees_full,470,0.556905240187323,0.7232284041289411,0.5359285159285159,0.7148936170212766,,,,0.7975369757207793,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:8
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,10,extra_trees_full,3600,0.3985522569297674,0.4956464275305181,0.3752777777777778,0.8372222222222222,,,,0.5489305782300823,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:9
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,pooled,extra_trees_steady,4364,0.37452425121947125,0.4424281587885132,0.3882414556432154,0.9381301558203483,,,,0.5906675656793848,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:10
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,8,extra_trees_steady,294,0.19137877129604774,0.4530021141649048,0.3268162393162393,0.8673469387755102,,,,0.48171310256930383,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:11
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,9,extra_trees_steady,470,0.25642603936656455,0.36765354207480594,0.3513131313131313,0.8361702127659575,,,,0.7065165306044836,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:12
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,10,extra_trees_steady,3600,0.38793037514031853,0.46541645137858634,0.40277777777777773,0.9572222222222222,,,,0.6062840716301774,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:13
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,pooled,channel_logit,4364,0.3139358537854513,0.37557091580675167,0.28995290200372387,0.7882676443629697,,,,0.3272221644796011,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:14
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,8,channel_logit,294,0.2850511557408109,0.3571407616030042,0.28262432012432015,0.6326530612244898,,,,0.5906145207202027,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:15
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,9,channel_logit,470,0.36689572263648795,0.4322179322179322,0.38182110518744183,0.8297872340425532,,,,0.6395536200682814,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:16
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,10,channel_logit,3600,0.2663943533373332,0.29869116069278595,0.2652777777777778,0.7955555555555556,,,,0.3134050988179789,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:17
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,pooled,hybrid_reliability,4364,0.4069490178686128,0.48915608039524644,0.39086827313456757,0.7901008249312558,,,,0.567311425462027,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:18
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,8,hybrid_reliability,294,0.2881398650767374,0.44758475192783354,0.3052738927738928,0.6564625850340136,,,,0.5546293599404121,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:19
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,9,hybrid_reliability,470,0.5619807572246027,0.7235795181249727,0.5710800310800311,0.8787234042553191,,,,0.7828266623783288,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:20
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,clean,10,hybrid_reliability,3600,0.3950697712911664,0.5025905208813685,0.37972222222222224,0.7894444444444444,,,,0.5752357342484532,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:21
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,pooled,amplitude_prototype,4364,0.20280681259547825,0.3816387179024956,0.222394024781955,0.8551787351054079,,,,0.3413090430467119,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:22
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,8,amplitude_prototype,294,0.05338345864661654,0.10858585858585858,0.1717171717171717,0.9319727891156463,,,,0.37651851131768127,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:23
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,9,amplitude_prototype,470,0.05847953216374269,0.03546099290780142,0.16666666666666666,1.0,,,,0.26101364113980113,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:24
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,10,amplitude_prototype,3600,0.21117103860605044,0.37864702748058754,0.22666666666666666,0.83,,,,0.36137107689503484,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:25
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,pooled,extra_trees_full,4364,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:26
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,8,extra_trees_full,294,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:27
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,9,extra_trees_full,470,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:28
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,10,extra_trees_full,3600,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:29
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,pooled,extra_trees_steady,4364,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:30
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,8,extra_trees_steady,294,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:31
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,9,extra_trees_steady,470,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:32
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,10,extra_trees_steady,3600,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:33
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,pooled,channel_logit,4364,0.2911979976545686,0.33806152078844703,0.28355122809602246,0.8455545371219065,,,,0.31865049882211766,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:34
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,8,channel_logit,294,0.244552804001945,0.31793650793650796,0.25504079254079254,0.6802721088435374,,,,0.5541424844463817,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:35
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,9,channel_logit,470,0.31111259496676164,0.4059072352565049,0.3307099940763307,0.8829787234042553,,,,0.6031757818170401,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:36
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,10,channel_logit,3600,0.2498153096146454,0.258110886424336,0.26500000000000007,0.8541666666666666,,,,0.30983181543259164,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:37
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,pooled,hybrid_reliability,4364,0.2896632332804438,0.3361352291821064,0.28250156893273587,0.8480751604032998,,,,0.32138412099302005,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:38
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,8,hybrid_reliability,294,0.21953605200945625,0.3018553956235959,0.2336732711732712,0.6904761904761905,,,,0.5422091164857793,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:39
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,9,hybrid_reliability,470,0.29512881630179727,0.3989938080495356,0.32182110518744184,0.9404255319148936,,,,0.6038892056674408,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:40
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,four_missing,10,hybrid_reliability,3600,0.2527764514981473,0.26194178683353947,0.2663888888888889,0.8488888888888889,,,,0.31161938392161936,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:41
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,pooled,amplitude_prototype,4364,0.20790038036407607,0.39686750171557045,0.21887080174775372,0.8363886342804766,,,,0.343099758737085,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:42
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,8,amplitude_prototype,294,0.05281385281385281,0.10820895522388059,0.1717171717171717,0.935374149659864,,,,0.35141011667045197,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:43
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,9,amplitude_prototype,470,0.05847953216374269,0.03546099290780142,0.16666666666666666,1.0,,,,0.27609457524653747,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:44
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,10,amplitude_prototype,3600,0.21864780321896118,0.39373676276721237,0.22277777777777777,0.8069444444444445,,,,0.3582649353971136,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:45
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,pooled,extra_trees_full,4364,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:46
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,8,extra_trees_full,294,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:47
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,9,extra_trees_full,470,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:48
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,10,extra_trees_full,3600,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:49
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,pooled,extra_trees_steady,4364,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:50
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,8,extra_trees_steady,294,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:51
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,9,extra_trees_steady,470,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:52
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,10,extra_trees_steady,3600,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:53
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,pooled,channel_logit,4364,0.3319163083181754,0.4027199398489534,0.3041163016317507,0.7697066911090742,,,,0.33980576507168275,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:54
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,8,channel_logit,294,0.3234693877551021,0.3978807996103593,0.2938908313908314,0.5408163265306123,,,,0.5722679926143639,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:55
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,9,channel_logit,470,0.363299832905178,0.4366749174917492,0.36848777185410847,0.7851063829787234,,,,0.6250215839626244,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:56
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,10,channel_logit,3600,0.28431651218813087,0.3247074656886324,0.28277777777777774,0.7863888888888889,,,,0.32818467477291535,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:57
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,pooled,hybrid_reliability,4364,0.32897711585879896,0.4001439225998536,0.300934485527776,0.7658111824014665,,,,0.3408957447053442,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:58
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,8,hybrid_reliability,294,0.3115646258503401,0.3779408339156767,0.2938908313908314,0.5748299319727891,,,,0.5780067225516381,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:59
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,9,hybrid_reliability,470,0.35492804189677735,0.43018419489007725,0.35959888296521964,0.7872340425531915,,,,0.6251653628267276,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:60
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,eight_missing,10,hybrid_reliability,3600,0.2829160014541109,0.3234289184047103,0.27999999999999997,0.7786111111111111,,,,0.32998352647340895,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:61
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,pooled,amplitude_prototype,4364,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:62
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,8,amplitude_prototype,294,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:63
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,9,amplitude_prototype,470,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:64
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,10,amplitude_prototype,3600,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:65
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,pooled,extra_trees_full,4364,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:66
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,8,extra_trees_full,294,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:67
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,9,extra_trees_full,470,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:68
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,10,extra_trees_full,3600,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:69
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,pooled,extra_trees_steady,4364,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:70
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,8,extra_trees_steady,294,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:71
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,9,extra_trees_steady,470,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:72
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,10,extra_trees_steady,3600,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:73
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,pooled,channel_logit,4364,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:74
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,8,channel_logit,294,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:75
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,9,channel_logit,470,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:76
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,10,channel_logit,3600,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:77
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,pooled,hybrid_reliability,4364,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:78
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,8,hybrid_reliability,294,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:79
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,9,hybrid_reliability,470,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:80
+hybrid_ai,6C,UCI270_NATIVE_DRIFT,gas identity drift or weak agreement by source,all_missing,10,hybrid_reliability,3600,0.0,0.0,0.0,0.0,,,,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:81
+hybrid_ai,6C,AN_TAM_REAL_V4_WEAK_AGREEMENT,gas identity drift or weak agreement by source,retained,,adc_single,5675,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:82
+hybrid_ai,6C,AN_TAM_REAL_V4_WEAK_AGREEMENT,gas identity drift or weak agreement by source,retained,,adc_two_samples,5675,0.5,1.0,0.3333333333333333,0.998590308370044,0,2,0,0.6668431268748898,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:83
+hybrid_ai,6C,AN_TAM_REAL_V4_WEAK_AGREEMENT,gas identity drift or weak agreement by source,simulated_isolated_adc_spikes,,adc_single,5675,0.15789473684210525,0.08571428571428572,1.0,1.0,32,0,0,0.21066123419064595,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:84
+hybrid_ai,6C,AN_TAM_REAL_V4_WEAK_AGREEMENT,gas identity drift or weak agreement by source,simulated_isolated_adc_spikes,,adc_two_samples,5675,0.5,1.0,0.3333333333333333,0.998590308370044,0,2,0,0.6668431268748898,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:85
+hybrid_ai,6C,AN_TAM_REAL_V4_WEAK_AGREEMENT,gas identity drift or weak agreement by source,simulated_all_mq2_missing,,adc_single,5675,0.0,,0.0,0.0,0,0,3,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:86
+hybrid_ai,6C,AN_TAM_REAL_V4_WEAK_AGREEMENT,gas identity drift or weak agreement by source,simulated_all_mq2_missing,,adc_two_samples,5675,0.0,,0.0,0.0,0,0,3,,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:87
+hybrid_ai,6C,AN_TAM_REAL_V4_WEAK_AGREEMENT,gas identity drift or weak agreement by source,simulated_stuck_high_rail,,adc_single,5675,0.0,,0.0,1.0,0,3,0,0.5002643171806167,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:88
+hybrid_ai,6C,AN_TAM_REAL_V4_WEAK_AGREEMENT,gas identity drift or weak agreement by source,simulated_stuck_high_rail,,adc_two_samples,5675,0.0,,0.0,0.998590308370044,0,3,0,0.5002646903123346,,,,,,,docs/research/phase-6c/MODEL_BENCHMARK_UPDATE.csv:89
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,clean,,rule_proxy,7,0.8571428571428571,1.0,0.75,1.0,0,1,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:2
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,clean,,logistic,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:3
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,clean,,random_forest,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:4
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,clean,,hybrid_v5,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:5
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,clean,,hybrid_temporal,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:6
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,clean,,hybrid_reliability_no_history,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:7
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,clean,,thermal_only_logistic,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,0.8839285714285714,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:8
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_pm,,rule_proxy,7,0.0,,0.0,1.0,0,4,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:9
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_pm,,logistic,7,0.5,0.5,0.5,1.0,2,2,0,0.6255952380952381,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:10
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_pm,,random_forest,7,0.7272727272727273,0.5714285714285714,1.0,1.0,3,0,0,0.9,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:11
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_pm,,hybrid_v5,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:12
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_pm,,hybrid_temporal,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:13
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_pm,,hybrid_reliability_no_history,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:14
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_pm,,thermal_only_logistic,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,0.8839285714285714,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:15
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_combustion_gas,,rule_proxy,7,0.4,1.0,0.25,1.0,0,3,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:16
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_combustion_gas,,logistic,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:17
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_combustion_gas,,random_forest,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:18
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_combustion_gas,,hybrid_v5,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:19
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_combustion_gas,,hybrid_temporal,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:20
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_combustion_gas,,hybrid_reliability_no_history,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:21
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_combustion_gas,,thermal_only_logistic,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,0.8839285714285714,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:22
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_uv,,rule_proxy,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:23
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_uv,,logistic,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:24
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_uv,,random_forest,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:25
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_uv,,hybrid_v5,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:26
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_uv,,hybrid_temporal,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:27
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_uv,,hybrid_reliability_no_history,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:28
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_uv,,thermal_only_logistic,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,0.8839285714285714,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:29
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_voc,,rule_proxy,7,0.8571428571428571,1.0,0.75,1.0,0,1,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:30
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_voc,,logistic,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:31
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_voc,,random_forest,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:32
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_voc,,hybrid_v5,7,0.8571428571428571,1.0,0.75,1.0,0,1,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:33
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_voc,,hybrid_temporal,7,0.8571428571428571,1.0,0.75,1.0,0,1,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:34
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_voc,,hybrid_reliability_no_history,7,0.8571428571428571,1.0,0.75,1.0,0,1,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:35
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,without_voc,,thermal_only_logistic,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,0.8839285714285714,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:36
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,near_node_removed,,rule_proxy,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:37
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,near_node_removed,,logistic,7,0.8571428571428571,1.0,0.75,1.0,0,1,0,0.9083333333333333,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:38
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,near_node_removed,,random_forest,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:39
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,near_node_removed,,hybrid_v5,7,0.8571428571428571,1.0,0.75,1.0,0,1,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:40
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,near_node_removed,,hybrid_temporal,7,0.8571428571428571,1.0,0.75,1.0,0,1,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:41
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,near_node_removed,,hybrid_reliability_no_history,7,0.8571428571428571,1.0,0.75,1.0,0,1,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:42
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,near_node_removed,,thermal_only_logistic,7,0.4,1.0,0.25,1.0,0,3,0,0.7068452380952381,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:43
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,single_far_node,,rule_proxy,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,0.8839285714285714,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:44
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,single_far_node,,logistic,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,0.7958333333333334,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:45
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,single_far_node,,random_forest,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:46
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,single_far_node,,hybrid_v5,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,0.94375,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:47
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,single_far_node,,hybrid_temporal,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:48
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,single_far_node,,hybrid_reliability_no_history,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:49
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,single_far_node,,thermal_only_logistic,7,0.5,0.5,0.5,1.0,2,2,0,0.41309523809523807,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:50
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,all_sensors_missing,,rule_proxy,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:51
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,all_sensors_missing,,logistic,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:52
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,all_sensors_missing,,random_forest,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:53
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,all_sensors_missing,,hybrid_v5,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:54
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,all_sensors_missing,,hybrid_temporal,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:55
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,all_sensors_missing,,hybrid_reliability_no_history,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:56
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,all_sensors_missing,,thermal_only_logistic,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:57
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,burst_loss,,rule_proxy,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:58
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,burst_loss,,logistic,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:59
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,burst_loss,,random_forest,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:60
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,burst_loss,,hybrid_v5,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:61
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,burst_loss,,hybrid_temporal,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:62
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,burst_loss,,hybrid_reliability_no_history,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:63
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,burst_loss,,thermal_only_logistic,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:64
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,duplicates,,rule_proxy,7,0.8571428571428571,1.0,0.75,1.0,0,1,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:65
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,duplicates,,logistic,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:66
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,duplicates,,random_forest,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:67
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,duplicates,,hybrid_v5,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:68
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,duplicates,,hybrid_temporal,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:69
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,duplicates,,hybrid_reliability_no_history,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:70
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,duplicates,,thermal_only_logistic,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,0.8839285714285714,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:71
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,delayed_reordered,,rule_proxy,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:72
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,delayed_reordered,,logistic,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:73
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,delayed_reordered,,random_forest,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:74
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,delayed_reordered,,hybrid_v5,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:75
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,delayed_reordered,,hybrid_temporal,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:76
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,delayed_reordered,,hybrid_reliability_no_history,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:77
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,delayed_reordered,,thermal_only_logistic,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:78
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,combined,,rule_proxy,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:79
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,combined,,logistic,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:80
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,combined,,random_forest,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:81
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,combined,,hybrid_v5,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:82
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,combined,,hybrid_temporal,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:83
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,combined,,hybrid_reliability_no_history,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:84
+hybrid_ai,7,Mendeley,single-site held-out versus annotation +120 s,combined,,thermal_only_logistic,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-7/MODEL_BENCHMARK.csv:85
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,clean,,adaptive_full,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:2
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,clean,,adaptive_common,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:3
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,clean,,adaptive_hybrid,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:4
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,clean,,phase7_full,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:5
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,clean,,phase7_thermal,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,0.8839285714285714,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:6
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,burst_loss,,adaptive_full,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:7
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,burst_loss,,adaptive_common,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:8
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,burst_loss,,adaptive_hybrid,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:9
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,burst_loss,,phase7_full,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:10
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,burst_loss,,phase7_thermal,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:11
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,random_loss,,adaptive_full,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:12
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,random_loss,,adaptive_common,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,0.94375,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:13
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,random_loss,,adaptive_hybrid,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:14
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,delayed_reordered,,adaptive_full,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:15
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,delayed_reordered,,adaptive_common,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:16
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,delayed_reordered,,adaptive_hybrid,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:17
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,delayed_reordered,,phase7_full,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:18
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,delayed_reordered,,phase7_thermal,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:19
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,duplicates,,adaptive_full,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:20
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,duplicates,,adaptive_common,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:21
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,duplicates,,adaptive_hybrid,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:22
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,duplicates,,phase7_full,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:23
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,duplicates,,phase7_thermal,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,0.8839285714285714,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:24
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,out_of_order,,adaptive_full,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:25
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,out_of_order,,adaptive_common,7,0.8,0.6666666666666666,1.0,1.0,2,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:26
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,out_of_order,,adaptive_hybrid,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:27
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,clock_skew,,adaptive_full,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:28
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,clock_skew,,adaptive_common,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:29
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,clock_skew,,adaptive_hybrid,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:30
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,missing_temperature,,adaptive_full,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:31
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,missing_temperature,,adaptive_common,7,0.4,1.0,0.25,0.5714285714285714,0,2,1,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:32
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,missing_temperature,,adaptive_hybrid,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:33
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,missing_humidity,,adaptive_full,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:34
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,missing_humidity,,adaptive_common,7,1.0,1.0,1.0,0.7142857142857143,0,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:35
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,missing_humidity,,adaptive_hybrid,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:36
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,without_combustion_gas,,adaptive_full,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:37
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,without_combustion_gas,,adaptive_common,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:38
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,without_combustion_gas,,adaptive_hybrid,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:39
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,without_combustion_gas,,phase7_full,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:40
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,without_combustion_gas,,phase7_thermal,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,0.8839285714285714,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:41
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,without_uv,,adaptive_full,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:42
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,without_uv,,adaptive_common,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:43
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,without_uv,,adaptive_hybrid,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:44
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,without_uv,,phase7_full,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:45
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,without_uv,,phase7_thermal,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,0.8839285714285714,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:46
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,without_pm,,adaptive_full,7,0.6666666666666666,0.6,0.75,1.0,2,1,0,0.8110119047619048,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:47
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,without_pm,,adaptive_common,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:48
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,without_pm,,adaptive_hybrid,7,0.75,0.75,0.75,1.0,1,1,0,0.9083333333333333,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:49
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,without_pm,,phase7_full,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:50
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,without_pm,,phase7_thermal,7,0.6666666666666666,1.0,0.5,1.0,0,2,0,0.8839285714285714,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:51
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,saturation,,adaptive_full,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:52
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,saturation,,adaptive_common,7,0.8888888888888888,0.8,1.0,1.0,1,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:53
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,saturation,,adaptive_hybrid,7,1.0,1.0,1.0,1.0,0,0,0,1.0,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:54
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,all_sensors_missing,,adaptive_full,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:55
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,all_sensors_missing,,adaptive_common,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:56
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,all_sensors_missing,,adaptive_hybrid,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:57
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,all_sensors_missing,,phase7_full,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:58
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,all_sensors_missing,,phase7_thermal,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:59
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,combined,,adaptive_full,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:60
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,combined,,adaptive_common,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:61
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,combined,,adaptive_hybrid,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:62
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,combined,,phase7_full,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:63
+hybrid_ai,8,Mendeley,same seven previously opened; exploratory +120 s,combined,,phase7_thermal,7,0.0,,0.0,0.0,0,0,4,,,,,,,,docs/research/phase-8/ROBUSTNESS_BENCHMARK.csv:64
+transport,3,,component simulation,mqtt_disconnect,,send_once,33,,,,,,,,,,27,,0.8181818181818182,0,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:2
+transport,3,,component simulation,mqtt_disconnect,,retry_without_dedupe,33,,,,,,,,,,33,,1.0,0,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:3
+transport,3,,component simulation,mqtt_disconnect,,durable_idempotent,33,,,,,,,,,,33,,1.0,0,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:4
+transport,3,,component simulation,backend_restart,,send_once,33,,,,,,,,,,29,,0.8787878787878788,0,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:5
+transport,3,,component simulation,backend_restart,,retry_without_dedupe,33,,,,,,,,,,33,,1.0,0,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:6
+transport,3,,component simulation,backend_restart,,durable_idempotent,33,,,,,,,,,,33,,1.0,0,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:7
+transport,3,,component simulation,lost_ack,,send_once,33,,,,,,,,,,33,,0.6363636363636364,0,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:8
+transport,3,,component simulation,lost_ack,,retry_without_dedupe,33,,,,,,,,,,33,,1.0,0,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:9
+transport,3,,component simulation,lost_ack,,durable_idempotent,33,,,,,,,,,,33,,1.0,0,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:10
+transport,3,,component simulation,storage_pressure,,send_once,95,,,,,,,,,,28,,0.29473684210526313,0,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:11
+transport,3,,component simulation,storage_pressure,,retry_without_dedupe,95,,,,,,,,,,40,,0.42105263157894735,55,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:12
+transport,3,,component simulation,storage_pressure,,durable_idempotent,95,,,,,,,,,,40,,0.42105263157894735,55,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:13
+transport,3,,component simulation,concurrent_20,,send_once,660,,,,,,,,,,660,,1.0,0,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:14
+transport,3,,component simulation,concurrent_20,,retry_without_dedupe,660,,,,,,,,,,660,,1.0,0,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:15
+transport,3,,component simulation,concurrent_20,,durable_idempotent,660,,,,,,,,,,660,,1.0,0,,docs/research/RELIABILITY_BASELINE_COMPARISON.csv:16
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,95,,,,,,,,,,76,,0.7263157894736842,19,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:2
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:3
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:4
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,95,,,,,,,,,,94,,0.9894736842105263,1,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:5
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,95,,,,,,,,,,94,,0.9894736842105263,1,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:6
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,95,,,,,,,,,,92,,0.968421052631579,3,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:7
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,95,,,,,,,,,,91,,0.9578947368421052,4,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:8
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,95,,,,,,,,,,54,,0.5263157894736842,41,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:9
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,95,,,,,,,,,,74,,0.7789473684210526,21,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:10
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,95,,,,,,,,,,74,,0.7789473684210526,21,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:11
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,95,,,,,,,,,,74,,0.7789473684210526,21,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:12
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,95,,,,,,,,,,74,,0.7789473684210526,21,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:13
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,95,,,,,,,,,,73,,0.7684210526315789,22,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:14
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,95,,,,,,,,,,73,,0.7684210526315789,22,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:15
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,95,,,,,,,,,,26,,0.25263157894736843,69,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:16
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,95,,,,,,,,,,44,,0.4631578947368421,51,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:17
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,95,,,,,,,,,,44,,0.4631578947368421,51,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:18
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,95,,,,,,,,,,42,,0.4421052631578947,53,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:19
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,95,,,,,,,,,,42,,0.4421052631578947,53,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:20
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,95,,,,,,,,,,40,,0.42105263157894735,55,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:21
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,95,,,,,,,,,,40,,0.42105263157894735,55,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:22
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,95,,,,,,,,,,76,,0.7263157894736842,19,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:23
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:24
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:25
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:26
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:27
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:28
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:29
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,95,,,,,,,,,,54,,0.5263157894736842,41,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:30
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:31
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:32
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,95,,,,,,,,,,91,,0.9578947368421052,4,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:33
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,95,,,,,,,,,,89,,0.9368421052631579,6,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:34
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,95,,,,,,,,,,87,,0.9157894736842105,8,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:35
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,95,,,,,,,,,,85,,0.8947368421052632,10,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:36
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,95,,,,,,,,,,26,,0.25263157894736843,69,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:37
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,95,,,,,,,,,,68,,0.7157894736842105,27,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:38
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,95,,,,,,,,,,68,,0.7157894736842105,27,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:39
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,95,,,,,,,,,,62,,0.6526315789473685,33,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:40
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,95,,,,,,,,,,62,,0.6526315789473685,33,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:41
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,95,,,,,,,,,,59,,0.6210526315789474,36,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:42
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,95,,,,,,,,,,60,,0.631578947368421,35,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:43
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,95,,,,,,,,,,76,,0.7263157894736842,19,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:44
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:45
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:46
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:47
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:48
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:49
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:50
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,95,,,,,,,,,,54,,0.5263157894736842,41,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:51
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:52
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:53
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:54
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,95,,,,,,,,,,95,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:55
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,95,,,,,,,,,,94,,0.9894736842105263,1,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:56
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,95,,,,,,,,,,94,,0.9894736842105263,1,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:57
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,95,,,,,,,,,,26,,0.25263157894736843,69,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:58
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,95,,,,,,,,,,92,,0.968421052631579,3,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:59
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,95,,,,,,,,,,92,,0.968421052631579,3,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:60
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,95,,,,,,,,,,78,,0.8210526315789474,17,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:61
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,95,,,,,,,,,,75,,0.7894736842105263,20,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:62
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,95,,,,,,,,,,71,,0.7473684210526316,24,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:63
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,95,,,,,,,,,,73,,0.7684210526315789,22,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:64
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,760,,,,,,,,,,608,,0.7263157894736842,152,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:65
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:66
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:67
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,760,,,,,,,,,,752,,0.9894736842105263,8,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:68
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,760,,,,,,,,,,752,,0.9894736842105263,8,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:69
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,760,,,,,,,,,,736,,0.968421052631579,24,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:70
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,760,,,,,,,,,,728,,0.9578947368421052,32,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:71
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,760,,,,,,,,,,432,,0.5263157894736842,328,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:72
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,760,,,,,,,,,,592,,0.7789473684210526,168,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:73
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,760,,,,,,,,,,592,,0.7789473684210526,168,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:74
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,760,,,,,,,,,,592,,0.7789473684210526,168,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:75
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,760,,,,,,,,,,592,,0.7789473684210526,168,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:76
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,760,,,,,,,,,,584,,0.7684210526315789,176,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:77
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,760,,,,,,,,,,584,,0.7684210526315789,176,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:78
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,760,,,,,,,,,,208,,0.25263157894736843,552,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:79
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,760,,,,,,,,,,352,,0.4631578947368421,408,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:80
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,760,,,,,,,,,,352,,0.4631578947368421,408,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:81
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,760,,,,,,,,,,336,,0.4421052631578947,424,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:82
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,760,,,,,,,,,,336,,0.4421052631578947,424,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:83
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,760,,,,,,,,,,320,,0.42105263157894735,440,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:84
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,760,,,,,,,,,,320,,0.42105263157894735,440,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:85
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,760,,,,,,,,,,608,,0.7263157894736842,152,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:86
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:87
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:88
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:89
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:90
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:91
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:92
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,760,,,,,,,,,,432,,0.5263157894736842,328,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:93
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:94
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:95
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,760,,,,,,,,,,728,,0.9578947368421052,32,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:96
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,760,,,,,,,,,,712,,0.9368421052631579,48,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:97
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,760,,,,,,,,,,696,,0.9157894736842105,64,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:98
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,760,,,,,,,,,,680,,0.8947368421052632,80,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:99
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,760,,,,,,,,,,208,,0.25263157894736843,552,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:100
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,760,,,,,,,,,,544,,0.7157894736842105,216,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:101
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,760,,,,,,,,,,544,,0.7157894736842105,216,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:102
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,760,,,,,,,,,,496,,0.6526315789473685,264,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:103
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,760,,,,,,,,,,496,,0.6526315789473685,264,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:104
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,760,,,,,,,,,,472,,0.6210526315789474,288,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:105
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,760,,,,,,,,,,480,,0.631578947368421,280,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:106
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,760,,,,,,,,,,608,,0.7263157894736842,152,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:107
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:108
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:109
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:110
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:111
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:112
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:113
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,760,,,,,,,,,,432,,0.5263157894736842,328,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:114
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:115
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:116
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:117
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,760,,,,,,,,,,760,,1.0,0,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:118
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,760,,,,,,,,,,752,,0.9894736842105263,8,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:119
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,760,,,,,,,,,,752,,0.9894736842105263,8,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:120
+transport,4,,finite queue stress,pressure_sensitivity,,send_once,760,,,,,,,,,,208,,0.25263157894736843,552,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:121
+transport,4,,finite queue stress,pressure_sensitivity,,durable_fifo,760,,,,,,,,,,736,,0.968421052631579,24,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:122
+transport,4,,finite queue stress,pressure_sensitivity,,priority_fair,760,,,,,,,,,,736,,0.968421052631579,24,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:123
+transport,4,,finite queue stress,pressure_sensitivity,,reserved,760,,,,,,,,,,624,,0.8210526315789474,136,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:124
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_reserved,760,,,,,,,,,,600,,0.7894736842105263,160,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:125
+transport,4,,finite queue stress,pressure_sensitivity,,adaptive_backpressure,760,,,,,,,,,,568,,0.7473684210526316,192,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:126
+transport,4,,finite queue stress,pressure_sensitivity,,coarse_telemetry,760,,,,,,,,,,584,,0.7684210526315789,176,,docs/research/phase-4/QUEUE_PRESSURE_METRICS.csv:127
+transport,5,,paired queue stress; policy frontier,critical_burst,,durable_fifo,130,,,,,,,,,16,67,,67,63,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:2
+transport,5,,paired queue stress; policy frontier,critical_burst,,static_reserve,130,,,,,,,,,16,66,,66,64,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:3
+transport,5,,paired queue stress; policy frontier,critical_burst,,adaptive_reserve,130,,,,,,,,,16,66,,66,64,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:4
+transport,5,,paired queue stress; policy frontier,critical_burst,,age_bounded_reserve,130,,,,,,,,,16,65,,65,65,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:5
+transport,5,,paired queue stress; policy frontier,critical_burst,,durable_fifo,130,,,,,,,,,32,83,,83,47,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:6
+transport,5,,paired queue stress; policy frontier,critical_burst,,static_reserve,130,,,,,,,,,32,79,,79,51,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:7
+transport,5,,paired queue stress; policy frontier,critical_burst,,adaptive_reserve,130,,,,,,,,,32,78,,78,52,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:8
+transport,5,,paired queue stress; policy frontier,critical_burst,,age_bounded_reserve,130,,,,,,,,,32,79,,79,51,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:9
+transport,5,,paired queue stress; policy frontier,critical_burst,,durable_fifo,130,,,,,,,,,48,99,,99,31,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:10
+transport,5,,paired queue stress; policy frontier,critical_burst,,static_reserve,130,,,,,,,,,48,93,,93,37,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:11
+transport,5,,paired queue stress; policy frontier,critical_burst,,adaptive_reserve,130,,,,,,,,,48,92,,92,38,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:12
+transport,5,,paired queue stress; policy frontier,critical_burst,,age_bounded_reserve,130,,,,,,,,,48,92,,92,38,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:13
+transport,5,,paired queue stress; policy frontier,ordinary_burst,,durable_fifo,166,,,,,,,,,16,73,,73,93,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:14
+transport,5,,paired queue stress; policy frontier,ordinary_burst,,static_reserve,166,,,,,,,,,16,71,,71,95,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:15
+transport,5,,paired queue stress; policy frontier,ordinary_burst,,adaptive_reserve,166,,,,,,,,,16,71,,71,95,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:16
+transport,5,,paired queue stress; policy frontier,ordinary_burst,,age_bounded_reserve,166,,,,,,,,,16,71,,71,95,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:17
+transport,5,,paired queue stress; policy frontier,ordinary_burst,,durable_fifo,166,,,,,,,,,32,89,,89,77,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:18
+transport,5,,paired queue stress; policy frontier,ordinary_burst,,static_reserve,166,,,,,,,,,32,83,,83,83,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:19
+transport,5,,paired queue stress; policy frontier,ordinary_burst,,adaptive_reserve,166,,,,,,,,,32,82,,82,84,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:20
+transport,5,,paired queue stress; policy frontier,ordinary_burst,,age_bounded_reserve,166,,,,,,,,,32,82,,82,84,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:21
+transport,5,,paired queue stress; policy frontier,ordinary_burst,,durable_fifo,166,,,,,,,,,48,105,,105,61,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:22
+transport,5,,paired queue stress; policy frontier,ordinary_burst,,static_reserve,166,,,,,,,,,48,95,,95,71,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:23
+transport,5,,paired queue stress; policy frontier,ordinary_burst,,adaptive_reserve,166,,,,,,,,,48,93,,93,73,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:24
+transport,5,,paired queue stress; policy frontier,ordinary_burst,,age_bounded_reserve,166,,,,,,,,,48,93,,93,73,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:25
+transport,5,,paired queue stress; policy frontier,long_outage,,durable_fifo,100,,,,,,,,,16,35,,35,65,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:26
+transport,5,,paired queue stress; policy frontier,long_outage,,static_reserve,100,,,,,,,,,16,33,,33,67,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:27
+transport,5,,paired queue stress; policy frontier,long_outage,,adaptive_reserve,100,,,,,,,,,16,33,,33,67,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:28
+transport,5,,paired queue stress; policy frontier,long_outage,,age_bounded_reserve,100,,,,,,,,,16,33,,33,67,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:29
+transport,5,,paired queue stress; policy frontier,long_outage,,durable_fifo,100,,,,,,,,,32,51,,51,49,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:30
+transport,5,,paired queue stress; policy frontier,long_outage,,static_reserve,100,,,,,,,,,32,45,,45,55,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:31
+transport,5,,paired queue stress; policy frontier,long_outage,,adaptive_reserve,100,,,,,,,,,32,45,,45,55,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:32
+transport,5,,paired queue stress; policy frontier,long_outage,,age_bounded_reserve,100,,,,,,,,,32,45,,45,55,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:33
+transport,5,,paired queue stress; policy frontier,long_outage,,durable_fifo,100,,,,,,,,,48,67,,67,33,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:34
+transport,5,,paired queue stress; policy frontier,long_outage,,static_reserve,100,,,,,,,,,48,57,,57,43,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:35
+transport,5,,paired queue stress; policy frontier,long_outage,,adaptive_reserve,100,,,,,,,,,48,55,,55,45,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:36
+transport,5,,paired queue stress; policy frontier,long_outage,,age_bounded_reserve,100,,,,,,,,,48,55,,55,45,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:37
+transport,5,,paired queue stress; policy frontier,delayed_and_lost_ack,,durable_fifo,100,,,,,,,,,16,71,,71,29,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:38
+transport,5,,paired queue stress; policy frontier,delayed_and_lost_ack,,static_reserve,100,,,,,,,,,16,67,,67,33,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:39
+transport,5,,paired queue stress; policy frontier,delayed_and_lost_ack,,adaptive_reserve,100,,,,,,,,,16,67,,67,33,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:40
+transport,5,,paired queue stress; policy frontier,delayed_and_lost_ack,,age_bounded_reserve,100,,,,,,,,,16,67,,67,33,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:41
+transport,5,,paired queue stress; policy frontier,delayed_and_lost_ack,,durable_fifo,100,,,,,,,,,32,87,,87,13,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:42
+transport,5,,paired queue stress; policy frontier,delayed_and_lost_ack,,static_reserve,100,,,,,,,,,32,80,,80,20,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:43
+transport,5,,paired queue stress; policy frontier,delayed_and_lost_ack,,adaptive_reserve,100,,,,,,,,,32,79,,79,21,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:44
+transport,5,,paired queue stress; policy frontier,delayed_and_lost_ack,,age_bounded_reserve,100,,,,,,,,,32,79,,79,21,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:45
+transport,5,,paired queue stress; policy frontier,delayed_and_lost_ack,,durable_fifo,100,,,,,,,,,48,100,,100,0,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:46
+transport,5,,paired queue stress; policy frontier,delayed_and_lost_ack,,static_reserve,100,,,,,,,,,48,92,,92,8,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:47
+transport,5,,paired queue stress; policy frontier,delayed_and_lost_ack,,adaptive_reserve,100,,,,,,,,,48,90,,90,10,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:48
+transport,5,,paired queue stress; policy frontier,delayed_and_lost_ack,,age_bounded_reserve,100,,,,,,,,,48,90,,90,10,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:49
+transport,5,,paired queue stress; policy frontier,reboot_between_commit_and_ack,,durable_fifo,100,,,,,,,,,16,78,,78,22,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:50
+transport,5,,paired queue stress; policy frontier,reboot_between_commit_and_ack,,static_reserve,100,,,,,,,,,16,75,,75,25,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:51
+transport,5,,paired queue stress; policy frontier,reboot_between_commit_and_ack,,adaptive_reserve,100,,,,,,,,,16,75,,75,25,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:52
+transport,5,,paired queue stress; policy frontier,reboot_between_commit_and_ack,,age_bounded_reserve,100,,,,,,,,,16,75,,75,25,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:53
+transport,5,,paired queue stress; policy frontier,reboot_between_commit_and_ack,,durable_fifo,100,,,,,,,,,32,94,,94,6,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:54
+transport,5,,paired queue stress; policy frontier,reboot_between_commit_and_ack,,static_reserve,100,,,,,,,,,32,87,,87,13,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:55
+transport,5,,paired queue stress; policy frontier,reboot_between_commit_and_ack,,adaptive_reserve,100,,,,,,,,,32,86,,86,14,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:56
+transport,5,,paired queue stress; policy frontier,reboot_between_commit_and_ack,,age_bounded_reserve,100,,,,,,,,,32,86,,86,14,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:57
+transport,5,,paired queue stress; policy frontier,reboot_between_commit_and_ack,,durable_fifo,100,,,,,,,,,48,100,,100,0,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:58
+transport,5,,paired queue stress; policy frontier,reboot_between_commit_and_ack,,static_reserve,100,,,,,,,,,48,98,,98,2,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:59
+transport,5,,paired queue stress; policy frontier,reboot_between_commit_and_ack,,adaptive_reserve,100,,,,,,,,,48,96,,96,4,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:60
+transport,5,,paired queue stress; policy frontier,reboot_between_commit_and_ack,,age_bounded_reserve,100,,,,,,,,,48,96,,96,4,,docs/research/phase-5/QUEUE_POLICY_PARETO_ANALYSIS.csv:61
+transport,8,,same Mendeley experimental fleet frames,clean,,send_once,351,0.8888888888888888,,,1.0,,,,,,477,351,477,0,35,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:2
+transport,8,,same Mendeley experimental fleet frames,clean,,send_once,351,0.8888888888888888,,,1.0,,,,,,477,351,477,0,35,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:3
+transport,8,,same Mendeley experimental fleet frames,clean,,send_once,351,0.8888888888888888,,,1.0,,,,,,477,351,477,0,35,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:4
+transport,8,,same Mendeley experimental fleet frames,clean,,durable_fifo,351,0.8888888888888888,,,1.0,,,,,,477,351,477,0,35,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:5
+transport,8,,same Mendeley experimental fleet frames,clean,,durable_fifo,351,0.8888888888888888,,,1.0,,,,,,477,351,477,0,35,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:6
+transport,8,,same Mendeley experimental fleet frames,clean,,durable_fifo,351,0.8888888888888888,,,1.0,,,,,,477,351,477,0,35,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:7
+transport,8,,same Mendeley experimental fleet frames,interruption_25s,,send_once,351,0.8888888888888888,,,1.0,,,,,,428,309,342,49,14,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:8
+transport,8,,same Mendeley experimental fleet frames,interruption_25s,,send_once,351,0.8888888888888888,,,1.0,,,,,,428,309,342,49,14,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:9
+transport,8,,same Mendeley experimental fleet frames,interruption_25s,,send_once,351,0.8888888888888888,,,1.0,,,,,,428,309,342,49,14,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:10
+transport,8,,same Mendeley experimental fleet frames,interruption_25s,,durable_fifo,351,0.8888888888888888,,,1.0,,,,,,477,351,477,0,35,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:11
+transport,8,,same Mendeley experimental fleet frames,interruption_25s,,durable_fifo,351,0.8888888888888888,,,1.0,,,,,,477,351,477,0,35,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:12
+transport,8,,same Mendeley experimental fleet frames,interruption_25s,,durable_fifo,351,0.8888888888888888,,,1.0,,,,,,477,351,477,0,35,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:13
+transport,8,,same Mendeley experimental fleet frames,interruption_60s,,send_once,351,0.0,,,0.0,,,,,,407,295,326,70,0,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:14
+transport,8,,same Mendeley experimental fleet frames,interruption_60s,,send_once,351,0.0,,,0.0,,,,,,407,295,326,70,0,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:15
+transport,8,,same Mendeley experimental fleet frames,interruption_60s,,send_once,351,0.0,,,0.0,,,,,,407,295,326,70,0,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:16
+transport,8,,same Mendeley experimental fleet frames,interruption_60s,,durable_fifo,351,0.0,,,0.0,,,,,,477,316,477,0,0,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:17
+transport,8,,same Mendeley experimental fleet frames,interruption_60s,,durable_fifo,351,0.0,,,0.0,,,,,,477,316,477,0,0,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:18
+transport,8,,same Mendeley experimental fleet frames,interruption_60s,,durable_fifo,351,0.0,,,0.0,,,,,,477,316,477,0,0,docs/research/phase-8/TRANSPORT_AI_EXPERIMENT.csv:19
+transport,5,,FR4019 integrated 24 slots 31s loss; matched,humidity_missing_outage_31s,,send_once,968,0,,,1,,,,,24,672,672,,,136,docs/research/phase-5/INTEGRATED_EXPERIMENT_REPORT.md
+transport,5,,FR4019 integrated 24 slots 31s loss; matched,humidity_missing_outage_31s,,durable_fifo,968,0,,,1,,,,,24,848,816,,,128,docs/research/phase-5/INTEGRATED_EXPERIMENT_REPORT.md
+transport,5,,FR4019 integrated 24 slots 31s loss; matched,humidity_missing_outage_31s,,adaptive_reserve,968,0,,,1,,,,,24,800,784,,,96,docs/research/phase-5/INTEGRATED_EXPERIMENT_REPORT.md
+digital_twin,3,,"host aligned frames, 5 uninterrupted traces",,,same firmware C++,73/73,,,,,,,,,,,,,,,docs/research/phase-9/DIGITAL_TWIN_CONSOLIDATED_REPORT.md
+digital_twin,5,,virtual clock pump cutoff,,,same firmware C++,30000 ms,,,,,,,,,,,,,,,docs/research/phase-5/TWIN_SAFETY_INVARIANTS.md
+digital_twin,9,,real near-stable MQTT frame flags,,,paired observation,15/15,,,,,,,,,,,,,,,docs/research/phase-9/DIGITAL_TWIN_CONSOLIDATED_REPORT.md

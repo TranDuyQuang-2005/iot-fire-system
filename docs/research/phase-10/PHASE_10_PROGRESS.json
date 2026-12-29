@@ -1,0 +1,183 @@
+{
+  "phase": "10A–10F",
+  "base_commit": "25697c8f37d4cee4b1452e12bd626fb434e38603",
+  "checked_at_utc": "2026-12-29T17:42:03.453Z",
+  "candidate": {
+    "source_commit": "a5c3e1f14a36da15763180c3ebb6d1932dde30ae",
+    "branch": "phase-10/wifi-scan-diagnostics",
+    "runtime_build_id": "a5c3e1f14a36-fixture",
+    "fixture": true,
+    "firmware": {
+      "bytes": 1298736,
+      "sha256": "d79f5190521374cf024b07b5f7e6354db2d18a86de668d0ef561c302d8e9bcf0",
+      "program_bytes": 1292153,
+      "ram_bytes": 64504
+    },
+    "elf_sha256": "2893185e5e74c0c147f2edd1d396953fcefb433a54c7af7fe0830dc3a5d1dc0d",
+    "partitions_sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+    "slot_bytes_historical": 1310720,
+    "sector_aligned_bytes": 1302528,
+    "sector_headroom_bytes": 8192,
+    "board": "esp32dev",
+    "platform": "espressif32@6.12.0",
+    "arduino_core": "2.0.17",
+    "flashed": false,
+    "configuration": "fixture Wi-Fi and broker fixture.invalid; source-only candidate for production"
+  },
+  "tasks": [
+    {
+      "id": "I01",
+      "title": "Wi-Fi lâu dài",
+      "inherited": "B hoạt động ở Phase 9",
+      "status": "REPRODUCED",
+      "root_cause": "Lượt 1 phù hợp hết phiên BLE. Lượt 2 firmware báo kết nối thất bại; bước Wi-Fi gốc chưa phân giải. Gần nhất có thể lấn priority trong mã cũ.",
+      "fix": "Sửa priority trên nhánh fixture; giữ hotspot B dự phòng.",
+      "commit": "a5c3e1f14a36da15763180c3ebb6d1932dde30ae",
+      "test_evidence": "LONG_TERM_WIFI_RECOVERY_REPORT.md",
+      "runtime_evidence": "A chưa xác minh; B một client và MQTT hoạt động.",
+      "production_evidence": "evidence/PHASE10_SANITIZED_ACCEPTANCE.json",
+      "next_step": "Đo mã scan/STA và kiểm tra AP, mật khẩu, DHCP tại chỗ.",
+      "blocked_if": "Cần A 2,4 GHz khả dụng và mã runtime có chẩn đoán."
+    },
+    {
+      "id": "I02",
+      "title": "Quét Wi-Fi",
+      "inherited": "0/3 online, 0/1 Android offline",
+      "status": "REPRODUCED",
+      "root_cause": "Xung đột lịch STA/scan xác định ở source; nguyên nhân ca thật chưa biết.",
+      "fix": "Giữ dwell 120 và thêm tách start/completion; chặn association mới chen scan.",
+      "commit": "a5c3e1f14a36da15763180c3ebb6d1932dde30ae",
+      "test_evidence": "WIFI_SCAN_ROOT_CAUSE_REPORT.md",
+      "runtime_evidence": "Image đang chạy chưa xác minh.",
+      "production_evidence": "evidence/PHASE10_SANITIZED_ACCEPTANCE.json",
+      "next_step": "Thử ba lượt online và ba lượt offline trên image đã biết.",
+      "blocked_if": "Cần nạp fixture phù hợp ở bàn thử đủ an toàn."
+    },
+    {
+      "id": "I03",
+      "title": "SoftAP và captive portal",
+      "inherited": "SSID và OLED đã thấy, save chưa chứng minh",
+      "status": "FIXED_LOCAL",
+      "root_cause": "Điểm thiếu phản hồi sớm được tái hiện ở UI; nguyên nhân lưu/kết nối ngoài thực địa chưa xác định.",
+      "fix": "Đưa phản hồi ngay cạnh nút lưu trước HTTP; mock test đạt.",
+      "commit": "a5c3e1f14a36da15763180c3ebb6d1932dde30ae",
+      "test_evidence": "SOFTAP_FINAL_ACCEPTANCE.md",
+      "runtime_evidence": "Luồng lưu → MQTT qua SoftAP chưa nghiệm thu trên bo.",
+      "production_evidence": "evidence/PHASE10_SANITIZED_ACCEPTANCE.json",
+      "next_step": "Quan sát HTTP, STA/IP và MQTT trên bản đã xác minh.",
+      "blocked_if": "Cần cửa sổ bảo trì và phương án khôi phục."
+    },
+    {
+      "id": "I04",
+      "title": "Định danh binary",
+      "inherited": "Có manifest và mốc upload staging cũ",
+      "status": "BLOCKED",
+      "root_cause": "Hai ảnh chứa sửa 120 khác SHA-256, không có dấu runtime ghép được.",
+      "fix": "Thêm build ID đã xác thực ở bản diagnostic.",
+      "commit": "a5c3e1f14a36da15763180c3ebb6d1932dde30ae",
+      "test_evidence": "FIRMWARE_RUNTIME_VERIFICATION.md",
+      "runtime_evidence": "UNVERIFIED.",
+      "production_evidence": "evidence/PHASE10_SANITIZED_ACCEPTANCE.json",
+      "next_step": "Đối chiếu log verify hoặc đọc build ID sau quy trình phát hành an toàn.",
+      "blocked_if": "COM7 không mở, thiếu điều kiện bảo vệ tải khi reset."
+    },
+    {
+      "id": "I05",
+      "title": "Provisioning BLE offline",
+      "inherited": "GATT status offline đạt trong phiên đang mở",
+      "status": "OPEN",
+      "root_cause": "Thất bại scan trước đó và chưa thực hiện phiên offline từ bước đầu tiên.",
+      "fix": "Giữ BLE cũ và dùng ứng viên scan khi đủ điều kiện.",
+      "commit": "a5c3e1f14a36da15763180c3ebb6d1932dde30ae",
+      "test_evidence": "BLE_OFFLINE_FINAL_ACCEPTANCE.md",
+      "runtime_evidence": "Provisioning thật chưa qua toàn trình offline.",
+      "production_evidence": "evidence/PHASE10_SANITIZED_ACCEPTANCE.json",
+      "next_step": "Phiên mới khi Android offline, xác thực, scan, thử profile và theo dõi MQTT.",
+      "blocked_if": "Phụ thuộc I02 và profile thử hợp lệ."
+    },
+    {
+      "id": "I06",
+      "title": "WebSocket Web sau phục hồi",
+      "inherited": "Phase 9 có WebSocket frame thật",
+      "status": "OPEN",
+      "root_cause": "Thiếu phiên Web xác thực được quan sát trong cửa sổ mới.",
+      "fix": "Kiểm Worker/Hosting, auth gate, MQTT/Supabase và Android.",
+      "commit": "a5c3e1f14a36da15763180c3ebb6d1932dde30ae",
+      "test_evidence": "PRODUCTION_END_TO_END_REPORT.md",
+      "runtime_evidence": "Có dữ liệu mới và UI Android online.",
+      "production_evidence": "evidence/PHASE10_SANITIZED_ACCEPTANCE.json",
+      "next_step": "Đo sequence cùng WebSocket phiên Web đang đăng nhập.",
+      "blocked_if": "Cần phiên tài khoản có quyền trên Web."
+    },
+    {
+      "id": "I07",
+      "title": "FCM",
+      "inherited": "Log Android NotificationRecord Phase 9",
+      "status": "PASS_OWNER_CONFIRMED",
+      "root_cause": "Chủ dự án xác nhận đã tự kiểm thử.",
+      "fix": "Đóng Phase 10C theo xác nhận; lưu log cũ.",
+      "commit": "25697c8f37d4cee4b1452e12bd626fb434e38603",
+      "test_evidence": "FCM_OWNER_ACCEPTANCE.md",
+      "runtime_evidence": "Chủ dự án xác nhận PASS.",
+      "production_evidence": "Owner confirmed",
+      "next_step": "Đã đóng.",
+      "blocked_if": ""
+    },
+    {
+      "id": "I08",
+      "title": "Phần cứng HW-01–06",
+      "inherited": "Host Twin và ghi nhận thật có phạm vi",
+      "status": "BLOCKED",
+      "root_cause": "Thiếu bàn thử điện/cách ly tải và thiết bị đo.",
+      "fix": "Kế thừa HW-04 mạng, giữ các ca còn thiếu trong ma trận.",
+      "commit": "a5c3e1f14a36da15763180c3ebb6d1932dde30ae",
+      "test_evidence": "HARDWARE_ACCEPTANCE_REPORT.md",
+      "runtime_evidence": "Telemetry và COM7 nhận diện thụ động.",
+      "production_evidence": "evidence/PHASE10_SANITIZED_ACCEPTANCE.json",
+      "next_step": "Đo Flame, GPIO, relay, reset, power loss và NVS khi đủ điều kiện.",
+      "blocked_if": "Cần bàn thử và xác nhận tải."
+    },
+    {
+      "id": "I09",
+      "title": "Hybrid AI Shadow Mode",
+      "inherited": "Hồ sơ nghiên cứu ngoại tuyến đã có",
+      "status": "BLOCKED",
+      "root_cause": "Thiếu cohort mới có nhãn dương và âm độc lập.",
+      "fix": "Hoàn thiện tổng hợp và hồ sơ bảo vệ; duy trì nghiên cứu ngoại tuyến.",
+      "commit": "a5c3e1f14a36da15763180c3ebb6d1932dde30ae",
+      "test_evidence": "HYBRID_AI_FINAL_EVALUATION.md",
+      "runtime_evidence": "Phạm vi offline.",
+      "production_evidence": "evidence/PHASE10_SANITIZED_ACCEPTANCE.json",
+      "next_step": "Thu cohort độc lập rồi chấm ngưỡng, drift và abstention.",
+      "blocked_if": "Cần ground truth độc lập."
+    },
+    {
+      "id": "I01-P",
+      "title": "Priority mạng đã lưu",
+      "inherited": "Firmware cũ thử profile gần nhất trước priority",
+      "status": "FIXED_LOCAL",
+      "root_cause": "Source cũ có early return recent, bất kể priority.",
+      "fix": "Priority 9 cao hơn 4; recent chỉ phá hoà và fallback bỏ qua mạng đã thử.",
+      "commit": "a5c3e1f14a36da15763180c3ebb6d1932dde30ae",
+      "test_evidence": "MULTI_WIFI_FINAL_ACCEPTANCE.md",
+      "runtime_evidence": "Host và build fixture PASS; production dùng image cũ.",
+      "production_evidence": "evidence/PHASE10_SANITIZED_ACCEPTANCE.json",
+      "next_step": "Nghiệm thu trên bản xác minh ở bàn thử, B luôn là dự phòng.",
+      "blocked_if": "Chờ điều kiện phát hành firmware."
+    }
+  ],
+  "owner_acceptance": {
+    "I07": "PASS_OWNER_CONFIRMED",
+    "phase_10C": "CLOSED"
+  },
+  "wifi_preference": {
+    "primary": "A",
+    "fallback": "B",
+    "runtime_current": "B",
+    "live_switch_confirmed": false
+  },
+  "research": {
+    "new_training": false,
+    "shadow_mode": "BLOCKED"
+  }
+}
