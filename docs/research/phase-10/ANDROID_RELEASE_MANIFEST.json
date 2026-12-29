@@ -14,5 +14,5 @@
   "installedVersionConfirmed": true,
   "sourceCommit": "74cd730993fc54e12352adb98cbe605f93cc3da5",
   "filename": "An-Tam-Android-1.3.1-production.apk",
-  "ownerDevice": "Chủ xác nhận thấy biểu đồ. ADB đọc 1.3.1 (7), ảnh màn hình xác nhận tab Gần đây hiển thị 100 mẫu và giờ mẫu cuối. Lần thử 24 giờ đầu báo lỗi tải."
+  "ownerDevice": "Android 1.3.1 (7) đã xác minh bằng ADB. Chủ xác nhận hiển thị. Ảnh trên máy thật có bộ lọc 24 giờ, Nhiệt độ, 500 mẫu trang 1/2, đường biểu đồ và thời điểm mẫu cuối. Lượt đầu trong bảo trì báo lỗi tải; kiểm tra lại có Internet đã đạt."
 }

@@ -14,4 +14,4 @@ Kế thừa A → B → A và MQTT reconnect trong ma trận Phase 9. B được
 
 ## Phát hành An Tâm 1.3.1
 
-Host test đối chiếu priority, tie, fallback và ghi đè hồ sơ trùng PASS. Priority kiểu số lớn được thử trước. Kết quả nối A và chuyển dự phòng B trên firmware release Chưa có bằng chứng.
+Host test đối chiếu priority, tie, fallback và ghi đè hồ sơ trùng PASS. Priority kiểu số lớn được thử trước. Kết quả nối A và chuyển dự phòng B trên firmware release A = 9, B = 4 theo xác nhận của chủ. Chủ tự kiểm thử mất mạng, fallback tự động và MQTT phục hồi, PASS_OWNER_CONFIRMED. Ca tắt AP A tại chỗ có đo và thử có kiểm soát vẫn BLOCKED vì không có quyền quản trị A..

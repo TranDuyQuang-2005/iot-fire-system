@@ -13,4 +13,4 @@ Giữ FIFO production theo checklist F05. COM7 giữ đóng trong phiên thụ �
 
 ## Phát hành An Tâm 1.3.1
 
-HW-03 có xác nhận thao tác với ba tải được cách ly độc lập. Có log sao lưu và readback app0 COM7. Phép đo điện hoặc tiếp điểm qua reset, ROM và boot còn thiếu. HW-01 cần đo Flame, HW-02 cutoff bơm vật lý, HW-04 cần độ trễ phục hồi mạng có kiểm soát, HW-05 thử mất nguồn với event chưa ACK, và HW-06 cần đo áp lực và thời gian commit NVS thật.
+HW-03 có xác nhận thao tác với ba tải được cách ly độc lập. Có log sao lưu và readback app0 COM7. Phép đo điện hoặc tiếp điểm qua reset, ROM và boot còn thiếu. Sau boot, telemetry hiển thị NORMAL/AUTO và cả ba cờ tải OFF; bản ghi trước phát hành ở MANUAL. HW-01 cần đo Flame, HW-02 cutoff bơm vật lý, HW-04 đã PASS_OWNER_CONFIRMED cho chuyển mạng tự động và khôi phục MQTT. Độ trễ phục hồi, jitter và phép thử tắt AP A có đo còn thiếu, HW-05 thử mất nguồn với event chưa ACK, và HW-06 cần đo áp lực và thời gian commit NVS thật.

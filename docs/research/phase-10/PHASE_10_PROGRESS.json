@@ -181,7 +181,7 @@
     "shadow_mode": "BLOCKED"
   },
   "final_production_release": {
-    "checked_at_utc": "2026-12-29T19:16:28.619Z",
+    "checked_at_utc": "2026-12-29T19:42:33.606Z",
     "base_commit": "7e3e2266e9249cc0d70c952b5a7e061569b52c53",
     "firmware_commit": "af01c2100f8dc92579109fdedf0a9caaa47eb5c1",
     "ui_commit": "74cd730993fc54e12352adb98cbe605f93cc3da5",
@@ -258,12 +258,12 @@
         "versionCode": 7,
         "verifiedBy": "ADB read-only"
       },
-      "androidCharts": "Chủ xác nhận thấy biểu đồ. ADB đọc 1.3.1 (7), ảnh màn hình xác nhận tab Gần đây hiển thị 100 mẫu và giờ mẫu cuối. Lần thử 24 giờ đầu báo lỗi tải.",
+      "androidCharts": "Android 1.3.1 (7) đã xác minh bằng ADB. Chủ xác nhận hiển thị. Ảnh trên máy thật có bộ lọc 24 giờ, Nhiệt độ, 500 mẫu trang 1/2, đường biểu đồ và thời điểm mẫu cuối. Lượt đầu trong bảo trì báo lỗi tải; kiểm tra lại có Internet đã đạt.",
       "webCharts": "Phiên live đã đăng nhập thấy năm biểu đồ, mốc dữ liệu trực tiếp, yêu cầu 24 giờ HTTP 200 và 475 mẫu trong lượt đầu, 500 mẫu khi có dữ liệu mới.",
       "scanSummary": "22f0d54: online 0/3; lượt chẩn đoán trả -2 sau 2.412 ms. af01c21: online 3/3 và Android offline 3/3. Log COM7 online ghi 3.399, 3.402 và 3.399 ms, mỗi lượt lọc 12 mạng và sự kiện SDK status 0.",
       "at": "2026-12-29T18:31:55.719Z",
       "webSocket": "Bắt tay HTTP 101. Đọc frame TelemetryUpdated thật sau phục hồi B, sequence 454–461 tăng và timestamp từ 18:58:28Z đến 18:58:42Z. Biểu đồ nhận mẫu đến 18:58:48Z.",
-      "longTermWifi": "B 2,4 GHz có một máy khách; firmware af01c21 khôi phục MQTT và Supabase ở trạng thái NORMAL. Mạng A chưa có bằng chứng ổn định.",
+      "longTermWifi": "A đang phục vụ production. Hotspot B giữ cấu hình 2,4 GHz, Windows đã tắt riêng bộ hẹn giờ tự ngắt khi không có máy khách để B sẵn sàng dự phòng.",
       "preflightSecond": "Chủ thiết bị xác nhận ba tải tiếp tục cách ly độc lập và giám sát cho lượt nạp bản sửa sự kiện.",
       "runtimeBuildId": "af01c21",
       "runtimeBuildSource": "Chủ thiết bị xác nhận cùng phiên BLE trên Android 1.3.1",
@@ -302,7 +302,53 @@
         "attempts": 3,
         "source": "Chủ thiết bị xác nhận trong lượt Android offline với Bluetooth bật"
       },
-      "bleOffline": "Đã mở phiên BLE và quét 3/3 khi điện thoại offline theo xác nhận của chủ. Đang thử lưu A và xác minh phục hồi MQTT."
+      "bleOffline": "PASS_REAL. Điện thoại offline mở BLE, quét 3/3, chủ xác nhận ESP32 vào A và lưu hồ sơ. Sau đó EMQX thấy một phiên và Supabase có thêm mẫu, trong khi B đang tắt.",
+      "networkA": {
+        "status": "PASS_REAL",
+        "hotspotB": "Off",
+        "hotspotClients": 0,
+        "newReadings": true,
+        "receivedUtc": "2026-12-29T19:18:13.964+00:00",
+        "mqttSessions": 1,
+        "systemState": "NORMAL",
+        "mode": "AUTO",
+        "allLoadFlagsOff": true
+      },
+      "multiWifi": "A = 9, B = 4 theo xác nhận của chủ. Chủ tự kiểm thử mất mạng, fallback tự động và MQTT phục hồi, PASS_OWNER_CONFIRMED. Ca tắt AP A tại chỗ có đo và thử có kiểm soát vẫn BLOCKED vì không có quyền quản trị A.",
+      "androidLayoutNote": "Một ảnh Android khi đã cuộn và vừa đóng BLE cho thấy phần đầu card đi dưới thanh trạng thái trong chế độ edge-to-edge. Hầu hết nội dung vẫn có thể cuộn, cần cải thiện lớp che vùng status bar trong bản APK tiếp theo.",
+      "multiWifiPriority": {
+        "A": 9,
+        "B": 4,
+        "source": "Chủ thiết bị xác nhận trong Mạng đã lưu"
+      },
+      "softApOpenedBy": "COM7 WIFI AP, sau cooldown đã thấy opened",
+      "hotspotStandby": {
+        "state": "On",
+        "band": "TwoPointFourGigahertz",
+        "clients": 0,
+        "idleTimeoutPreviouslyEnabled": true,
+        "idleTimeoutEnabled": false,
+        "utc": "2026-12-29T19:18:58.5595918Z"
+      },
+      "softAp": "PASS_REAL ở lượt 2. Portal xác thực OLED, chủ chọn A từ danh sách và xác nhận thông báo đã kết nối Wi-Fi và lưu. COM7 ghi MQTT Connected, EMQX thấy một phiên và Supabase có thêm mẫu. Lượt 1 timeout Wi-Fi 39 trước association/IP, rồi tự quay về hồ sơ đã lưu.",
+      "softApAccepted": true,
+      "aToBControlledTrial": {
+        "status": "BLOCKED",
+        "reason": "Chủ dự án không có quyền tắt riêng AP A. Giữ nguyên A, B và các hồ sơ production."
+      },
+      "android24h": true,
+      "multiWifiTest": {
+        "status": "PASS_OWNER_CONFIRMED",
+        "scope": "Chủ dự án tự thử tự động chuyển Wi-Fi khi mất mạng và MQTT phục hồi thành công",
+        "recoveryLatencyMs": null,
+        "jitterMs": null,
+        "releaseOwnerAccepted": true
+      },
+      "testC": {
+        "status": "NOT_REQUIRED",
+        "reason": "Chủ dự án đã nghiệm thu fallback và yêu cầu không lặp lại bằng hotspot C."
+      },
+      "sourceSyncAuthorized": true
     },
     "tasks": [
       {
@@ -407,8 +453,8 @@
         "evidence": "charts-after.log",
         "build_id": "af01c21",
         "sha256": "3ea8079cf4cff0ad9ee7c10bfbd617a7239cdf68f18a043403699c1ca659b1d7",
-        "next_action": "Kiểm thêm cập nhật realtime trong phiên live",
-        "blocked_if": "Chưa có frame WebSocket realtime đối chiếu"
+        "next_action": "Theo dõi khi chuyển mạng",
+        "blocked_if": "Lượt Android 24 giờ có Internet đã đạt sau bảo trì"
       },
       {
         "id": "R08",
@@ -468,7 +514,7 @@
         "build_id": "af01c21",
         "sha256": "3ea8079cf4cff0ad9ee7c10bfbd617a7239cdf68f18a043403699c1ca659b1d7",
         "next_action": "Nghiệm thu các màn hình kết nối trên 1.3.1",
-        "blocked_if": "Còn các ca BLE và SoftAP thật"
+        "blocked_if": "Các ca BLE offline, SoftAP và Biểu đồ đã có bằng chứng"
       },
       {
         "id": "R12",
@@ -501,19 +547,64 @@
         "blocked_if": "Thiếu lượt xác nhận nếu chưa đủ ba lượt mỗi nhóm"
       },
       {
-        "id": "R13",
-        "title": "BLE offline, SoftAP và mạng A thật",
-        "inherited": "I02–I05",
-        "status": "BLOCKED",
-        "root_cause": "Kết quả cũ online 0/3, offline 0/1.",
-        "fix": "Ghi kết quả qua bản build đã định danh.",
+        "id": "R13-BLE",
+        "title": "Lưu mạng A qua BLE khi Android offline",
+        "inherited": "I05",
+        "status": "PASS_REAL",
+        "root_cause": "Cần phân biệt STA/DHCP đã đạt với MQTT reconnect.",
+        "fix": "Giữ B trong danh sách, lưu A qua BLE và đối chiếu MQTT/Supabase.",
         "files": "Firmware + Android",
         "commit": "af01c2100f8dc92579109fdedf0a9caaa47eb5c1",
-        "evidence": "owner-observations.json; com7-scan-live.json",
+        "evidence": "production-network-a-summary.json; owner-observations.json",
         "build_id": "af01c21",
         "sha256": "3ea8079cf4cff0ad9ee7c10bfbd617a7239cdf68f18a043403699c1ca659b1d7",
-        "next_action": "3 lượt online và 3 offline, SoftAP đến MQTT",
-        "blocked_if": "Cần chủ tương tác OLED và xác nhận thiết bị"
+        "next_action": "Kiểm điểm ưu tiên A/B và khả năng quay về B",
+        "blocked_if": "Thiếu xác nhận khi chưa có mẫu mới"
+      },
+      {
+        "id": "R13-SOFTAP",
+        "title": "SoftAP từ portal đến MQTT",
+        "inherited": "I03",
+        "status": "PASS_REAL",
+        "root_cause": "Lượt đầu có timeout 39 trước STA/IP.",
+        "fix": "Portal báo kết quả, khôi phục hồ sơ khi thất bại và lưu A thành công ở lượt hai.",
+        "files": "Firmware + portal",
+        "commit": "af01c2100f8dc92579109fdedf0a9caaa47eb5c1",
+        "evidence": "production-softap-summary.json; com7-softap-retry.json",
+        "build_id": "af01c21",
+        "sha256": "3ea8079cf4cff0ad9ee7c10bfbd617a7239cdf68f18a043403699c1ca659b1d7",
+        "next_action": "Kiểm tra tự mở SoftAP khi mất cả hai mạng",
+        "blocked_if": "Lượt thử này mở portal qua COM7"
+      },
+      {
+        "id": "R13-FALLBACK",
+        "title": "Tự chuyển Wi-Fi và khôi phục MQTT",
+        "inherited": "I01, HW-04",
+        "status": "PASS_OWNER_CONFIRMED",
+        "root_cause": "Cần xác nhận hành vi tự chuyển mạng trên thiết bị thật.",
+        "fix": "Kế thừa ca chủ tự nghiệm thu. Giữ A ưu tiên 9 và B dự phòng 4.",
+        "files": "Firmware + Android",
+        "commit": "af01c2100f8dc92579109fdedf0a9caaa47eb5c1",
+        "evidence": "multi-wifi-owner-acceptance.json",
+        "build_id": "af01c21",
+        "sha256": "3ea8079cf4cff0ad9ee7c10bfbd617a7239cdf68f18a043403699c1ca659b1d7",
+        "next_action": "Theo dõi vận hành dài hạn",
+        "blocked_if": "Chưa đo recovery latency hoặc jitter"
+      },
+      {
+        "id": "R13",
+        "title": "Multi-WiFi A → B → A",
+        "inherited": "I01",
+        "status": "BLOCKED",
+        "root_cause": "Image cũ chọn recency trước priority.",
+        "fix": "A ưu tiên 9, B dự phòng 4. Giữ cả hai hồ sơ.",
+        "files": "Firmware + Android",
+        "commit": "af01c2100f8dc92579109fdedf0a9caaa47eb5c1",
+        "evidence": "multi-wifi-ab-acceptance.json",
+        "build_id": "af01c21",
+        "sha256": "3ea8079cf4cff0ad9ee7c10bfbd617a7239cdf68f18a043403699c1ca659b1d7",
+        "next_action": "Theo dõi kết nối dài hạn",
+        "blocked_if": "Chủ dự án không có quyền làm AP A ngừng phát; giữ nguyên mạng A và B."
       },
       {
         "id": "R14",
@@ -549,16 +640,16 @@
         "id": "R16",
         "title": "GitHub",
         "inherited": "main đã xác minh",
-        "status": "BLOCKED",
-        "root_cause": "Nghiệm thu hoàn chỉnh là điều kiện merge main.",
-        "fix": "Giữ commit ở nhánh release cục bộ.",
+        "status": "FIXED_LOCAL",
+        "root_cause": "Nghiệm thu sản phẩm là điều kiện merge main.",
+        "fix": "Giữ điểm rollback Git theo baseline và lịch sử release.",
         "files": "release/final-ui-connectivity",
         "commit": "74cd730993fc54e12352adb98cbe605f93cc3da5",
         "evidence": "diff và báo cáo release",
         "build_id": "af01c21",
         "sha256": "3ea8079cf4cff0ad9ee7c10bfbd617a7239cdf68f18a043403699c1ca659b1d7",
-        "next_action": "Merge sau nghiệm thu",
-        "blocked_if": "Thiếu ca thật bắt buộc"
+        "next_action": "Xác minh origin/main",
+        "blocked_if": "Hash main sau đồng bộ được ghi trong evidence/github-sync.json"
       },
       {
         "id": "R17",

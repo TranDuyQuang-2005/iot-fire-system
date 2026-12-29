@@ -14,4 +14,4 @@ Một profile mới chỉ được lưu sau khi có IP generation mới. Không 
 
 ## Phát hành An Tâm 1.3.1
 
-Giữ hotspot B hoạt động trong cửa sổ phát hành. Nghiệm thu mạng A trước khi thử failover. Chủ dự án nhập thông tin mạng trực tiếp trên điện thoại. Việc ESP32 vận hành lâu dài bằng A và B chỉ làm dự phòng hiện B 2,4 GHz có một máy khách; firmware af01c21 khôi phục MQTT và Supabase ở trạng thái NORMAL. Mạng A chưa có bằng chứng ổn định..
+Giữ hotspot B hoạt động trong cửa sổ phát hành. Nghiệm thu mạng A trước khi thử failover. Chủ dự án nhập thông tin mạng trực tiếp trên điện thoại. Việc ESP32 vận hành lâu dài bằng A và B chỉ làm dự phòng hiện A đang phục vụ production. Hotspot B giữ cấu hình 2,4 GHz, Windows đã tắt riêng bộ hẹn giờ tự ngắt khi không có máy khách để B sẵn sàng dự phòng..
