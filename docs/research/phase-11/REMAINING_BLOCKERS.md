@@ -2,7 +2,7 @@
 
 | Hạng mục | Trạng thái | Điều kiện chốt |
 |---|---|---|
-| Production 48–72 giờ | OBSERVATION_PENDING | Số liệu tích lũy đến 04:35:40 ngày 01/01/2027 giờ Việt Nam cho cửa sổ 48 giờ đã chọn |
+| Độ ổn định production trong 48 giờ | INCONCLUSIVE | Đã chốt cửa sổ gốc. Thiếu bản ghi ở đuôi 47 giờ 16 phút 40,788 giây, không có cặp OFFLINE→ONLINE và không xác định nguyên nhân gián đoạn. [Báo cáo](PRODUCTION_STABILITY_REPORT.md) |
 | Tự kích hoạt SoftAP | BLOCKED | Cửa sổ bảo trì có quyền kiểm soát mọi AP của một tập hồ sơ thử an toàn; A hiện không quản trị được |
 | HW-01 | BLOCKED | Tín hiệu kích an toàn có mốc chuẩn và logic analyzer/oscilloscope để đo chân |
 | HW-02/03 | BLOCKED | Cách ly độc lập cả ba tải đã xác minh tại bàn thử, thiết bị đo nhiều kênh và mốc reset/cutoff |

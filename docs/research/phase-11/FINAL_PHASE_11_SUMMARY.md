@@ -5,7 +5,7 @@
 | Phase | Kế thừa | Công việc mới | Kết quả | Việc mở |
 |---|---|---|---|---|
 | 11A | Web năm biểu đồ, Android nhiệt độ 24 giờ | Native safe area, năm series, APK 1.3.2 | PASS_REAL và BUILD_PASS | Hai nhánh UI nhỏ trong [biên bản](ANDROID_CHARTS_ACCEPTANCE.md) |
-| 11B | WebSocket 101 có sequence, telemetry hai ứng dụng | Probe chỉ đọc, cửa sổ và job cục bộ | OBSERVATION_PENDING | Chờ đủ mốc 48 giờ |
+| 11B | WebSocket 101 có sequence, telemetry hai ứng dụng | Sửa tác vụ và đọc lịch sử cửa sổ 48 giờ gốc | WINDOW_ANALYZED · INCONCLUSIVE | 237 mẫu ở đầu; đuôi 47 giờ 16 phút không có record |
 | 11C | Scan 3/3 online và 3/3 offline, BLE, SoftAP, FCM và fallback | Rà soát timeout 39, tách số đo backend và Wi-Fi | PASS_OWNER_CONFIRMED cho fallback | Tự bật SoftAP, recovery vật lý |
 | 11D | Bằng chứng host và HW-04 chủ xác nhận | Đối chiếu điều kiện bench và giới hạn | HW-04 PASS_OWNER_CONFIRMED | HW-01–03, HW-05–06; thời gian HW-04 |
 | 11E | Bằng chứng từ Phase 0–10 | Ma trận, đối chiếu tài liệu gốc, kiểm tra metadata cohort | Tổng hợp và protocol hoàn tất | Chưa có tập kiểm định độc lập mới |
@@ -13,13 +13,14 @@
 
 ## 2. Ổn định production
 
-| Chỉ số | Kết quả checkpoint | Khoảng quan sát | Bằng chứng |
+| Chỉ số | Kết quả | Phạm vi | Bằng chứng |
 |---|---|---|---|
 | MQTT/TLS | 1 phiên qua TLS tại lúc probe | 21:35 UTC 29/12/2026 | Observation window |
 | Worker và Hosting | HTTP 200 tại lúc probe | 21:35 UTC 29/12/2026 | Observation window |
-| Record đã lưu, gap, jitter | Xem số liệu ghi ở bảng CSV kèm thời điểm | Cửa sổ UTC từ 21:35:40 ngày 29/12/2026 | PRODUCTION_STABILITY_METRICS.csv |
+| Record đã lưu, gap, jitter | 237 mẫu; P50/P95/max 10.090/12.058/15.459 ms; jitter P95 1.968 ms | Chỉ khoảng giữa các bản ghi | [CSV](PRODUCTION_STABILITY_METRICS.csv) |
+| Kết nối và biên thiếu mẫu | 1 OFFLINE, 0 ONLINE. Đuôi thiếu 47 giờ 16 phút 40,788 giây | Độ trễ hồi phục và nguyên nhân chưa xác định | [Phân tích](PRODUCTION_STABILITY_48H_ADDENDUM.md) |
 | Wi-Fi/MQTT phục hồi | Chủ xác nhận, độ trễ chưa đo | Ca đã làm ở Phase 10 | NETWORK_RECOVERY_FINAL_REPORT.md |
-| Cửa sổ đã chọn | 48 giờ, từ 04:35:40 ngày 30/12 đến 04:35:40 ngày 01/01 giờ Việt Nam | Mốc 72 giờ dự kiến 04:35:40 ngày 02/01 | PRODUCTION_STABILITY_REPORT.md |
+| Cửa sổ đã chọn | 48 giờ, từ 04:35:40 ngày 30/12/2026 đến 04:35:40 ngày 01/01/2027 giờ Việt Nam | Cửa sổ gốc, không gia hạn | [Báo cáo](PRODUCTION_STABILITY_REPORT.md) |
 
 ## 3. Phiên bản
 
@@ -44,7 +45,7 @@
 
 | Hạng mục | Trạng thái | Nguyên nhân | Điều kiện |
 |---|---|---|---|
-| Định lượng 48 giờ | OBSERVATION_PENDING | Chưa tới mốc thời gian | Job đã hẹn, đọc lại nguồn theo cửa sổ cố định |
+| Kết luận ổn định liên tục 48 giờ | INCONCLUSIVE | Thiếu 47 giờ 16 phút dữ liệu ở đuôi | Cần bằng chứng độc lập về nguyên nhân nếu có |
 | Auto SoftAP | BLOCKED | Không kiểm soát được mọi AP đã lưu | Môi trường riêng được phép và kế hoạch phục hồi |
 | HW-01–03, HW-05–06 | BLOCKED | Chưa xác minh cụ thể bàn thử/thiết bị đo | Điều kiện theo HARDWARE_ACCEPTANCE_FINAL.md |
 | HW-04 latency | Chưa đo | Chưa có mốc kết nối đồng bộ | Bench và capture thích hợp |

@@ -1,20 +1,26 @@
 Chỉ số,Kết quả,Đơn vị,Khoảng từ UTC,Khoảng đến UTC,Nguồn,Giới hạn
-Thời lượng,21.0,phút,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,Supabase server Date,Snapshot tạm
-Record đã lưu,115,record,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Không phải số gói MQTT
-Gap P50,10090,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Không gồm biên cửa sổ
-Gap P95,12058,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Không gồm biên cửa sổ
-Gap max,15459,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Không gồm biên cửa sổ
-Gap lớn hơn 25s,0,khoảng,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Cần bằng chứng riêng để xác định nguyên nhân
-Biên đầu,10890,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Đến mẫu đầu tiên
-Biên cuối,1486,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Từ mẫu cuối đến lúc chốt
-Jitter P95,1968,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Độ lệch tuyệt đối khỏi median của gap dương tới 25s
-DEVICE_OFFLINE,0,event,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,Events,Góc nhìn backend
-DEVICE_ONLINE,0,event,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,Events,Góc nhìn backend
-Cặp OFFLINE→ONLINE,0,cặp,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,Events,Không đại diện số reconnect MQTT
-P95 OFFLINE→ONLINE,Chưa đo,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,Events,Chỉ tính khi thấy cặp
-Timestamp trùng,0,record,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Record đã được backend chấp nhận
-ID trùng,0,record,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Record đã được backend chấp nhận
-Timestamp lỗi,0,record,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Timestamp truy vấn được
-Uptime giảm,1,lần,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,SensorReadings,Chưa xác định nguyên nhân hoặc reset/watchdog
-Latency Wi-Fi/MQTT,Chưa đo,ms,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,Thiếu quan sát tại từng chặng,Không suy từ gap giữa record
-Sequence/watermark lịch sử,Không có,—,2026-12-29T21:35:40.000Z,2026-12-29T21:56:40.000Z,Schema hiện có,WS Phase 10 chỉ có chuỗi điểm
+Thời lượng cửa sổ,48,giờ,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,Biên UTC gốc,"Phạm vi truy vấn, không phải uptime"
+Bản ghi đã lưu,237,record,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,Đối chiếu tổng chính xác
+Mẫu đầu UTC,2026-12-29T21:35:50.890Z,UTC,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,Biên đầu không nội suy
+Mẫu cuối UTC,2026-12-29T22:18:59.212Z,UTC,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,Đuôi sau mốc này có 0 record
+Số khoảng giữa bản ghi,236,khoảng,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,Tách khỏi hai biên cửa sổ
+Gap P50,10090,ms,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,Khoảng giữa bản ghi
+Gap P95,12058,ms,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,Khoảng giữa bản ghi
+Gap max,15459,ms,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,Khoảng giữa bản ghi
+Gap nội bộ trên 25 giây,0,khoảng,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,Không gồm đuôi tách riêng
+Biên đầu,10890,ms,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,Đến mẫu đầu
+Đuôi không có record,170200788,ms,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings và HEAD đối chiếu,"47 giờ 16 phút 40,788 giây, chưa biết nguyên nhân"
+Ô một giờ không có mẫu,47,ô,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,48 ô liên tiếp theo mốc bắt đầu
+Jitter P95,1968,ms,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,P95 độ lệch tuyệt đối quanh median gap dương tối đa 25 giây
+DEVICE_OFFLINE,1,event,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,Events,Góc nhìn backend
+DEVICE_ONLINE,0,event,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,Events,Góc nhìn backend
+OFFLINE UTC,2026-12-29T22:19:14.403Z,UTC,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,Events,Không có ONLINE tiếp theo trong cửa sổ
+Cặp OFFLINE→ONLINE,0,cặp,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,Events,Không thể tính recovery latency
+P95 OFFLINE→ONLINE,Chưa đo,ms,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,Events,Không có cặp hoàn chỉnh
+Timestamp trùng,0,record,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,Trong bản ghi đã chấp nhận
+ID trùng,0,record,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,"ID bản ghi, không phải ID gói MQTT"
+Timestamp lỗi,0,record,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,Trong bản ghi truy vấn được
+Uptime giảm,1,lần,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,Phù hợp một phiên uptime mới; lý do reset chưa xác định
+Uptime thiếu hoặc không hợp lệ,0,record,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,SensorReadings,So với trường uint32 của firmware
+Latency Wi-Fi/MQTT,Chưa đo,ms,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,Thiếu mốc tại từng chặng,Gap record hoặc event không đo association/DHCP/reconnect
+Tỷ lệ mất gói MQTT,Chưa đo,%,2026-12-29T21:35:40.000Z,2026-12-31T21:35:40.000Z,Thiếu mẫu số kỳ vọng,Firmware publish và Worker persist có nhịp khác nhau

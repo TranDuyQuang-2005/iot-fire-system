@@ -325,22 +325,17 @@ Kết quả hiện tại hỗ trợ tính khác biệt về cách kết hợp ph
 | Worker, EMQX, Supabase, FCM | Mốc đầu Phase 11 ngày 29/12/2026 21:35 UTC ghi Worker HTTP 200, 1 phiên MQTT, TLS xác minh và mẫu Supabase mới. FCM kế thừa xác nhận I07 | [Baseline](docs/research/phase-11/PRODUCTION_STABILITY_REPORT.md) · [I07](docs/research/phase-10/FCM_OWNER_ACCEPTANCE.md) |
 | Mã nguồn và tài liệu | Nhánh `main` theo GitHub. Tag Android giữ commit build đã nghiệm thu | [Nhánh main](https://github.com/TranDuyQuang-2005/iot-fire-system/tree/main) · [Checklist](docs/research/phase-11/MASTER_PROJECT_CHECKLIST.md) |
 
-**OBSERVATION_PENDING.** Snapshot công khai từ 21:35:40 đến 21:56:40 UTC ngày 29/12/2026. Cửa sổ 48 giờ đủ lúc 21:35:40 UTC ngày 31/12/2026. Một tác vụ Windows đã lên lịch đọc cửa sổ này.
+**Đã phân tích cửa sổ 48 giờ từ 04:35:40 ngày 30/12/2026 đến 04:35:40 ngày 01/01/2027, giờ Việt Nam.** Supabase có 237 bản ghi, tập trung trước 05:18:59,212 ngày 30/12. Sau mẫu cuối, cửa sổ còn 47 giờ 16 phút 40,788 giây không có bản ghi. Kết luận về độ ổn định liên tục vẫn chưa đủ căn cứ.
 
-| Chỉ số | Snapshot 21 phút | Phạm vi |
+| Chỉ số | Kết quả | Phạm vi |
 | --- | --- | --- |
-| Record đã lưu | 115 | Một thiết bị, bảng SensorReadings |
-| Khoảng record P50 / P95 / max | 10.090 / 12.058 / 15.459 ms | 114 khoảng giữa các record, chưa tính đuôi biên |
-| Jitter P95 | 1.968 ms | P95 độ lệch tuyệt đối khỏi median của khoảng dương đến 25 s |
-| Khoảng trên 25 giây | 0 | Ngưỡng phân tích khoảng record |
-| DEVICE_OFFLINE / DEVICE_ONLINE | 0 / 0 | Events từ góc nhìn backend; chưa có cặp để tính phục hồi |
-| Timestamp trùng / ID trùng / timestamp lỗi | 0 / 0 / 0 | Các record quan sát được |
-| Uptime giảm | 1 | Chưa xác định nguyên nhân, thiếu bằng chứng quy cho watchdog |
-| Wi-Fi/MQTT recovery latency hoặc tỷ lệ mất gói | Chưa đo | Cần timestamp từng chặng và mẫu số gói kỳ vọng |
+| P50 / P95 / max khoảng giữa record | 10.090 / 12.058 / 15.459 ms | 236 khoảng giữa record đã lưu; 0 khoảng nội bộ trên 25 giây |
+| Jitter P95 | 1.968 ms | Độ lệch tuyệt đối quanh median của khoảng dương tối đa 25 giây |
+| DEVICE_OFFLINE / DEVICE_ONLINE | 1 / 0 | Góc nhìn backend; không có cặp để tính phục hồi |
+| Timestamp / ID trùng | 0 / 0 | Bản ghi backend đã chấp nhận |
+| Uptime giảm | 1 | Phù hợp một phiên uptime mới; chưa xác định nguyên nhân |
 
-[CSV chỉ số](docs/research/phase-11/PRODUCTION_STABILITY_METRICS.csv) · [Phương pháp và cửa sổ](docs/research/phase-11/PRODUCTION_STABILITY_REPORT.md)
-
-
+[CSV chỉ số](docs/research/phase-11/PRODUCTION_STABILITY_METRICS.csv) · [Báo cáo và giới hạn kết luận](docs/research/phase-11/PRODUCTION_STABILITY_REPORT.md)
 
 ## Cài đặt và tái lập
 
@@ -431,7 +426,7 @@ python -B tools/research/phase8/robust.py evaluate --dataset $dataset7 --artifac
 | HW-04 | Tự chuyển mạng và MQTT do chủ xác nhận; thiếu latency/jitter định lượng | Ghi thời gian đồng bộ ở association, DHCP, MQTT và telemetry |
 | HW-05–06 | Chưa đo mất nguồn/ACK, timing và áp lực NVS trên bo thật | Bàn thử có kiểm soát và kiểm lưu giữ ID, ACK, recovery và overflow |
 | Smart Connectivity | Lượt SoftAP đầu timeout 39; lượt hai thành công. Auto SoftAP khi tất cả AP mất sóng còn BLOCKED | Cửa sổ được phép kiểm soát tất cả AP thử, bảo toàn hồ sơ và xác nhận recovery |
-| Ổn định và tải | Cửa sổ 48 giờ chưa chốt; 100 thiết bị thuộc simulator | Số liệu cửa sổ có biên rõ và benchmark tải đã thiết kế nếu mở rộng sản phẩm |
+| Ổn định và tải | Cửa sổ 48 giờ đã phân tích nhưng thiếu dữ liệu phần đuôi; 100 thiết bị thuộc simulator | Số liệu cửa sổ có biên rõ và benchmark tải đã thiết kế nếu mở rộng sản phẩm |
 | An toàn ứng dụng | Nguyên mẫu nghiên cứu chưa có chứng nhận PCCC | Đánh giá kỹ thuật và chứng nhận phù hợp trước khi xét dùng như hệ thống PCCC |
 
 [Giới hạn nghiên cứu](docs/research/phase-11/RESEARCH_LIMITATIONS_FINAL.md) · [Checklist phần cứng](docs/research/phase-11/HARDWARE_ACCEPTANCE_FINAL.md) · [Việc còn mở](docs/research/phase-11/REMAINING_BLOCKERS.md)

@@ -12,7 +12,7 @@
 | Ba nghiên cứu và điểm mới | Digital Twin dùng logic thật, giao nhận chịu lỗi đánh giá cùng freshness/AI, Hybrid abstention tách actuator |
 | Thực nghiệm | 73/73 frame host, cutoff host 30.000 ms, 27/33 → 33/33 unique trong fixture, F1 0,889 trên bảy lượt đã mở và 7 UNKNOWN khi mất gói dài |
 | Khả thi và mở rộng | Prototype đang chạy, cấu hình mạng không cần Internet điện thoại qua BLE. Các ca nhiều thiết bị ở mô phỏng; còn đánh giá tải production, quota và vận hành |
-| Giới hạn và bước tiếp | Kiểm định fire/nuisance độc lập, timing phần cứng, 48 giờ quan sát và đo recovery còn thiếu theo checkpoint |
+| Giới hạn và bước tiếp | Kiểm định fire/nuisance độc lập, timing phần cứng và đo recovery còn thiếu. Cửa sổ production 48 giờ đã truy vấn, nhưng thiếu 47 giờ 16 phút bản ghi ở đuôi. |
 | Demo | Bản chạy thật, biểu đồ thật, minh họa tình huống nguy hiểm bằng replay có ghi nhãn |
 | Mã nguồn | [GitHub An Tâm](https://github.com/TranDuyQuang-2005/iot-fire-system) |
 

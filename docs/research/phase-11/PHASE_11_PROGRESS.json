@@ -1,15 +1,26 @@
 {
   "project": "An Tâm",
   "phase": "11A–11F",
-  "checkpoint": "Release and research handover with observation pending",
+  "checkpoint": "Phase 11B fixed window analyzed with incomplete production coverage",
   "parentMain": "62c6f1d4792ed4267f2d169f40096b23f562eb0d",
   "sourceCommit": "9a36960d307f93e4568c2235734564765633366e",
   "githubVerification": "evidence/github-sync.json",
   "observation": {
-    "status": "OBSERVATION_PENDING",
+    "status": "WINDOW_ANALYZED",
     "fromUtc": "2026-12-29T21:35:40Z",
     "chosen48hUtc": "2026-12-31T21:35:40Z",
-    "limit72hUtc": "2027-01-01T21:35:40Z"
+    "limit72hUtc": "2027-01-01T21:35:40Z",
+    "stabilityConclusion": "INCONCLUSIVE",
+    "toUtc": "2026-12-31T21:35:40.000Z",
+    "queriedAtUtc": "2027-01-01T15:23:06.000Z",
+    "firstSampleUtc": "2026-12-29T21:35:50.890Z",
+    "lastSampleUtc": "2026-12-29T22:18:59.212Z",
+    "sampleCount": 237,
+    "missingTailMs": 170200788,
+    "backendOffline": 1,
+    "backendOnline": 0,
+    "uptimeDecreases": 1,
+    "taskRetryResult": 0
   },
   "tasks": [
     {
@@ -98,22 +109,22 @@
       "id": "B",
       "phase": "11B",
       "inherited": "Phase 10 authenticated HTTP 101 and firmware readback",
-      "status": "OBSERVATION_PENDING",
-      "commit": "9a36960d307f93e4568c2235734564765633366e",
-      "commitEvidence": null,
+      "status": "WINDOW_ANALYZED",
+      "commit": null,
+      "commitEvidence": "Git history for Phase 11B and private package handover verification",
       "evidence": [
         "PRODUCTION_STABILITY_REPORT.md",
         "PRODUCTION_STABILITY_METRICS.csv",
-        "evidence/observation-job.json"
+        "PRODUCTION_STABILITY_48H_ADDENDUM.md"
       ],
       "buildId": "af01c21",
       "releaseVersion": null,
       "checksum": null,
       "deployStatus": "existing_production_release",
-      "observedAtUtc": "2026-12-29T21:35:40Z",
-      "remaining": "48-hour fixed window open",
-      "blockedCondition": null,
-      "nextAction": "Read Supabase at the scheduled closeout"
+      "observedAtUtc": "2027-01-01T15:23:06.000Z",
+      "remaining": "Cause of missing historical records and uptime decrease; Wi-Fi/MQTT recovery timing unmeasured",
+      "blockedCondition": "No records after the last sample until cutoff, no ONLINE pair and no historical reset reason",
+      "nextAction": "Preserve fixed-window metrics with limits and use only independent evidence for attribution"
     },
     {
       "id": "C1",
